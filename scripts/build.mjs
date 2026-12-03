@@ -11,10 +11,14 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-// 模块按依赖顺序合并（配置 → 词典 → 引擎 → 扫描 → 面板 → 入口）
+// 模块按依赖顺序合并（配置 → 词典聚合器 → 词典子模块 → 引擎 → 扫描 → 面板 → 入口）
 const MODULES = [
   'src/config.js',
   'src/dictionary.js',
+  'src/dict-nav.js',
+  'src/dict-project.js',
+  'src/dict-common.js',
+  'src/dict-patterns.js',
   'src/translator.js',
   'src/scanner.js',
   'src/panel.js',

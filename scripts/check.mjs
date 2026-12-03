@@ -10,7 +10,18 @@ import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-const SRC = ['config', 'dictionary', 'translator', 'scanner', 'panel', 'main'];
+const SRC = [
+  'config',
+  'dictionary',
+  'dict-nav',
+  'dict-project',
+  'dict-common',
+  'dict-patterns',
+  'translator',
+  'scanner',
+  'panel',
+  'main',
+];
 
 // 仅做语法解析（不执行），new Function 构造失败即存在语法错误
 function syntaxCheck(code, name) {
@@ -53,11 +64,12 @@ async function main() {
     /* 尚未构建，跳过 */
   }
 
-  // 2) 加载 config + dictionary + translator，校验词典与版本
+  // 2) 加载 config + 词典子模块 + translator（main 会触 DOM，不执行）
   const { load, sandbox } = loadNamespace();
-  await load('config');
-  await load('dictionary');
-  await load('translator');
+  for (const name of SRC) {
+    if (name === 'main') continue;
+    await load(name);
+  }
   const ns = sandbox.window.VercelCN;
 
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
@@ -101,6 +113,12 @@ async function main() {
     [ns.translator.translate('Settings', 'zh-TW'), '設定'],
     [ns.translator.translate('just now', 'zh-CN'), '刚刚'],
     [ns.translator.translate('3 minutes ago', 'zh-TW'), '3 分鐘前'],
+    [ns.translator.translate('Two-Factor Authentication', 'zh-CN'), '双重身份验证'],
+    [ns.translator.translate('Rollback', 'zh-TW'), '復原'],
+    [ns.translator.translate('Payment Method', 'zh-CN'), '付款方式'],
+    [ns.translator.translate('2 weeks ago', 'zh-TW'), '2 週前'],
+    [ns.translator.translate('5 months ago', 'zh-CN'), '5 个月前'],
+    [ns.translator.translate('less than a minute ago', 'zh-TW'), '不到一分鐘前'],
   ];
   for (const [got, want] of cases) {
     if (got !== want) {
