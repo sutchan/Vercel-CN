@@ -42,7 +42,11 @@ npm run check   # 语法检查 + 词典完整性 + 翻译引擎抽样
 
 ```
 src/config.js       配置与常量（语言、存储键、跳过选择器）
-src/dictionary.js   内置词典（静态词条 + 动态规则）
+src/dictionary.js   词典聚合器（注册接口，词条按业务域拆分）
+src/dict-nav.js     词典子模块：导航 / 账号 / 团队角色
+src/dict-project.js 词典子模块：项目 / 部署 / 域名 / 存储
+src/dict-common.js  词典子模块：通用操作 / 状态 / 账单
+src/dict-patterns.js 词典子模块：动态规则（时间短语）
 src/translator.js   翻译引擎（查询 / 缓存 / API 扩展点）
 src/scanner.js      DOM 扫描与动态监听
 src/panel.js        控制面板 UI 与持久化
@@ -53,10 +57,12 @@ scripts/check.mjs   校验脚本
 
 ## 扩展词典
 
-编辑 `src/dictionary.js`：
+按业务域编辑对应的 `src/dict-*.js` 子模块：
 
-- 精确词条：`entries` 对象中新增 `'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
-- 动态规则：`patterns` 数组中新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1`/`$2` 占位）
+- 精确词条：在对应子模块的 `add({...})` 中新增 `'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
+- 动态规则：在 `src/dict-patterns.js` 数组中新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1`/`$2` 占位）
+
+> 请勿直接编辑 `dist/vercel-cn.user.js`（构建产物）。新增子模块时须同步 `scripts/build.mjs` 与 `scripts/check.mjs` 的模块清单。
 
 修改后运行 `npm run check` 校验、`npm run build` 重新打包。
 
