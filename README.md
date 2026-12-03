@@ -12,14 +12,22 @@
 
 ## 安装
 
-1. 安装 Tampermonkey 浏览器扩展。
-2. 构建脚本：
+### 一键安装（推荐）
+
+1. 先安装 [Tampermonkey](https://www.tampermonkey.net/) 浏览器扩展。
+2. 点击一键安装链接，Tampermonkey 会自动弹出脚本安装确认页，点「安装」即可：
+
+**[安装 Vercel 中文翻译脚本](https://raw.githubusercontent.com/sutchan/Vercel-cn/main/dist/vercel-cn.user.js)**
+
+> 若点击后未弹出安装页，请检查 Tampermonkey 是否已启用；也可复制链接到浏览器地址栏打开。
+
+### 本地安装（开发用）
 
 ```bash
 npm run build
 ```
 
-3. 打开 Tampermonkey 管理面板 → 新建脚本，将 `dist/vercel-cn.user.js` 内容粘贴保存；或在 Tampermonkey 中选择「实用工具 → 从文件导入」。
+构建后打开 Tampermonkey 管理面板 → 新建脚本，将 `dist/vercel-cn.user.js` 内容粘贴保存；或选择「实用工具 → 从文件导入」。
 
 > `@match` 已限定 `https://vercel.com/*` 与 `https://*.vercel.com/*`，仅在这些域名生效。
 
