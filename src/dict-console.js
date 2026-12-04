@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
  * path: src/dict-console.js
- * version: 0.8.1
+ * version: 0.9.1
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
  */
@@ -171,5 +171,20 @@
     'Agent': { 'zh-CN': '智能体', 'zh-TW': '智慧代理' },
     'AI Gateway Key': { 'zh-CN': 'AI Gateway 密钥', 'zh-TW': 'AI Gateway 金鑰' },
     'Team Member': { 'zh-CN': '团队成员', 'zh-TW': '團隊成員' },
+
+    // ── 新建项目页（/new） ──
+    'Collaborate on a Pro Trial': { 'zh-CN': '在 Pro 试用版中协作', 'zh-TW': '在 Pro 試用版中協作' },
+    'You can also drag and drop your project, or choose a file or a folder.': {
+      'zh-CN': '你也可以拖拽项目，或选择文件或文件夹。',
+      'zh-TW': '你也可以拖曳專案，或選擇檔案或資料夾。',
+    },
+    // 该句在页面中被两个链接拆成多个文本节点，需分别命中
+    'You can also drag and drop your project, or choose a': {
+      'zh-CN': '你也可以拖拽项目，或选择',
+      'zh-TW': '你也可以拖曳專案，或選擇',
+    },
+    'file': { 'zh-CN': '文件', 'zh-TW': '檔案' },
+    'or a': { 'zh-CN': '或', 'zh-TW': '或' },
+    'folder': { 'zh-CN': '文件夹', 'zh-TW': '資料夾' },
   });
 })((window.VercelCN = window.VercelCN || {}));

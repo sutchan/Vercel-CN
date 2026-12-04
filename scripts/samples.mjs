@@ -69,6 +69,11 @@ export const SAMPLES = [
   ['Astro Boilerplate', 'zh-TW', 'Astro 樣板'],
   ['Get started with Astro in seconds.', 'zh-CN', '数秒内上手 Astro。'],
   ['Only need Web Analytics or Speed Insights? Create an empty project.', 'zh-CN', '只需要 Web Analytics 或 Speed Insights？创建一个空项目。'],
+
+  // 新建项目页
+  ['Collaborate on a Pro Trial', 'zh-CN', '在 Pro 试用版中协作'],
+  ['You can also drag and drop your project, or choose a', 'zh-TW', '你也可以拖曳專案，或選擇'],
+  ['folder', 'zh-CN', '文件夹'],
   [
     'Top paths have moved to Observability inside each project.',
     'zh-CN',
