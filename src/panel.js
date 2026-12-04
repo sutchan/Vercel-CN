@@ -1,10 +1,11 @@
 /**
  * Vercel 中文翻译油猴脚本 — 控制面板 UI 与持久化模块
  * path: src/panel.js
- * version: 0.1.0
+ * version: 0.7.0
  *
  * 职责：浮动控制面板（开关 + 语言切换）+ localStorage 持久化（枚举校验）。
  * 面板为 position:fixed 独立浮层，不进入页面布局流；全部内联样式，避免与宿主样式冲突。
+ * 视觉：深色紧凑卡片 + 分段控件，语言标签单行不换行，贴合 Vercel 控制台风格。
  */
 ((ns) => {
   'use strict';
@@ -45,35 +46,38 @@
       'right:16px',
       'bottom:16px',
       'z-index:' + ns.config.PANEL_Z_INDEX,
+      'box-sizing:border-box',
+      'width:244px',
       'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif',
-      'font-size:13px',
-      'color:#171717',
-      'background:#ffffff',
-      'border:1px solid #e5e5e5',
-      'border-radius:10px',
-      'box-shadow:0 8px 24px rgba(0,0,0,.12)',
-      'padding:12px',
+      'font-size:12px',
+      'color:#ededed',
+      'background:#0a0a0a',
+      'border:1px solid #2b2b2b',
+      'border-radius:12px',
+      'box-shadow:0 10px 32px rgba(0,0,0,.42)',
+      'padding:10px 10px 11px',
       'display:flex',
       'flex-direction:column',
-      'gap:10px',
-      'min-width:188px',
+      'gap:9px',
     ].join(';');
 
     host.innerHTML = [
-      '<div style="display:flex;align-items:center;justify-content:space-between;">',
-      '  <span style="font-weight:600;">Vercel 中文翻译</span>',
-      '  <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">',
-      '    <input type="checkbox" id="vc-toggle" style="width:14px;height:14px;cursor:pointer;">',
-      '    <span>开启</span>',
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">',
+      '  <span style="font-weight:600;font-size:12px;letter-spacing:.2px;white-space:nowrap;">Vercel 中文翻译</span>',
+      '  <label style="position:relative;display:inline-flex;align-items:center;gap:7px;cursor:pointer;">',
+      '    <span id="vc-status" style="font-size:11px;color:#8f8f8f;">开启</span>',
+      '    <span id="vc-track" style="position:relative;display:inline-block;width:30px;height:16px;border-radius:8px;background:#0070f3;transition:background .16s ease;">',
+      '      <span id="vc-knob" style="position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .16s ease;"></span>',
+      '    </span>',
+      '    <input type="checkbox" id="vc-toggle" aria-label="翻译开关" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;">',
       '  </label>',
       '</div>',
-      '<div id="vc-lang-group" style="display:flex;gap:6px;"></div>',
+      '<div id="vc-lang-group" role="group" aria-label="目标语言" style="display:flex;gap:2px;padding:2px;background:#151515;border:1px solid #262626;border-radius:8px;"></div>',
     ].join('');
 
     document.body.appendChild(host);
 
     const toggle = host.querySelector('#vc-toggle');
-    toggle.checked = state.enabled;
     toggle.addEventListener('change', () => {
       const s = ns.panel.getState();
       s.enabled = toggle.checked;
@@ -110,8 +114,22 @@
     // 应用状态：通知 scanner 并刷新 UI 高亮
     apply(s) {
       ns.scanner.applyState(s);
-      const toggle = ns.panel._host && ns.panel._host.querySelector('#vc-toggle');
+      const host = ns.panel._host;
+      if (!host) return;
+
+      const toggle = host.querySelector('#vc-toggle');
       if (toggle) toggle.checked = s.enabled;
+
+      const track = host.querySelector('#vc-track');
+      const knob = host.querySelector('#vc-knob');
+      const status = host.querySelector('#vc-status');
+      if (track) track.style.background = s.enabled ? '#0070f3' : '#3f3f3f';
+      if (knob) knob.style.transform = s.enabled ? 'translateX(14px)' : 'translateX(0)';
+      if (status) {
+        status.textContent = s.enabled ? '开启' : '关闭';
+        status.style.color = s.enabled ? '#ededed' : '#8f8f8f';
+      }
+
       ns.panel._renderLangButtons(s.lang);
     },
 
@@ -124,14 +142,27 @@
         b.textContent = l.label;
         b.dataset.lang = l.code;
         b.style.cssText = [
-          'flex:1',
-          'padding:5px 8px',
+          'flex:1 1 0',
+          'min-width:0',
+          'padding:6px 4px',
+          'border:0',
           'border-radius:6px',
-          'border:1px solid #e5e5e5',
-          'background:#fff',
-          'color:#171717',
+          'background:transparent',
+          'color:#a3a3a3',
+          'font-family:inherit',
+          'font-size:12px',
+          'font-weight:500',
+          'line-height:1.2',
+          'white-space:nowrap',
           'cursor:pointer',
+          'transition:background .16s ease,color .16s ease',
         ].join(';');
+        b.addEventListener('mouseenter', () => {
+          if (b.dataset.active === '0') b.style.background = 'rgba(255,255,255,.07)';
+        });
+        b.addEventListener('mouseleave', () => {
+          if (b.dataset.active === '0') b.style.background = 'transparent';
+        });
         b.addEventListener('click', () => {
           const s = ns.panel.getState();
           s.lang = l.code;
@@ -141,15 +172,16 @@
       }
     },
 
-    // 按当前语言高亮按钮
+    // 按当前语言高亮按钮（选中为白色胶囊，未选中透明）
     _renderLangButtons(activeLang) {
       const group = ns.panel._host && ns.panel._host.querySelector('#vc-lang-group');
       if (!group) return;
       for (const b of group.querySelectorAll('button')) {
         const active = b.dataset.lang === activeLang;
-        b.style.background = active ? '#171717' : '#fff';
-        b.style.color = active ? '#fff' : '#171717';
-        b.style.borderColor = active ? '#171717' : '#e5e5e5';
+        b.dataset.active = active ? '1' : '0';
+        b.style.background = active ? '#fafafa' : 'transparent';
+        b.style.color = active ? '#0a0a0a' : '#a3a3a3';
+        b.style.fontWeight = active ? '600' : '500';
       }
     },
   };
