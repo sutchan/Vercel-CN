@@ -97,3 +97,7 @@
 - [x] T-54 scanner 新增属性翻译：`placeholder` / `title` / `aria-label` / `alt` 四类展示属性，独立跳过 `code/pre/contenteditable/data-vc-skip`，不改表单 `value`
 - [x] T-55 属性原文存入 `WeakMap`，语言切换/关闭时 `restoreAll()` 一并还原；增量节点同时处理文本与属性
 - [x] T-56 新增 `src/dict-input.js`：`Search Projects`、`Search Projects...`、`Ask v0 to build or enter a Git repository URL…`；README / 规范 / 任务文档同步，backlog 移除属性翻译
+
+## 阶段十四：用量页零星文案（v0.10.1）
+
+- [x] T-57 用量页「告警」卡片正文 `Get notified when usage or errors spike across your projects.` 收录为整句（`升级到 Pro` 已有规则覆盖），1080 词条

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.10.0
+// @version      0.10.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       Vercel CN
 // @match        https://vercel.com/*
@@ -1131,7 +1131,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
  * path: src/dict-console.js
- * version: 0.10.0
+ * version: 0.10.1
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
  */
@@ -1301,6 +1301,10 @@
     'Agent': { 'zh-CN': '智能体', 'zh-TW': '智慧代理' },
     'AI Gateway Key': { 'zh-CN': 'AI Gateway 密钥', 'zh-TW': 'AI Gateway 金鑰' },
     'Team Member': { 'zh-CN': '团队成员', 'zh-TW': '團隊成員' },
+    'Get notified when usage or errors spike across your projects.': {
+      'zh-CN': '当项目用量或错误激增时收到通知。',
+      'zh-TW': '當專案用量或錯誤激增時收到通知。',
+    },
 
     // ── 新建项目页（/new） ──
     'Collaborate on a Pro Trial': { 'zh-CN': '在 Pro 试用版中协作', 'zh-TW': '在 Pro 試用版中協作' },

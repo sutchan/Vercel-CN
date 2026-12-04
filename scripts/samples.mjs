@@ -46,6 +46,7 @@ export const SAMPLES = [
 
   // 占位 / 句子
   ['Loading status...', 'zh-TW', '正在載入狀態…'],
+  ['Get notified when usage or errors spike across your projects.', 'zh-CN', '当项目用量或错误激增时收到通知。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
 
