@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
  * path: src/dict-patterns.js
- * version: 0.9.0
+ * version: 0.13.0
  *
  * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。
  * 相对时间必须带 ago，避免把 "0s" 这类纯时长误译成 "0 秒前"。
@@ -159,6 +159,18 @@
       'zh-CN': '$1 样板',
       'zh-TW': '$1 樣板',
     },
+
+    // ── 资源徽标计数（如 "All (37)" / "Image (5)" / "PAGE (9)"） ──
+    { test: /^All \((\d+)\)$/i, 'zh-CN': '全部（$1）', 'zh-TW': '全部（$1）' },
+    { test: /^HTML \((\d+)\)$/i, 'zh-CN': 'HTML（$1）', 'zh-TW': 'HTML（$1）' },
+    { test: /^JS \((\d+)\)$/i, 'zh-CN': 'JS（$1）', 'zh-TW': 'JS（$1）' },
+    { test: /^CSS \((\d+)\)$/i, 'zh-CN': 'CSS（$1）', 'zh-TW': 'CSS（$1）' },
+    { test: /^Image \((\d+)\)$/i, 'zh-CN': '图片（$1）', 'zh-TW': '圖片（$1）' },
+    { test: /^Misc \((\d+)\)$/i, 'zh-CN': '其他（$1）', 'zh-TW': '其他（$1）' },
+    { test: /^PAGE \((\d+)\)$/i, 'zh-CN': '页面（$1）', 'zh-TW': '頁面（$1）' },
+    { test: /^API \((\d+)\)$/i, 'zh-CN': 'API（$1）', 'zh-TW': 'API（$1）' },
+    { test: /^Meta \((\d+)\)$/i, 'zh-CN': '元数据（$1）', 'zh-TW': '中繼資料（$1）' },
+    { test: /^(\d+) Recommendations?$/i, 'zh-CN': '$1 条建议', 'zh-TW': '$1 項建議' },
 
     // ── 倒计时 / 到期 ──
     {

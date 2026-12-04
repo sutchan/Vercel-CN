@@ -128,3 +128,7 @@
 ## 阶段二十：面板收起与拖动（v0.12.0）
 
 - [x] T-63 面板遮挡修复：标题栏加收起按钮，收起后隐藏语言组与状态文字、宽度 244px → 约 149px；标题栏可拖动，位置改用 `left/top` 并夹紧在视口内（边距 8px）；`collapsed` 与 `pos` 写入 localStorage，刷新后还原；拖动与收起只保存偏好，不触发整页重译。拆分 `panel-store.js`（持久化）与 `panel-move.js`（拖动），`panel.js` 保持 200 行内
+
+## 阶段二十一：部署详情页（v0.13.0）
+
+- [x] T-64 新建 `src/dict-deploy.js` 15 条：`Deployment Details` / `Latest` / `Current` / `Deployment Summary` / `Static Assets`、部署检查区（标题 / 空态 / 说明 / `Add Checks` / `Not Enabled`）、`Assigning Custom Domains`、底部四张能力卡片描述；`dict-patterns` 新增 10 条徽标规则（`All/HTML/JS/CSS/Image/Misc/PAGE/API/Meta (N)` 与 `N Recommendations`），1150 词条 / 46 规则

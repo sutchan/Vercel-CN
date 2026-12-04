@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.12.0
+// @version      0.13.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       Vercel CN
 // @match        https://vercel.com/*
@@ -426,6 +426,46 @@
     'Encrypted': { 'zh-CN': '已加密', 'zh-TW': '已加密' },
     'Read-only': { 'zh-CN': '只读', 'zh-TW': '唯讀' },
     'Read/Write': { 'zh-CN': '读写', 'zh-TW': '讀寫' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
+ * path: src/dict-deploy.js
+ * version: 0.13.0
+ *
+ * 覆盖部署详情页（Deployment Details）的摘要、静态资源、部署检查、
+ * 自定义域名提示与底部能力卡片。带计数的资源徽标由 dict-patterns 规则处理。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 页头与摘要 ──
+    'Deployment Details': { 'zh-CN': '部署详情', 'zh-TW': '部署詳情' },
+    'Latest': { 'zh-CN': '最新', 'zh-TW': '最新' },
+    'Current': { 'zh-CN': '当前', 'zh-TW': '目前' },
+    'Deployment Summary': { 'zh-CN': '部署摘要', 'zh-TW': '部署摘要' },
+    'Static Assets': { 'zh-CN': '静态资源', 'zh-TW': '靜態資源' },
+
+    // ── 部署检查 ──
+    'Deployment Checks': { 'zh-CN': '部署检查', 'zh-TW': '部署檢查' },
+    'No checks configured': { 'zh-CN': '未配置检查', 'zh-TW': '尚未設定檢查' },
+    'Use events or statuses from your checks provider to determine when a deployment is promoted to Production.': {
+      'zh-CN': '使用检查服务商的事件或状态，判断部署何时升级到正式环境。',
+      'zh-TW': '使用檢查服務商的事件或狀態，判斷部署何時升級至正式環境。',
+    },
+    'Add Checks': { 'zh-CN': '添加检查', 'zh-TW': '新增檢查' },
+    'Not Enabled': { 'zh-CN': '未启用', 'zh-TW': '未啟用' },
+
+    // ── 自定义域名 ──
+    'Assigning Custom Domains': { 'zh-CN': '分配自定义域名', 'zh-TW': '指派自訂網域' },
+
+    // ── 底部能力卡片 ──
+    'View and debug runtime logs & errors': { 'zh-CN': '查看并调试运行时日志与错误', 'zh-TW': '檢視並偵錯執行階段日誌與錯誤' },
+    'Monitor app health & performance': { 'zh-CN': '监控应用健康与性能', 'zh-TW': '監控應用程式健康與效能' },
+    'Performance metrics from real users': { 'zh-CN': '来自真实用户的性能指标', 'zh-TW': '來自真實使用者的效能指標' },
+    'Analyze visitors & traffic in real-time': { 'zh-CN': '实时分析访客与流量', 'zh-TW': '即時分析訪客與流量' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -1857,7 +1897,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
  * path: src/dict-patterns.js
- * version: 0.9.0
+ * version: 0.13.0
  *
  * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。
  * 相对时间必须带 ago，避免把 "0s" 这类纯时长误译成 "0 秒前"。
@@ -2015,6 +2055,18 @@
       'zh-CN': '$1 样板',
       'zh-TW': '$1 樣板',
     },
+
+    // ── 资源徽标计数（如 "All (37)" / "Image (5)" / "PAGE (9)"） ──
+    { test: /^All \((\d+)\)$/i, 'zh-CN': '全部（$1）', 'zh-TW': '全部（$1）' },
+    { test: /^HTML \((\d+)\)$/i, 'zh-CN': 'HTML（$1）', 'zh-TW': 'HTML（$1）' },
+    { test: /^JS \((\d+)\)$/i, 'zh-CN': 'JS（$1）', 'zh-TW': 'JS（$1）' },
+    { test: /^CSS \((\d+)\)$/i, 'zh-CN': 'CSS（$1）', 'zh-TW': 'CSS（$1）' },
+    { test: /^Image \((\d+)\)$/i, 'zh-CN': '图片（$1）', 'zh-TW': '圖片（$1）' },
+    { test: /^Misc \((\d+)\)$/i, 'zh-CN': '其他（$1）', 'zh-TW': '其他（$1）' },
+    { test: /^PAGE \((\d+)\)$/i, 'zh-CN': '页面（$1）', 'zh-TW': '頁面（$1）' },
+    { test: /^API \((\d+)\)$/i, 'zh-CN': 'API（$1）', 'zh-TW': 'API（$1）' },
+    { test: /^Meta \((\d+)\)$/i, 'zh-CN': '元数据（$1）', 'zh-TW': '中繼資料（$1）' },
+    { test: /^(\d+) Recommendations?$/i, 'zh-CN': '$1 条建议', 'zh-TW': '$1 項建議' },
 
     // ── 倒计时 / 到期 ──
     {

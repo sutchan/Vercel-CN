@@ -17,6 +17,7 @@ const MODULES = [
   'src/dictionary.js',
   'src/dict-nav.js',
   'src/dict-project.js',
+  'src/dict-deploy.js',
   'src/dict-common.js',
   'src/dict-billing.js',
   'src/dict-functions.js',

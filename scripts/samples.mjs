@@ -57,6 +57,15 @@ export const SAMPLES = [
   ['No Expiration', 'zh-TW', '永不過期'],
   ['Copy your token now', 'zh-CN', '立即复制你的令牌'],
 
+  // 部署详情页
+  ['Deployment Details', 'zh-TW', '部署詳情'],
+  ['Deployment Summary', 'zh-CN', '部署摘要'],
+  ['No checks configured', 'zh-TW', '尚未設定檢查'],
+  ['Use events or statuses from your checks provider to determine when a deployment is promoted to Production.', 'zh-CN', '使用检查服务商的事件或状态，判断部署何时升级到正式环境。'],
+  ['All (37)', 'zh-CN', '全部（37）'],
+  ['Image (5)', 'zh-TW', '圖片（5）'],
+  ['2 Recommendations', 'zh-CN', '2 条建议'],
+
   // 智能体创建页
   ['Create an Agent', 'zh-TW', '建立智慧代理'],
   ['Start from scratch and choose your own agent settings.', 'zh-CN', '从零开始，自定义智能体设置。'],

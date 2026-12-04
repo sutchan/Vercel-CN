@@ -17,6 +17,7 @@ const SRC = [
   'dictionary',
   'dict-nav',
   'dict-project',
+  'dict-deploy',
   'dict-common',
   'dict-billing',
   'dict-functions',
