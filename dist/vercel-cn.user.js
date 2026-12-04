@@ -1,6 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
-// @namespace    https://github.com/sutchan/Vercel-cn
+// @namespace    https://github.com/vercel-cn/vercel-cn
+// @homepageURL  https://github.com/sutchan/Vercel-cn
 // @version      0.15.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
