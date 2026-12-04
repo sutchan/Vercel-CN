@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.5.0
+ * version: 0.6.0
  */
 ((ns) => {
   'use strict';

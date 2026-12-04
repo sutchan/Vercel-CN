@@ -39,6 +39,7 @@ src/dict-integrations.js 词典子模块：集成 / 市场 / Git 服务商 / 存
 src/dict-site.js    词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
 src/dict-product.js 词典子模块：平台与产品术语
 src/dict-console.js 词典子模块：控制台导航 / 安全与网络
+src/dict-account.js 词典子模块：账户设置 / 令牌 / 会话 / 双重验证
 src/dict-patterns.js 词典子模块：动态规则
 src/translator.js   翻译引擎（查询 / 日期本地化 / 缓存 / 扩展点）
 src/scanner.js      DOM 扫描与动态监听
@@ -107,6 +108,12 @@ scripts/samples.mjs 校验抽样用例（翻译回归）
 - [x] T-38 新增 `Updated N ago` / 纯时长规则，规则总数 32 条
 - [x] T-39 版本号 0.5.0 同步（`package.json` / 模块头 / 构建产物）与文档更新
 
+### 阶段八：账户设置页补词（v0.6.0）
+
+- [x] T-40 依据 vercel.com/docs/accounts 的界面截图与令牌创建流程文档，梳理 `/account/settings` 各分区文案
+- [x] T-41 新增账户子模块（`src/dict-account.js`）：个人资料（Display Name / 用户名 / 默认团队）、登录方式（Passkey / SAML SSO）、邮箱（Set as Primary / Add Another）、令牌（Scope / Expiration / Revoke）、会话（Active Sessions / Revoke Session）、双重验证与危险区域，共 65 条
+- [x] T-42 补齐登录态页面无法匿名抓取的边界说明，版本 0.6.0 同步与文档更新
+
 ## 进度与状态
 
 | 任务 | 状态 | 说明 |
@@ -116,6 +123,7 @@ scripts/samples.mjs 校验抽样用例（翻译回归）
 | T-17 ~ T-26 | 已完成 | 词典扩至 8 个子模块，552 词条 / 24 规则，校验通过（v0.3.0） |
 | T-27 ~ T-33 | 已完成 | 对照线上页面补词，词典扩至 11 个子模块，904 词条 / 37 规则，校验通过（v0.4.0） |
 | T-34 ~ T-39 | 已完成 | 用量页修正 + 日期本地化，934 词条 / 32 规则，校验通过（v0.5.0） |
+| T-40 ~ T-42 | 已完成 | 账户设置页补词，词典扩至 12 个子模块，999 词条 / 32 规则，校验通过（v0.6.0） |
 
 ## 后续增强（backlog，暂不实施）
 

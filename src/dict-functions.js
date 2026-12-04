@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.5.0
+ * version: 0.6.0
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置等。
  */

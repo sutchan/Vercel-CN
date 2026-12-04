@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：导航 / 账号 / 团队角色
  * path: src/dict-nav.js
- * version: 0.5.0
+ * version: 0.6.0
  */
 ((ns) => {
   'use strict';

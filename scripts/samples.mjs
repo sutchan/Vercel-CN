@@ -48,6 +48,11 @@ export const SAMPLES = [
   ['Loading status...', 'zh-TW', '正在載入狀態…'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
+
+  // 账户设置
+  ['Display Name', 'zh-CN', '显示名称'],
+  ['No Expiration', 'zh-TW', '永不過期'],
+  ['Copy your token now', 'zh-CN', '立即复制你的令牌'],
   [
     'Top paths have moved to Observability inside each project.',
     'zh-CN',
