@@ -25,6 +25,7 @@ const SRC = [
   'dict-product',
   'dict-console',
   'dict-input',
+  'dict-agent',
   'dict-account',
   'dict-longtext',
   'dict-security',

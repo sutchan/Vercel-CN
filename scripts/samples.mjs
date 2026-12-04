@@ -55,6 +55,12 @@ export const SAMPLES = [
   ['No Expiration', 'zh-TW', '永不過期'],
   ['Copy your token now', 'zh-CN', '立即复制你的令牌'],
 
+  // 智能体创建页
+  ['Create an Agent', 'zh-TW', '建立智慧代理'],
+  ['Start from scratch and choose your own agent settings.', 'zh-CN', '从零开始，自定义智能体设置。'],
+  ['Choose the channels your agent can access.', 'zh-TW', '選擇智慧代理可存取的頻道。'],
+  ['Search connections...', 'zh-CN', '搜索连接…'],
+
   // 长句
   ['Only pay for actual execution time, not idle resources.', 'zh-CN', '只为实际执行时间付费，不为闲置资源付费。'],
   ['Vercel will automatically route traffic to the nearest available edge.', 'zh-TW', 'Vercel 會自動將流量路由至最近的可用邊緣節點。'],

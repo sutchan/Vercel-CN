@@ -101,3 +101,7 @@
 ## 阶段十四：用量页零星文案（v0.10.1）
 
 - [x] T-57 用量页「告警」卡片正文 `Get notified when usage or errors spike across your projects.` 收录为整句（`升级到 Pro` 已有规则覆盖），1080 词条
+
+## 阶段十五：智能体创建页（v0.11.0）
+
+- [x] T-58 新建 `src/dict-agent.js`：页头、模板区（空白模板 / Slack 编码智能体及描述）、命名区（GitHub 权限范围 / 私有仓库名称）、指令区、渠道区（网页聊天 / Slack / GitHub / Linq 及状态与说明）、连接区（搜索占位与说明），共 27 条；`Search connections...` 走属性通道，1107 词条

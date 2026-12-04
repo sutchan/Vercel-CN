@@ -59,6 +59,7 @@ src/dict-site.js    词典子模块：站点通用 / 页脚法律 / 登录注册
 src/dict-product.js 词典子模块：平台与产品术语
 src/dict-console.js 词典子模块：控制台导航 / 安全与网络
 src/dict-input.js   词典子模块：输入框与属性文案（placeholder / title / alt）
+src/dict-agent.js   词典子模块：智能体创建向导（模板 / 命名 / 指令 / 渠道）
 src/dict-account.js 词典子模块：账户设置 / 令牌 / 会话 / 双重验证
 src/dict-longtext.js 词典子模块：长句（定价特性 / 企业能力）
 src/dict-security.js 词典子模块：长句（安全 FAQ / 防护说明）

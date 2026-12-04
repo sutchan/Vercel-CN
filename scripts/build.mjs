@@ -26,6 +26,7 @@ const MODULES = [
   'src/dict-product.js',
   'src/dict-console.js',
   'src/dict-input.js',
+  'src/dict-agent.js',
   'src/dict-account.js',
   'src/dict-longtext.js',
   'src/dict-security.js',
