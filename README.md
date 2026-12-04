@@ -64,7 +64,16 @@ src/main.js         主入口编排
 scripts/build.mjs   打包脚本
 scripts/check.mjs   校验脚本
 scripts/samples.mjs 校验抽样用例
+docs/项目规范.md     项目规范（模块契约 / 词典写法 / 门禁 / 版本文档流程）
+docs/tasks.md       任务清单（唯一任务源：待办 / 进度 / backlog）
+docs/tasks-done.md  已完成任务归档
 ```
+
+## 文档
+
+- [项目规范](docs/项目规范.md)：模块契约、词典与规则编写规范、质量门禁、版本与提交流程、覆盖边界
+- [任务清单](docs/tasks.md)：唯一任务源，未完成项、进度汇总与 backlog
+- [已完成任务](docs/tasks-done.md)：按阶段归档的历史任务
 
 ## 扩展词典
 

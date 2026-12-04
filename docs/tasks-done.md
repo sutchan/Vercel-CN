@@ -1,0 +1,76 @@
+# Vercel 中文翻译油猴脚本 — 已完成任务归档
+
+> 本文档归档 `docs/tasks.md` 中已完成的任务，按阶段保留原始编号与验收说明。
+> `docs/tasks.md` 不再重复维护这些条目；最近的同步日期：2026-12-04。
+
+## 阶段一：项目骨架
+
+- [x] T-01 配置与常量模块（`src/config.js`）
+- [x] T-02 内置词典模块（`src/dictionary.js`）
+- [x] T-03 翻译引擎模块（`src/translator.js`）
+
+## 阶段二：核心翻译
+
+- [x] T-04 DOM 扫描与动态监听模块（`src/scanner.js`）
+- [x] T-05 控制面板 UI 模块（`src/panel.js`）
+- [x] T-06 主入口编排（`src/main.js`）
+
+## 阶段三：工程化与交付
+
+- [x] T-07 打包脚本（`scripts/build.mjs`）
+- [x] T-08 校验脚本（`scripts/check.mjs`）
+- [x] T-09 项目配置（`package.json` / `.gitignore`）
+- [x] T-10 使用文档（`README.md`）
+
+## 阶段四：词典完善（v0.2.0）
+
+- [x] T-11 词典按业务域拆分为多模块（解除单文件 200 行限制）
+- [x] T-12 扩充导航 / 账号 / 团队角色词条
+- [x] T-13 扩充项目 / 部署 / 域名 / 存储 / 环境变量词条
+- [x] T-14 扩充通用操作 / 状态 / 账单 / 提示词条
+- [x] T-15 扩充动态规则（更长的时间单位 / 数量短语）
+- [x] T-16 同步构建与校验脚本的模块清单，更新文档
+
+## 阶段五：词库扩充（v0.3.0）
+
+- [x] T-17 扩充导航 / 账户 / 团队权限 / 登录流程词条（含第三方登录与邀请）
+- [x] T-18 扩充项目列表、构建配置、部署操作、域名与存储接入词条
+- [x] T-19 扩充通用操作、确认与空态、状态机、法律与站点信息词条
+- [x] T-20 新增账单子模块（`src/dict-billing.js`）：套餐 / 周期 / 支付 / 发票
+- [x] T-21 新增函数子模块（`src/dict-functions.js`）：函数类型 / 执行指标 / 区域 / 缓存
+- [x] T-22 新增可观测性子模块（`src/dict-observe.js`）：流量 / 性能 / 追踪 / 告警
+- [x] T-23 新增集成子模块（`src/dict-integrations.js`）：市场 / Git 服务商 / 存储接入
+- [x] T-24 扩充动态规则（构建/部署耗时、剩余天数、到期、今天/昨天）
+- [x] T-25 校验脚本增加跨模块重复词条与重复规则检测，防止 `Object.assign` 静默覆盖
+- [x] T-26 同步 `package.json` 版本号（0.3.0）与文档、模块清单
+
+## 阶段六：对照站点补词（v0.4.0）
+
+- [x] T-27 抓取 vercel.com 公开页面（首页 / 定价 / 企业 / 客户 / 集成 / 模板 / 文档 / 更新日志 / 法律等 22 个路由），提取未覆盖文案候选
+- [x] T-28 新增站点子模块（`src/dict-site.js`）：全站页头页脚、法律文档标题、登录注册、文档导航
+- [x] T-29 新增产品子模块（`src/dict-product.js`）：微前端 / 沙箱 / 工作流 / 功能开关等平台术语
+- [x] T-30 新增控制台子模块（`src/dict-console.js`）：控制台分组导航、安全与网络计费字段
+- [x] T-31 定价页字段（套餐对比、席位、构建机器、合规项）补入 `src/dict-billing.js`
+- [x] T-32 新增动态规则：加载状态占位、`Mon D, YYYY` 绝对日期
+- [x] T-33 版本号 0.4.0 同步（`package.json` / 模块头 / 构建产物）与文档更新
+
+## 阶段七：控制台用量页修正与日期本地化（v0.5.0）
+
+- [x] T-34 修正纯时长误译：`0s` / `12s` 不再匹配成「N 秒前」，相对时间规则强制要求 `ago`，另补纯时长与 `1m 30s` 组合规则
+- [x] T-35 日期本地化下沉到引擎：`dictionary.months` 月份表 + `translator.localizeDate` 整串识别 `Nov 6` / `Dec 3, 2026` / `Nov 3, 19:00 - Dec 3, 19:00`，删除 12 条月份硬编码规则
+- [x] T-36 用量页对照补词：`Reads` / `Writes` / `Bandwidth` / `Revalidations` / `Throttles` / `Fluid Active CPU` / `Execution Units` / `Edge Middleware` 等 30 条进 `src/dict-console.js`
+- [x] T-37 抽样用例抽离为 `scripts/samples.mjs`（33 条，含 `0s`、日期区间、`Updated 2m ago`、混合语言长句回归），`check.mjs` 保持 ≤200 行
+- [x] T-38 新增 `Updated N ago` / 纯时长规则，规则总数 32 条
+- [x] T-39 版本号 0.5.0 同步（`package.json` / 模块头 / 构建产物）与文档更新
+
+## 阶段八：账户设置页补词（v0.6.0）
+
+- [x] T-40 依据 vercel.com/docs/accounts 的界面截图与令牌创建流程文档，梳理 `/account/settings` 各分区文案
+- [x] T-41 新增账户子模块（`src/dict-account.js`）：个人资料（Display Name / 用户名 / 默认团队）、登录方式（Passkey / SAML SSO）、邮箱（Set as Primary / Add Another）、令牌（Scope / Expiration / Revoke）、会话（Active Sessions / Revoke Session）、双重验证与危险区域，共 65 条
+- [x] T-42 补齐登录态页面无法匿名抓取的边界说明，版本 0.6.0 同步与文档更新
+
+## 阶段九：文档规范化（2026-12-04）
+
+- [x] T-43 新建 `docs/项目规范.md` V1.0：模块契约、词典编写规范、规则与日期本地化规范、质量门禁、版本与提交流程、覆盖边界、验收清单
+- [x] T-44 README 增加文档索引，链接项目规范与任务清单
+- [x] T-45 任务流转落地：已完成条目迁入本文件，`docs/tasks.md` 仅保留待办、进度表与 backlog，两文档不重复
