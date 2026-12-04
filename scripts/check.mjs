@@ -1,45 +1,19 @@
 /**
  * 校验脚本：语法检查 + 词典完整性 + 翻译引擎抽样
  * path: scripts/check.mjs
- * version: 0.1.0
+ * version: 0.15.1
  */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { MODULES } from './modules.mjs';
 import { SAMPLES } from './samples.mjs';
 import { BANNED_TERMS } from './glossary.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-
-const SRC = [
-  'config',
-  'dictionary',
-  'dict-nav',
-  'dict-project',
-  'dict-deploy',
-  'dict-common',
-  'dict-billing',
-  'dict-functions',
-  'dict-observe',
-  'dict-integrations',
-  'dict-site',
-  'dict-product',
-  'dict-console',
-  'dict-input',
-  'dict-agent',
-  'dict-account',
-  'dict-longtext',
-  'dict-security',
-  'dict-docs',
-  'dict-patterns',
-  'translator',
-  'scanner',
-  'panel-store',
-  'panel-move',
-  'panel',
-  'main',
-];
+const SRC = MODULES;
+const MAX_LINES = 200;
 
 // 词典子模块清单（用于跨模块重复词条检测）
 const DICT_MODULES = SRC.filter((name) => name.startsWith('dict-'));
@@ -73,6 +47,11 @@ async function main() {
     try {
       const code = await readFile(join(root, 'src', name + '.js'), 'utf8');
       syntaxCheck(code, 'src/' + name + '.js');
+      const lines = code.replace(/\r/g, '').replace(/\n$/, '').split('\n').length;
+      if (lines > MAX_LINES) {
+        console.error(`✗ src/${name}.js 共 ${lines} 行，超过 ${MAX_LINES} 行上限`);
+        errors++;
+      }
     } catch (e) {
       console.error('✗', e.message);
       errors++;
@@ -116,6 +95,19 @@ async function main() {
   }
 
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+
+  // 2.2) 构建产物版本必须与 package.json 一致（dist 入库）
+  try {
+    const bundle = await readFile(join(root, 'dist', 'vercel-cn.user.js'), 'utf8');
+    const found = bundle.match(/^\/\/ @version\s+(\S+)/m);
+    if (!found || found[1] !== pkg.version) {
+      console.error(`✗ dist 版本 ${found ? found[1] : '(缺失)'} 与 package.json ${pkg.version} 不一致`);
+      errors++;
+    }
+  } catch {
+    console.error('✗ 缺少 dist/vercel-cn.user.js，请先 npm run build');
+    errors++;
+  }
 
   const entries = ns.dictionary.entries || {};
   const seen = new Set();

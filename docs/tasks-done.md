@@ -144,3 +144,10 @@
 ## 阶段二十四：连接器页（v0.15.0）
 
 - [x] T-67 `dict-integrations` 新增连接器 7 条：`Connector(s)`、`Search connectors`（搜索框属性）、`Link Connector`、`Create Connector`、`No connectors connected`、空态说明整段；顶部 `Connect` 与「了解更多」沿用既有词条，1163 词条 / 49 规则
+
+## 阶段二十五：全项目审查修复（v0.15.1）
+
+- [x] T-68 修复动态更新失效：文本映射改为 `{ src, out }`，页面改写同一节点时丢弃旧映射并重译；属性映射按单属性记录，新增 `attributes` 监听，元素根节点也纳入属性通道
+- [x] T-68 `scanner` 拆出 `scanner-attrs.js`（161 + 69 行），属性文案 `Search connectors` 归位 `dict-input`；新增 `scripts/modules.mjs` 作为 build / check 共用模块清单
+- [x] T-68 门禁补强：`check` 校验源文件 ≤200 行、`dist @version` 与 `package.json` 一致；新增 `scripts/dom-test.mjs`（jsdom）覆盖动态重译 / 还原 / 语言切换；GitHub Actions 执行 `check → test:dom → build → diff`
+- [x] T-68 仓库治理：补 MIT `LICENSE`、非官方声明、`@namespace` / `@author` / `@license` 修正；任务文档同步版本与词条数，移除已完成 backlog

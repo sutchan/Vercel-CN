@@ -6,6 +6,8 @@
 
 把 [vercel.com](https://vercel.com/) 的英文界面实时替换为中文：简体 / 繁体 / English 随时切换，一个开关即可还原。词典内置在脚本里，不联网、不调接口、不改页面结构。
 
+> 非 Vercel 官方项目，与 Vercel Inc. 无隶属关系；Vercel 是其所有者的商标。本项目仅做界面中文化。
+
 <p>
   <img src="docs/assets/panel.png" alt="控制面板（展开）" width="300">
   &nbsp;
@@ -16,15 +18,15 @@
 
 ## 特性
 
-- **实时**：`MutationObserver` 监听静态与动态内容，新增节点增量翻译
+- **实时**：`MutationObserver` 监听新增节点、文本改写与四类展示属性变更，页面刷新同一节点也会重新翻译
 - **安全**：只改文本节点与 `placeholder` / `title` / `aria-label` / `alt`，跳过代码块、富文本与表单值，不改 DOM 结构
-- **离线**：内置词典 **1163 词条 / 49 条动态规则**，零依赖、零 CORS 请求
+- **离线**：内置词典 **1163 词条 / 49 条动态规则**，运行时零依赖、零 CORS 请求
 - **可逆**：切语言或关闭开关时完整还原原文与属性
 - **长句整段翻译**：定价 / 企业 / 安全 FAQ / 文档卡片，不拆半句
 - **日期本地化**：`Nov 6`、`Dec 3, 2026`、`Nov 3, 19:00 - Dec 3, 19:00` 等整串转中文格式
 - **中文面板**：深色紧凑卡片，分段语言控件，可拖动、可收起
 
-当前版本 **0.15.0**，18 个业务域词典子模块；整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版。
+当前版本 **0.15.1**，18 个业务域词典子模块；整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版。
 
 ## 安装
 
@@ -66,13 +68,16 @@ npm run build
 ## 开发
 
 ```bash
-npm run check   # 语法 + 跨模块重复 + 术语一致 + 抽样断言
-npm run build   # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
+npm ci            # 仅 DOM 测试需要 jsdom；build / check 本身零依赖
+npm run check     # 语法 + 行数上限 + 跨模块重复 + 术语 + 产物版本 + 抽样
+npm run test:dom  # jsdom 回归：动态文本 / 属性重译、还原、语言切换
+npm run build     # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
 ```
 
 - 版本唯一权威：`package.json` 的 `version`，构建时写入脚本头。
-- `npm run check` 会逐模块独立加载，拦截重复词条、缺语言、重复正则、术语禁用写法与抽样不符。
+- `npm run check` 会逐模块独立加载，拦截重复词条、缺语言、重复正则、术语禁用写法、超过 200 行的源文件、`dist` 版本不一致与抽样不符。
 - 单个源文件 ≤ 200 行；`dist/` 为构建产物，请勿直接编辑。
+- CI（GitHub Actions）依次执行 `check → test:dom → build → git diff --exit-code`，产物与源码不一致会直接失败。
 
 ## 目录结构
 
@@ -81,13 +86,16 @@ src/config.js        配置与常量（语言、存储键、跳过选择器）
 src/dictionary.js    词典聚合器（entries / patterns / months / add）
 src/dict-*.js        18 个业务域词典子模块（导航 / 项目 / 部署 / 账单 / 可观测性 …）
 src/translator.js    翻译引擎（精确查询 / 日期本地化 / 缓存 / API 扩展点）
-src/scanner.js       DOM 扫描、文本与属性翻译、动态监听
+src/scanner.js        DOM 文本扫描、动态监听与增量翻译
+src/scanner-attrs.js  展示属性（placeholder / title / aria-label / alt）翻译通道
 src/panel-store.js   面板设置持久化（开关 / 语言 / 收起 / 位置）
 src/panel-move.js    面板拖动与视口边界约束
 src/panel.js         控制面板 UI
 src/main.js          主入口编排
 scripts/build.mjs    打包脚本
+scripts/modules.mjs  模块清单（build 与 check 共用）
 scripts/check.mjs    校验脚本
+scripts/dom-test.mjs DOM 回归测试（jsdom）
 scripts/samples.mjs  抽样用例
 scripts/glossary.mjs 术语禁用写法门禁
 docs/项目规范.md      模块契约 / 词典写法 / 质量门禁 / 版本流程
@@ -103,7 +111,7 @@ docs/tasks-done.md   已完成任务归档
 - 精确词条：`'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
 - 动态规则：在 `src/dict-patterns.js` 新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）
 
-新增子模块须同步 `scripts/build.mjs` 与 `scripts/check.mjs` 的模块清单；术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run check` 与 `npm run build`。
+新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；属性文案统一放 `src/dict-input.js`。术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run test` 与 `npm run build`。
 
 ## 文档
 
@@ -118,3 +126,7 @@ docs/tasks-done.md   已完成任务归档
 - 品牌名（Vercel / GitHub / Slack / Linq / AI Gateway / v0 等）保留原文
 - 登录态内页以截图与官方文档取证，不做爬取式穷举
 - 未覆盖文案保持英文；预留 API 翻译扩展点，默认关闭
+
+## 许可
+
+[MIT](LICENSE)。脚本按原样提供，不构成对 Vercel 服务的修改或背书。

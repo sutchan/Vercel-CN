@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
-// @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.15.0
+// @namespace    https://github.com/sutchan/Vercel-cn
+// @version      0.15.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
-// @author       Vercel CN
+// @author       sutchan
+// @license      MIT
 // @match        https://vercel.com/*
 // @match        https://*.vercel.com/*
 // @run-at       document-idle
@@ -891,7 +892,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict-integrations.js
- * version: 0.15.0
+ * version: 0.15.1
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
@@ -953,7 +954,6 @@
     // ── 连接器（Connect / Connectors） ──
     'Connector': { 'zh-CN': '连接器', 'zh-TW': '連接器' },
     'Connectors': { 'zh-CN': '连接器', 'zh-TW': '連接器' },
-    'Search connectors': { 'zh-CN': '搜索连接器', 'zh-TW': '搜尋連接器' },
     'Link Connector': { 'zh-CN': '关联连接器', 'zh-TW': '關聯連接器' },
     'Create Connector': { 'zh-CN': '创建连接器', 'zh-TW': '建立連接器' },
     'No connectors connected': { 'zh-CN': '尚未连接任何连接器', 'zh-TW': '尚未連結任何連接器' },
@@ -1406,7 +1406,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：输入框与属性文案
  * path: src/dict-input.js
- * version: 0.10.0
+ * version: 0.15.1
  *
  * 覆盖 placeholder / title / aria-label / alt 等展示属性文案。
  * 这些字符串不是文本节点，由 scanner.translateAttrs 单独处理。
@@ -1418,6 +1418,9 @@
     // ── 项目列表搜索 ──
     'Search Projects': { 'zh-CN': '搜索项目', 'zh-TW': '搜尋專案' },
     'Search Projects...': { 'zh-CN': '搜索项目…', 'zh-TW': '搜尋專案…' },
+
+    // ── 连接器搜索 ──
+    'Search connectors': { 'zh-CN': '搜索连接器', 'zh-TW': '搜尋連接器' },
 
     // ── 新建项目页输入框 ──
     'Ask v0 to build or enter a Git repository URL…': {
@@ -2255,25 +2258,20 @@
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
  * path: src/scanner.js
- * version: 0.10.0
+ * version: 0.15.1
  *
- * 职责：文本节点与展示属性的翻译/还原；MutationObserver 增量翻译。
- * 布局安全：仅改写 Text.nodeValue 与展示属性，不改 DOM 结构。
+ * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。
+ * 属性通道位于 scanner-attrs.js；仅改写 Text.nodeValue，不改 DOM 结构。
  */
 ((ns) => {
   'use strict';
   const SKIP = ns.config.SKIP_SELECTORS;
-
-  // 可翻译的属性（仅展示型，不影响表单值）
-  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
-  // 属性翻译的跳过宿主（自身不判定，避免把 input 的 placeholder 一并跳过）
-  const ATTR_SKIP = 'code,pre,script,style,[contenteditable="true"],[data-vc-skip]';
+  const ATTR_FILTER = ['placeholder', 'title', 'aria-label', 'alt'];
 
   ns.scanner = {
     enabled: false,
     lang: ns.config.DEFAULT_LANG,
-    originals: new WeakMap(), // Text 节点 -> 原文（用于还原）
-    attrOriginals: new WeakMap(), // 元素 -> { 属性名: 原文 }
+    originals: new WeakMap(), // Text 节点 -> { src, out }（用于还原与识别外部更新）
     _observer: null,
     _timer: null,
     _pending: new Set(),
@@ -2290,30 +2288,34 @@
       if (node.nodeType !== Node.TEXT_NODE) return false;
       const v = node.nodeValue;
       if (!v || !v.trim()) return false;
-      if (ns.scanner.originals.has(node)) return false; // 已翻译，跳过（防 observer 回环）
       if (ns.scanner._isSkipped(node)) return false;
       return true;
     },
 
-    // 翻译单个文本节点（保留首尾空白）
+    // 翻译单个文本节点（保留首尾空白；页面改写同一节点时自动重译）
     translateNode(node) {
       if (!ns.scanner._isTranslatable(node)) return;
       const original = node.nodeValue;
+      const prev = ns.scanner.originals.get(node);
+      if (prev && original === prev.out) return; // 仍是本脚本写入的译文，避免回环
+      if (prev) ns.scanner.originals.delete(node); // 页面已改写，丢弃旧映射
+
       const trimmed = original.trim();
       const idx = original.indexOf(trimmed);
       const leading = original.slice(0, idx);
       const trailing = original.slice(idx + trimmed.length);
       const translated = ns.translator.translate(trimmed, ns.scanner.lang);
       if (translated === null || translated === trimmed) return;
-      ns.scanner.originals.set(node, original);
-      node.nodeValue = leading + translated + trailing;
+      const output = leading + translated + trailing;
+      ns.scanner.originals.set(node, { src: original, out: output });
+      node.nodeValue = output;
     },
 
-    // 还原单个文本节点
+    // 还原单个文本节点（页面已改写时保留新值，交由下一次翻译处理）
     restoreNode(node) {
-      const original = ns.scanner.originals.get(node);
-      if (original === undefined) return;
-      node.nodeValue = original;
+      const rec = ns.scanner.originals.get(node);
+      if (!rec) return;
+      if (node.nodeValue === rec.out) node.nodeValue = rec.src;
       ns.scanner.originals.delete(node);
     },
 
@@ -2338,48 +2340,7 @@
       while ((node = walker.nextNode())) ns.scanner.restoreNode(node);
     },
 
-    // 翻译元素上的展示属性（placeholder / title / aria-label / alt）
-    translateAttrs(root) {
-      if (!root || !ns.scanner.enabled) return;
-      const panelHost = ns.panel && ns.panel._host;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
-        acceptNode: (el) => {
-          if (panelHost && panelHost.contains(el)) return NodeFilter.FILTER_REJECT;
-          if (el.closest(ATTR_SKIP)) return NodeFilter.FILTER_REJECT;
-          return NodeFilter.FILTER_ACCEPT;
-        },
-      });
-      let el;
-      while ((el = walker.nextNode())) {
-        if (ns.scanner.attrOriginals.has(el)) continue;
-        let store = null;
-        for (const attr of ATTRS) {
-          const value = el.getAttribute(attr);
-          if (!value) continue;
-          const trimmed = value.trim();
-          if (!trimmed) continue;
-          const translated = ns.translator.translate(trimmed, ns.scanner.lang);
-          if (translated === null || translated === trimmed) continue;
-          if (!store) store = {};
-          store[attr] = value;
-          el.setAttribute(attr, translated);
-        }
-        if (store) ns.scanner.attrOriginals.set(el, store);
-      }
-    },
-    // 还原元素属性
-    restoreAttrs(root) {
-      if (!root) return;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
-      let el;
-      while ((el = walker.nextNode())) {
-        const store = ns.scanner.attrOriginals.get(el);
-        if (!store) continue;
-        for (const attr of Object.keys(store)) el.setAttribute(attr, store[attr]);
-        ns.scanner.attrOriginals.delete(el);
-      }
-    },
-    // 全量翻译 / 还原
+    // 全量翻译 / 还原（属性通道由 scanner-attrs.js 挂载）
     translateAll() {
       ns.scanner.translateSubtree(document.body);
       ns.scanner.translateAttrs(document.body);
@@ -2404,6 +2365,7 @@
       ns.scanner._observer = new MutationObserver((records) => {
         for (const r of records) {
           if (r.type === 'characterData') ns.scanner._pending.add(r.target);
+          else if (r.type === 'attributes') ns.scanner._pending.add(r.target);
           else if (r.type === 'childList') {
             for (const n of r.addedNodes) ns.scanner._pending.add(n);
           }
@@ -2418,6 +2380,8 @@
         childList: true,
         subtree: true,
         characterData: true,
+        attributes: true,
+        attributeFilter: ATTR_FILTER,
       });
     },
 
@@ -2450,6 +2414,86 @@
       }
       ns.scanner._pending.clear();
     },
+  };
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 展示属性翻译通道
+ * path: src/scanner-attrs.js
+ * version: 0.15.1
+ *
+ * 职责：placeholder / title / aria-label / alt 的翻译与还原。
+ * 与文本通道分离，避免 scanner.js 超过 200 行；只处理展示属性，不改表单值。
+ */
+((ns) => {
+  'use strict';
+
+  // 可翻译的属性（仅展示型，不影响表单值）
+  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  // 属性翻译的跳过宿主（自身不判定，避免把 input 的 placeholder 一并跳过）
+  const ATTR_SKIP = 'code,pre,script,style,[contenteditable="true"],[data-vc-skip]';
+
+  // 属性映射：元素 -> { 属性名: { src, out } }
+  ns.scanner.attrOriginals = new WeakMap();
+
+  // 翻译单个元素的展示属性
+  function translateEl(el) {
+    let store = ns.scanner.attrOriginals.get(el);
+    for (const attr of ATTRS) {
+      const value = el.getAttribute(attr);
+      const rec = store && store[attr];
+      if (rec && value === rec.out) continue; // 仍是本脚本写入的译文
+      if (rec) {
+        delete store[attr]; // 页面已改写，丢弃旧映射
+        if (!Object.keys(store).length) store = null;
+      }
+      if (!value) continue;
+      const trimmed = value.trim();
+      if (!trimmed) continue;
+      const translated = ns.translator.translate(trimmed, ns.scanner.lang);
+      if (translated === null || translated === trimmed) continue;
+      if (!store) store = {};
+      store[attr] = { src: value, out: translated };
+      el.setAttribute(attr, translated);
+    }
+    if (store) ns.scanner.attrOriginals.set(el, store);
+    else ns.scanner.attrOriginals.delete(el);
+  }
+
+  // 翻译元素上的展示属性；页面改写同一属性时自动重译
+  ns.scanner.translateAttrs = function (root) {
+    if (!root || !ns.scanner.enabled) return;
+    const panelHost = ns.panel && ns.panel._host;
+    const allowed = (el) => {
+      if (panelHost && panelHost.contains(el)) return false;
+      return !el.closest(ATTR_SKIP);
+    };
+    // TreeWalker 不返回根节点本身，属性变更目标必须单独处理
+    if (root.nodeType === 1 && allowed(root)) translateEl(root);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+      acceptNode: (el) => (allowed(el) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    let el;
+    while ((el = walker.nextNode())) translateEl(el);
+  };
+
+  // 还原元素属性（页面已改写时保留新值，交由下一次翻译处理）
+  ns.scanner.restoreAttrs = function (root) {
+    if (!root) return;
+    const restoreEl = (el) => {
+      const store = ns.scanner.attrOriginals.get(el);
+      if (!store) return;
+      for (const attr of Object.keys(store)) {
+        if (el.getAttribute(attr) === store[attr].out) {
+          el.setAttribute(attr, store[attr].src);
+        }
+      }
+      ns.scanner.attrOriginals.delete(el);
+    };
+    if (root.nodeType === 1) restoreEl(root);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+    let el;
+    while ((el = walker.nextNode())) restoreEl(el);
   };
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -2592,7 +2636,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 控制面板 UI 与持久化模块
  * path: src/panel.js
- * version: 0.12.0
+ * version: 0.15.1
  *
  * 职责：浮动控制面板（开关 + 语言切换 + 收起/拖动）+ localStorage 持久化。
  * 面板为 position:fixed 独立浮层，不进入页面布局流；全部内联样式，避免与宿主样式冲突。
@@ -2780,6 +2824,7 @@
       for (const b of group.querySelectorAll('button')) {
         const active = b.dataset.lang === activeLang;
         b.dataset.active = active ? '1' : '0';
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
         b.style.background = active ? '#fafafa' : 'transparent';
         b.style.color = active ? '#0a0a0a' : '#a3a3a3';
         b.style.fontWeight = active ? '600' : '500';

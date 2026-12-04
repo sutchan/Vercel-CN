@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 控制面板 UI 与持久化模块
  * path: src/panel.js
- * version: 0.12.0
+ * version: 0.15.1
  *
  * 职责：浮动控制面板（开关 + 语言切换 + 收起/拖动）+ localStorage 持久化。
  * 面板为 position:fixed 独立浮层，不进入页面布局流；全部内联样式，避免与宿主样式冲突。
@@ -189,6 +189,7 @@
       for (const b of group.querySelectorAll('button')) {
         const active = b.dataset.lang === activeLang;
         b.dataset.active = active ? '1' : '0';
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
         b.style.background = active ? '#fafafa' : 'transparent';
         b.style.color = active ? '#0a0a0a' : '#a3a3a3';
         b.style.fontWeight = active ? '600' : '500';

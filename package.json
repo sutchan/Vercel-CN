@@ -1,12 +1,25 @@
 {
   "name": "vercel-cn",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "为 vercel.com 提供实时中文翻译的 Tampermonkey 油猴脚本",
   "type": "module",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sutchan/Vercel-cn.git"
+  },
+  "homepage": "https://github.com/sutchan/Vercel-cn#readme",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "test:dom": "node scripts/dom-test.mjs",
+    "test": "npm run check && npm run test:dom"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
 }

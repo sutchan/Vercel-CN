@@ -1,25 +1,20 @@
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
  * path: src/scanner.js
- * version: 0.10.0
+ * version: 0.15.1
  *
- * 职责：文本节点与展示属性的翻译/还原；MutationObserver 增量翻译。
- * 布局安全：仅改写 Text.nodeValue 与展示属性，不改 DOM 结构。
+ * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。
+ * 属性通道位于 scanner-attrs.js；仅改写 Text.nodeValue，不改 DOM 结构。
  */
 ((ns) => {
   'use strict';
   const SKIP = ns.config.SKIP_SELECTORS;
-
-  // 可翻译的属性（仅展示型，不影响表单值）
-  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
-  // 属性翻译的跳过宿主（自身不判定，避免把 input 的 placeholder 一并跳过）
-  const ATTR_SKIP = 'code,pre,script,style,[contenteditable="true"],[data-vc-skip]';
+  const ATTR_FILTER = ['placeholder', 'title', 'aria-label', 'alt'];
 
   ns.scanner = {
     enabled: false,
     lang: ns.config.DEFAULT_LANG,
-    originals: new WeakMap(), // Text 节点 -> 原文（用于还原）
-    attrOriginals: new WeakMap(), // 元素 -> { 属性名: 原文 }
+    originals: new WeakMap(), // Text 节点 -> { src, out }（用于还原与识别外部更新）
     _observer: null,
     _timer: null,
     _pending: new Set(),
@@ -36,30 +31,34 @@
       if (node.nodeType !== Node.TEXT_NODE) return false;
       const v = node.nodeValue;
       if (!v || !v.trim()) return false;
-      if (ns.scanner.originals.has(node)) return false; // 已翻译，跳过（防 observer 回环）
       if (ns.scanner._isSkipped(node)) return false;
       return true;
     },
 
-    // 翻译单个文本节点（保留首尾空白）
+    // 翻译单个文本节点（保留首尾空白；页面改写同一节点时自动重译）
     translateNode(node) {
       if (!ns.scanner._isTranslatable(node)) return;
       const original = node.nodeValue;
+      const prev = ns.scanner.originals.get(node);
+      if (prev && original === prev.out) return; // 仍是本脚本写入的译文，避免回环
+      if (prev) ns.scanner.originals.delete(node); // 页面已改写，丢弃旧映射
+
       const trimmed = original.trim();
       const idx = original.indexOf(trimmed);
       const leading = original.slice(0, idx);
       const trailing = original.slice(idx + trimmed.length);
       const translated = ns.translator.translate(trimmed, ns.scanner.lang);
       if (translated === null || translated === trimmed) return;
-      ns.scanner.originals.set(node, original);
-      node.nodeValue = leading + translated + trailing;
+      const output = leading + translated + trailing;
+      ns.scanner.originals.set(node, { src: original, out: output });
+      node.nodeValue = output;
     },
 
-    // 还原单个文本节点
+    // 还原单个文本节点（页面已改写时保留新值，交由下一次翻译处理）
     restoreNode(node) {
-      const original = ns.scanner.originals.get(node);
-      if (original === undefined) return;
-      node.nodeValue = original;
+      const rec = ns.scanner.originals.get(node);
+      if (!rec) return;
+      if (node.nodeValue === rec.out) node.nodeValue = rec.src;
       ns.scanner.originals.delete(node);
     },
 
@@ -84,48 +83,7 @@
       while ((node = walker.nextNode())) ns.scanner.restoreNode(node);
     },
 
-    // 翻译元素上的展示属性（placeholder / title / aria-label / alt）
-    translateAttrs(root) {
-      if (!root || !ns.scanner.enabled) return;
-      const panelHost = ns.panel && ns.panel._host;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
-        acceptNode: (el) => {
-          if (panelHost && panelHost.contains(el)) return NodeFilter.FILTER_REJECT;
-          if (el.closest(ATTR_SKIP)) return NodeFilter.FILTER_REJECT;
-          return NodeFilter.FILTER_ACCEPT;
-        },
-      });
-      let el;
-      while ((el = walker.nextNode())) {
-        if (ns.scanner.attrOriginals.has(el)) continue;
-        let store = null;
-        for (const attr of ATTRS) {
-          const value = el.getAttribute(attr);
-          if (!value) continue;
-          const trimmed = value.trim();
-          if (!trimmed) continue;
-          const translated = ns.translator.translate(trimmed, ns.scanner.lang);
-          if (translated === null || translated === trimmed) continue;
-          if (!store) store = {};
-          store[attr] = value;
-          el.setAttribute(attr, translated);
-        }
-        if (store) ns.scanner.attrOriginals.set(el, store);
-      }
-    },
-    // 还原元素属性
-    restoreAttrs(root) {
-      if (!root) return;
-      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
-      let el;
-      while ((el = walker.nextNode())) {
-        const store = ns.scanner.attrOriginals.get(el);
-        if (!store) continue;
-        for (const attr of Object.keys(store)) el.setAttribute(attr, store[attr]);
-        ns.scanner.attrOriginals.delete(el);
-      }
-    },
-    // 全量翻译 / 还原
+    // 全量翻译 / 还原（属性通道由 scanner-attrs.js 挂载）
     translateAll() {
       ns.scanner.translateSubtree(document.body);
       ns.scanner.translateAttrs(document.body);
@@ -150,6 +108,7 @@
       ns.scanner._observer = new MutationObserver((records) => {
         for (const r of records) {
           if (r.type === 'characterData') ns.scanner._pending.add(r.target);
+          else if (r.type === 'attributes') ns.scanner._pending.add(r.target);
           else if (r.type === 'childList') {
             for (const n of r.addedNodes) ns.scanner._pending.add(n);
           }
@@ -164,6 +123,8 @@
         childList: true,
         subtree: true,
         characterData: true,
+        attributes: true,
+        attributeFilter: ATTR_FILTER,
       });
     },
 
