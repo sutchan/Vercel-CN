@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict-integrations.js
- * version: 0.6.0
+ * version: 0.11.2
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
@@ -42,5 +42,22 @@
     'Token': { 'zh-CN': '令牌', 'zh-TW': '權杖' },
     'Webhook': { 'zh-CN': 'Webhook', 'zh-TW': 'Webhook' },
     'Webhooks': { 'zh-CN': 'Webhook', 'zh-TW': 'Webhook' },
+    'Add Webhooks': { 'zh-CN': '添加 Webhook', 'zh-TW': '新增 Webhook' },
+    'Choose which projects should send events to the specified endpoint.': {
+      'zh-CN': '选择哪些项目应向指定端点发送事件。',
+      'zh-TW': '選擇哪些專案應向指定端點傳送事件。',
+    },
+    'Specific Projects': { 'zh-CN': '特定项目', 'zh-TW': '特定專案' },
+    'Select the events the webhook will listen to. At least one must be selected.': {
+      'zh-CN': '选择该 Webhook 要监听的事件。至少选择一项。',
+      'zh-TW': '選擇此 Webhook 要監聽的事件。至少須選擇一項。',
+    },
+    // 句中 POST 在 <code> 内不翻译，按前后片段分别收录
+    'Webhooks events will be sent as': { 'zh-CN': 'Webhook 事件将作为', 'zh-TW': 'Webhook 事件將作為' },
+    'request to this URL.': { 'zh-CN': '请求发送到此 URL。', 'zh-TW': '請求傳送至此 URL。' },
+    'This feature is available on the Pro plan.': { 'zh-CN': '此功能在 Pro 方案中可用。', 'zh-TW': '此功能在 Pro 方案中可用。' },
+    // 段落被 Pro plan 链接拆开时的片段兜底
+    'This feature is available on the': { 'zh-CN': '此功能在', 'zh-TW': '此功能在' },
+    'Pro plan': { 'zh-CN': 'Pro 方案', 'zh-TW': 'Pro 方案' },
   });
 })((window.VercelCN = window.VercelCN || {}));

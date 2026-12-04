@@ -63,6 +63,11 @@ export const SAMPLES = [
   ['Choose the channels your agent can access.', 'zh-TW', '選擇智慧代理可存取的頻道。'],
   ['Search connections...', 'zh-CN', '搜索连接…'],
 
+  // Webhook 添加页
+  ['Add Webhooks', 'zh-CN', '添加 Webhook'],
+  ['Select the events the webhook will listen to. At least one must be selected.', 'zh-TW', '選擇此 Webhook 要監聽的事件。至少須選擇一項。'],
+  ['This feature is available on the Pro plan.', 'zh-CN', '此功能在 Pro 方案中可用。'],
+
   // 长句
   ['Only pay for actual execution time, not idle resources.', 'zh-CN', '只为实际执行时间付费，不为闲置资源付费。'],
   ['Vercel will automatically route traffic to the nearest available edge.', 'zh-TW', 'Vercel 會自動將流量路由至最近的可用邊緣節點。'],

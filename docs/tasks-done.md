@@ -109,3 +109,7 @@
 ## 阶段十六：账户设置页补齐（v0.11.1）
 
 - [x] T-59 依据登录态截图补 19 条：头像区 3 条、显示名称与用户名说明 3 条、默认范围（Default Scopes / Landing Page / 团队说明）3 条、邮箱说明 2 条、手机号区 3 条、用户 ID 区 3 条，1126 词条
+
+## 阶段十七：Webhook 添加页（v0.11.2）
+
+- [x] T-60 补 9 条：`Add Webhooks`、项目范围说明、`Specific Projects`、事件说明、POST 句前后片段、`This feature is available on the Pro plan.` 及被链接拆分的 `This feature is available on the` / `Pro plan`，1135 词条
