@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
  * path: src/dict-project.js
- * version: 0.11.3
+ * version: 0.14.0
  */
 ((ns) => {
   'use strict';
@@ -161,6 +161,17 @@
     'CNAME Record': { 'zh-CN': 'CNAME 记录', 'zh-TW': 'CNAME 記錄' },
     'TXT Record': { 'zh-CN': 'TXT 记录', 'zh-TW': 'TXT 記錄' },
     'MX Record': { 'zh-CN': 'MX 记录', 'zh-TW': 'MX 記錄' },
+
+    // ── 添加域名弹窗（Add Domains） ──
+    'Add Domains': { 'zh-CN': '添加域名', 'zh-TW': '新增網域' },
+    'Add one or more domains to this project and choose one destination for all of them. Domains connected to an environment are aliased to the most recent deployment in that environment.': {
+      'zh-CN': '为本项目添加一个或多个域名，并为它们统一选择去向。连接到环境的域名会指向该环境最近的部署。',
+      'zh-TW': '為本專案新增一或多個網域，並為它們統一選擇去向。連線到環境的網域會指向該環境最近的部署。',
+    },
+    'Or paste multiple domains, one per line.': { 'zh-CN': '或粘贴多个域名，每行一个。', 'zh-TW': '或貼上多個網域，每行一個。' },
+    'Connect to an environment': { 'zh-CN': '连接到环境', 'zh-TW': '連線到環境' },
+    'Redirect to Another Domain': { 'zh-CN': '重定向到其他域名', 'zh-TW': '重新導向到其他網域' },
+    'No Redirect': { 'zh-CN': '不重定向', 'zh-TW': '不重新導向' },
 
     // ── 存储 / 环境变量（补充） ──
     'Create Store': { 'zh-CN': '创建存储库', 'zh-TW': '建立儲存庫' },

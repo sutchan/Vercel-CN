@@ -136,3 +136,7 @@
 ## 阶段二十二：仓库首页改版（文档）
 
 - [x] T-65 README 重写：顶部徽标与一句话定位、控制面板展开 / 收起实拍图（`docs/assets/panel.png`、`panel-collapsed.png`）、Private 仓库安装权限说明、使用说明（开关 / 语言 / 收起 / 拖动）、覆盖范围与门禁摘要；目录结构收敛为模块职责，详细清单保留在项目规范
+
+## 阶段二十三：添加域名弹窗（v0.14.0）
+
+- [x] T-66 `Add Domains` 弹窗 6 条：标题、说明整段（环境别名语义）、`Or paste multiple domains`、`Connect to an environment`、`Redirect to Another Domain`、`No Redirect`；`dict-patterns` 新增 `Add N Domains`、`NNN Temporary / Permanent Redirect` 3 条规则，1156 词条 / 49 规则
