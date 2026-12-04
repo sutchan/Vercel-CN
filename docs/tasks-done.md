@@ -116,5 +116,4 @@
 
 ## 阶段十八：词典术语整理（v0.11.3）
 
-- [x] T-61 繁体 Agent 统一为「智慧代理」（15 条由「智能體」改写）；`Secret Key` 繁体统一「金鑰」；`Create Store` / `Store Name` / `Connect Store` 简体统一「存储库」
-- [x] T-61 新建 `docs/术语表.md`（核心术语 26 条 + 不译清单 + 繁体用词约定），新建 `scripts/glossary.mjs` 禁用写法门禁并接入 `npm run check`；README 与项目规范同步
+- [x] T-61 术语整理：繁体 Agent 统一「智慧代理」（15 条由「智能體」改写）、`Secret Key` 繁体统一「金鑰」、`Create Store` / `Store Name` / `Connect Store` 简体统一「存储库」；新建 `docs/术语表.md`（核心术语 + 不译清单 + 繁体用词约定）与 `scripts/glossary.mjs` 门禁（接入 `npm run check`），README 与项目规范同步
