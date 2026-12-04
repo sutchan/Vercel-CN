@@ -58,6 +58,11 @@ export const SAMPLES = [
   ['Only pay for actual execution time, not idle resources.', 'zh-CN', '只为实际执行时间付费，不为闲置资源付费。'],
   ['Vercel will automatically route traffic to the nearest available edge.', 'zh-TW', 'Vercel 會自動將流量路由至最近的可用邊緣節點。'],
   ["Set a limit, get alerts, and we'll stop usage before you go over budget.", 'zh-CN', '设置上限、接收提醒，我们会在超支前停止用量。'],
+
+  // 创建菜单
+  ['Create New', 'zh-TW', '新增'],
+  ['Domain', 'zh-CN', '域名'],
+  ['AI Gateway Key', 'zh-TW', 'AI Gateway 金鑰'],
   [
     'Top paths have moved to Observability inside each project.',
     'zh-CN',

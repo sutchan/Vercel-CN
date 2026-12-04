@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
  * path: src/dict-console.js
- * version: 0.6.0
+ * version: 0.8.1
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
  */
@@ -164,5 +164,12 @@
       'zh-CN': 'Vercel CDN 与站点最终用户之间的数据传输。',
       'zh-TW': 'Vercel CDN 與網站終端使用者之間的資料傳輸。',
     },
+
+    // ── 控制台「Create New」下拉菜单 ──
+    'Create New': { 'zh-CN': '新建', 'zh-TW': '新增' },
+    'Domain': { 'zh-CN': '域名', 'zh-TW': '網域' },
+    'Agent': { 'zh-CN': '智能体', 'zh-TW': '智慧代理' },
+    'AI Gateway Key': { 'zh-CN': 'AI Gateway 密钥', 'zh-TW': 'AI Gateway 金鑰' },
+    'Team Member': { 'zh-CN': '团队成员', 'zh-TW': '團隊成員' },
   });
 })((window.VercelCN = window.VercelCN || {}));
