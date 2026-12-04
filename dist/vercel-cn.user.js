@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.7.0
+// @version      0.8.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       Vercel CN
 // @match        https://vercel.com/*
@@ -1367,6 +1367,287 @@
     'Danger Zone': { 'zh-CN': '危险区域', 'zh-TW': '危險區域' },
     'Delete your account': { 'zh-CN': '删除你的账户', 'zh-TW': '刪除你的帳戶' },
     'Transfer Ownership': { 'zh-CN': '转移所有权', 'zh-TW': '轉移所有權' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业）
+ * path: src/dict-longtext.js
+ * version: 0.8.0
+ *
+ * 定价页特性说明与 Enterprise 能力描述等整句文案。
+ * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    "Everything you need to build and scale your app.": {
+      'zh-CN': '构建与扩展应用所需的一切。',
+      'zh-TW': '建置與擴充應用程式所需的一切。',
+    },
+    "Critical security, performance, observability, platform SLAs, and support.": {
+      'zh-CN': '关键安全、性能、可观测性、平台 SLA 与支持。',
+      'zh-TW': '關鍵安全性、效能、可觀測性、平台 SLA 與支援。',
+    },
+    "Only pay for actual execution time, not idle resources.": {
+      'zh-CN': '只为实际执行时间付费，不为闲置资源付费。',
+      'zh-TW': '只為實際執行時間付費，不為閒置資源付費。',
+    },
+    "Set a limit, get alerts, and we'll stop usage before you go over budget.": {
+      'zh-CN': '设置上限、接收提醒，我们会在超支前停止用量。',
+      'zh-TW': '設定上限、接收警示，我們會在超支前停止用量。',
+    },
+    "Ultra-fast, secure by default global application delivery.": {
+      'zh-CN': '超快速、默认安全的全球应用交付。',
+      'zh-TW': '極速、預設安全的全球應用程式交付。',
+    },
+    "Customizable security to protect your applications.": {
+      'zh-CN': '可定制的安全防护，保护你的应用。',
+      'zh-TW': '可自訂的安全防護，保護你的應用程式。',
+    },
+    "Store and cache content close to your customers.": {
+      'zh-CN': '就近存储和缓存内容，贴近你的用户。',
+      'zh-TW': '就近儲存與快取內容，貼近你的使用者。',
+    },
+    "Frontend observability on Vercel helps you monitor, analyze, and manage your applications.": {
+      'zh-CN': 'Vercel 的前端可观测性帮助你监控、分析和管理应用。',
+      'zh-TW': 'Vercel 的前端可觀測性協助你監控、分析與管理應用程式。',
+    },
+    "Vercel protects your projects across access, application, and infrastructure security.": {
+      'zh-CN': 'Vercel 从访问、应用与基础设施三个层面保护你的项目。',
+      'zh-TW': 'Vercel 從存取、應用程式與基礎設施三個層面保護你的專案。',
+    },
+    "Built-in support for global security and data protection standards. Security collateral available for Pro and Enterprise plans.": {
+      'zh-CN': '内置对全球安全与数据保护标准的支持。Pro 与 Enterprise 套餐可获取安全合规材料。',
+      'zh-TW': '內建對全球安全與資料保護標準的支援。Pro 與 Enterprise 方案可取得安全合規資料。',
+    },
+    "Potentially. Transfer fees are dependent on the TLD and the domain renewal fee. The domain-transfer workflow will alert you of fees before initiating transfer.": {
+      'zh-CN': '可能收费。转移费用取决于域名后缀（TLD）与域名续费费用；转移流程会在开始前提示相关费用。',
+      'zh-TW': '可能收費。轉移費用取決於網域後綴（TLD）與網域續約費用；轉移流程會在開始前提示相關費用。',
+    },
+    "Thanks for continuing to use Vercel! You can upgrade to Pro directly in the Vercel dashboard.": {
+      'zh-CN': '感谢继续使用 Vercel！你可以直接在 Vercel 控制台升级到 Pro。',
+      'zh-TW': '感謝繼續使用 Vercel！你可以直接在 Vercel 主控台升級至 Pro。',
+    },
+    "Build, deploy, secure, and govern AI agents and modern web applications on a platform designed for enterprise scale, performance, and reliability.": {
+      'zh-CN': '在专为企业级规模、性能与可靠性打造的平台之上，构建、部署、保护并治理 AI 智能体与现代 Web 应用。',
+      'zh-TW': '在專為企業規模、效能與可靠性打造的平台上，建置、部署、保護並治理 AI 智慧代理與現代 Web 應用程式。',
+    },
+    "Make deployment simple for every builder, while keeping identity, access, data, and AI usage under enterprise control.": {
+      'zh-CN': '让每位开发者都能轻松部署，同时将身份、访问、数据与 AI 使用置于企业管控之下。',
+      'zh-TW': '讓每位開發者都能輕鬆部署，同時將身分、存取、資料與 AI 使用置於企業控管之下。',
+    },
+    "Control who can deploy and access apps and agents through your existing IdP, including Okta, Entra, and other providers.": {
+      'zh-CN': '通过现有 IdP（含 Okta、Entra 等）控制谁可以部署和访问应用与智能体。',
+      'zh-TW': '透過現有 IdP（含 Okta、Entra 等）控制誰可以部署與存取應用程式與智慧代理。',
+    },
+    "Set spending limits, govern model access, and enforce RBAC across teams, projects, users, and agents from one portal.": {
+      'zh-CN': '在一个门户中设置支出上限、管控模型访问，并对团队、项目、用户与智能体统一执行 RBAC。',
+      'zh-TW': '在單一入口設定支出上限、控管模型存取，並對團隊、專案、使用者與智慧代理統一執行 RBAC。',
+    },
+    "Lock every preview and production URL behind your IdP with Deployment Protection and SSO Protected Previews.": {
+      'zh-CN': '借助部署保护与 SSO 受保护预览，把所有预览与生产 URL 锁在你的 IdP 之后。',
+      'zh-TW': '藉由部署保護與 SSO 受保護預覽，將所有預覽與生產 URL 鎖在你的 IdP 之後。',
+    },
+    "Run Vercel inside your own AWS account so your IAM rules and direct resource access work natively.": {
+      'zh-CN': '在你自己的 AWS 账户中运行 Vercel，让 IAM 规则与直接资源访问原生生效。',
+      'zh-TW': '在你自己的 AWS 帳戶中執行 Vercel，讓 IAM 規則與直接資源存取原生生效。',
+    },
+    "Fully managed infrastructure designed to scale dynamically with your traffic, a global edge to ensure your site is fast for every customer, and the tools to monitor every aspect of your app.": {
+      'zh-CN': '全托管基础设施可随流量动态扩展，全球边缘网络确保每位客户访问都快，配套工具可监控应用每个环节。',
+      'zh-TW': '全託管基礎設施可隨流量動態擴充，全球邊緣網路確保每位客戶存取都快速，配套工具可監控應用程式每個環節。',
+    },
+    "A contractual 99.99% uptime guarantee keeps your mission-critical apps and agents online when it matters most.": {
+      'zh-CN': '合同承诺 99.99% 可用性，让关键业务应用与智能体在最需要的时刻保持在线。',
+      'zh-TW': '合約承諾 99.99% 可用性，讓關鍵業務應用程式與智慧代理在最需要的時刻保持上線。',
+    },
+    "Round-the-clock expert support with response targets for every severity level when issues arise.": {
+      'zh-CN': '全天候专家支持，按问题严重级别设定响应时限。',
+      'zh-TW': '全天候專家支援，依問題嚴重程度設定回應時限。',
+    },
+    "A dedicated TAM manages escalations, understands your stack, and helps keep your team and roadmap on track.": {
+      'zh-CN': '专属 TAM 负责升级处理、熟悉你的技术栈，并帮助团队与路线图保持正轨。',
+      'zh-TW': '專屬 TAM 負責升級處理、熟悉你的技術架構，並協助團隊與藍圖保持正軌。',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（安全）
+ * path: src/dict-security.js
+ * version: 0.8.0
+ *
+ * 安全页的 FAQ 答复、防护能力与隔离说明等整句文案。
+ * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    "From code to runtime, security is built into every deployment": {
+      'zh-CN': '从代码到运行时，安全内建于每次部署。',
+      'zh-TW': '從程式碼到執行階段，安全性內建於每次部署。',
+    },
+    "From automatically blocking compromised dependencies to scanning every pull request for vulnerabilities, Vercel makes shipping secure code faster": {
+      'zh-CN': '从自动阻断受感染的依赖，到扫描每个 Pull Request 的漏洞，Vercel 让交付安全代码更快。',
+      'zh-TW': '從自動阻擋受感染的相依套件，到掃描每個 Pull Request 的漏洞，Vercel 讓交付安全程式碼更快。',
+    },
+    "See where you’re exposed and what needs attention, with security checks across your accounts, projects, and deployments brought together in one place": {
+      'zh-CN': '将账户、项目与部署的安全检查汇总到一处，清楚看到暴露面与待处理项。',
+      'zh-TW': '將帳戶、專案與部署的安全檢查彙整到一處，清楚看出暴露面與待處理項目。',
+    },
+    "Protect deployments and workspaces with workspace security controls.": {
+      'zh-CN': '通过工作区安全设置保护部署与工作区。',
+      'zh-TW': '透過工作區安全設定保護部署與工作區。',
+    },
+    "Assign roles to give team members the permissions they need to work on your projects.": {
+      'zh-CN': '分配角色，为团队成员授予处理项目所需的权限。',
+      'zh-TW': '指派角色，為團隊成員授予處理專案所需的權限。',
+    },
+    "Secure your Vercel project's preview and production URLs with fine-grained access control.": {
+      'zh-CN': '用细粒度访问控制保护 Vercel 项目的预览与生产 URL。',
+      'zh-TW': '以精細的存取控制保護 Vercel 專案的預覽與生產 URL。',
+    },
+    "Track and analyze your team members' activity. Accessed by team members with the owner role.": {
+      'zh-CN': '跟踪并分析团队成员的活动。仅所有者角色可访问。',
+      'zh-TW': '追蹤並分析團隊成員的活動。僅擁有者角色可存取。',
+    },
+    "Manage your organization's memberships by integrating with third-party identity providers.": {
+      'zh-CN': '通过集成第三方身份提供商来管理组织成员资格。',
+      'zh-TW': '透過整合第三方身分供應商來管理組織成員資格。',
+    },
+    "The Vercel CDN & deployment platform primarily uses Amazon Web Services (AWS). In the case of an AWS outage, our network is resilient to regional downtime.": {
+      'zh-CN': 'Vercel CDN 与部署平台主要使用 AWS。若 AWS 出现故障，我们的网络可抵御区域性中断。',
+      'zh-TW': 'Vercel CDN 與部署平台主要使用 AWS。若 AWS 發生故障，我們的網路可抵禦區域性中斷。',
+    },
+    "Vercel will automatically route traffic to the nearest available edge.": {
+      'zh-CN': 'Vercel 会自动将流量路由到最近的可用边缘节点。',
+      'zh-TW': 'Vercel 會自動將流量路由至最近的可用邊緣節點。',
+    },
+    "Enterprise Teams on Vercel have their own build infrastructure ensuring isolation from Hobby/Pro accounts on Vercel.": {
+      'zh-CN': 'Vercel 上的 Enterprise 团队拥有独立构建基础设施，与 Hobby/Pro 账户隔离。',
+      'zh-TW': 'Vercel 上的 Enterprise 團隊擁有獨立建置基礎設施，與 Hobby/Pro 帳戶隔離。',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（文档中心）
+ * path: src/dict-docs.js
+ * version: 0.8.0
+ *
+ * 文档中心卡片的功能描述（部署 / 缓存 / 安全 / AI 等）。
+ * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    "Build chat, agents, and structured output in TypeScript with streaming and tool calling across React, Next.js, Vue, Svelte, and Node.js.": {
+      'zh-CN': '使用 TypeScript 构建聊天、智能体与结构化输出，在 React、Next.js、Vue、Svelte 与 Node.js 中支持流式与工具调用。',
+      'zh-TW': '使用 TypeScript 建置聊天、智慧代理與結構化輸出，在 React、Next.js、Vue、Svelte 與 Node.js 中支援串流與工具呼叫。',
+    },
+    "Deploy Next.js with zero configuration, or bring one of 40+ supported frameworks.": {
+      'zh-CN': '零配置部署 Next.js，或接入 40+ 受支持的框架。',
+      'zh-TW': '零設定部署 Next.js，或接入 40+ 受支援的框架。',
+    },
+    "Run server-side code on demand with Fluid compute, which scales concurrency for AI and I/O-heavy workloads.": {
+      'zh-CN': '使用 Fluid 计算按需运行服务端代码，为 AI 与 I/O 密集型负载扩展并发。',
+      'zh-TW': '使用 Fluid 運算按需執行伺服器端程式碼，為 AI 與 I/O 密集型負載擴充並行處理。',
+    },
+    "Run code before a request completes to rewrite, redirect, or personalize responses.": {
+      'zh-CN': '在请求完成前运行代码，以重写、重定向或个性化响应。',
+      'zh-TW': '在請求完成前執行程式碼，以重寫、重新導向或個人化回應。',
+    },
+    "Regenerate static pages on a schedule or on demand without rebuilding your whole site.": {
+      'zh-CN': '按计划或按需重新生成静态页面，无需重建整站。',
+      'zh-TW': '依排程或按需重新產生靜態頁面，無需重建整個網站。',
+    },
+    "Resize and convert images on demand and serve them from the CDN in modern formats.": {
+      'zh-CN': '按需调整尺寸并转换图片，以现代格式从 CDN 提供。',
+      'zh-TW': '按需調整尺寸並轉換圖片，以現代格式從 CDN 提供。',
+    },
+    "Manage local, preview, production, and custom environments and the variables each one uses.": {
+      'zh-CN': '管理本地、预览、生产与自定义环境，以及各自使用的变量。',
+      'zh-TW': '管理本機、預覽、生產與自訂環境，以及各自使用的變數。',
+    },
+    "Block attacks, scrapers, and unwanted traffic with custom rules, IP blocking, and managed rulesets.": {
+      'zh-CN': '通过自定义规则、IP 封禁与托管规则集拦截攻击、爬虫与不受欢迎的流量。',
+      'zh-TW': '透過自訂規則、IP 封鎖與託管規則集攔截攻擊、爬蟲與不受歡迎的流量。',
+    },
+    "Detect automated traffic and decide which bots can reach your app.": {
+      'zh-CN': '识别自动化流量，决定哪些机器人可以访问你的应用。',
+      'zh-TW': '辨識自動化流量，決定哪些機器人可以存取你的應用程式。',
+    },
+    "Protect sensitive routes from sophisticated bots with an invisible check instead of a CAPTCHA.": {
+      'zh-CN': '用无感校验代替验证码，保护敏感路由免受高级机器人攻击。',
+      'zh-TW': '以無感驗證取代驗證碼，保護敏感路由免受進階機器人攻擊。',
+    },
+    "Control who can open your preview and production URLs with Vercel Authentication, passwords, or trusted IPs.": {
+      'zh-CN': '通过 Vercel 身份验证、密码或受信任 IP 控制谁可以打开预览与生产 URL。',
+      'zh-TW': '透過 Vercel 身分驗證、密碼或受信任 IP 控制誰可以開啟預覽與生產 URL。',
+    },
+    "Connect GitHub, GitLab, or Bitbucket to deploy on every push, with a preview URL for every branch.": {
+      'zh-CN': '关联 GitHub、GitLab 或 Bitbucket，每次推送都部署，并为每个分支生成预览 URL。',
+      'zh-TW': '連結 GitHub、GitLab 或 Bitbucket，每次推送都部署，並為每個分支產生預覽 URL。',
+    },
+    "Add a custom domain, manage DNS records, and get SSL certificates automatically.": {
+      'zh-CN': '添加自定义域名、管理 DNS 记录，并自动获取 SSL 证书。',
+      'zh-TW': '新增自訂網域、管理 DNS 記錄，並自動取得 SSL 憑證。',
+    },
+    "Cache responses close to your users and control routing, compression, and revalidation for every deployment.": {
+      'zh-CN': '在用户附近缓存响应，并为每次部署控制路由、压缩与重新验证。',
+      'zh-TW': '在使用者附近快取回應，並為每次部署控制路由、壓縮與重新驗證。',
+    },
+    "Send a new deployment to a percentage of traffic first, then promote it or roll back.": {
+      'zh-CN': '先让新部署承接一定比例的流量，再提升为生产或回滚。',
+      'zh-TW': '先讓新部署承接一定比例的流量，再提升為生產或復原。',
+    },
+    "Revert production to a previous deployment without a rebuild when something breaks.": {
+      'zh-CN': '出现问题时，无需重建即可将生产环境回退到之前的部署。',
+      'zh-TW': '發生問題時，無需重建即可將生產環境復原至先前的部署。',
+    },
+    "Monitor traffic, function performance, and errors with framework-aware insights across your apps and AI workflows.": {
+      'zh-CN': '通过框架感知的洞察，跨应用与 AI 工作流监控流量、函数性能与错误。',
+      'zh-TW': '透過框架感知的洞察，跨應用程式與 AI 工作流程監控流量、函式效能與錯誤。',
+    },
+    "Deploy multiple frontends and backends within a single Vercel project.": {
+      'zh-CN': '在单个 Vercel 项目中部署多个前端与后端。',
+      'zh-TW': '在單一 Vercel 專案中部署多個前端與後端。',
+    },
+    "Protect your apps with authentication, firewall rules, and compliance guides.": {
+      'zh-CN': '通过身份验证、防火墙规则与合规指南保护你的应用。',
+      'zh-TW': '透過身分驗證、防火牆規則與合規指南保護你的應用程式。',
+    },
+    "Compare Vercel with other platforms, frameworks, and tools to choose the right fit for your project.": {
+      'zh-CN': '将 Vercel 与其他平台、框架和工具对比，为项目选择合适方案。',
+      'zh-TW': '將 Vercel 與其他平台、框架和工具比較，為專案選擇合適方案。',
+    },
+    "Bring your existing apps, agents, and workflows to Vercel.": {
+      'zh-CN': '将现有应用、智能体与工作流迁移到 Vercel。',
+      'zh-TW': '將現有應用程式、智慧代理與工作流程移轉至 Vercel。',
+    },
+    "Run untrusted code or an entire agent harness in secure microVMs; Drives provide persistent storage across Sandbox runs.": {
+      'zh-CN': '在安全微虚拟机中运行不受信任的代码或整套智能体框架；Drives 在多次 Sandbox 运行间提供持久存储。',
+      'zh-TW': '在安全微虛擬機中執行不受信任的程式碼或整套智慧代理框架；Drives 在多次 Sandbox 執行間提供持久儲存。',
+    },
+    "Deploy and run durable backend AI agents built with eve, an open-source, filesystem-first agent framework.": {
+      'zh-CN': '部署并运行基于 eve 构建的持久化后端 AI 智能体——eve 是开源、文件系统优先的智能体框架。',
+      'zh-TW': '部署並執行以 eve 建置的持久化後端 AI 智慧代理——eve 是開源、檔案系統優先的智慧代理框架。',
+    },
+    "Build and deploy Model Context Protocol servers so agents can call your APIs and systems as tools.": {
+      'zh-CN': '构建并部署 Model Context Protocol 服务器，让智能体把你的 API 与系统当作工具调用。',
+      'zh-TW': '建置並部署 Model Context Protocol 伺服器，讓智慧代理把你的 API 與系統當作工具呼叫。',
+    },
+    "Run untrusted or agent-generated code in isolated, ephemeral execution environments.": {
+      'zh-CN': '在隔离的临时执行环境中运行不受信任或由智能体生成的代码。',
+      'zh-TW': '在隔離的暫時執行環境中執行不受信任或由智慧代理產生的程式碼。',
+    },
+    "Build durable, observable applications and AI agents with the Workflow SDK on a fully managed platform.": {
+      'zh-CN': '在完全托管的平台上，使用 Workflow SDK 构建持久、可观测的应用与 AI 智能体。',
+      'zh-TW': '在完全託管的平台上，使用 Workflow SDK 建置持久、可觀測的應用程式與 AI 智慧代理。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

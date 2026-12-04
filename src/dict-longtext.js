@@ -1,0 +1,102 @@
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业）
+ * path: src/dict-longtext.js
+ * version: 0.8.0
+ *
+ * 定价页特性说明与 Enterprise 能力描述等整句文案。
+ * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    "Everything you need to build and scale your app.": {
+      'zh-CN': '构建与扩展应用所需的一切。',
+      'zh-TW': '建置與擴充應用程式所需的一切。',
+    },
+    "Critical security, performance, observability, platform SLAs, and support.": {
+      'zh-CN': '关键安全、性能、可观测性、平台 SLA 与支持。',
+      'zh-TW': '關鍵安全性、效能、可觀測性、平台 SLA 與支援。',
+    },
+    "Only pay for actual execution time, not idle resources.": {
+      'zh-CN': '只为实际执行时间付费，不为闲置资源付费。',
+      'zh-TW': '只為實際執行時間付費，不為閒置資源付費。',
+    },
+    "Set a limit, get alerts, and we'll stop usage before you go over budget.": {
+      'zh-CN': '设置上限、接收提醒，我们会在超支前停止用量。',
+      'zh-TW': '設定上限、接收警示，我們會在超支前停止用量。',
+    },
+    "Ultra-fast, secure by default global application delivery.": {
+      'zh-CN': '超快速、默认安全的全球应用交付。',
+      'zh-TW': '極速、預設安全的全球應用程式交付。',
+    },
+    "Customizable security to protect your applications.": {
+      'zh-CN': '可定制的安全防护，保护你的应用。',
+      'zh-TW': '可自訂的安全防護，保護你的應用程式。',
+    },
+    "Store and cache content close to your customers.": {
+      'zh-CN': '就近存储和缓存内容，贴近你的用户。',
+      'zh-TW': '就近儲存與快取內容，貼近你的使用者。',
+    },
+    "Frontend observability on Vercel helps you monitor, analyze, and manage your applications.": {
+      'zh-CN': 'Vercel 的前端可观测性帮助你监控、分析和管理应用。',
+      'zh-TW': 'Vercel 的前端可觀測性協助你監控、分析與管理應用程式。',
+    },
+    "Vercel protects your projects across access, application, and infrastructure security.": {
+      'zh-CN': 'Vercel 从访问、应用与基础设施三个层面保护你的项目。',
+      'zh-TW': 'Vercel 從存取、應用程式與基礎設施三個層面保護你的專案。',
+    },
+    "Built-in support for global security and data protection standards. Security collateral available for Pro and Enterprise plans.": {
+      'zh-CN': '内置对全球安全与数据保护标准的支持。Pro 与 Enterprise 套餐可获取安全合规材料。',
+      'zh-TW': '內建對全球安全與資料保護標準的支援。Pro 與 Enterprise 方案可取得安全合規資料。',
+    },
+    "Potentially. Transfer fees are dependent on the TLD and the domain renewal fee. The domain-transfer workflow will alert you of fees before initiating transfer.": {
+      'zh-CN': '可能收费。转移费用取决于域名后缀（TLD）与域名续费费用；转移流程会在开始前提示相关费用。',
+      'zh-TW': '可能收費。轉移費用取決於網域後綴（TLD）與網域續約費用；轉移流程會在開始前提示相關費用。',
+    },
+    "Thanks for continuing to use Vercel! You can upgrade to Pro directly in the Vercel dashboard.": {
+      'zh-CN': '感谢继续使用 Vercel！你可以直接在 Vercel 控制台升级到 Pro。',
+      'zh-TW': '感謝繼續使用 Vercel！你可以直接在 Vercel 主控台升級至 Pro。',
+    },
+    "Build, deploy, secure, and govern AI agents and modern web applications on a platform designed for enterprise scale, performance, and reliability.": {
+      'zh-CN': '在专为企业级规模、性能与可靠性打造的平台之上，构建、部署、保护并治理 AI 智能体与现代 Web 应用。',
+      'zh-TW': '在專為企業規模、效能與可靠性打造的平台上，建置、部署、保護並治理 AI 智慧代理與現代 Web 應用程式。',
+    },
+    "Make deployment simple for every builder, while keeping identity, access, data, and AI usage under enterprise control.": {
+      'zh-CN': '让每位开发者都能轻松部署，同时将身份、访问、数据与 AI 使用置于企业管控之下。',
+      'zh-TW': '讓每位開發者都能輕鬆部署，同時將身分、存取、資料與 AI 使用置於企業控管之下。',
+    },
+    "Control who can deploy and access apps and agents through your existing IdP, including Okta, Entra, and other providers.": {
+      'zh-CN': '通过现有 IdP（含 Okta、Entra 等）控制谁可以部署和访问应用与智能体。',
+      'zh-TW': '透過現有 IdP（含 Okta、Entra 等）控制誰可以部署與存取應用程式與智慧代理。',
+    },
+    "Set spending limits, govern model access, and enforce RBAC across teams, projects, users, and agents from one portal.": {
+      'zh-CN': '在一个门户中设置支出上限、管控模型访问，并对团队、项目、用户与智能体统一执行 RBAC。',
+      'zh-TW': '在單一入口設定支出上限、控管模型存取，並對團隊、專案、使用者與智慧代理統一執行 RBAC。',
+    },
+    "Lock every preview and production URL behind your IdP with Deployment Protection and SSO Protected Previews.": {
+      'zh-CN': '借助部署保护与 SSO 受保护预览，把所有预览与生产 URL 锁在你的 IdP 之后。',
+      'zh-TW': '藉由部署保護與 SSO 受保護預覽，將所有預覽與生產 URL 鎖在你的 IdP 之後。',
+    },
+    "Run Vercel inside your own AWS account so your IAM rules and direct resource access work natively.": {
+      'zh-CN': '在你自己的 AWS 账户中运行 Vercel，让 IAM 规则与直接资源访问原生生效。',
+      'zh-TW': '在你自己的 AWS 帳戶中執行 Vercel，讓 IAM 規則與直接資源存取原生生效。',
+    },
+    "Fully managed infrastructure designed to scale dynamically with your traffic, a global edge to ensure your site is fast for every customer, and the tools to monitor every aspect of your app.": {
+      'zh-CN': '全托管基础设施可随流量动态扩展，全球边缘网络确保每位客户访问都快，配套工具可监控应用每个环节。',
+      'zh-TW': '全託管基礎設施可隨流量動態擴充，全球邊緣網路確保每位客戶存取都快速，配套工具可監控應用程式每個環節。',
+    },
+    "A contractual 99.99% uptime guarantee keeps your mission-critical apps and agents online when it matters most.": {
+      'zh-CN': '合同承诺 99.99% 可用性，让关键业务应用与智能体在最需要的时刻保持在线。',
+      'zh-TW': '合約承諾 99.99% 可用性，讓關鍵業務應用程式與智慧代理在最需要的時刻保持上線。',
+    },
+    "Round-the-clock expert support with response targets for every severity level when issues arise.": {
+      'zh-CN': '全天候专家支持，按问题严重级别设定响应时限。',
+      'zh-TW': '全天候專家支援，依問題嚴重程度設定回應時限。',
+    },
+    "A dedicated TAM manages escalations, understands your stack, and helps keep your team and roadmap on track.": {
+      'zh-CN': '专属 TAM 负责升级处理、熟悉你的技术栈，并帮助团队与路线图保持正轨。',
+      'zh-TW': '專屬 TAM 負責升級處理、熟悉你的技術架構，並協助團隊與藍圖保持正軌。',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));

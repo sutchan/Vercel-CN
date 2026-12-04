@@ -53,6 +53,11 @@ export const SAMPLES = [
   ['Display Name', 'zh-CN', '显示名称'],
   ['No Expiration', 'zh-TW', '永不過期'],
   ['Copy your token now', 'zh-CN', '立即复制你的令牌'],
+
+  // 长句
+  ['Only pay for actual execution time, not idle resources.', 'zh-CN', '只为实际执行时间付费，不为闲置资源付费。'],
+  ['Vercel will automatically route traffic to the nearest available edge.', 'zh-TW', 'Vercel 會自動將流量路由至最近的可用邊緣節點。'],
+  ["Set a limit, get alerts, and we'll stop usage before you go over budget.", 'zh-CN', '设置上限、接收提醒，我们会在超支前停止用量。'],
   [
     'Top paths have moved to Observability inside each project.',
     'zh-CN',
