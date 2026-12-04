@@ -43,10 +43,17 @@ npm run check   # 语法检查 + 词典完整性 + 翻译引擎抽样
 ```
 src/config.js       配置与常量（语言、存储键、跳过选择器）
 src/dictionary.js   词典聚合器（注册接口，词条按业务域拆分）
-src/dict-nav.js     词典子模块：导航 / 账号 / 团队角色
-src/dict-project.js 词典子模块：项目 / 部署 / 域名 / 存储
-src/dict-common.js  词典子模块：通用操作 / 状态 / 账单
-src/dict-patterns.js 词典子模块：动态规则（时间短语）
+src/dict-nav.js     词典子模块：导航 / 账号 / 团队权限 / 登录流程
+src/dict-project.js 词典子模块：项目 / 部署 / 构建 / 域名 / 存储
+src/dict-common.js  词典子模块：通用操作 / 状态 / 空态 / 法律文案
+src/dict-billing.js 词典子模块：套餐 / 账单 / 发票
+src/dict-functions.js 词典子模块：函数 / 运行时 / 区域 / 请求响应
+src/dict-observe.js 词典子模块：分析 / 性能 / 可观测性 / 告警
+src/dict-integrations.js 词典子模块：集成 / 市场 / Git 服务商 / 存储接入
+src/dict-site.js    词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
+src/dict-product.js 词典子模块：平台与产品术语
+src/dict-console.js 词典子模块：控制台导航 / 安全与网络
+src/dict-patterns.js 词典子模块：动态规则（时间 / 耗时 / 倒计时 / 日期短语）
 src/translator.js   翻译引擎（查询 / 缓存 / API 扩展点）
 src/scanner.js      DOM 扫描与动态监听
 src/panel.js        控制面板 UI 与持久化

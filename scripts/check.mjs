@@ -16,12 +16,22 @@ const SRC = [
   'dict-nav',
   'dict-project',
   'dict-common',
+  'dict-billing',
+  'dict-functions',
+  'dict-observe',
+  'dict-integrations',
+  'dict-site',
+  'dict-product',
+  'dict-console',
   'dict-patterns',
   'translator',
   'scanner',
   'panel',
   'main',
 ];
+
+// 词典子模块清单（用于跨模块重复词条检测）
+const DICT_MODULES = SRC.filter((name) => name.startsWith('dict-'));
 
 // 仅做语法解析（不执行），new Function 构造失败即存在语法错误
 function syntaxCheck(code, name) {
@@ -72,6 +82,28 @@ async function main() {
   }
   const ns = sandbox.window.VercelCN;
 
+  // 2.1) 跨模块重复词条检测：逐模块独立加载，避免 Object.assign 静默覆盖
+  const owners = new Map();
+  for (const name of DICT_MODULES) {
+    const box = { window: {} };
+    vm.createContext(box);
+    for (const f of ['dictionary', name]) {
+      vm.runInContext(await readFile(join(root, 'src', f + '.js'), 'utf8'), box, {
+        filename: f + '.js',
+      });
+    }
+    for (const key of Object.keys(box.window.VercelCN.dictionary.entries)) {
+      const low = key.toLowerCase();
+      const prev = owners.get(low);
+      if (prev) {
+        console.error(`✗ 跨模块重复词条: "${key}"（${prev} 与 ${name}）`);
+        errors++;
+      } else {
+        owners.set(low, name);
+      }
+    }
+  }
+
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
 
   const entries = ns.dictionary.entries || {};
@@ -94,10 +126,16 @@ async function main() {
   }
 
   const patterns = ns.dictionary.patterns || [];
+  const patternSources = new Set();
   patterns.forEach((p, i) => {
     if (Object.prototype.toString.call(p.test) !== '[object RegExp]') {
       console.error(`✗ 规则 #${i} 缺少正则`);
       errors++;
+    } else if (patternSources.has(p.test.source)) {
+      console.error(`✗ 规则 #${i} 与已有规则正则重复: ${p.test.source}`);
+      errors++;
+    } else {
+      patternSources.add(p.test.source);
     }
     for (const lang of ['zh-CN', 'zh-TW']) {
       if (!p[lang]) {
@@ -119,6 +157,20 @@ async function main() {
     [ns.translator.translate('2 weeks ago', 'zh-TW'), '2 週前'],
     [ns.translator.translate('5 months ago', 'zh-CN'), '5 个月前'],
     [ns.translator.translate('less than a minute ago', 'zh-TW'), '不到一分鐘前'],
+    [ns.translator.translate('Serverless Functions', 'zh-CN'), '无服务器函数'],
+    [ns.translator.translate('Cache Miss', 'zh-TW'), '快取未命中'],
+    [ns.translator.translate('Invoice History', 'zh-CN'), '发票历史'],
+    [ns.translator.translate('Last 7 days', 'zh-TW'), '最近 7 天'],
+    [ns.translator.translate('Deployed in 1m 30s', 'zh-CN'), '部署耗时 1 分 30 秒'],
+    [ns.translator.translate('Built in 45s', 'zh-TW'), '構建耗時 45 秒'],
+    [ns.translator.translate('2 days remaining', 'zh-TW'), '剩餘 2 天'],
+    [ns.translator.translate('Deployed in 45s', 'zh-CN'), '部署耗时 45 秒'],
+    [ns.translator.translate('Built in 1m', 'zh-TW'), '構建耗時 1 分鐘'],
+    [ns.translator.translate('Skip to content', 'zh-TW'), '跳至主要內容'],
+    [ns.translator.translate('Web Application Firewall', 'zh-CN'), 'Web 应用防火墙'],
+    [ns.translator.translate('Dec 3, 2026', 'zh-CN'), '2026年12月3日'],
+    [ns.translator.translate('Loading status...', 'zh-TW'), '正在載入狀態…'],
+    [ns.translator.translate('yesterday', 'zh-CN'), '昨天'],
   ];
   for (const [got, want] of cases) {
     if (got !== want) {

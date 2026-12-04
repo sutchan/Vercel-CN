@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
  * path: src/dict-project.js
- * version: 0.2.0
+ * version: 0.4.0
  */
 ((ns) => {
   'use strict';
@@ -97,5 +97,85 @@
     'Sensitive': { 'zh-CN': '敏感', 'zh-TW': '敏感' },
     'Show Value': { 'zh-CN': '显示值', 'zh-TW': '顯示值' },
     'Hide Value': { 'zh-CN': '隐藏值', 'zh-TW': '隱藏值' },
+
+    // ── 项目列表 / 详情（补充） ──
+    'All Projects': { 'zh-CN': '所有项目', 'zh-TW': '所有專案' },
+    'Recent Projects': { 'zh-CN': '最近项目', 'zh-TW': '最近專案' },
+    'Project ID': { 'zh-CN': '项目 ID', 'zh-TW': '專案 ID' },
+    'Project Overview': { 'zh-CN': '项目概览', 'zh-TW': '專案概覽' },
+    'Project Domain': { 'zh-CN': '项目域名', 'zh-TW': '專案網域' },
+    'Project Details': { 'zh-CN': '项目详情', 'zh-TW': '專案詳情' },
+    'Delete Project': { 'zh-CN': '删除项目', 'zh-TW': '刪除專案' },
+    'Transfer': { 'zh-CN': '转移', 'zh-TW': '轉移' },
+    'Clone Template': { 'zh-CN': '克隆模板', 'zh-TW': '複製範本' },
+    'Templates': { 'zh-CN': '模板', 'zh-TW': '範本' },
+    'Git Repository': { 'zh-CN': 'Git 仓库', 'zh-TW': 'Git 儲存庫' },
+    'Repository': { 'zh-CN': '仓库', 'zh-TW': '儲存庫' },
+    'Default Branch': { 'zh-CN': '默认分支', 'zh-TW': '預設分支' },
+    'Production Branch': { 'zh-CN': '生产分支', 'zh-TW': '正式分支' },
+    'Preview Branch': { 'zh-CN': '预览分支', 'zh-TW': '預覽分支' },
+    'Automatic Deployments': { 'zh-CN': '自动部署', 'zh-TW': '自動部署' },
+    'Ignored Build Step': { 'zh-CN': '忽略构建步骤', 'zh-TW': '略過構建步驟' },
+
+    // ── 构建与部署（补充） ──
+    'Build Cache': { 'zh-CN': '构建缓存', 'zh-TW': '構建快取' },
+    'Build Machine': { 'zh-CN': '构建机器', 'zh-TW': '構建機器' },
+    'Build Time': { 'zh-CN': '构建时间', 'zh-TW': '構建時間' },
+    'Build Output': { 'zh-CN': '构建输出', 'zh-TW': '構建輸出' },
+    'Build Settings': { 'zh-CN': '构建设置', 'zh-TW': '構建設定' },
+    'Build Step': { 'zh-CN': '构建步骤', 'zh-TW': '構建步驟' },
+    'Deploy Hook': { 'zh-CN': '部署钩子', 'zh-TW': '部署鉤子' },
+    'Create Deploy Hook': { 'zh-CN': '创建部署钩子', 'zh-TW': '建立部署鉤子' },
+    'Cancel Deployment': { 'zh-CN': '取消部署', 'zh-TW': '取消部署' },
+    'Delete Deployment': { 'zh-CN': '删除部署', 'zh-TW': '刪除部署' },
+    'Deployment Protection': { 'zh-CN': '部署保护', 'zh-TW': '部署保護' },
+    'Deployment ID': { 'zh-CN': '部署 ID', 'zh-TW': '部署 ID' },
+    'Deployment Status': { 'zh-CN': '部署状态', 'zh-TW': '部署狀態' },
+    'Instant Rollback': { 'zh-CN': '即时回滚', 'zh-TW': '即時復原' },
+    'Inspect': { 'zh-CN': '检查', 'zh-TW': '檢視' },
+    'Visit': { 'zh-CN': '访问', 'zh-TW': '造訪' },
+    'Duration': { 'zh-CN': '耗时', 'zh-TW': '耗時' },
+    'Author': { 'zh-CN': '作者', 'zh-TW': '作者' },
+    'Target': { 'zh-CN': '目标', 'zh-TW': '目標' },
+    'Commit Message': { 'zh-CN': '提交信息', 'zh-TW': '提交訊息' },
+    'Commit Hash': { 'zh-CN': '提交哈希', 'zh-TW': '提交雜湊' },
+    'Preview Deployment': { 'zh-CN': '预览部署', 'zh-TW': '預覽部署' },
+    'Production Deployment': { 'zh-CN': '生产部署', 'zh-TW': '正式部署' },
+    'Preview Comments': { 'zh-CN': '预览评论', 'zh-TW': '預覽留言' },
+    'Comments': { 'zh-CN': '评论', 'zh-TW': '留言' },
+    'Deployment Retention': { 'zh-CN': '部署保留期', 'zh-TW': '部署保留期' },
+
+    // ── 域名（补充） ──
+    'Custom Domain': { 'zh-CN': '自定义域名', 'zh-TW': '自訂網域' },
+    'Apex Domain': { 'zh-CN': '顶级域名', 'zh-TW': '頂級網域' },
+    'Primary Domain': { 'zh-CN': '主域名', 'zh-TW': '主網域' },
+    'Domain Configuration': { 'zh-CN': '域名配置', 'zh-TW': '網域設定' },
+    'Invalid Configuration': { 'zh-CN': '配置无效', 'zh-TW': '設定無效' },
+    'Pending Verification': { 'zh-CN': '待验证', 'zh-TW': '待驗證' },
+    'Check Configuration': { 'zh-CN': '检查配置', 'zh-TW': '檢查設定' },
+    'SSL Certificate': { 'zh-CN': 'SSL 证书', 'zh-TW': 'SSL 憑證' },
+    'Auto-renew': { 'zh-CN': '自动续期', 'zh-TW': '自動續約' },
+    'Renew': { 'zh-CN': '续期', 'zh-TW': '續約' },
+    'TTL': { 'zh-CN': 'TTL', 'zh-TW': 'TTL' },
+    'A Record': { 'zh-CN': 'A 记录', 'zh-TW': 'A 記錄' },
+    'CNAME Record': { 'zh-CN': 'CNAME 记录', 'zh-TW': 'CNAME 記錄' },
+    'TXT Record': { 'zh-CN': 'TXT 记录', 'zh-TW': 'TXT 記錄' },
+    'MX Record': { 'zh-CN': 'MX 记录', 'zh-TW': 'MX 記錄' },
+
+    // ── 存储 / 环境变量（补充） ──
+    'Create Store': { 'zh-CN': '创建存储', 'zh-TW': '建立儲存庫' },
+    'Store Name': { 'zh-CN': '存储名称', 'zh-TW': '儲存庫名稱' },
+    'Connect Store': { 'zh-CN': '连接存储', 'zh-TW': '連線儲存庫' },
+    'Connect Database': { 'zh-CN': '连接数据库', 'zh-TW': '連線資料庫' },
+    'Create Database': { 'zh-CN': '创建数据库', 'zh-TW': '建立資料庫' },
+    'Environment Variable': { 'zh-CN': '环境变量', 'zh-TW': '環境變數' },
+    'Add Environment Variable': { 'zh-CN': '添加环境变量', 'zh-TW': '新增環境變數' },
+    'Production Environment': { 'zh-CN': '生产环境', 'zh-TW': '正式環境' },
+    'Preview Environment': { 'zh-CN': '预览环境', 'zh-TW': '預覽環境' },
+    'Development Environment': { 'zh-CN': '开发环境', 'zh-TW': '開發環境' },
+    'All Environments': { 'zh-CN': '所有环境', 'zh-TW': '所有環境' },
+    'Encrypted': { 'zh-CN': '已加密', 'zh-TW': '已加密' },
+    'Read-only': { 'zh-CN': '只读', 'zh-TW': '唯讀' },
+    'Read/Write': { 'zh-CN': '读写', 'zh-TW': '讀寫' },
   });
 })((window.VercelCN = window.VercelCN || {}));

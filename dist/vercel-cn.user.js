@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.2.0
+// @version      0.4.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       Vercel CN
 // @match        https://vercel.com/*
@@ -68,7 +68,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典聚合器
  * path: src/dictionary.js
- * version: 0.2.0
+ * version: 0.4.0
  *
  * 各业务域词条由 dict-*.js 子模块通过 add() 注册，保持单文件 ≤200 行。
  * 公开契约不变：ns.dictionary.entries / ns.dictionary.patterns。
@@ -93,7 +93,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：导航 / 账号 / 团队角色
  * path: src/dict-nav.js
- * version: 0.2.0
+ * version: 0.4.0
  */
 ((ns) => {
   'use strict';
@@ -153,13 +153,88 @@
     'Security': { 'zh-CN': '安全', 'zh-TW': '安全性' },
     'Connect GitHub': { 'zh-CN': '连接 GitHub', 'zh-TW': '連線 GitHub' },
     'Disconnect': { 'zh-CN': '断开连接', 'zh-TW': '中斷連線' },
+
+    // ── 团队 / 成员（补充） ──
+    'Team Dashboard': { 'zh-CN': '团队仪表盘', 'zh-TW': '團隊儀表板' },
+    'Team Logo': { 'zh-CN': '团队标志', 'zh-TW': '團隊標誌' },
+    'Team Slug': { 'zh-CN': '团队标识', 'zh-TW': '團隊代稱' },
+    'Team ID': { 'zh-CN': '团队 ID', 'zh-TW': '團隊 ID' },
+    'Team Members': { 'zh-CN': '团队成员', 'zh-TW': '團隊成員' },
+    'Pending Invitations': { 'zh-CN': '待处理邀请', 'zh-TW': '待處理邀請' },
+    'Resend Invite': { 'zh-CN': '重新发送邀请', 'zh-TW': '重新傳送邀請' },
+    'Revoke Invite': { 'zh-CN': '撤销邀请', 'zh-TW': '撤銷邀請' },
+    'Leave Team': { 'zh-CN': '离开团队', 'zh-TW': '離開團隊' },
+    'Transfer Project': { 'zh-CN': '转移项目', 'zh-TW': '轉移專案' },
+    'Member since': { 'zh-CN': '加入时间', 'zh-TW': '加入時間' },
+    'Last active': { 'zh-CN': '最近活跃', 'zh-TW': '最近活躍' },
+    'Joined': { 'zh-CN': '已加入', 'zh-TW': '已加入' },
+    'Admin': { 'zh-CN': '管理员', 'zh-TW': '管理員' },
+    'Access': { 'zh-CN': '访问权限', 'zh-TW': '存取權' },
+    'Permissions': { 'zh-CN': '权限', 'zh-TW': '權限' },
+    'Audit Log': { 'zh-CN': '审计日志', 'zh-TW': '稽核日誌' },
+
+    // ── 账户资料（补充） ──
+    'Account Security': { 'zh-CN': '账户安全', 'zh-TW': '帳戶安全' },
+    'Connected Accounts': { 'zh-CN': '已关联账户', 'zh-TW': '已連結帳戶' },
+    'Change Password': { 'zh-CN': '修改密码', 'zh-TW': '變更密碼' },
+    'Password': { 'zh-CN': '密码', 'zh-TW': '密碼' },
+    'Email': { 'zh-CN': '邮箱', 'zh-TW': '電子郵件' },
+    'Email Address': { 'zh-CN': '邮箱地址', 'zh-TW': '電子郵件地址' },
+    'Full Name': { 'zh-CN': '姓名', 'zh-TW': '姓名' },
+    'Username': { 'zh-CN': '用户名', 'zh-TW': '使用者名稱' },
+    'Avatar': { 'zh-CN': '头像', 'zh-TW': '頭像' },
+    'Upload Avatar': { 'zh-CN': '上传头像', 'zh-TW': '上傳頭像' },
+    'Delete Account': { 'zh-CN': '删除账户', 'zh-TW': '刪除帳戶' },
+    'Sign Out': { 'zh-CN': '退出登录', 'zh-TW': '登出' },
+    'Sign Out of All Sessions': { 'zh-CN': '退出所有会话', 'zh-TW': '登出所有工作階段' },
+    'Notification Settings': { 'zh-CN': '通知设置', 'zh-TW': '通知設定' },
+    'Email Notifications': { 'zh-CN': '邮件通知', 'zh-TW': '電子郵件通知' },
+    'Marketing Emails': { 'zh-CN': '营销邮件', 'zh-TW': '行銷郵件' },
+    'Timezone': { 'zh-CN': '时区', 'zh-TW': '時區' },
+    'Passkeys': { 'zh-CN': '通行密钥', 'zh-TW': '通行金鑰' },
+    'Recovery Codes': { 'zh-CN': '恢复代码', 'zh-TW': '復原碼' },
+
+    // ── 登录方式 / 邀请流程 ──
+    'Continue with GitHub': { 'zh-CN': '使用 GitHub 继续', 'zh-TW': '使用 GitHub 繼續' },
+    'Continue with Google': { 'zh-CN': '使用 Google 继续', 'zh-TW': '使用 Google 繼續' },
+    'Continue with GitLab': { 'zh-CN': '使用 GitLab 继续', 'zh-TW': '使用 GitLab 繼續' },
+    'Continue with Bitbucket': { 'zh-CN': '使用 Bitbucket 继续', 'zh-TW': '使用 Bitbucket 繼續' },
+    'Continue with Email': { 'zh-CN': '使用邮箱继续', 'zh-TW': '使用電子郵件繼續' },
+    'Forgot password?': { 'zh-CN': '忘记密码？', 'zh-TW': '忘記密碼？' },
+    'Reset password': { 'zh-CN': '重置密码', 'zh-TW': '重設密碼' },
+    'Create an account': { 'zh-CN': '创建账户', 'zh-TW': '建立帳戶' },
+    'Already have an account?': { 'zh-CN': '已有账户？', 'zh-TW': '已有帳戶？' },
+    "Don't have an account?": { 'zh-CN': '还没有账户？', 'zh-TW': '還沒有帳戶？' },
+    'Verify your email': { 'zh-CN': '验证邮箱', 'zh-TW': '驗證電子郵件' },
+    'Verification code': { 'zh-CN': '验证码', 'zh-TW': '驗證碼' },
+    'Resend code': { 'zh-CN': '重新发送验证码', 'zh-TW': '重新傳送驗證碼' },
+    'Accept Invitation': { 'zh-CN': '接受邀请', 'zh-TW': '接受邀請' },
+    'Decline': { 'zh-CN': '拒绝', 'zh-TW': '拒絕' },
+
+    // ── 官网导航（vercel.com 营销页） ──
+    'Products': { 'zh-CN': '产品', 'zh-TW': '產品' },
+    'Solutions': { 'zh-CN': '解决方案', 'zh-TW': '解決方案' },
+    'Resources': { 'zh-CN': '资源', 'zh-TW': '資源' },
+    'Docs': { 'zh-CN': '文档', 'zh-TW': '文件' },
+    'Guides': { 'zh-CN': '指南', 'zh-TW': '指南' },
+    'Pricing': { 'zh-CN': '定价', 'zh-TW': '定價' },
+    'Customers': { 'zh-CN': '客户案例', 'zh-TW': '客戶案例' },
+    'Partners': { 'zh-CN': '合作伙伴', 'zh-TW': '合作夥伴' },
+    'Blog': { 'zh-CN': '博客', 'zh-TW': '部落格' },
+    'Careers': { 'zh-CN': '招聘', 'zh-TW': '人才招募' },
+    'About': { 'zh-CN': '关于我们', 'zh-TW': '關於我們' },
+    'Trust Center': { 'zh-CN': '信任中心', 'zh-TW': '信任中心' },
+    'Contact Sales': { 'zh-CN': '联系销售', 'zh-TW': '聯絡銷售' },
+    'Get a Demo': { 'zh-CN': '预约演示', 'zh-TW': '預約示範' },
+    'Start Deploying': { 'zh-CN': '开始部署', 'zh-TW': '開始部署' },
+    'Deploy Now': { 'zh-CN': '立即部署', 'zh-TW': '立即部署' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
  * path: src/dict-project.js
- * version: 0.2.0
+ * version: 0.4.0
  */
 ((ns) => {
   'use strict';
@@ -255,13 +330,93 @@
     'Sensitive': { 'zh-CN': '敏感', 'zh-TW': '敏感' },
     'Show Value': { 'zh-CN': '显示值', 'zh-TW': '顯示值' },
     'Hide Value': { 'zh-CN': '隐藏值', 'zh-TW': '隱藏值' },
+
+    // ── 项目列表 / 详情（补充） ──
+    'All Projects': { 'zh-CN': '所有项目', 'zh-TW': '所有專案' },
+    'Recent Projects': { 'zh-CN': '最近项目', 'zh-TW': '最近專案' },
+    'Project ID': { 'zh-CN': '项目 ID', 'zh-TW': '專案 ID' },
+    'Project Overview': { 'zh-CN': '项目概览', 'zh-TW': '專案概覽' },
+    'Project Domain': { 'zh-CN': '项目域名', 'zh-TW': '專案網域' },
+    'Project Details': { 'zh-CN': '项目详情', 'zh-TW': '專案詳情' },
+    'Delete Project': { 'zh-CN': '删除项目', 'zh-TW': '刪除專案' },
+    'Transfer': { 'zh-CN': '转移', 'zh-TW': '轉移' },
+    'Clone Template': { 'zh-CN': '克隆模板', 'zh-TW': '複製範本' },
+    'Templates': { 'zh-CN': '模板', 'zh-TW': '範本' },
+    'Git Repository': { 'zh-CN': 'Git 仓库', 'zh-TW': 'Git 儲存庫' },
+    'Repository': { 'zh-CN': '仓库', 'zh-TW': '儲存庫' },
+    'Default Branch': { 'zh-CN': '默认分支', 'zh-TW': '預設分支' },
+    'Production Branch': { 'zh-CN': '生产分支', 'zh-TW': '正式分支' },
+    'Preview Branch': { 'zh-CN': '预览分支', 'zh-TW': '預覽分支' },
+    'Automatic Deployments': { 'zh-CN': '自动部署', 'zh-TW': '自動部署' },
+    'Ignored Build Step': { 'zh-CN': '忽略构建步骤', 'zh-TW': '略過構建步驟' },
+
+    // ── 构建与部署（补充） ──
+    'Build Cache': { 'zh-CN': '构建缓存', 'zh-TW': '構建快取' },
+    'Build Machine': { 'zh-CN': '构建机器', 'zh-TW': '構建機器' },
+    'Build Time': { 'zh-CN': '构建时间', 'zh-TW': '構建時間' },
+    'Build Output': { 'zh-CN': '构建输出', 'zh-TW': '構建輸出' },
+    'Build Settings': { 'zh-CN': '构建设置', 'zh-TW': '構建設定' },
+    'Build Step': { 'zh-CN': '构建步骤', 'zh-TW': '構建步驟' },
+    'Deploy Hook': { 'zh-CN': '部署钩子', 'zh-TW': '部署鉤子' },
+    'Create Deploy Hook': { 'zh-CN': '创建部署钩子', 'zh-TW': '建立部署鉤子' },
+    'Cancel Deployment': { 'zh-CN': '取消部署', 'zh-TW': '取消部署' },
+    'Delete Deployment': { 'zh-CN': '删除部署', 'zh-TW': '刪除部署' },
+    'Deployment Protection': { 'zh-CN': '部署保护', 'zh-TW': '部署保護' },
+    'Deployment ID': { 'zh-CN': '部署 ID', 'zh-TW': '部署 ID' },
+    'Deployment Status': { 'zh-CN': '部署状态', 'zh-TW': '部署狀態' },
+    'Instant Rollback': { 'zh-CN': '即时回滚', 'zh-TW': '即時復原' },
+    'Inspect': { 'zh-CN': '检查', 'zh-TW': '檢視' },
+    'Visit': { 'zh-CN': '访问', 'zh-TW': '造訪' },
+    'Duration': { 'zh-CN': '耗时', 'zh-TW': '耗時' },
+    'Author': { 'zh-CN': '作者', 'zh-TW': '作者' },
+    'Target': { 'zh-CN': '目标', 'zh-TW': '目標' },
+    'Commit Message': { 'zh-CN': '提交信息', 'zh-TW': '提交訊息' },
+    'Commit Hash': { 'zh-CN': '提交哈希', 'zh-TW': '提交雜湊' },
+    'Preview Deployment': { 'zh-CN': '预览部署', 'zh-TW': '預覽部署' },
+    'Production Deployment': { 'zh-CN': '生产部署', 'zh-TW': '正式部署' },
+    'Preview Comments': { 'zh-CN': '预览评论', 'zh-TW': '預覽留言' },
+    'Comments': { 'zh-CN': '评论', 'zh-TW': '留言' },
+    'Deployment Retention': { 'zh-CN': '部署保留期', 'zh-TW': '部署保留期' },
+
+    // ── 域名（补充） ──
+    'Custom Domain': { 'zh-CN': '自定义域名', 'zh-TW': '自訂網域' },
+    'Apex Domain': { 'zh-CN': '顶级域名', 'zh-TW': '頂級網域' },
+    'Primary Domain': { 'zh-CN': '主域名', 'zh-TW': '主網域' },
+    'Domain Configuration': { 'zh-CN': '域名配置', 'zh-TW': '網域設定' },
+    'Invalid Configuration': { 'zh-CN': '配置无效', 'zh-TW': '設定無效' },
+    'Pending Verification': { 'zh-CN': '待验证', 'zh-TW': '待驗證' },
+    'Check Configuration': { 'zh-CN': '检查配置', 'zh-TW': '檢查設定' },
+    'SSL Certificate': { 'zh-CN': 'SSL 证书', 'zh-TW': 'SSL 憑證' },
+    'Auto-renew': { 'zh-CN': '自动续期', 'zh-TW': '自動續約' },
+    'Renew': { 'zh-CN': '续期', 'zh-TW': '續約' },
+    'TTL': { 'zh-CN': 'TTL', 'zh-TW': 'TTL' },
+    'A Record': { 'zh-CN': 'A 记录', 'zh-TW': 'A 記錄' },
+    'CNAME Record': { 'zh-CN': 'CNAME 记录', 'zh-TW': 'CNAME 記錄' },
+    'TXT Record': { 'zh-CN': 'TXT 记录', 'zh-TW': 'TXT 記錄' },
+    'MX Record': { 'zh-CN': 'MX 记录', 'zh-TW': 'MX 記錄' },
+
+    // ── 存储 / 环境变量（补充） ──
+    'Create Store': { 'zh-CN': '创建存储', 'zh-TW': '建立儲存庫' },
+    'Store Name': { 'zh-CN': '存储名称', 'zh-TW': '儲存庫名稱' },
+    'Connect Store': { 'zh-CN': '连接存储', 'zh-TW': '連線儲存庫' },
+    'Connect Database': { 'zh-CN': '连接数据库', 'zh-TW': '連線資料庫' },
+    'Create Database': { 'zh-CN': '创建数据库', 'zh-TW': '建立資料庫' },
+    'Environment Variable': { 'zh-CN': '环境变量', 'zh-TW': '環境變數' },
+    'Add Environment Variable': { 'zh-CN': '添加环境变量', 'zh-TW': '新增環境變數' },
+    'Production Environment': { 'zh-CN': '生产环境', 'zh-TW': '正式環境' },
+    'Preview Environment': { 'zh-CN': '预览环境', 'zh-TW': '預覽環境' },
+    'Development Environment': { 'zh-CN': '开发环境', 'zh-TW': '開發環境' },
+    'All Environments': { 'zh-CN': '所有环境', 'zh-TW': '所有環境' },
+    'Encrypted': { 'zh-CN': '已加密', 'zh-TW': '已加密' },
+    'Read-only': { 'zh-CN': '只读', 'zh-TW': '唯讀' },
+    'Read/Write': { 'zh-CN': '读写', 'zh-TW': '讀寫' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.2.0
+ * version: 0.4.0
  */
 ((ns) => {
   'use strict';
@@ -366,13 +521,708 @@
     'Subscription': { 'zh-CN': '订阅', 'zh-TW': '訂閱' },
     'Receipt': { 'zh-CN': '收据', 'zh-TW': '收據' },
     'Cancel Subscription': { 'zh-CN': '取消订阅', 'zh-TW': '取消訂閱' },
+
+    // ── 操作与确认（补充） ──
+    'Save Changes': { 'zh-CN': '保存更改', 'zh-TW': '儲存變更' },
+    'Discard Changes': { 'zh-CN': '放弃更改', 'zh-TW': '捨棄變更' },
+    'Unsaved changes': { 'zh-CN': '未保存的更改', 'zh-TW': '未儲存的變更' },
+    'Confirm Delete': { 'zh-CN': '确认删除', 'zh-TW': '確認刪除' },
+    'Delete permanently': { 'zh-CN': '永久删除', 'zh-TW': '永久刪除' },
+    'Yes': { 'zh-CN': '是', 'zh-TW': '是' },
+    'No': { 'zh-CN': '否', 'zh-TW': '否' },
+    'Enable': { 'zh-CN': '启用', 'zh-TW': '啟用' },
+    'Disable': { 'zh-CN': '禁用', 'zh-TW': '停用' },
+    'Show more': { 'zh-CN': '显示更多', 'zh-TW': '顯示更多' },
+    'Show less': { 'zh-CN': '收起', 'zh-TW': '收合' },
+    'Load more': { 'zh-CN': '加载更多', 'zh-TW': '載入更多' },
+    'View all': { 'zh-CN': '查看全部', 'zh-TW': '檢視全部' },
+    'See all': { 'zh-CN': '查看全部', 'zh-TW': '查看全部' },
+    'Expand': { 'zh-CN': '展开', 'zh-TW': '展開' },
+    'Collapse': { 'zh-CN': '收起', 'zh-TW': '收合' },
+    'Dismiss': { 'zh-CN': '忽略', 'zh-TW': '略過' },
+    'Got it': { 'zh-CN': '知道了', 'zh-TW': '知道了' },
+    'Understand': { 'zh-CN': '了解', 'zh-TW': '了解' },
+    'Browse': { 'zh-CN': '浏览', 'zh-TW': '瀏覽' },
+    'Choose': { 'zh-CN': '选择', 'zh-TW': '選擇' },
+    'Manage': { 'zh-CN': '管理', 'zh-TW': '管理' },
+    'Configure': { 'zh-CN': '配置', 'zh-TW': '設定' },
+    'Assign': { 'zh-CN': '分配', 'zh-TW': '指派' },
+    'Unassign': { 'zh-CN': '取消分配', 'zh-TW': '取消指派' },
+    'Link': { 'zh-CN': '链接', 'zh-TW': '連結' },
+    'Unlink': { 'zh-CN': '取消链接', 'zh-TW': '取消連結' },
+    'Sync': { 'zh-CN': '同步', 'zh-TW': '同步' },
+    'Move': { 'zh-CN': '移动', 'zh-TW': '移動' },
+    'Copy link': { 'zh-CN': '复制链接', 'zh-TW': '複製連結' },
+    'Copy URL': { 'zh-CN': '复制 URL', 'zh-TW': '複製 URL' },
+    'Open in new tab': { 'zh-CN': '在新标签页打开', 'zh-TW': '在新分頁開啟' },
+    'Refresh page': { 'zh-CN': '刷新页面', 'zh-TW': '重新整理頁面' },
+    'Try again': { 'zh-CN': '重试', 'zh-TW': '重試' },
+    'Go back': { 'zh-CN': '返回', 'zh-TW': '返回' },
+
+    // ── 状态 / 空态（补充） ──
+    'In progress': { 'zh-CN': '进行中', 'zh-TW': '進行中' },
+    'Completed': { 'zh-CN': '已完成', 'zh-TW': '已完成' },
+    'Scheduled': { 'zh-CN': '已计划', 'zh-TW': '已排程' },
+    'Deleted': { 'zh-CN': '已删除', 'zh-TW': '已刪除' },
+    'Expired': { 'zh-CN': '已过期', 'zh-TW': '已過期' },
+    'Default': { 'zh-CN': '默认', 'zh-TW': '預設' },
+    'Optional': { 'zh-CN': '可选', 'zh-TW': '選填' },
+    'Required': { 'zh-CN': '必填', 'zh-TW': '必填' },
+    'Recommended': { 'zh-CN': '推荐', 'zh-TW': '建議' },
+    'Unlimited': { 'zh-CN': '无限', 'zh-TW': '無限' },
+    'Public': { 'zh-CN': '公开', 'zh-TW': '公開' },
+    'Private': { 'zh-CN': '私有', 'zh-TW': '私人' },
+    'No items': { 'zh-CN': '暂无内容', 'zh-TW': '暫無內容' },
+    'No data': { 'zh-CN': '暂无数据', 'zh-TW': '暫無資料' },
+    'Nothing here yet': { 'zh-CN': '这里还什么都没有', 'zh-TW': '這裡還沒有任何內容' },
+    'Get started': { 'zh-CN': '开始使用', 'zh-TW': '開始使用' },
+    'View documentation': { 'zh-CN': '查看文档', 'zh-TW': '檢視文件' },
+    'Give feedback': { 'zh-CN': '提供反馈', 'zh-TW': '提供意見' },
+
+    // ── 法律与站点信息 ──
+    'Legal': { 'zh-CN': '法律条款', 'zh-TW': '法律條款' },
+    'Terms of Service': { 'zh-CN': '服务条款', 'zh-TW': '服務條款' },
+    'Privacy Policy': { 'zh-CN': '隐私政策', 'zh-TW': '隱私權政策' },
+    'Cookie Preferences': { 'zh-CN': 'Cookie 偏好', 'zh-TW': 'Cookie 偏好' },
+    'Status Page': { 'zh-CN': '状态页', 'zh-TW': '狀態頁' },
+    'System Status': { 'zh-CN': '系统状态', 'zh-TW': '系統狀態' },
+    'All systems operational': { 'zh-CN': '所有系统运行正常', 'zh-TW': '所有系統運作正常' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
+ * path: src/dict-billing.js
+ * version: 0.4.0
+ *
+ * 仅补充通用账单模块（dict-common.js）之外的套餐与结算字段。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 套餐 ──
+    'Current Plan': { 'zh-CN': '当前套餐', 'zh-TW': '目前方案' },
+    'Manage Plan': { 'zh-CN': '管理套餐', 'zh-TW': '管理方案' },
+    'Monthly': { 'zh-CN': '按月', 'zh-TW': '按月' },
+    'Annual': { 'zh-CN': '按年', 'zh-TW': '按年' },
+    'Per Month': { 'zh-CN': '每月', 'zh-TW': '每月' },
+    'Seats': { 'zh-CN': '席位', 'zh-TW': '席次' },
+    'Credits': { 'zh-CN': '额度', 'zh-TW': '額度' },
+    'Coupon Code': { 'zh-CN': '优惠码', 'zh-TW': '優惠碼' },
+
+    // ── 账单周期与金额 ──
+    'Billing Cycle': { 'zh-CN': '账单周期', 'zh-TW': '帳單週期' },
+    'Estimated Total': { 'zh-CN': '预估总额', 'zh-TW': '預估總額' },
+    'Amount Due': { 'zh-CN': '应付金额', 'zh-TW': '應付金額' },
+    'Paid': { 'zh-CN': '已支付', 'zh-TW': '已付款' },
+    'Unpaid': { 'zh-CN': '未支付', 'zh-TW': '未付款' },
+    'Past Due': { 'zh-CN': '已逾期', 'zh-TW': '已逾期' },
+    'Spend Management': { 'zh-CN': '支出管理', 'zh-TW': '支出管理' },
+    'Usage Alerts': { 'zh-CN': '用量提醒', 'zh-TW': '用量警示' },
+
+    // ── 付款信息 ──
+    'Add Payment Method': { 'zh-CN': '添加付款方式', 'zh-TW': '新增付款方式' },
+    'Billing Email': { 'zh-CN': '账单邮箱', 'zh-TW': '帳單電子郵件' },
+    'Billing Address': { 'zh-CN': '账单地址', 'zh-TW': '帳單地址' },
+    'Company Name': { 'zh-CN': '公司名称', 'zh-TW': '公司名稱' },
+    'Tax ID': { 'zh-CN': '税号', 'zh-TW': '統一編號' },
+
+    // ── 发票 ──
+    'Invoice History': { 'zh-CN': '发票历史', 'zh-TW': '發票紀錄' },
+    'Download Invoice': { 'zh-CN': '下载发票', 'zh-TW': '下載發票' },
+    // ── 定价与席位 ──
+    'Popular': { 'zh-CN': '最受欢迎', 'zh-TW': '最受歡迎' },
+    'Custom': { 'zh-CN': '定制', 'zh-TW': '自訂' },
+    'Add-on': { 'zh-CN': '附加项', 'zh-TW': '附加項' },
+    'Add-Ons': { 'zh-CN': '附加项', 'zh-TW': '附加項' },
+    'Start a free trial': { 'zh-CN': '开始免费试用', 'zh-TW': '開始免費試用' },
+    'Sign up for free': { 'zh-CN': '免费注册', 'zh-TW': '免費註冊' },
+    'Start a free Pro trial': { 'zh-CN': '开始 Pro 免费试用', 'zh-TW': '開始 Pro 免費試用' },
+    'Contact our sales team': { 'zh-CN': '联系我们的销售团队', 'zh-TW': '聯絡我們的銷售團隊' },
+    'Talk to sales': { 'zh-CN': '联系销售', 'zh-TW': '聯絡銷售' },
+    'Get started for free': { 'zh-CN': '免费开始使用', 'zh-TW': '免費開始使用' },
+    'Team Seats': { 'zh-CN': '团队席位', 'zh-TW': '團隊席次' },
+    'Developer seat': { 'zh-CN': '开发者席位', 'zh-TW': '開發者席次' },
+    'Viewer seat': { 'zh-CN': '查看者席位', 'zh-TW': '檢視者席次' },
+    'Billing seat': { 'zh-CN': '账单席位', 'zh-TW': '帳單席次' },
+    'Remote Cache': { 'zh-CN': '远程缓存', 'zh-TW': '遠端快取' },
+    'Build minutes': { 'zh-CN': '构建分钟数', 'zh-TW': '構建分鐘數' },
+    'Basic machines': { 'zh-CN': '基础机器', 'zh-TW': '基礎機器' },
+    'Standard machines': { 'zh-CN': '标准机器', 'zh-TW': '標準機器' },
+    'Enhanced machines': { 'zh-CN': '增强机器', 'zh-TW': '增強機器' },
+    'Turbo machines': { 'zh-CN': '极速机器', 'zh-TW': '極速機器' },
+    'Elastic machines': { 'zh-CN': '弹性机器', 'zh-TW': '彈性機器' },
+    'Unlimited Deployments': { 'zh-CN': '无限部署', 'zh-TW': '無限部署' },
+    'Deployment Storage': { 'zh-CN': '部署存储', 'zh-TW': '部署儲存' },
+    'Preview Deployment Suffix': { 'zh-CN': '预览部署后缀', 'zh-TW': '預覽部署後綴' },
+    'Custom Environments': { 'zh-CN': '自定义环境', 'zh-TW': '自訂環境' },
+    'Monorepo Support': { 'zh-CN': '单一仓库支持', 'zh-TW': '單一儲存庫支援' },
+    'Webhook Triggers': { 'zh-CN': 'Webhook 触发器', 'zh-TW': 'Webhook 觸發器' },
+    'Multi-tenant support': { 'zh-CN': '多租户支持', 'zh-TW': '多租戶支援' },
+    'OAuth Sign-in': { 'zh-CN': 'OAuth 登录', 'zh-TW': 'OAuth 登入' },
+    'Multi-Factor Authentication (MFA)': { 'zh-CN': '多因素身份验证（MFA）', 'zh-TW': '多因素驗證（MFA）' },
+    'Role-Based Access Control': { 'zh-CN': '基于角色的访问控制', 'zh-TW': '角色型存取控制' },
+    'Password Protection': { 'zh-CN': '密码保护', 'zh-TW': '密碼保護' },
+    'SSO Protected Previews': { 'zh-CN': 'SSO 保护的预览', 'zh-TW': 'SSO 保護的預覽' },
+    'Static IPs (shared pool)': { 'zh-CN': '静态 IP（共享池）', 'zh-TW': '靜態 IP（共享集區）' },
+    'Secure Compute': { 'zh-CN': '安全计算', 'zh-TW': '安全運算' },
+    'Directory Sync (SCIM)': { 'zh-CN': '目录同步（SCIM）', 'zh-TW': '目錄同步（SCIM）' },
+    'SAML Single Sign-On (SSO)': { 'zh-CN': 'SAML 单点登录（SSO）', 'zh-TW': 'SAML 單一登入（SSO）' },
+    'Compliance': { 'zh-CN': '合规', 'zh-TW': '合規' },
+    'Frequently asked questions': { 'zh-CN': '常见问题', 'zh-TW': '常見問題' },
+    'Layout Shift Tool': { 'zh-CN': '布局偏移工具', 'zh-TW': '版面位移工具' },
+    'Draft Mode': { 'zh-CN': '草稿模式', 'zh-TW': '草稿模式' },
+    'Productivity Integrations': { 'zh-CN': '效率集成', 'zh-TW': '生產力整合' },
+    'Accessibility Audit': { 'zh-CN': '无障碍审计', 'zh-TW': '無障礙稽核' },
+    'Marketplace Integrations': { 'zh-CN': '市场集成', 'zh-TW': '市場整合' },
+    'Observability Events': { 'zh-CN': '可观测性事件', 'zh-TW': '可觀測性事件' },
+    'Custom Monitors': { 'zh-CN': '自定义监控', 'zh-TW': '自訂監控' },
+    'Reporting windows': { 'zh-CN': '报表窗口', 'zh-TW': '報表視窗' },
+    'UTM Parameters': { 'zh-CN': 'UTM 参数', 'zh-TW': 'UTM 參數' },
+    'Tracing Spans': { 'zh-CN': '追踪跨度', 'zh-TW': '追蹤跨度' },
+    'Trace Retention': { 'zh-CN': '追踪保留期', 'zh-TW': '追蹤保留期' },
+    'Drains Volume': { 'zh-CN': '日志导出的数据量', 'zh-TW': '日誌匯出的資料量' },
+    'Access Security': { 'zh-CN': '访问安全', 'zh-TW': '存取安全' },
+    'Query engine': { 'zh-CN': '查询引擎', 'zh-TW': '查詢引擎' },
+    'Advanced metrics': { 'zh-CN': '高级指标', 'zh-TW': '進階指標' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
+ * path: src/dict-functions.js
+ * version: 0.4.0
+ *
+ * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置等。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 函数类型 ──
+    'Functions': { 'zh-CN': '函数', 'zh-TW': '函式' },
+    'Function': { 'zh-CN': '函数', 'zh-TW': '函式' },
+    'Serverless': { 'zh-CN': '无服务器', 'zh-TW': '無伺服器' },
+    'Serverless Functions': { 'zh-CN': '无服务器函数', 'zh-TW': '無伺服器函式' },
+    'Serverless Function': { 'zh-CN': '无服务器函数', 'zh-TW': '無伺服器函式' },
+    'Edge Functions': { 'zh-CN': '边缘函数', 'zh-TW': '邊緣函式' },
+    'Edge Function': { 'zh-CN': '边缘函数', 'zh-TW': '邊緣函式' },
+    'Middleware': { 'zh-CN': '中间件', 'zh-TW': '中介層' },
+    'Streaming': { 'zh-CN': '流式传输', 'zh-TW': '串流' },
+
+    // ── 执行与指标 ──
+    'Runtime': { 'zh-CN': '运行时', 'zh-TW': '執行階段' },
+    'Execution': { 'zh-CN': '执行', 'zh-TW': '執行' },
+    'Timeout': { 'zh-CN': '超时', 'zh-TW': '逾時' },
+    'Max Duration': { 'zh-CN': '最长执行时间', 'zh-TW': '最長執行時間' },
+    'Concurrency': { 'zh-CN': '并发', 'zh-TW': '並行' },
+    'Cold Start': { 'zh-CN': '冷启动', 'zh-TW': '冷啟動' },
+    'Memory': { 'zh-CN': '内存', 'zh-TW': '記憶體' },
+    'Invocations': { 'zh-CN': '调用次数', 'zh-TW': '呼叫次數' },
+    'Invocation': { 'zh-CN': '调用', 'zh-TW': '呼叫' },
+    'Function Invocations': { 'zh-CN': '函数调用', 'zh-TW': '函式呼叫' },
+    'Function Duration': { 'zh-CN': '函数耗时', 'zh-TW': '函式耗時' },
+    'Limits': { 'zh-CN': '限制', 'zh-TW': '限制' },
+
+    // ── 请求 / 响应 ──
+    'Request': { 'zh-CN': '请求', 'zh-TW': '請求' },
+    'Response': { 'zh-CN': '响应', 'zh-TW': '回應' },
+    'Headers': { 'zh-CN': '标头', 'zh-TW': '標頭' },
+    'Status Code': { 'zh-CN': '状态码', 'zh-TW': '狀態碼' },
+    'Payload': { 'zh-CN': '载荷', 'zh-TW': '承載資料' },
+
+    // ── 区域与网络 ──
+    'Edge': { 'zh-CN': '边缘', 'zh-TW': '邊緣' },
+    'Edge Network': { 'zh-CN': '边缘网络', 'zh-TW': '邊緣網路' },
+    'Region': { 'zh-CN': '区域', 'zh-TW': '區域' },
+    'Regions': { 'zh-CN': '区域', 'zh-TW': '區域' },
+    'Primary Region': { 'zh-CN': '主区域', 'zh-TW': '主要區域' },
+    'Function Region': { 'zh-CN': '函数区域', 'zh-TW': '函式區域' },
+
+    // ── 构建与缓存 ──
+    'Build': { 'zh-CN': '构建', 'zh-TW': '構建' },
+    'Build & Deployment': { 'zh-CN': '构建与部署', 'zh-TW': '構建與部署' },
+    'Monorepo': { 'zh-CN': '单一仓库', 'zh-TW': '單一儲存庫' },
+    'Package Manager': { 'zh-CN': '包管理器', 'zh-TW': '套件管理器' },
+    'Dependencies': { 'zh-CN': '依赖', 'zh-TW': '相依套件' },
+    'Lockfile': { 'zh-CN': '锁文件', 'zh-TW': '鎖定檔' },
+    'Cache': { 'zh-CN': '缓存', 'zh-TW': '快取' },
+    'Cache Hit': { 'zh-CN': '缓存命中', 'zh-TW': '快取命中' },
+    'Cache Miss': { 'zh-CN': '缓存未命中', 'zh-TW': '快取未命中' },
+    'Data Cache': { 'zh-CN': '数据缓存', 'zh-TW': '資料快取' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
+ * path: src/dict-observe.js
+ * version: 0.4.0
+ *
+ * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 流量分析 ──
+    'Visitors': { 'zh-CN': '访客', 'zh-TW': '訪客' },
+    'Unique Visitors': { 'zh-CN': '独立访客', 'zh-TW': '不重複訪客' },
+    'Page Views': { 'zh-CN': '页面浏览量', 'zh-TW': '頁面瀏覽量' },
+    'Top Pages': { 'zh-CN': '热门页面', 'zh-TW': '熱門頁面' },
+    'Top Referrers': { 'zh-CN': '主要来源', 'zh-TW': '主要來源' },
+    'Top Countries': { 'zh-CN': '主要国家/地区', 'zh-TW': '主要國家/地區' },
+    'Devices': { 'zh-CN': '设备', 'zh-TW': '裝置' },
+    'Browsers': { 'zh-CN': '浏览器', 'zh-TW': '瀏覽器' },
+    'Operating Systems': { 'zh-CN': '操作系统', 'zh-TW': '作業系統' },
+    'Audience': { 'zh-CN': '受众', 'zh-TW': '受眾' },
+    'Traffic': { 'zh-CN': '流量', 'zh-TW': '流量' },
+    'Events': { 'zh-CN': '事件', 'zh-TW': '事件' },
+    'Custom Events': { 'zh-CN': '自定义事件', 'zh-TW': '自訂事件' },
+    'Conversion': { 'zh-CN': '转化', 'zh-TW': '轉換' },
+    'Retention': { 'zh-CN': '留存', 'zh-TW': '留存' },
+
+    // ── 时间范围 ──
+    'Real-time': { 'zh-CN': '实时', 'zh-TW': '即時' },
+    'Last 24 hours': { 'zh-CN': '最近 24 小时', 'zh-TW': '最近 24 小時' },
+    'Last 7 days': { 'zh-CN': '最近 7 天', 'zh-TW': '最近 7 天' },
+    'Last 30 days': { 'zh-CN': '最近 30 天', 'zh-TW': '最近 30 天' },
+    'Time Range': { 'zh-CN': '时间范围', 'zh-TW': '時間範圍' },
+    'Compare': { 'zh-CN': '对比', 'zh-TW': '比較' },
+    'Filter by': { 'zh-CN': '筛选条件', 'zh-TW': '篩選條件' },
+
+    // ── 性能指标 ──
+    'Performance': { 'zh-CN': '性能', 'zh-TW': '效能' },
+    'Real Experience Score': { 'zh-CN': '真实体验评分', 'zh-TW': '真實體驗分數' },
+    'Core Web Vitals': { 'zh-CN': '核心网页指标', 'zh-TW': '核心網頁指標' },
+    'Needs Improvement': { 'zh-CN': '需要改进', 'zh-TW': '需要改善' },
+    'Poor': { 'zh-CN': '较差', 'zh-TW': '較差' },
+    'Good': { 'zh-CN': '良好', 'zh-TW': '良好' },
+    'Slow': { 'zh-CN': '慢', 'zh-TW': '慢' },
+    'Fast': { 'zh-CN': '快', 'zh-TW': '快' },
+
+    // ── 可观测性 ──
+    'Tracing': { 'zh-CN': '追踪', 'zh-TW': '追蹤' },
+    'Traces': { 'zh-CN': '追踪记录', 'zh-TW': '追蹤紀錄' },
+    'Spans': { 'zh-CN': '跨度', 'zh-TW': '跨度' },
+    'Latency': { 'zh-CN': '延迟', 'zh-TW': '延遲' },
+    'Throughput': { 'zh-CN': '吞吐量', 'zh-TW': '輸送量' },
+    'Error Rate': { 'zh-CN': '错误率', 'zh-TW': '錯誤率' },
+    'Requests': { 'zh-CN': '请求数', 'zh-TW': '請求數' },
+    'Queries': { 'zh-CN': '查询', 'zh-TW': '查詢' },
+
+    // ── 告警 / 日志导出 ──
+    'Alerts': { 'zh-CN': '告警', 'zh-TW': '警示' },
+    'Alert Rules': { 'zh-CN': '告警规则', 'zh-TW': '警示規則' },
+    'Create Alert': { 'zh-CN': '创建告警', 'zh-TW': '建立警示' },
+    'Log Drains': { 'zh-CN': '日志导出', 'zh-TW': '日誌匯出' },
+    'Add Drain': { 'zh-CN': '添加日志导出', 'zh-TW': '新增日誌匯出' },
+    'Sampling': { 'zh-CN': '采样', 'zh-TW': '取樣' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
+ * path: src/dict-integrations.js
+ * version: 0.4.0
+ *
+ * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段。
+ * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 集成市场 ──
+    'Integration': { 'zh-CN': '集成', 'zh-TW': '整合' },
+    'Marketplace': { 'zh-CN': '应用市场', 'zh-TW': '應用市場' },
+    'Browse Marketplace': { 'zh-CN': '浏览应用市场', 'zh-TW': '瀏覽應用市場' },
+    'Add Integration': { 'zh-CN': '添加集成', 'zh-TW': '新增整合' },
+    'Install': { 'zh-CN': '安装', 'zh-TW': '安裝' },
+    'Installed': { 'zh-CN': '已安装', 'zh-TW': '已安裝' },
+    'Uninstall': { 'zh-CN': '卸载', 'zh-TW': '解除安裝' },
+    'Scopes': { 'zh-CN': '权限范围', 'zh-TW': '權限範圍' },
+    'Git Provider': { 'zh-CN': 'Git 服务商', 'zh-TW': 'Git 服務商' },
+    'Git Providers': { 'zh-CN': 'Git 服务商', 'zh-TW': 'Git 服務商' },
+
+    // ── 存储接入 ──
+    'Store': { 'zh-CN': '存储库', 'zh-TW': '儲存庫' },
+    'Object Storage': { 'zh-CN': '对象存储', 'zh-TW': '物件儲存' },
+    'Bucket': { 'zh-CN': '存储桶', 'zh-TW': '儲存桶' },
+    'Table': { 'zh-CN': '数据表', 'zh-TW': '資料表' },
+    'Schema': { 'zh-CN': '架构', 'zh-TW': '結構描述' },
+    'Query': { 'zh-CN': '查询', 'zh-TW': '查詢' },
+    'Rows': { 'zh-CN': '行', 'zh-TW': '資料列' },
+    'Connection': { 'zh-CN': '连接', 'zh-TW': '連線' },
+    'Endpoint': { 'zh-CN': '端点', 'zh-TW': '端點' },
+    'Credentials': { 'zh-CN': '凭据', 'zh-TW': '認證資訊' },
+    'Access Key': { 'zh-CN': '访问密钥', 'zh-TW': '存取金鑰' },
+    'Secret Key': { 'zh-CN': '密钥', 'zh-TW': '密鑰' },
+
+    // ── API / Webhook ──
+    'API Key': { 'zh-CN': 'API 密钥', 'zh-TW': 'API 金鑰' },
+    'API Keys': { 'zh-CN': 'API 密钥', 'zh-TW': 'API 金鑰' },
+    'Token': { 'zh-CN': '令牌', 'zh-TW': '權杖' },
+    'Webhook': { 'zh-CN': 'Webhook', 'zh-TW': 'Webhook' },
+    'Webhooks': { 'zh-CN': 'Webhook', 'zh-TW': 'Webhook' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
+ * path: src/dict-site.js
+ * version: 0.4.0
+ *
+ * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 站点通用 ──
+    'Skip to content': { 'zh-CN': '跳到主要内容', 'zh-TW': '跳至主要內容' },
+    'Select a display theme:': { 'zh-CN': '选择显示主题：', 'zh-TW': '選擇顯示主題：' },
+    'light': { 'zh-CN': '浅色', 'zh-TW': '淺色' },
+    'dark': { 'zh-CN': '深色', 'zh-TW': '深色' },
+    'Press slash to focus search': { 'zh-CN': '按斜杠键聚焦搜索', 'zh-TW': '按斜線鍵聚焦搜尋' },
+    'Search…': { 'zh-CN': '搜索…', 'zh-TW': '搜尋…' },
+    'Search Docs': { 'zh-CN': '搜索文档', 'zh-TW': '搜尋文件' },
+    'Ask AI': { 'zh-CN': '询问 AI', 'zh-TW': '詢問 AI' },
+    'Read more': { 'zh-CN': '阅读更多', 'zh-TW': '閱讀更多' },
+    'Contact us': { 'zh-CN': '联系我们', 'zh-TW': '聯絡我們' },
+    'Start now': { 'zh-CN': '立即开始', 'zh-TW': '立即開始' },
+    'Apply now': { 'zh-CN': '立即申请', 'zh-TW': '立即申請' },
+    'Start Building with Vercel': { 'zh-CN': '开始在 Vercel 上构建', 'zh-TW': '開始在 Vercel 上構建' },
+    'Show other options': { 'zh-CN': '显示其他选项', 'zh-TW': '顯示其他選項' },
+    'Copy Logo': { 'zh-CN': '复制标志', 'zh-TW': '複製標誌' },
+    'Copy Wordmark': { 'zh-CN': '复制字标', 'zh-TW': '複製字標' },
+    'Download Brand Assets': { 'zh-CN': '下载品牌素材', 'zh-TW': '下載品牌素材' },
+    'Brand Guidelines': { 'zh-CN': '品牌指南', 'zh-TW': '品牌規範' },
+    'Filters': { 'zh-CN': '筛选器', 'zh-TW': '篩選器' },
+    'All types': { 'zh-CN': '所有类型', 'zh-TW': '所有類型' },
+    'All categories': { 'zh-CN': '所有分类', 'zh-TW': '所有分類' },
+    'Recently added': { 'zh-CN': '最近添加', 'zh-TW': '最近新增' },
+    'Show more integrations': { 'zh-CN': '显示更多集成', 'zh-TW': '顯示更多整合' },
+    'Try again with a different keyword.': { 'zh-CN': '换个关键词重试。', 'zh-TW': '換個關鍵字再試一次。' },
+    'Was this helpful?': { 'zh-CN': '这对你有帮助吗？', 'zh-TW': '這對你有幫助嗎？' },
+    'Send': { 'zh-CN': '发送', 'zh-TW': '傳送' },
+    'Connect': { 'zh-CN': '连接', 'zh-TW': '連結' },
+
+    // ── 页脚 / 法律 ──
+    'Company': { 'zh-CN': '公司', 'zh-TW': '公司' },
+    'Social': { 'zh-CN': '社交', 'zh-TW': '社群' },
+    'Press': { 'zh-CN': '媒体报道', 'zh-TW': '媒體報導' },
+    'Startups': { 'zh-CN': '初创公司', 'zh-TW': '新創公司' },
+    'Open Source': { 'zh-CN': '开源', 'zh-TW': '開源' },
+    'Open Source Program': { 'zh-CN': '开源计划', 'zh-TW': '開源計畫' },
+    'Partner Finder': { 'zh-CN': '合作伙伴查找', 'zh-TW': '合作夥伴搜尋' },
+    'Academy': { 'zh-CN': '学院', 'zh-TW': '學院' },
+    'Articles': { 'zh-CN': '文章', 'zh-TW': '文章' },
+    'Knowledge Base': { 'zh-CN': '知识库', 'zh-TW': '知識庫' },
+    'Community': { 'zh-CN': '社区', 'zh-TW': '社群' },
+    'Explore': { 'zh-CN': '探索', 'zh-TW': '探索' },
+    'Learn': { 'zh-CN': '学习', 'zh-TW': '學習' },
+    'Tools': { 'zh-CN': '工具', 'zh-TW': '工具' },
+    'Frameworks': { 'zh-CN': '框架', 'zh-TW': '框架' },
+    'All frameworks': { 'zh-CN': '所有框架', 'zh-TW': '所有框架' },
+    'SDKs': { 'zh-CN': 'SDK', 'zh-TW': 'SDK' },
+    'Core Platform': { 'zh-CN': '核心平台', 'zh-TW': '核心平台' },
+    'Build and deploy': { 'zh-CN': '构建与部署', 'zh-TW': '構建與部署' },
+    'Content Delivery': { 'zh-CN': '内容分发', 'zh-TW': '內容傳遞' },
+    'Platform Security': { 'zh-CN': '平台安全', 'zh-TW': '平台安全' },
+    'Legal & Trust': { 'zh-CN': '法律与信任', 'zh-TW': '法律與信任' },
+    'Cookie Policy': { 'zh-CN': 'Cookie 政策', 'zh-TW': 'Cookie 政策' },
+    'DPA': { 'zh-CN': '数据处理协议（DPA）', 'zh-TW': '資料處理協議（DPA）' },
+    'Acceptable Use Policy': { 'zh-CN': '可接受使用政策', 'zh-TW': '可接受使用政策' },
+    'Legal (all documents)': { 'zh-CN': '法律文档（全部）', 'zh-TW': '法律文件（全部）' },
+    'Privacy Notice': { 'zh-CN': '隐私声明', 'zh-TW': '隱私權聲明' },
+    'Trademark Policy': { 'zh-CN': '商标政策', 'zh-TW': '商標政策' },
+    'Service Terms': { 'zh-CN': '服务条款', 'zh-TW': '服務條款' },
+    'Open Source Notice': { 'zh-CN': '开源声明', 'zh-TW': '開源聲明' },
+    'Your Privacy Rights': { 'zh-CN': '你的隐私权利', 'zh-TW': '您的隱私權' },
+    'Privacy Request Center': { 'zh-CN': '隐私请求中心', 'zh-TW': '隱私請求中心' },
+    'Exercising your Rights': { 'zh-CN': '行使你的权利', 'zh-TW': '行使您的權利' },
+    'How We Use Information': { 'zh-CN': '我们如何使用信息', 'zh-TW': '我們如何使用資訊' },
+    'Information We Collect': { 'zh-CN': '我们收集的信息', 'zh-TW': '我們收集的資訊' },
+    'Account Information': { 'zh-CN': '账户信息', 'zh-TW': '帳戶資訊' },
+    'Applicability': { 'zh-CN': '适用范围', 'zh-TW': '適用範圍' },
+    'Enterprise Terms and Conditions': { 'zh-CN': '企业条款与条件', 'zh-TW': '企業條款與條件' },
+    'API Terms': { 'zh-CN': 'API 条款', 'zh-TW': 'API 條款' },
+    'Fair Use Policy': { 'zh-CN': '合理使用政策', 'zh-TW': '合理使用政策' },
+
+    // ── 登录 / 注册 ──
+    'Log in to Vercel': { 'zh-CN': '登录 Vercel', 'zh-TW': '登入 Vercel' },
+    'Continue with SAML SSO': { 'zh-CN': '使用 SAML 单点登录继续', 'zh-TW': '使用 SAML 單一登入繼續' },
+    'Continue with Passkey': { 'zh-CN': '使用通行密钥继续', 'zh-TW': '使用通行金鑰繼續' },
+    'Terms': { 'zh-CN': '条款', 'zh-TW': '條款' },
+    'Your first deploy': { 'zh-CN': '你的首次部署', 'zh-TW': '您的第一次部署' },
+    'View open positions': { 'zh-CN': '查看开放职位', 'zh-TW': '查看開放職缺' },
+    'Individual investors': { 'zh-CN': '个人投资者', 'zh-TW': '個人投資者' },
+    'For coding agents': { 'zh-CN': '面向编码智能体', 'zh-TW': '面向編碼智能體' },
+
+    // ── 文档导航 ──
+    'Getting Started': { 'zh-CN': '快速开始', 'zh-TW': '快速開始' },
+    'Quick Start': { 'zh-CN': '快速开始', 'zh-TW': '快速開始' },
+    'Project Basics': { 'zh-CN': '项目基础', 'zh-TW': '專案基礎' },
+    'Team Basics': { 'zh-CN': '团队基础', 'zh-TW': '團隊基礎' },
+    'Browse Documentation': { 'zh-CN': '浏览文档', 'zh-TW': '瀏覽文件' },
+    'Incremental Migration': { 'zh-CN': '增量迁移', 'zh-TW': '增量遷移' },
+    'Production Checklist': { 'zh-CN': '生产环境检查清单', 'zh-TW': '正式環境檢查清單' },
+    'Agent Checklist': { 'zh-CN': '智能体检查清单', 'zh-TW': '智能體檢查清單' },
+    'Build AI apps': { 'zh-CN': '构建 AI 应用', 'zh-TW': '構建 AI 應用' },
+    'Run agents and backends': { 'zh-CN': '运行智能体与后端', 'zh-TW': '執行智能體與後端' },
+    'Routing Middleware': { 'zh-CN': '路由中间件', 'zh-TW': '路由中介層' },
+    'Background Workers': { 'zh-CN': '后台工作进程', 'zh-TW': '背景工作程序' },
+    'Ship and scale': { 'zh-CN': '发布与扩展', 'zh-TW': '發布與擴展' },
+    'Monorepos': { 'zh-CN': '单一仓库', 'zh-TW': '單一儲存庫' },
+    'Builds': { 'zh-CN': '构建', 'zh-TW': '構建' },
+    'Routing': { 'zh-CN': '路由', 'zh-TW': '路由' },
+    'Observe and improve': { 'zh-CN': '观测与优化', 'zh-TW': '觀測與最佳化' },
+    'Secure and govern': { 'zh-CN': '安全与治理', 'zh-TW': '安全與治理' },
+    'Plans': { 'zh-CN': '套餐', 'zh-TW': '方案' },
+    'Support Center': { 'zh-CN': '支持中心', 'zh-TW': '支援中心' },
+    'Reference': { 'zh-CN': '参考', 'zh-TW': '參考' },
+    'Project Configuration': { 'zh-CN': '项目配置', 'zh-TW': '專案設定' },
+    'Build Output API': { 'zh-CN': '构建输出 API', 'zh-TW': '構建輸出 API' },
+    'Marketplace APIs': { 'zh-CN': '市场 API', 'zh-TW': '市場 API' },
+    'Checks': { 'zh-CN': '检查', 'zh-TW': '檢查' },
+    'Glossary': { 'zh-CN': '术语表', 'zh-TW': '術語表' },
+    'Set up your agent': { 'zh-CN': '设置你的智能体', 'zh-TW': '設定你的智能體' },
+    'Get AI Gateway key': { 'zh-CN': '获取 AI Gateway 密钥', 'zh-TW': '取得 AI Gateway 金鑰' },
+    'Deploy an app': { 'zh-CN': '部署应用', 'zh-TW': '部署應用' },
+    'Call a model': { 'zh-CN': '调用模型', 'zh-TW': '呼叫模型' },
+    'Set up your coding agent': { 'zh-CN': '设置编码智能体', 'zh-TW': '設定編碼智能體' },
+    'Vercel agent setup playbook': { 'zh-CN': 'Vercel 智能体设置手册', 'zh-TW': 'Vercel 智能體設定手冊' },
+    'Claim Deployments': { 'zh-CN': '认领部署', 'zh-TW': '認領部署' },
+    'Containers': { 'zh-CN': '容器', 'zh-TW': '容器' },
+    "What's new": { 'zh-CN': '最新动态', 'zh-TW': '最新動態' },
+    'View the latest Vercel updates from your terminal:': { 'zh-CN': '从终端查看 Vercel 最新动态：', 'zh-TW': '從終端機查看 Vercel 最新動態：' },
+    'Explore changelog filters and options →': { 'zh-CN': '探索更新日志筛选与选项 →', 'zh-TW': '探索更新日誌篩選與選項 →' },
+    'Search guides from your terminal': { 'zh-CN': '从终端搜索指南', 'zh-TW': '從終端機搜尋指南' },
+    'Explore Knowledge Base search and inspect options →': { 'zh-CN': '探索知识库搜索与检查选项 →', 'zh-TW': '探索知識庫搜尋與檢查選項 →' },
+    'Deploy from Git': { 'zh-CN': '从 Git 部署', 'zh-TW': '從 Git 部署' },
+    'Guides and tutorials': { 'zh-CN': '指南与教程', 'zh-TW': '指南與教學' },
+    'Vercel Knowledge Base': { 'zh-CN': 'Vercel 知识库', 'zh-TW': 'Vercel 知識庫' },
+    'Backend': { 'zh-CN': '后端', 'zh-TW': '後端' },
+    'Backends': { 'zh-CN': '后端', 'zh-TW': '後端' },
+    'Comparisons': { 'zh-CN': '对比', 'zh-TW': '比較' },
+    'Migrations': { 'zh-CN': '迁移', 'zh-TW': '遷移' },
+    'Pro and Enterprise': { 'zh-CN': '专业版与企业版', 'zh-TW': '專業版與企業版' },
+    'Deploy and operate': { 'zh-CN': '部署与运营', 'zh-TW': '部署與營運' },
+    'Build your app': { 'zh-CN': '构建应用', 'zh-TW': '構建應用' },
+    'Secure your app': { 'zh-CN': '保护应用', 'zh-TW': '保護應用' },
+    'Incremental Static Regeneration': { 'zh-CN': '增量静态再生', 'zh-TW': '增量靜態再生' },
+    'Engineering': { 'zh-CN': '工程', 'zh-TW': '工程' },
+    'Company News': { 'zh-CN': '公司新闻', 'zh-TW': '公司新聞' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
+ * path: src/dict-product.js
+ * version: 0.4.0
+ *
+ * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 平台与产品 ──
+    'Microfrontends': { 'zh-CN': '微前端', 'zh-TW': '微前端' },
+    'Sandbox': { 'zh-CN': '沙箱', 'zh-TW': '沙箱' },
+    'Sandboxes': { 'zh-CN': '沙箱', 'zh-TW': '沙箱' },
+    'Rolling Releases': { 'zh-CN': '滚动发布', 'zh-TW': '滾動發布' },
+    'Queues': { 'zh-CN': '队列', 'zh-TW': '佇列' },
+    'Workflows': { 'zh-CN': '工作流', 'zh-TW': '工作流程' },
+    'Workflow': { 'zh-CN': '工作流', 'zh-TW': '工作流程' },
+    'Daemons': { 'zh-CN': '守护进程', 'zh-TW': '守護程序' },
+    'Notebooks': { 'zh-CN': '笔记本', 'zh-TW': '筆記本' },
+    'Flags': { 'zh-CN': '功能开关', 'zh-TW': '功能開關' },
+    'Feature Flags': { 'zh-CN': '功能开关', 'zh-TW': '功能開關' },
+    'Flags Explorer': { 'zh-CN': '功能开关查看器', 'zh-TW': '功能開關檢視器' },
+    'Experiments': { 'zh-CN': '实验', 'zh-TW': '實驗' },
+    'Agent Runs': { 'zh-CN': '智能体运行', 'zh-TW': '智能體執行' },
+    'AI Traffic': { 'zh-CN': 'AI 流量', 'zh-TW': 'AI 流量' },
+    'Vercel Plugin': { 'zh-CN': 'Vercel 插件', 'zh-TW': 'Vercel 外掛' },
+    'Agent Skills': { 'zh-CN': '智能体技能', 'zh-TW': '智能體技能' },
+    'Agent Prompt': { 'zh-CN': '智能体提示词', 'zh-TW': '智能體提示詞' },
+    'Onboard Your Agent': { 'zh-CN': '接入你的智能体', 'zh-TW': '接入你的智能體' },
+    'Paste to Your Agent': { 'zh-CN': '粘贴到你的智能体', 'zh-TW': '貼到你的智能體' },
+    'Waiting for Your Agent': { 'zh-CN': '等待你的智能体', 'zh-TW': '等待你的智能體' },
+    'Agent Onboarded': { 'zh-CN': '智能体已接入', 'zh-TW': '智能體已接入' },
+    'Agent may make mistakes. Verify all outputs.': { 'zh-CN': '智能体可能会出错，请核实所有输出。', 'zh-TW': '智能體可能會出錯，請核實所有輸出。' },
+    'No usage this cycle': { 'zh-CN': '本周期无用量', 'zh-TW': '本週期無用量' },
+    'Usage Dashboard': { 'zh-CN': '用量仪表盘', 'zh-TW': '用量儀表板' },
+    'Projects Dashboard': { 'zh-CN': '项目仪表盘', 'zh-TW': '專案儀表板' },
+    'Home Page': { 'zh-CN': '主页', 'zh-TW': '首頁' },
+    'Custom Metrics': { 'zh-CN': '自定义指标', 'zh-TW': '自訂指標' },
+    'Monitoring': { 'zh-CN': '监控', 'zh-TW': '監控' },
+    'Compute': { 'zh-CN': '计算', 'zh-TW': '運算' },
+    'Schedules': { 'zh-CN': '调度', 'zh-TW': '排程' },
+    'External APIs': { 'zh-CN': '外部 API', 'zh-TW': '外部 API' },
+    'CDN Requests': { 'zh-CN': 'CDN 请求', 'zh-TW': 'CDN 請求' },
+    'Fast Data Transfer': { 'zh-CN': '快速数据传输', 'zh-TW': '快速資料傳輸' },
+    'Image Optimization': { 'zh-CN': '图像优化', 'zh-TW': '圖像最佳化' },
+    'External Origins': { 'zh-CN': '外部源站', 'zh-TW': '外部來源' },
+    'Images': { 'zh-CN': '图像', 'zh-TW': '圖像' },
+    'Global Config': { 'zh-CN': '全局配置', 'zh-TW': '全域設定' },
+    'Container Images': { 'zh-CN': '容器镜像', 'zh-TW': '容器映像' },
+    'Container Registry': { 'zh-CN': '容器镜像仓库', 'zh-TW': '容器映像倉庫' },
+    'Runtime Cache': { 'zh-CN': '运行时缓存', 'zh-TW': '執行階段快取' },
+    'Build Diagnostics': { 'zh-CN': '构建诊断', 'zh-TW': '構建診斷' },
+    'Early Access': { 'zh-CN': '抢先体验', 'zh-TW': '搶先體驗' },
+    'Services': { 'zh-CN': '服务', 'zh-TW': '服務' },
+    'Image Editor': { 'zh-CN': '图像编辑器', 'zh-TW': '圖像編輯器' },
+    'Mini Game': { 'zh-CN': '小游戏', 'zh-TW': '小遊戲' },
+    'Finance Calculator': { 'zh-CN': '财务计算器', 'zh-TW': '財務計算器' },
+    'Contact Form': { 'zh-CN': '联系表单', 'zh-TW': '聯絡表單' },
+    'Build an agent': { 'zh-CN': '构建智能体', 'zh-TW': '構建智能體' },
+    'Vercel Marketplace': { 'zh-CN': 'Vercel 应用市场', 'zh-TW': 'Vercel 應用市場' },
+    'Loading integrations…': { 'zh-CN': '正在加载集成…', 'zh-TW': '正在載入整合…' },
+    'Native integrations': { 'zh-CN': '原生集成', 'zh-TW': '原生整合' },
+    'External integrations': { 'zh-CN': '外部集成', 'zh-TW': '外部整合' },
+    'Request an Integration': { 'zh-CN': '申请集成', 'zh-TW': '申請整合' },
+    'Searching': { 'zh-CN': '搜索中', 'zh-TW': '搜尋中' },
+    'Loading status…': { 'zh-CN': '正在加载状态…', 'zh-TW': '正在載入狀態…' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
+ * path: src/dict-console.js
+ * version: 0.4.0
+ *
+ * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 控制台状态与错误 ──
+    'Errors': { 'zh-CN': '错误', 'zh-TW': '錯誤' },
+    'Environments': { 'zh-CN': '环境', 'zh-TW': '環境' },
+    'Advanced': { 'zh-CN': '高级', 'zh-TW': '進階' },
+    'General': { 'zh-CN': '通用', 'zh-TW': '一般' },
+    'Internal': { 'zh-CN': '内部', 'zh-TW': '內部' },
+    'Stale': { 'zh-CN': '陈旧', 'zh-TW': '過期' },
+    'Recents': { 'zh-CN': '最近使用', 'zh-TW': '最近使用' },
+    'Logged In': { 'zh-CN': '已登录', 'zh-TW': '已登入' },
+    'My Notifications': { 'zh-CN': '我的通知', 'zh-TW': '我的通知' },
+    'Project Members': { 'zh-CN': '项目成员', 'zh-TW': '專案成員' },
+    'Code Owners': { 'zh-CN': '代码所有者', 'zh-TW': '程式碼擁有者' },
+    'Access Groups': { 'zh-CN': '访问组', 'zh-TW': '存取群組' },
+    'Identity & Access': { 'zh-CN': '身份与访问', 'zh-TW': '身分與存取' },
+    'Key Management': { 'zh-CN': '密钥管理', 'zh-TW': '金鑰管理' },
+    'Security & Privacy': { 'zh-CN': '安全与隐私', 'zh-TW': '安全與隱私' },
+    'Security & Compliance': { 'zh-CN': '安全与合规', 'zh-TW': '安全與合規' },
+    'Security Posture': { 'zh-CN': '安全态势', 'zh-TW': '安全態勢' },
+    'Vulnerabilities': { 'zh-CN': '漏洞', 'zh-TW': '弱點' },
+    'Scans': { 'zh-CN': '扫描', 'zh-TW': '掃描' },
+    'Issues': { 'zh-CN': '问题', 'zh-TW': '問題' },
+    'Reviews': { 'zh-CN': '评审', 'zh-TW': '審查' },
+    'Tasks': { 'zh-CN': '任务', 'zh-TW': '任務' },
+    'Drafts': { 'zh-CN': '草稿', 'zh-TW': '草稿' },
+    'Layers': { 'zh-CN': '层', 'zh-TW': '層' },
+    'Segments': { 'zh-CN': '细分', 'zh-TW': '區隔' },
+    'Entities': { 'zh-CN': '实体', 'zh-TW': '實體' },
+    'Connections': { 'zh-CN': '连接', 'zh-TW': '連線' },
+    'SDK Keys': { 'zh-CN': 'SDK 密钥', 'zh-TW': 'SDK 金鑰' },
+    'Rules': { 'zh-CN': '规则', 'zh-TW': '規則' },
+    'Custom Rules': { 'zh-CN': '自定义规则', 'zh-TW': '自訂規則' },
+    'System Rules': { 'zh-CN': '系统规则', 'zh-TW': '系統規則' },
+    'Routing Rules': { 'zh-CN': '路由规则', 'zh-TW': '路由規則' },
+    'Persistent Actions': { 'zh-CN': '持久操作', 'zh-TW': '持久動作' },
+    'Budgets & Spend': { 'zh-CN': '预算与支出', 'zh-TW': '預算與支出' },
+    'Virtual Models': { 'zh-CN': '虚拟模型', 'zh-TW': '虛擬模型' },
+    'Private Inference': { 'zh-CN': '私有推理', 'zh-TW': '私有推論' },
+    'Custom Routing': { 'zh-CN': '自定义路由', 'zh-TW': '自訂路由' },
+    'Model List': { 'zh-CN': '模型列表', 'zh-TW': '模型清單' },
+    'Leaderboards': { 'zh-CN': '排行榜', 'zh-TW': '排行榜' },
+    'Snapshots': { 'zh-CN': '快照', 'zh-TW': '快照' },
+    'Policies': { 'zh-CN': '策略', 'zh-TW': '原則' },
+    'Runs': { 'zh-CN': '运行', 'zh-TW': '執行' },
+    'Threads': { 'zh-CN': '话题', 'zh-TW': '話題' },
+    'Chats': { 'zh-CN': '对话', 'zh-TW': '對話' },
+    'Chat': { 'zh-CN': '对话', 'zh-TW': '對話' },
+    'New Chat': { 'zh-CN': '新建对话', 'zh-TW': '新增對話' },
+    'Infrastructure': { 'zh-CN': '基础设施', 'zh-TW': '基礎設施' },
+    'Configuration': { 'zh-CN': '配置', 'zh-TW': '設定' },
+    'Investigate': { 'zh-CN': '调查', 'zh-TW': '調查' },
+    'Audience and Experience': { 'zh-CN': '受众与体验', 'zh-TW': '受眾與體驗' },
+    'Data Services': { 'zh-CN': '数据服务', 'zh-TW': '資料服務' },
+    'External Services': { 'zh-CN': '外部服务', 'zh-TW': '外部服務' },
+    'Traffic and Delivery': { 'zh-CN': '流量与交付', 'zh-TW': '流量與交付' },
+    'Metrics and Alerts': { 'zh-CN': '指标与告警', 'zh-TW': '指標與警示' },
+    'Workflow Runs': { 'zh-CN': '工作流运行', 'zh-TW': '工作流程執行' },
+    'Installed Integrations': { 'zh-CN': '已安装集成', 'zh-TW': '已安裝整合' },
+    'Automations': { 'zh-CN': '自动化', 'zh-TW': '自動化' },
+
+    // ── 安全 / 网络 ──
+    'Web Application Firewall': { 'zh-CN': 'Web 应用防火墙', 'zh-TW': 'Web 應用程式防火牆' },
+    'Bot Management': { 'zh-CN': '机器人管理', 'zh-TW': '機器人管理' },
+    'Attack Challenge Mode': { 'zh-CN': '攻击挑战模式', 'zh-TW': '攻擊挑戰模式' },
+    'Custom WAF Rules': { 'zh-CN': '自定义 WAF 规则', 'zh-TW': '自訂 WAF 規則' },
+    'Custom Firewall Rules': { 'zh-CN': '自定义防火墙规则', 'zh-TW': '自訂防火牆規則' },
+    'System Bypass Rules': { 'zh-CN': '系统绕过规则', 'zh-TW': '系統繞過規則' },
+    'IP Blocking': { 'zh-CN': 'IP 封禁', 'zh-TW': 'IP 封鎖' },
+    'Page Integrity': { 'zh-CN': '页面完整性', 'zh-TW': '頁面完整性' },
+    'Egress Firewall': { 'zh-CN': '出站防火墙', 'zh-TW': '出站防火牆' },
+    'DDoS Mitigation': { 'zh-CN': 'DDoS 缓解', 'zh-TW': 'DDoS 緩解' },
+    'Automated DDoS Mitigation': { 'zh-CN': '自动 DDoS 缓解', 'zh-TW': '自動 DDoS 緩解' },
+    'AI Bots (managed ruleset)': { 'zh-CN': 'AI 机器人（托管规则集）', 'zh-TW': 'AI 機器人（託管規則集）' },
+    'Bot Protection (managed ruleset)': { 'zh-CN': '机器人防护（托管规则集）', 'zh-TW': '機器人防護（託管規則集）' },
+    'Unverified Bot Visibility & Rules': { 'zh-CN': '未验证机器人可见性与规则', 'zh-TW': '未驗證機器人可見性與規則' },
+    'Traffic Sources (managed ruleset & conditions)': { 'zh-CN': '流量来源（托管规则集与条件）', 'zh-TW': '流量來源（託管規則集與條件）' },
+    'Higher Firewall Limits': { 'zh-CN': '更高的防火墙限制', 'zh-TW': '更高的防火牆限制' },
+    'Firewall & Bot Anomaly Alerts': { 'zh-CN': '防火墙与机器人异常告警', 'zh-TW': '防火牆與機器人異常警示' },
+    'Load balancing': { 'zh-CN': '负载均衡', 'zh-TW': '負載平衡' },
+    'Managed fallback': { 'zh-CN': '托管回退', 'zh-TW': '託管備援' },
+    'Spend monitoring': { 'zh-CN': '支出监控', 'zh-TW': '支出監控' },
+    'Embedding support': { 'zh-CN': '嵌入支持', 'zh-TW': '嵌入支援' },
+    'Code Review': { 'zh-CN': '代码审查', 'zh-TW': '程式碼審查' },
+    'Investigations': { 'zh-CN': '调查', 'zh-TW': '調查' },
+    'Image generation': { 'zh-CN': '图像生成', 'zh-TW': '圖像生成' },
+    'App attribution': { 'zh-CN': '应用归因', 'zh-TW': '應用程式歸因' },
+    'Bring your own key': { 'zh-CN': '自带密钥', 'zh-TW': '自備金鑰' },
+    'Token Requests': { 'zh-CN': '令牌请求', 'zh-TW': '權杖請求' },
+    'Traffic & performance insights': { 'zh-CN': '流量与性能洞察', 'zh-TW': '流量與效能洞察' },
+    'Global, automated CDN': { 'zh-CN': '全球自动化 CDN', 'zh-TW': '全球自動化 CDN' },
+    'Flat Rate CDN': { 'zh-CN': '固定费率 CDN', 'zh-TW': '固定費率 CDN' },
+    'Fixed monthly price': { 'zh-CN': '固定月费', 'zh-TW': '固定月費' },
+    'Covers traffic spikes': { 'zh-CN': '覆盖流量高峰', 'zh-TW': '涵蓋流量高峰' },
+    'No overages': { 'zh-CN': '无超额费用', 'zh-TW': '無超額費用' },
+    'Advanced spend management': { 'zh-CN': '高级支出管理', 'zh-TW': '進階支出管理' },
+    'Cold start prevention': { 'zh-CN': '冷启动预防', 'zh-TW': '冷啟動預防' },
+    'Free custom domain': { 'zh-CN': '免费自定义域名', 'zh-TW': '免費自訂網域' },
+    'Multi-region compute & failover': { 'zh-CN': '多区域计算与故障转移', 'zh-TW': '多區域運算與容錯移轉' },
+    'Automatic Failover': { 'zh-CN': '自动故障转移', 'zh-TW': '自動容錯移轉' },
+    'Traffic Load Balancing': { 'zh-CN': '流量负载均衡', 'zh-TW': '流量負載平衡' },
+    'Private Inter-Region Network': { 'zh-CN': '私有跨区域网络', 'zh-TW': '私有跨區域網路' },
+    'Automatic Routing': { 'zh-CN': '自动路由', 'zh-TW': '自動路由' },
+    'Configurable Routing': { 'zh-CN': '可配置路由', 'zh-TW': '可設定路由' },
+    'Reverse Proxy': { 'zh-CN': '反向代理', 'zh-TW': '反向代理' },
+    'Rewrites': { 'zh-CN': '重写', 'zh-TW': '改寫' },
+    'Redirects': { 'zh-CN': '重定向', 'zh-TW': '重新導向' },
+    'Middleware Support': { 'zh-CN': '中间件支持', 'zh-TW': '中介層支援' },
+    'HTTPS Certificates': { 'zh-CN': 'HTTPS 证书', 'zh-TW': 'HTTPS 憑證' },
+    'Vercel Regions': { 'zh-CN': 'Vercel 区域', 'zh-TW': 'Vercel 區域' },
+    'Global Points of Presence': { 'zh-CN': '全球接入点', 'zh-TW': '全球存取點' },
+    'Vercel Delivery Network': { 'zh-CN': 'Vercel 交付网络', 'zh-TW': 'Vercel 交付網路' },
+    'Vercel Network': { 'zh-CN': 'Vercel 网络', 'zh-TW': 'Vercel 網路' },
+    'Vercel Firewall': { 'zh-CN': 'Vercel 防火墙', 'zh-TW': 'Vercel 防火牆' },
+    'Vercel Compute': { 'zh-CN': 'Vercel 计算', 'zh-TW': 'Vercel 運算' },
+    'Vercel Functions': { 'zh-CN': 'Vercel 函数', 'zh-TW': 'Vercel 函式' },
+    'Vercel Sandbox': { 'zh-CN': 'Vercel 沙箱', 'zh-TW': 'Vercel 沙箱' },
+    'Vercel Queues': { 'zh-CN': 'Vercel 队列', 'zh-TW': 'Vercel 佇列' },
+    'Vercel Workflows': { 'zh-CN': 'Vercel 工作流', 'zh-TW': 'Vercel 工作流程' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
  * path: src/dict-patterns.js
- * version: 0.2.0
+ * version: 0.4.0
  *
  * 规则模板用 $1/$2 占位；顺序：具体 → 宽泛，避免宽泛规则抢先匹配。
  */
@@ -385,6 +1235,63 @@
     { test: /^a minute ago$/i, 'zh-CN': '一分钟前', 'zh-TW': '一分鐘前' },
     { test: /^an hour ago$/i, 'zh-CN': '一小时前', 'zh-TW': '一小時前' },
     { test: /^a day ago$/i, 'zh-CN': '一天前', 'zh-TW': '一天前' },
+    { test: /^today$/i, 'zh-CN': '今天', 'zh-TW': '今天' },
+    { test: /^yesterday$/i, 'zh-CN': '昨天', 'zh-TW': '昨天' },
+    {
+      test: /^Loading status(?:…|\.\.\.)$/i,
+      'zh-CN': '正在加载状态…',
+      'zh-TW': '正在載入狀態…',
+    },
+    {
+      test: /^Deployed in (\d+)m\s*(\d+)s$/i,
+      'zh-CN': '部署耗时 $1 分 $2 秒',
+      'zh-TW': '部署耗時 $1 分 $2 秒',
+    },
+    {
+      test: /^Deployed in (\d+)\s*(?:s|secs?|seconds?)$/i,
+      'zh-CN': '部署耗时 $1 秒',
+      'zh-TW': '部署耗時 $1 秒',
+    },
+    {
+      test: /^Deployed in (\d+)\s*(?:m|mins?|minutes?)$/i,
+      'zh-CN': '部署耗时 $1 分钟',
+      'zh-TW': '部署耗時 $1 分鐘',
+    },
+    {
+      test: /^Built in (\d+)\s*(?:m|mins?|minutes?)$/i,
+      'zh-CN': '构建耗时 $1 分钟',
+      'zh-TW': '構建耗時 $1 分鐘',
+    },
+    {
+      test: /^Built in (\d+)m\s*(\d+)s$/i,
+      'zh-CN': '构建耗时 $1 分 $2 秒',
+      'zh-TW': '構建耗時 $1 分 $2 秒',
+    },
+    {
+      test: /^Built in (\d+)\s*(?:s|secs?|seconds?)$/i,
+      'zh-CN': '构建耗时 $1 秒',
+      'zh-TW': '構建耗時 $1 秒',
+    },
+    {
+      test: /^(\d+)m\s*(\d+)s$/i,
+      'zh-CN': '$1 分 $2 秒',
+      'zh-TW': '$1 分 $2 秒',
+    },
+    {
+      test: /^(\d+)\s*(?:days?|d)\s+remaining$/i,
+      'zh-CN': '剩余 $1 天',
+      'zh-TW': '剩餘 $1 天',
+    },
+    {
+      test: /^(\d+)\s*(?:hours?|h)\s+remaining$/i,
+      'zh-CN': '剩余 $1 小时',
+      'zh-TW': '剩餘 $1 小時',
+    },
+    {
+      test: /^Expires in (\d+)\s*(?:days?|d)$/i,
+      'zh-CN': '$1 天后到期',
+      'zh-TW': '$1 天後到期',
+    },
     {
       test: /^(\d+)\s*(?:s|secs?|seconds?)(?:\s+ago)?$/i,
       'zh-CN': '$1 秒前',
@@ -420,6 +1327,20 @@
       'zh-CN': '$1 年前',
       'zh-TW': '$1 年前',
     },
+
+    // ── 绝对日期（日志 / 部署列表的 "Dec 3, 2026"） ──
+    { test: /^Jan (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年1月$1日', 'zh-TW': '$2年1月$1日' },
+    { test: /^Feb (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年2月$1日', 'zh-TW': '$2年2月$1日' },
+    { test: /^Mar (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年3月$1日', 'zh-TW': '$2年3月$1日' },
+    { test: /^Apr (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年4月$1日', 'zh-TW': '$2年4月$1日' },
+    { test: /^May (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年5月$1日', 'zh-TW': '$2年5月$1日' },
+    { test: /^Jun (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年6月$1日', 'zh-TW': '$2年6月$1日' },
+    { test: /^Jul (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年7月$1日', 'zh-TW': '$2年7月$1日' },
+    { test: /^Aug (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年8月$1日', 'zh-TW': '$2年8月$1日' },
+    { test: /^Sep (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年9月$1日', 'zh-TW': '$2年9月$1日' },
+    { test: /^Oct (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年10月$1日', 'zh-TW': '$2年10月$1日' },
+    { test: /^Nov (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年11月$1日', 'zh-TW': '$2年11月$1日' },
+    { test: /^Dec (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年12月$1日', 'zh-TW': '$2年12月$1日' },
   ]);
 })((window.VercelCN = window.VercelCN || {}));
 

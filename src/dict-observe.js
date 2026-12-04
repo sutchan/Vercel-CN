@@ -1,0 +1,66 @@
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
+ * path: src/dict-observe.js
+ * version: 0.4.0
+ *
+ * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 流量分析 ──
+    'Visitors': { 'zh-CN': '访客', 'zh-TW': '訪客' },
+    'Unique Visitors': { 'zh-CN': '独立访客', 'zh-TW': '不重複訪客' },
+    'Page Views': { 'zh-CN': '页面浏览量', 'zh-TW': '頁面瀏覽量' },
+    'Top Pages': { 'zh-CN': '热门页面', 'zh-TW': '熱門頁面' },
+    'Top Referrers': { 'zh-CN': '主要来源', 'zh-TW': '主要來源' },
+    'Top Countries': { 'zh-CN': '主要国家/地区', 'zh-TW': '主要國家/地區' },
+    'Devices': { 'zh-CN': '设备', 'zh-TW': '裝置' },
+    'Browsers': { 'zh-CN': '浏览器', 'zh-TW': '瀏覽器' },
+    'Operating Systems': { 'zh-CN': '操作系统', 'zh-TW': '作業系統' },
+    'Audience': { 'zh-CN': '受众', 'zh-TW': '受眾' },
+    'Traffic': { 'zh-CN': '流量', 'zh-TW': '流量' },
+    'Events': { 'zh-CN': '事件', 'zh-TW': '事件' },
+    'Custom Events': { 'zh-CN': '自定义事件', 'zh-TW': '自訂事件' },
+    'Conversion': { 'zh-CN': '转化', 'zh-TW': '轉換' },
+    'Retention': { 'zh-CN': '留存', 'zh-TW': '留存' },
+
+    // ── 时间范围 ──
+    'Real-time': { 'zh-CN': '实时', 'zh-TW': '即時' },
+    'Last 24 hours': { 'zh-CN': '最近 24 小时', 'zh-TW': '最近 24 小時' },
+    'Last 7 days': { 'zh-CN': '最近 7 天', 'zh-TW': '最近 7 天' },
+    'Last 30 days': { 'zh-CN': '最近 30 天', 'zh-TW': '最近 30 天' },
+    'Time Range': { 'zh-CN': '时间范围', 'zh-TW': '時間範圍' },
+    'Compare': { 'zh-CN': '对比', 'zh-TW': '比較' },
+    'Filter by': { 'zh-CN': '筛选条件', 'zh-TW': '篩選條件' },
+
+    // ── 性能指标 ──
+    'Performance': { 'zh-CN': '性能', 'zh-TW': '效能' },
+    'Real Experience Score': { 'zh-CN': '真实体验评分', 'zh-TW': '真實體驗分數' },
+    'Core Web Vitals': { 'zh-CN': '核心网页指标', 'zh-TW': '核心網頁指標' },
+    'Needs Improvement': { 'zh-CN': '需要改进', 'zh-TW': '需要改善' },
+    'Poor': { 'zh-CN': '较差', 'zh-TW': '較差' },
+    'Good': { 'zh-CN': '良好', 'zh-TW': '良好' },
+    'Slow': { 'zh-CN': '慢', 'zh-TW': '慢' },
+    'Fast': { 'zh-CN': '快', 'zh-TW': '快' },
+
+    // ── 可观测性 ──
+    'Tracing': { 'zh-CN': '追踪', 'zh-TW': '追蹤' },
+    'Traces': { 'zh-CN': '追踪记录', 'zh-TW': '追蹤紀錄' },
+    'Spans': { 'zh-CN': '跨度', 'zh-TW': '跨度' },
+    'Latency': { 'zh-CN': '延迟', 'zh-TW': '延遲' },
+    'Throughput': { 'zh-CN': '吞吐量', 'zh-TW': '輸送量' },
+    'Error Rate': { 'zh-CN': '错误率', 'zh-TW': '錯誤率' },
+    'Requests': { 'zh-CN': '请求数', 'zh-TW': '請求數' },
+    'Queries': { 'zh-CN': '查询', 'zh-TW': '查詢' },
+
+    // ── 告警 / 日志导出 ──
+    'Alerts': { 'zh-CN': '告警', 'zh-TW': '警示' },
+    'Alert Rules': { 'zh-CN': '告警规则', 'zh-TW': '警示規則' },
+    'Create Alert': { 'zh-CN': '创建告警', 'zh-TW': '建立警示' },
+    'Log Drains': { 'zh-CN': '日志导出', 'zh-TW': '日誌匯出' },
+    'Add Drain': { 'zh-CN': '添加日志导出', 'zh-TW': '新增日誌匯出' },
+    'Sampling': { 'zh-CN': '采样', 'zh-TW': '取樣' },
+  });
+})((window.VercelCN = window.VercelCN || {}));

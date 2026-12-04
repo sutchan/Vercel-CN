@@ -1,0 +1,98 @@
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
+ * path: src/dict-billing.js
+ * version: 0.4.0
+ *
+ * 仅补充通用账单模块（dict-common.js）之外的套餐与结算字段。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 套餐 ──
+    'Current Plan': { 'zh-CN': '当前套餐', 'zh-TW': '目前方案' },
+    'Manage Plan': { 'zh-CN': '管理套餐', 'zh-TW': '管理方案' },
+    'Monthly': { 'zh-CN': '按月', 'zh-TW': '按月' },
+    'Annual': { 'zh-CN': '按年', 'zh-TW': '按年' },
+    'Per Month': { 'zh-CN': '每月', 'zh-TW': '每月' },
+    'Seats': { 'zh-CN': '席位', 'zh-TW': '席次' },
+    'Credits': { 'zh-CN': '额度', 'zh-TW': '額度' },
+    'Coupon Code': { 'zh-CN': '优惠码', 'zh-TW': '優惠碼' },
+
+    // ── 账单周期与金额 ──
+    'Billing Cycle': { 'zh-CN': '账单周期', 'zh-TW': '帳單週期' },
+    'Estimated Total': { 'zh-CN': '预估总额', 'zh-TW': '預估總額' },
+    'Amount Due': { 'zh-CN': '应付金额', 'zh-TW': '應付金額' },
+    'Paid': { 'zh-CN': '已支付', 'zh-TW': '已付款' },
+    'Unpaid': { 'zh-CN': '未支付', 'zh-TW': '未付款' },
+    'Past Due': { 'zh-CN': '已逾期', 'zh-TW': '已逾期' },
+    'Spend Management': { 'zh-CN': '支出管理', 'zh-TW': '支出管理' },
+    'Usage Alerts': { 'zh-CN': '用量提醒', 'zh-TW': '用量警示' },
+
+    // ── 付款信息 ──
+    'Add Payment Method': { 'zh-CN': '添加付款方式', 'zh-TW': '新增付款方式' },
+    'Billing Email': { 'zh-CN': '账单邮箱', 'zh-TW': '帳單電子郵件' },
+    'Billing Address': { 'zh-CN': '账单地址', 'zh-TW': '帳單地址' },
+    'Company Name': { 'zh-CN': '公司名称', 'zh-TW': '公司名稱' },
+    'Tax ID': { 'zh-CN': '税号', 'zh-TW': '統一編號' },
+
+    // ── 发票 ──
+    'Invoice History': { 'zh-CN': '发票历史', 'zh-TW': '發票紀錄' },
+    'Download Invoice': { 'zh-CN': '下载发票', 'zh-TW': '下載發票' },
+    // ── 定价与席位 ──
+    'Popular': { 'zh-CN': '最受欢迎', 'zh-TW': '最受歡迎' },
+    'Custom': { 'zh-CN': '定制', 'zh-TW': '自訂' },
+    'Add-on': { 'zh-CN': '附加项', 'zh-TW': '附加項' },
+    'Add-Ons': { 'zh-CN': '附加项', 'zh-TW': '附加項' },
+    'Start a free trial': { 'zh-CN': '开始免费试用', 'zh-TW': '開始免費試用' },
+    'Sign up for free': { 'zh-CN': '免费注册', 'zh-TW': '免費註冊' },
+    'Start a free Pro trial': { 'zh-CN': '开始 Pro 免费试用', 'zh-TW': '開始 Pro 免費試用' },
+    'Contact our sales team': { 'zh-CN': '联系我们的销售团队', 'zh-TW': '聯絡我們的銷售團隊' },
+    'Talk to sales': { 'zh-CN': '联系销售', 'zh-TW': '聯絡銷售' },
+    'Get started for free': { 'zh-CN': '免费开始使用', 'zh-TW': '免費開始使用' },
+    'Team Seats': { 'zh-CN': '团队席位', 'zh-TW': '團隊席次' },
+    'Developer seat': { 'zh-CN': '开发者席位', 'zh-TW': '開發者席次' },
+    'Viewer seat': { 'zh-CN': '查看者席位', 'zh-TW': '檢視者席次' },
+    'Billing seat': { 'zh-CN': '账单席位', 'zh-TW': '帳單席次' },
+    'Remote Cache': { 'zh-CN': '远程缓存', 'zh-TW': '遠端快取' },
+    'Build minutes': { 'zh-CN': '构建分钟数', 'zh-TW': '構建分鐘數' },
+    'Basic machines': { 'zh-CN': '基础机器', 'zh-TW': '基礎機器' },
+    'Standard machines': { 'zh-CN': '标准机器', 'zh-TW': '標準機器' },
+    'Enhanced machines': { 'zh-CN': '增强机器', 'zh-TW': '增強機器' },
+    'Turbo machines': { 'zh-CN': '极速机器', 'zh-TW': '極速機器' },
+    'Elastic machines': { 'zh-CN': '弹性机器', 'zh-TW': '彈性機器' },
+    'Unlimited Deployments': { 'zh-CN': '无限部署', 'zh-TW': '無限部署' },
+    'Deployment Storage': { 'zh-CN': '部署存储', 'zh-TW': '部署儲存' },
+    'Preview Deployment Suffix': { 'zh-CN': '预览部署后缀', 'zh-TW': '預覽部署後綴' },
+    'Custom Environments': { 'zh-CN': '自定义环境', 'zh-TW': '自訂環境' },
+    'Monorepo Support': { 'zh-CN': '单一仓库支持', 'zh-TW': '單一儲存庫支援' },
+    'Webhook Triggers': { 'zh-CN': 'Webhook 触发器', 'zh-TW': 'Webhook 觸發器' },
+    'Multi-tenant support': { 'zh-CN': '多租户支持', 'zh-TW': '多租戶支援' },
+    'OAuth Sign-in': { 'zh-CN': 'OAuth 登录', 'zh-TW': 'OAuth 登入' },
+    'Multi-Factor Authentication (MFA)': { 'zh-CN': '多因素身份验证（MFA）', 'zh-TW': '多因素驗證（MFA）' },
+    'Role-Based Access Control': { 'zh-CN': '基于角色的访问控制', 'zh-TW': '角色型存取控制' },
+    'Password Protection': { 'zh-CN': '密码保护', 'zh-TW': '密碼保護' },
+    'SSO Protected Previews': { 'zh-CN': 'SSO 保护的预览', 'zh-TW': 'SSO 保護的預覽' },
+    'Static IPs (shared pool)': { 'zh-CN': '静态 IP（共享池）', 'zh-TW': '靜態 IP（共享集區）' },
+    'Secure Compute': { 'zh-CN': '安全计算', 'zh-TW': '安全運算' },
+    'Directory Sync (SCIM)': { 'zh-CN': '目录同步（SCIM）', 'zh-TW': '目錄同步（SCIM）' },
+    'SAML Single Sign-On (SSO)': { 'zh-CN': 'SAML 单点登录（SSO）', 'zh-TW': 'SAML 單一登入（SSO）' },
+    'Compliance': { 'zh-CN': '合规', 'zh-TW': '合規' },
+    'Frequently asked questions': { 'zh-CN': '常见问题', 'zh-TW': '常見問題' },
+    'Layout Shift Tool': { 'zh-CN': '布局偏移工具', 'zh-TW': '版面位移工具' },
+    'Draft Mode': { 'zh-CN': '草稿模式', 'zh-TW': '草稿模式' },
+    'Productivity Integrations': { 'zh-CN': '效率集成', 'zh-TW': '生產力整合' },
+    'Accessibility Audit': { 'zh-CN': '无障碍审计', 'zh-TW': '無障礙稽核' },
+    'Marketplace Integrations': { 'zh-CN': '市场集成', 'zh-TW': '市場整合' },
+    'Observability Events': { 'zh-CN': '可观测性事件', 'zh-TW': '可觀測性事件' },
+    'Custom Monitors': { 'zh-CN': '自定义监控', 'zh-TW': '自訂監控' },
+    'Reporting windows': { 'zh-CN': '报表窗口', 'zh-TW': '報表視窗' },
+    'UTM Parameters': { 'zh-CN': 'UTM 参数', 'zh-TW': 'UTM 參數' },
+    'Tracing Spans': { 'zh-CN': '追踪跨度', 'zh-TW': '追蹤跨度' },
+    'Trace Retention': { 'zh-CN': '追踪保留期', 'zh-TW': '追蹤保留期' },
+    'Drains Volume': { 'zh-CN': '日志导出的数据量', 'zh-TW': '日誌匯出的資料量' },
+    'Access Security': { 'zh-CN': '访问安全', 'zh-TW': '存取安全' },
+    'Query engine': { 'zh-CN': '查询引擎', 'zh-TW': '查詢引擎' },
+    'Advanced metrics': { 'zh-CN': '高级指标', 'zh-TW': '進階指標' },
+  });
+})((window.VercelCN = window.VercelCN || {}));

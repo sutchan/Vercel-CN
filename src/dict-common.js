@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.2.0
+ * version: 0.4.0
  */
 ((ns) => {
   'use strict';
@@ -106,5 +106,71 @@
     'Subscription': { 'zh-CN': '订阅', 'zh-TW': '訂閱' },
     'Receipt': { 'zh-CN': '收据', 'zh-TW': '收據' },
     'Cancel Subscription': { 'zh-CN': '取消订阅', 'zh-TW': '取消訂閱' },
+
+    // ── 操作与确认（补充） ──
+    'Save Changes': { 'zh-CN': '保存更改', 'zh-TW': '儲存變更' },
+    'Discard Changes': { 'zh-CN': '放弃更改', 'zh-TW': '捨棄變更' },
+    'Unsaved changes': { 'zh-CN': '未保存的更改', 'zh-TW': '未儲存的變更' },
+    'Confirm Delete': { 'zh-CN': '确认删除', 'zh-TW': '確認刪除' },
+    'Delete permanently': { 'zh-CN': '永久删除', 'zh-TW': '永久刪除' },
+    'Yes': { 'zh-CN': '是', 'zh-TW': '是' },
+    'No': { 'zh-CN': '否', 'zh-TW': '否' },
+    'Enable': { 'zh-CN': '启用', 'zh-TW': '啟用' },
+    'Disable': { 'zh-CN': '禁用', 'zh-TW': '停用' },
+    'Show more': { 'zh-CN': '显示更多', 'zh-TW': '顯示更多' },
+    'Show less': { 'zh-CN': '收起', 'zh-TW': '收合' },
+    'Load more': { 'zh-CN': '加载更多', 'zh-TW': '載入更多' },
+    'View all': { 'zh-CN': '查看全部', 'zh-TW': '檢視全部' },
+    'See all': { 'zh-CN': '查看全部', 'zh-TW': '查看全部' },
+    'Expand': { 'zh-CN': '展开', 'zh-TW': '展開' },
+    'Collapse': { 'zh-CN': '收起', 'zh-TW': '收合' },
+    'Dismiss': { 'zh-CN': '忽略', 'zh-TW': '略過' },
+    'Got it': { 'zh-CN': '知道了', 'zh-TW': '知道了' },
+    'Understand': { 'zh-CN': '了解', 'zh-TW': '了解' },
+    'Browse': { 'zh-CN': '浏览', 'zh-TW': '瀏覽' },
+    'Choose': { 'zh-CN': '选择', 'zh-TW': '選擇' },
+    'Manage': { 'zh-CN': '管理', 'zh-TW': '管理' },
+    'Configure': { 'zh-CN': '配置', 'zh-TW': '設定' },
+    'Assign': { 'zh-CN': '分配', 'zh-TW': '指派' },
+    'Unassign': { 'zh-CN': '取消分配', 'zh-TW': '取消指派' },
+    'Link': { 'zh-CN': '链接', 'zh-TW': '連結' },
+    'Unlink': { 'zh-CN': '取消链接', 'zh-TW': '取消連結' },
+    'Sync': { 'zh-CN': '同步', 'zh-TW': '同步' },
+    'Move': { 'zh-CN': '移动', 'zh-TW': '移動' },
+    'Copy link': { 'zh-CN': '复制链接', 'zh-TW': '複製連結' },
+    'Copy URL': { 'zh-CN': '复制 URL', 'zh-TW': '複製 URL' },
+    'Open in new tab': { 'zh-CN': '在新标签页打开', 'zh-TW': '在新分頁開啟' },
+    'Refresh page': { 'zh-CN': '刷新页面', 'zh-TW': '重新整理頁面' },
+    'Try again': { 'zh-CN': '重试', 'zh-TW': '重試' },
+    'Go back': { 'zh-CN': '返回', 'zh-TW': '返回' },
+
+    // ── 状态 / 空态（补充） ──
+    'In progress': { 'zh-CN': '进行中', 'zh-TW': '進行中' },
+    'Completed': { 'zh-CN': '已完成', 'zh-TW': '已完成' },
+    'Scheduled': { 'zh-CN': '已计划', 'zh-TW': '已排程' },
+    'Deleted': { 'zh-CN': '已删除', 'zh-TW': '已刪除' },
+    'Expired': { 'zh-CN': '已过期', 'zh-TW': '已過期' },
+    'Default': { 'zh-CN': '默认', 'zh-TW': '預設' },
+    'Optional': { 'zh-CN': '可选', 'zh-TW': '選填' },
+    'Required': { 'zh-CN': '必填', 'zh-TW': '必填' },
+    'Recommended': { 'zh-CN': '推荐', 'zh-TW': '建議' },
+    'Unlimited': { 'zh-CN': '无限', 'zh-TW': '無限' },
+    'Public': { 'zh-CN': '公开', 'zh-TW': '公開' },
+    'Private': { 'zh-CN': '私有', 'zh-TW': '私人' },
+    'No items': { 'zh-CN': '暂无内容', 'zh-TW': '暫無內容' },
+    'No data': { 'zh-CN': '暂无数据', 'zh-TW': '暫無資料' },
+    'Nothing here yet': { 'zh-CN': '这里还什么都没有', 'zh-TW': '這裡還沒有任何內容' },
+    'Get started': { 'zh-CN': '开始使用', 'zh-TW': '開始使用' },
+    'View documentation': { 'zh-CN': '查看文档', 'zh-TW': '檢視文件' },
+    'Give feedback': { 'zh-CN': '提供反馈', 'zh-TW': '提供意見' },
+
+    // ── 法律与站点信息 ──
+    'Legal': { 'zh-CN': '法律条款', 'zh-TW': '法律條款' },
+    'Terms of Service': { 'zh-CN': '服务条款', 'zh-TW': '服務條款' },
+    'Privacy Policy': { 'zh-CN': '隐私政策', 'zh-TW': '隱私權政策' },
+    'Cookie Preferences': { 'zh-CN': 'Cookie 偏好', 'zh-TW': 'Cookie 偏好' },
+    'Status Page': { 'zh-CN': '状态页', 'zh-TW': '狀態頁' },
+    'System Status': { 'zh-CN': '系统状态', 'zh-TW': '系統狀態' },
+    'All systems operational': { 'zh-CN': '所有系统运行正常', 'zh-TW': '所有系統運作正常' },
   });
 })((window.VercelCN = window.VercelCN || {}));

@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：导航 / 账号 / 团队角色
  * path: src/dict-nav.js
- * version: 0.2.0
+ * version: 0.4.0
  */
 ((ns) => {
   'use strict';
@@ -61,5 +61,80 @@
     'Security': { 'zh-CN': '安全', 'zh-TW': '安全性' },
     'Connect GitHub': { 'zh-CN': '连接 GitHub', 'zh-TW': '連線 GitHub' },
     'Disconnect': { 'zh-CN': '断开连接', 'zh-TW': '中斷連線' },
+
+    // ── 团队 / 成员（补充） ──
+    'Team Dashboard': { 'zh-CN': '团队仪表盘', 'zh-TW': '團隊儀表板' },
+    'Team Logo': { 'zh-CN': '团队标志', 'zh-TW': '團隊標誌' },
+    'Team Slug': { 'zh-CN': '团队标识', 'zh-TW': '團隊代稱' },
+    'Team ID': { 'zh-CN': '团队 ID', 'zh-TW': '團隊 ID' },
+    'Team Members': { 'zh-CN': '团队成员', 'zh-TW': '團隊成員' },
+    'Pending Invitations': { 'zh-CN': '待处理邀请', 'zh-TW': '待處理邀請' },
+    'Resend Invite': { 'zh-CN': '重新发送邀请', 'zh-TW': '重新傳送邀請' },
+    'Revoke Invite': { 'zh-CN': '撤销邀请', 'zh-TW': '撤銷邀請' },
+    'Leave Team': { 'zh-CN': '离开团队', 'zh-TW': '離開團隊' },
+    'Transfer Project': { 'zh-CN': '转移项目', 'zh-TW': '轉移專案' },
+    'Member since': { 'zh-CN': '加入时间', 'zh-TW': '加入時間' },
+    'Last active': { 'zh-CN': '最近活跃', 'zh-TW': '最近活躍' },
+    'Joined': { 'zh-CN': '已加入', 'zh-TW': '已加入' },
+    'Admin': { 'zh-CN': '管理员', 'zh-TW': '管理員' },
+    'Access': { 'zh-CN': '访问权限', 'zh-TW': '存取權' },
+    'Permissions': { 'zh-CN': '权限', 'zh-TW': '權限' },
+    'Audit Log': { 'zh-CN': '审计日志', 'zh-TW': '稽核日誌' },
+
+    // ── 账户资料（补充） ──
+    'Account Security': { 'zh-CN': '账户安全', 'zh-TW': '帳戶安全' },
+    'Connected Accounts': { 'zh-CN': '已关联账户', 'zh-TW': '已連結帳戶' },
+    'Change Password': { 'zh-CN': '修改密码', 'zh-TW': '變更密碼' },
+    'Password': { 'zh-CN': '密码', 'zh-TW': '密碼' },
+    'Email': { 'zh-CN': '邮箱', 'zh-TW': '電子郵件' },
+    'Email Address': { 'zh-CN': '邮箱地址', 'zh-TW': '電子郵件地址' },
+    'Full Name': { 'zh-CN': '姓名', 'zh-TW': '姓名' },
+    'Username': { 'zh-CN': '用户名', 'zh-TW': '使用者名稱' },
+    'Avatar': { 'zh-CN': '头像', 'zh-TW': '頭像' },
+    'Upload Avatar': { 'zh-CN': '上传头像', 'zh-TW': '上傳頭像' },
+    'Delete Account': { 'zh-CN': '删除账户', 'zh-TW': '刪除帳戶' },
+    'Sign Out': { 'zh-CN': '退出登录', 'zh-TW': '登出' },
+    'Sign Out of All Sessions': { 'zh-CN': '退出所有会话', 'zh-TW': '登出所有工作階段' },
+    'Notification Settings': { 'zh-CN': '通知设置', 'zh-TW': '通知設定' },
+    'Email Notifications': { 'zh-CN': '邮件通知', 'zh-TW': '電子郵件通知' },
+    'Marketing Emails': { 'zh-CN': '营销邮件', 'zh-TW': '行銷郵件' },
+    'Timezone': { 'zh-CN': '时区', 'zh-TW': '時區' },
+    'Passkeys': { 'zh-CN': '通行密钥', 'zh-TW': '通行金鑰' },
+    'Recovery Codes': { 'zh-CN': '恢复代码', 'zh-TW': '復原碼' },
+
+    // ── 登录方式 / 邀请流程 ──
+    'Continue with GitHub': { 'zh-CN': '使用 GitHub 继续', 'zh-TW': '使用 GitHub 繼續' },
+    'Continue with Google': { 'zh-CN': '使用 Google 继续', 'zh-TW': '使用 Google 繼續' },
+    'Continue with GitLab': { 'zh-CN': '使用 GitLab 继续', 'zh-TW': '使用 GitLab 繼續' },
+    'Continue with Bitbucket': { 'zh-CN': '使用 Bitbucket 继续', 'zh-TW': '使用 Bitbucket 繼續' },
+    'Continue with Email': { 'zh-CN': '使用邮箱继续', 'zh-TW': '使用電子郵件繼續' },
+    'Forgot password?': { 'zh-CN': '忘记密码？', 'zh-TW': '忘記密碼？' },
+    'Reset password': { 'zh-CN': '重置密码', 'zh-TW': '重設密碼' },
+    'Create an account': { 'zh-CN': '创建账户', 'zh-TW': '建立帳戶' },
+    'Already have an account?': { 'zh-CN': '已有账户？', 'zh-TW': '已有帳戶？' },
+    "Don't have an account?": { 'zh-CN': '还没有账户？', 'zh-TW': '還沒有帳戶？' },
+    'Verify your email': { 'zh-CN': '验证邮箱', 'zh-TW': '驗證電子郵件' },
+    'Verification code': { 'zh-CN': '验证码', 'zh-TW': '驗證碼' },
+    'Resend code': { 'zh-CN': '重新发送验证码', 'zh-TW': '重新傳送驗證碼' },
+    'Accept Invitation': { 'zh-CN': '接受邀请', 'zh-TW': '接受邀請' },
+    'Decline': { 'zh-CN': '拒绝', 'zh-TW': '拒絕' },
+
+    // ── 官网导航（vercel.com 营销页） ──
+    'Products': { 'zh-CN': '产品', 'zh-TW': '產品' },
+    'Solutions': { 'zh-CN': '解决方案', 'zh-TW': '解決方案' },
+    'Resources': { 'zh-CN': '资源', 'zh-TW': '資源' },
+    'Docs': { 'zh-CN': '文档', 'zh-TW': '文件' },
+    'Guides': { 'zh-CN': '指南', 'zh-TW': '指南' },
+    'Pricing': { 'zh-CN': '定价', 'zh-TW': '定價' },
+    'Customers': { 'zh-CN': '客户案例', 'zh-TW': '客戶案例' },
+    'Partners': { 'zh-CN': '合作伙伴', 'zh-TW': '合作夥伴' },
+    'Blog': { 'zh-CN': '博客', 'zh-TW': '部落格' },
+    'Careers': { 'zh-CN': '招聘', 'zh-TW': '人才招募' },
+    'About': { 'zh-CN': '关于我们', 'zh-TW': '關於我們' },
+    'Trust Center': { 'zh-CN': '信任中心', 'zh-TW': '信任中心' },
+    'Contact Sales': { 'zh-CN': '联系销售', 'zh-TW': '聯絡銷售' },
+    'Get a Demo': { 'zh-CN': '预约演示', 'zh-TW': '預約示範' },
+    'Start Deploying': { 'zh-CN': '开始部署', 'zh-TW': '開始部署' },
+    'Deploy Now': { 'zh-CN': '立即部署', 'zh-TW': '立即部署' },
   });
 })((window.VercelCN = window.VercelCN || {}));
