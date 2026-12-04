@@ -26,7 +26,7 @@
 - **日期本地化**：`Nov 6`、`Dec 3, 2026`、`Nov 3, 19:00 - Dec 3, 19:00` 等整串转中文格式
 - **中文面板**：深色紧凑卡片，分段语言控件，可拖动、可收起
 
-当前版本 **0.15.1**，18 个业务域词典子模块；整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版。
+当前版本 **0.15.1**：18 个词典子模块（17 个业务域 + 1 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
 
 ## 安装
 
@@ -67,10 +67,19 @@ npm run build
 
 ## 开发
 
+### 环境要求
+
+- Node.js ≥ 20（`package.json` `engines` 限定；CI 使用 Node 22）
+- npm ≥ 10（随 Node 20+ 附带）
+- 依赖仅 `jsdom`（`devDependencies`，DOM 回归测试用）；`build` / `check` 本身零依赖，跳过 `npm ci` 也能直接跑
+
+### 常用命令
+
 ```bash
 npm ci            # 仅 DOM 测试需要 jsdom；build / check 本身零依赖
 npm run check     # 语法 + 行数上限 + 跨模块重复 + 术语 + 产物版本 + 抽样
 npm run test:dom  # jsdom 回归：动态文本 / 属性重译、还原、语言切换
+npm run test      # check + test:dom 一起跑
 npm run build     # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
 ```
 
@@ -100,6 +109,7 @@ scripts/samples.mjs  抽样用例
 scripts/glossary.mjs 术语禁用写法门禁
 docs/项目规范.md      模块契约 / 词典写法 / 质量门禁 / 版本流程
 docs/术语表.md        权威译名口径（核心术语 / 不译清单 / 繁体约定）
+docs/CHANGELOG.md    变更日志（按版本记录功能与修复）
 docs/tasks.md        任务清单（唯一任务源）
 docs/tasks-done.md   已完成任务归档
 ```
@@ -117,8 +127,29 @@ docs/tasks-done.md   已完成任务归档
 
 - [项目规范](docs/项目规范.md)：模块契约、规则与日期规范、门禁、版本与提交流程
 - [术语表](docs/术语表.md)：核心术语、不译清单、繁体用词约定
+- [变更日志](docs/CHANGELOG.md)：按版本记录功能、修复与词条规模
 - [任务清单](docs/tasks.md)：唯一任务源（待办 / 进度 / backlog）
 - [已完成任务](docs/tasks-done.md)：按阶段与版本归档
+
+## 常见问题
+
+**安装后页面没有变化？**
+确认 Tampermonkey 中脚本已启用、当前访问的是 `vercel.com` 域名（`@match` 限定），然后刷新页面。仍无效时在 Tampermonkey 管理面板查看脚本状态是否有报错。
+
+**点击一键安装没有反应？**
+本仓库为 Private，`raw.githubusercontent.com` 链接需要已登录且有权限的 GitHub 账号；其他情况请用「手动安装」，或先将仓库转为 Public。
+
+**部分文案仍是英文？**
+词典未覆盖的文案保持原文（不凭印象造词，见[覆盖边界](docs/项目规范.md)）；表单 `value`、代码块与富文本按设计不翻译。可在 issue 中附截图反馈。
+
+**面板挡住了页面内容？**
+按住标题栏拖到合适位置，或点 `−` 收起为小胶囊；两种状态的偏好都会被记住。
+
+**如何恢复英文或面板默认位置？**
+关闭面板开关立即完整还原英文原文与属性；恢复面板默认位置请清除 `localStorage` 中键 `vercel-cn:settings` 后刷新页面。
+
+**为什么 Ctrl+F 搜不到页面上的英文？**
+页面文本已被替换为中文，请用中文关键词搜索，或先关闭翻译再搜原文。
 
 ## 局限
 

@@ -151,3 +151,7 @@
 - [x] T-68 `scanner` 拆出 `scanner-attrs.js`（161 + 69 行），属性文案 `Search connectors` 归位 `dict-input`；新增 `scripts/modules.mjs` 作为 build / check 共用模块清单
 - [x] T-68 门禁补强：`check` 校验源文件 ≤200 行、`dist @version` 与 `package.json` 一致；新增 `scripts/dom-test.mjs`（jsdom）覆盖动态重译 / 还原 / 语言切换；GitHub Actions 执行 `check → test:dom → build → diff`
 - [x] T-68 仓库治理：补 MIT `LICENSE`、非官方声明、`@author` / `@license` / `@homepageURL` 修正；保留原 `@namespace` 以免 Tampermonkey 更新时生成重复脚本；任务文档同步版本与词条数，移除已完成 backlog
+
+## 阶段二十六：文档全面审校（2026-12-04，文档改动不升版）
+
+- [x] T-69 新增 `docs/CHANGELOG.md` 变更日志（Keep a Changelog 风格，0.1.0 ~ 0.15.1 全版本回溯，词条数 / 规则数为各版本 check 实测值）；README 补环境要求（Node ≥ 20 / jsdom 仅测试需要）与常见问题（FAQ）节；项目规范修正模块合并顺序（补 `panel-store` / `panel-move`）、文档体系表纳入变更日志；子模块计数措辞统一为「18 个词典子模块 = 17 业务域 + 动态规则」
