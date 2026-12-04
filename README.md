@@ -12,10 +12,10 @@
 - 长句整段翻译：定价特性说明、企业能力、安全页 FAQ 与文档中心卡片描述
 - 模板库卡片：标题与描述的整句翻译（如 `Next.js Boilerplate`、`Get started with …`）
 - 日期本地化：整串识别 `Nov 6` / `Dec 3, 2026` / `Nov 3, 19:00 - Dec 3, 19:00` 并转中文格式
-- 浮动控制面板：深色紧凑卡片，开关 + 语言分段控件（标签单行不换行），偏好持久化到 `localStorage`
+- 浮动控制面板：深色紧凑卡片，开关 + 语言分段控件（标签单行不换行），可拖动、可收起为小胶囊，偏好与位置持久化到 `localStorage`
 - 语言优先级：简体中文（默认）→ 繁体中文 → 英文
 
-当前版本 **0.11.3**，词典共 **17 个业务域子模块**；新增整页覆盖按 minor 升版，纯词条补充或术语修正按 patch 升版。
+当前版本 **0.12.0**，词典共 **17 个业务域子模块**；新增整页覆盖按 minor 升版，纯词条补充或术语修正按 patch 升版。
 
 ## 覆盖范围
 
@@ -76,7 +76,9 @@ src/dict-docs.js    词典子模块：长句（文档中心卡片描述）
 src/dict-patterns.js 词典子模块：动态规则（时间 / 耗时 / 倒计时）
 src/translator.js   翻译引擎（查询 / 日期本地化 / 缓存 / API 扩展点）
 src/scanner.js      DOM 扫描与动态监听
-src/panel.js        控制面板 UI 与持久化
+src/panel-store.js  面板设置持久化（开关 / 语言 / 收起 / 位置）
+src/panel-move.js   面板拖动与视口边界约束
+src/panel.js        控制面板 UI（开关 / 语言 / 收起）
 src/main.js         主入口编排
 scripts/build.mjs   打包脚本
 scripts/check.mjs   校验脚本

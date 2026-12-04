@@ -34,6 +34,8 @@ const MODULES = [
   'src/dict-patterns.js',
   'src/translator.js',
   'src/scanner.js',
+  'src/panel-store.js',
+  'src/panel-move.js',
   'src/panel.js',
   'src/main.js',
 ];

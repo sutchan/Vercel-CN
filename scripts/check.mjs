@@ -34,6 +34,8 @@ const SRC = [
   'dict-patterns',
   'translator',
   'scanner',
+  'panel-store',
+  'panel-move',
   'panel',
   'main',
 ];
