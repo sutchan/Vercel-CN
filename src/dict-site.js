@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
  * path: src/dict-site.js
- * version: 0.6.0
+ * version: 0.9.0
  *
  * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。
  */
@@ -144,5 +144,29 @@
     'Incremental Static Regeneration': { 'zh-CN': '增量静态再生', 'zh-TW': '增量靜態再生' },
     'Engineering': { 'zh-CN': '工程', 'zh-TW': '工程' },
     'Company News': { 'zh-CN': '公司新闻', 'zh-TW': '公司新聞' },
+
+    // ── 模板卡片（Clone Template / 模板库） ──
+    'Next.js Boilerplate': { 'zh-CN': 'Next.js 样板', 'zh-TW': 'Next.js 樣板' },
+    'Flask Python Boilerplate': { 'zh-CN': 'Flask Python 样板', 'zh-TW': 'Flask Python 樣板' },
+    'Get started with Vite and React with zero configuration.': {
+      'zh-CN': '零配置上手 Vite 与 React。',
+      'zh-TW': '零設定上手 Vite 與 React。',
+    },
+    'Get started with Next.js and React in seconds.': {
+      'zh-CN': '数秒内上手 Next.js 与 React。',
+      'zh-TW': '數秒內上手 Next.js 與 React。',
+    },
+    'Deploy Python Flask applications with zero configuration.': {
+      'zh-CN': '零配置部署 Python Flask 应用。',
+      'zh-TW': '零設定部署 Python Flask 應用程式。',
+    },
+    'Deploy an agent in a minute on Vercel.': {
+      'zh-CN': '在 Vercel 上一分钟部署智能体。',
+      'zh-TW': '在 Vercel 上一分鐘部署智慧代理。',
+    },
+    'Only need Web Analytics or Speed Insights? Create an empty project.': {
+      'zh-CN': '只需要 Web Analytics 或 Speed Insights？创建一个空项目。',
+      'zh-TW': '只需要 Web Analytics 或 Speed Insights？建立一個空專案。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

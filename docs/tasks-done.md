@@ -85,3 +85,8 @@
 - [x] T-48 新增三个长句子模块共 59 条：`dict-longtext.js`（定价特性 + 企业能力 22 条）、`dict-security.js`（安全 FAQ / 防护说明 12 条）、`dict-docs.js`（文档中心卡片 26 条）；剔除含内联链接、被拆分半句的条目
 - [x] T-49 补 3 条长句抽样回归，版本 0.8.0 同步，README / 项目规范 / 任务文档更新
 - [x] T-50 依据控制台 `Create New` 下拉菜单截图补齐 5 条：`Create New` / `Domain` / `Agent` / `AI Gateway Key` / `Team Member`（v0.8.1）
+
+## 阶段十二：模板库卡片（v0.9.0）
+
+- [x] T-51 依据 Clone Template 页截图补 7 条整句：`Next.js Boilerplate` / `Flask Python Boilerplate` 两个标题、Vite+React / Next.js / Flask / Agent 四条卡片描述、页脚「只需要 Web Analytics 或 Speed Insights？创建一个空项目」
+- [x] T-52 新增 4 条模板规则：`… Boilerplate` 标题、`Get started with … in seconds.`、`… with zero configuration.`、`Deploy … applications with zero configuration.`，覆盖截图之外的同类卡片

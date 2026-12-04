@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.8.1
+// @version      0.9.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       Vercel CN
 // @match        https://vercel.com/*
@@ -887,7 +887,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
  * path: src/dict-site.js
- * version: 0.6.0
+ * version: 0.9.0
  *
  * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。
  */
@@ -1030,6 +1030,30 @@
     'Incremental Static Regeneration': { 'zh-CN': '增量静态再生', 'zh-TW': '增量靜態再生' },
     'Engineering': { 'zh-CN': '工程', 'zh-TW': '工程' },
     'Company News': { 'zh-CN': '公司新闻', 'zh-TW': '公司新聞' },
+
+    // ── 模板卡片（Clone Template / 模板库） ──
+    'Next.js Boilerplate': { 'zh-CN': 'Next.js 样板', 'zh-TW': 'Next.js 樣板' },
+    'Flask Python Boilerplate': { 'zh-CN': 'Flask Python 样板', 'zh-TW': 'Flask Python 樣板' },
+    'Get started with Vite and React with zero configuration.': {
+      'zh-CN': '零配置上手 Vite 与 React。',
+      'zh-TW': '零設定上手 Vite 與 React。',
+    },
+    'Get started with Next.js and React in seconds.': {
+      'zh-CN': '数秒内上手 Next.js 与 React。',
+      'zh-TW': '數秒內上手 Next.js 與 React。',
+    },
+    'Deploy Python Flask applications with zero configuration.': {
+      'zh-CN': '零配置部署 Python Flask 应用。',
+      'zh-TW': '零設定部署 Python Flask 應用程式。',
+    },
+    'Deploy an agent in a minute on Vercel.': {
+      'zh-CN': '在 Vercel 上一分钟部署智能体。',
+      'zh-TW': '在 Vercel 上一分鐘部署智慧代理。',
+    },
+    'Only need Web Analytics or Speed Insights? Create an empty project.': {
+      'zh-CN': '只需要 Web Analytics 或 Speed Insights？创建一个空项目。',
+      'zh-TW': '只需要 Web Analytics 或 Speed Insights？建立一個空專案。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -1661,7 +1685,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
  * path: src/dict-patterns.js
- * version: 0.6.0
+ * version: 0.9.0
  *
  * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。
  * 相对时间必须带 ago，避免把 "0s" 这类纯时长误译成 "0 秒前"。
@@ -1794,6 +1818,30 @@
       test: /^(\d+)m\s*(\d+)s$/i,
       'zh-CN': '$1 分 $2 秒',
       'zh-TW': '$1 分 $2 秒',
+    },
+
+    // ── 模板卡片描述（如 "Get started with Astro in seconds."） ──
+    {
+      test: /^Get started with (.+) in seconds\.$/,
+      'zh-CN': '数秒内上手 $1。',
+      'zh-TW': '數秒內上手 $1。',
+    },
+    {
+      test: /^Get started with (.+) with zero configuration\.$/,
+      'zh-CN': '零配置上手 $1。',
+      'zh-TW': '零設定上手 $1。',
+    },
+    {
+      test: /^Deploy (.+) applications? with zero configuration\.$/,
+      'zh-CN': '零配置部署 $1 应用。',
+      'zh-TW': '零設定部署 $1 應用程式。',
+    },
+
+    // ── 模板卡片标题（如 "Astro Boilerplate"） ──
+    {
+      test: /^(.+) Boilerplate$/,
+      'zh-CN': '$1 样板',
+      'zh-TW': '$1 樣板',
     },
 
     // ── 倒计时 / 到期 ──

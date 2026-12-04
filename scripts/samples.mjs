@@ -63,6 +63,12 @@ export const SAMPLES = [
   ['Create New', 'zh-TW', '新增'],
   ['Domain', 'zh-CN', '域名'],
   ['AI Gateway Key', 'zh-TW', 'AI Gateway 金鑰'],
+
+  // 模板卡片
+  ['Next.js Boilerplate', 'zh-CN', 'Next.js 样板'],
+  ['Astro Boilerplate', 'zh-TW', 'Astro 樣板'],
+  ['Get started with Astro in seconds.', 'zh-CN', '数秒内上手 Astro。'],
+  ['Only need Web Analytics or Speed Insights? Create an empty project.', 'zh-CN', '只需要 Web Analytics 或 Speed Insights？创建一个空项目。'],
   [
     'Top paths have moved to Observability inside each project.',
     'zh-CN',

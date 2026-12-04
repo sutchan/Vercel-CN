@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
  * path: src/dict-patterns.js
- * version: 0.6.0
+ * version: 0.9.0
  *
  * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。
  * 相对时间必须带 ago，避免把 "0s" 这类纯时长误译成 "0 秒前"。
@@ -134,6 +134,30 @@
       test: /^(\d+)m\s*(\d+)s$/i,
       'zh-CN': '$1 分 $2 秒',
       'zh-TW': '$1 分 $2 秒',
+    },
+
+    // ── 模板卡片描述（如 "Get started with Astro in seconds."） ──
+    {
+      test: /^Get started with (.+) in seconds\.$/,
+      'zh-CN': '数秒内上手 $1。',
+      'zh-TW': '數秒內上手 $1。',
+    },
+    {
+      test: /^Get started with (.+) with zero configuration\.$/,
+      'zh-CN': '零配置上手 $1。',
+      'zh-TW': '零設定上手 $1。',
+    },
+    {
+      test: /^Deploy (.+) applications? with zero configuration\.$/,
+      'zh-CN': '零配置部署 $1 应用。',
+      'zh-TW': '零設定部署 $1 應用程式。',
+    },
+
+    // ── 模板卡片标题（如 "Astro Boilerplate"） ──
+    {
+      test: /^(.+) Boilerplate$/,
+      'zh-CN': '$1 样板',
+      'zh-TW': '$1 樣板',
     },
 
     // ── 倒计时 / 到期 ──
