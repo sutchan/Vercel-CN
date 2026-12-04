@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账户设置 / 令牌 / 会话
  * path: src/dict-account.js
- * version: 0.6.0
+ * version: 0.11.1
  *
  * 覆盖 /account/settings 及其子页：个人资料、登录方式、邮箱、
  * 访问令牌、会话管理、双重验证与危险操作。
@@ -23,6 +23,29 @@
     'Account Slug': { 'zh-CN': '账户标识', 'zh-TW': '帳戶代稱' },
     'Saved': { 'zh-CN': '已保存', 'zh-TW': '已儲存' },
     'Please use up to 48 characters': { 'zh-CN': '最多使用 48 个字符', 'zh-TW': '最多使用 48 個字元' },
+    'This is your avatar.': { 'zh-CN': '这是你的头像。', 'zh-TW': '這是你的頭像。' },
+    'Upload a custom avatar from your files.': { 'zh-CN': '从文件上传自定义头像。', 'zh-TW': '從檔案上傳自訂頭像。' },
+    'An avatar is optional but strongly recommended.': {
+      'zh-CN': '头像为可选项，但强烈建议设置。',
+      'zh-TW': '頭像為選用項目，但強烈建議設定。',
+    },
+    'Please enter your full name, or a display name you are comfortable with.': {
+      'zh-CN': '请输入你的全名，或你习惯的显示名称。',
+      'zh-TW': '請輸入你的全名，或你慣用的顯示名稱。',
+    },
+    'Please use 32 characters at maximum.': { 'zh-CN': '最多使用 32 个字符。', 'zh-TW': '最多使用 32 個字元。' },
+    'Please use 48 characters at maximum.': { 'zh-CN': '最多使用 48 个字符。', 'zh-TW': '最多使用 48 個字元。' },
+    'This is your URL namespace within Vercel.': { 'zh-CN': '这是你在 Vercel 的 URL 命名空间。', 'zh-TW': '這是你在 Vercel 的 URL 命名空間。' },
+    'Default Scopes': { 'zh-CN': '默认范围', 'zh-TW': '預設範圍' },
+    'Your API and CLI requests use this team by default.': {
+      'zh-CN': '你的 API 与 CLI 请求默认使用该团队。',
+      'zh-TW': '你的 API 與 CLI 請求預設使用此團隊。',
+    },
+    'Landing Page': { 'zh-CN': '落地页', 'zh-TW': '到達頁' },
+    'Choose which team or organization opens when you visit the dashboard.': {
+      'zh-CN': '选择访问仪表盘时打开的团队或组织。',
+      'zh-TW': '選擇造訪儀表板時開啟的團隊或組織。',
+    },
 
     // ── 登录与身份验证 ──
     'Login Connections': { 'zh-CN': '登录关联', 'zh-TW': '登入連結' },
@@ -45,6 +68,28 @@
     'Resend Verification Email': { 'zh-CN': '重新发送验证邮件', 'zh-TW': '重新傳送驗證郵件' },
     'Email Preferences': { 'zh-CN': '邮件偏好', 'zh-TW': '郵件偏好' },
     'Product Updates': { 'zh-CN': '产品更新', 'zh-TW': '產品更新' },
+    'Enter the email addresses you want to use to log in with Vercel. Your primary email will be used for account-related notifications.': {
+      'zh-CN': '输入你用于登录 Vercel 的邮箱地址。主邮箱将用于账户相关通知。',
+      'zh-TW': '輸入你用於登入 Vercel 的電子郵件地址。主要電子郵件將用於帳戶相關通知。',
+    },
+    'Emails must be verified to be able to log in with them or be used as primary email.': {
+      'zh-CN': '邮箱必须验证后，才能用于登录或作为主邮箱。',
+      'zh-TW': '電子郵件必須驗證後，才能用於登入或作為主要電子郵件。',
+    },
+
+    // ── 手机号与用户 ID ──
+    'Your Phone Number': { 'zh-CN': '你的手机号码', 'zh-TW': '你的手機號碼' },
+    'Enter a phone number to receive important service updates by SMS.': {
+      'zh-CN': '输入手机号码，以通过短信接收重要服务更新。',
+      'zh-TW': '輸入手機號碼，以透過簡訊接收重要服務更新。',
+    },
+    'A code will be sent to verify.': { 'zh-CN': '将发送验证码进行验证。', 'zh-TW': '將傳送驗證碼進行驗證。' },
+    'User ID': { 'zh-CN': '用户 ID', 'zh-TW': '使用者 ID' },
+    'This is your user ID within Vercel.': { 'zh-CN': '这是你在 Vercel 的用户 ID。', 'zh-TW': '這是你在 Vercel 的使用者 ID。' },
+    'Use it when interacting with the Vercel API.': {
+      'zh-CN': '与 Vercel API 交互时使用它。',
+      'zh-TW': '與 Vercel API 互動時使用它。',
+    },
 
     // ── 访问令牌 ──
     'Tokens': { 'zh-CN': '令牌', 'zh-TW': '權杖' },

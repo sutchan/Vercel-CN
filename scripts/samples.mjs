@@ -52,6 +52,8 @@ export const SAMPLES = [
 
   // 账户设置
   ['Display Name', 'zh-CN', '显示名称'],
+  ['Please enter your full name, or a display name you are comfortable with.', 'zh-TW', '請輸入你的全名，或你慣用的顯示名稱。'],
+  ['Choose which team or organization opens when you visit the dashboard.', 'zh-CN', '选择访问仪表盘时打开的团队或组织。'],
   ['No Expiration', 'zh-TW', '永不過期'],
   ['Copy your token now', 'zh-CN', '立即复制你的令牌'],
 
