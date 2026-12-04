@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.11.2
+// @version      0.11.3
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       Vercel CN
 // @match        https://vercel.com/*
@@ -250,7 +250,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
  * path: src/dict-project.js
- * version: 0.6.0
+ * version: 0.11.3
  */
 ((ns) => {
   'use strict';
@@ -412,9 +412,9 @@
     'MX Record': { 'zh-CN': 'MX 记录', 'zh-TW': 'MX 記錄' },
 
     // ── 存储 / 环境变量（补充） ──
-    'Create Store': { 'zh-CN': '创建存储', 'zh-TW': '建立儲存庫' },
-    'Store Name': { 'zh-CN': '存储名称', 'zh-TW': '儲存庫名稱' },
-    'Connect Store': { 'zh-CN': '连接存储', 'zh-TW': '連線儲存庫' },
+    'Create Store': { 'zh-CN': '创建存储库', 'zh-TW': '建立儲存庫' },
+    'Store Name': { 'zh-CN': '存储库名称', 'zh-TW': '儲存庫名稱' },
+    'Connect Store': { 'zh-CN': '连接存储库', 'zh-TW': '連線儲存庫' },
     'Connect Database': { 'zh-CN': '连接数据库', 'zh-TW': '連線資料庫' },
     'Create Database': { 'zh-CN': '创建数据库', 'zh-TW': '建立資料庫' },
     'Environment Variable': { 'zh-CN': '环境变量', 'zh-TW': '環境變數' },
@@ -840,7 +840,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict-integrations.js
- * version: 0.11.2
+ * version: 0.11.3
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
@@ -873,7 +873,7 @@
     'Endpoint': { 'zh-CN': '端点', 'zh-TW': '端點' },
     'Credentials': { 'zh-CN': '凭据', 'zh-TW': '認證資訊' },
     'Access Key': { 'zh-CN': '访问密钥', 'zh-TW': '存取金鑰' },
-    'Secret Key': { 'zh-CN': '密钥', 'zh-TW': '密鑰' },
+    'Secret Key': { 'zh-CN': '密钥', 'zh-TW': '金鑰' },
 
     // ── API / Webhook ──
     'API Key': { 'zh-CN': 'API 密钥', 'zh-TW': 'API 金鑰' },
@@ -904,7 +904,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
  * path: src/dict-site.js
- * version: 0.9.0
+ * version: 0.11.3
  *
  * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。
  */
@@ -991,7 +991,7 @@
     'Your first deploy': { 'zh-CN': '你的首次部署', 'zh-TW': '您的第一次部署' },
     'View open positions': { 'zh-CN': '查看开放职位', 'zh-TW': '查看開放職缺' },
     'Individual investors': { 'zh-CN': '个人投资者', 'zh-TW': '個人投資者' },
-    'For coding agents': { 'zh-CN': '面向编码智能体', 'zh-TW': '面向編碼智能體' },
+    'For coding agents': { 'zh-CN': '面向编码智能体', 'zh-TW': '面向編碼智慧代理' },
 
     // ── 文档导航 ──
     'Getting Started': { 'zh-CN': '快速开始', 'zh-TW': '快速開始' },
@@ -1001,9 +1001,9 @@
     'Browse Documentation': { 'zh-CN': '浏览文档', 'zh-TW': '瀏覽文件' },
     'Incremental Migration': { 'zh-CN': '增量迁移', 'zh-TW': '增量遷移' },
     'Production Checklist': { 'zh-CN': '生产环境检查清单', 'zh-TW': '正式環境檢查清單' },
-    'Agent Checklist': { 'zh-CN': '智能体检查清单', 'zh-TW': '智能體檢查清單' },
+    'Agent Checklist': { 'zh-CN': '智能体检查清单', 'zh-TW': '智慧代理檢查清單' },
     'Build AI apps': { 'zh-CN': '构建 AI 应用', 'zh-TW': '構建 AI 應用' },
-    'Run agents and backends': { 'zh-CN': '运行智能体与后端', 'zh-TW': '執行智能體與後端' },
+    'Run agents and backends': { 'zh-CN': '运行智能体与后端', 'zh-TW': '執行智慧代理與後端' },
     'Routing Middleware': { 'zh-CN': '路由中间件', 'zh-TW': '路由中介層' },
     'Background Workers': { 'zh-CN': '后台工作进程', 'zh-TW': '背景工作程序' },
     'Ship and scale': { 'zh-CN': '发布与扩展', 'zh-TW': '發布與擴展' },
@@ -1020,12 +1020,12 @@
     'Marketplace APIs': { 'zh-CN': '市场 API', 'zh-TW': '市場 API' },
     'Checks': { 'zh-CN': '检查', 'zh-TW': '檢查' },
     'Glossary': { 'zh-CN': '术语表', 'zh-TW': '術語表' },
-    'Set up your agent': { 'zh-CN': '设置你的智能体', 'zh-TW': '設定你的智能體' },
+    'Set up your agent': { 'zh-CN': '设置你的智能体', 'zh-TW': '設定你的智慧代理' },
     'Get AI Gateway key': { 'zh-CN': '获取 AI Gateway 密钥', 'zh-TW': '取得 AI Gateway 金鑰' },
     'Deploy an app': { 'zh-CN': '部署应用', 'zh-TW': '部署應用' },
     'Call a model': { 'zh-CN': '调用模型', 'zh-TW': '呼叫模型' },
-    'Set up your coding agent': { 'zh-CN': '设置编码智能体', 'zh-TW': '設定編碼智能體' },
-    'Vercel agent setup playbook': { 'zh-CN': 'Vercel 智能体设置手册', 'zh-TW': 'Vercel 智能體設定手冊' },
+    'Set up your coding agent': { 'zh-CN': '设置编码智能体', 'zh-TW': '設定編碼智慧代理' },
+    'Vercel agent setup playbook': { 'zh-CN': 'Vercel 智能体设置手册', 'zh-TW': 'Vercel 智慧代理設定手冊' },
     'Claim Deployments': { 'zh-CN': '认领部署', 'zh-TW': '認領部署' },
     'Containers': { 'zh-CN': '容器', 'zh-TW': '容器' },
     "What's new": { 'zh-CN': '最新动态', 'zh-TW': '最新動態' },
@@ -1077,7 +1077,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.6.0
+ * version: 0.11.3
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -1099,16 +1099,16 @@
     'Feature Flags': { 'zh-CN': '功能开关', 'zh-TW': '功能開關' },
     'Flags Explorer': { 'zh-CN': '功能开关查看器', 'zh-TW': '功能開關檢視器' },
     'Experiments': { 'zh-CN': '实验', 'zh-TW': '實驗' },
-    'Agent Runs': { 'zh-CN': '智能体运行', 'zh-TW': '智能體執行' },
+    'Agent Runs': { 'zh-CN': '智能体运行', 'zh-TW': '智慧代理執行' },
     'AI Traffic': { 'zh-CN': 'AI 流量', 'zh-TW': 'AI 流量' },
     'Vercel Plugin': { 'zh-CN': 'Vercel 插件', 'zh-TW': 'Vercel 外掛' },
-    'Agent Skills': { 'zh-CN': '智能体技能', 'zh-TW': '智能體技能' },
-    'Agent Prompt': { 'zh-CN': '智能体提示词', 'zh-TW': '智能體提示詞' },
-    'Onboard Your Agent': { 'zh-CN': '接入你的智能体', 'zh-TW': '接入你的智能體' },
-    'Paste to Your Agent': { 'zh-CN': '粘贴到你的智能体', 'zh-TW': '貼到你的智能體' },
-    'Waiting for Your Agent': { 'zh-CN': '等待你的智能体', 'zh-TW': '等待你的智能體' },
-    'Agent Onboarded': { 'zh-CN': '智能体已接入', 'zh-TW': '智能體已接入' },
-    'Agent may make mistakes. Verify all outputs.': { 'zh-CN': '智能体可能会出错，请核实所有输出。', 'zh-TW': '智能體可能會出錯，請核實所有輸出。' },
+    'Agent Skills': { 'zh-CN': '智能体技能', 'zh-TW': '智慧代理技能' },
+    'Agent Prompt': { 'zh-CN': '智能体提示词', 'zh-TW': '智慧代理提示詞' },
+    'Onboard Your Agent': { 'zh-CN': '接入你的智能体', 'zh-TW': '接入你的智慧代理' },
+    'Paste to Your Agent': { 'zh-CN': '粘贴到你的智能体', 'zh-TW': '貼到你的智慧代理' },
+    'Waiting for Your Agent': { 'zh-CN': '等待你的智能体', 'zh-TW': '等待你的智慧代理' },
+    'Agent Onboarded': { 'zh-CN': '智能体已接入', 'zh-TW': '智慧代理已接入' },
+    'Agent may make mistakes. Verify all outputs.': { 'zh-CN': '智能体可能会出错，请核实所有输出。', 'zh-TW': '智慧代理可能會出錯，請核實所有輸出。' },
     'No usage this cycle': { 'zh-CN': '本周期无用量', 'zh-TW': '本週期無用量' },
     'Usage Dashboard': { 'zh-CN': '用量仪表盘', 'zh-TW': '用量儀表板' },
     'Projects Dashboard': { 'zh-CN': '项目仪表盘', 'zh-TW': '專案儀表板' },
@@ -1134,7 +1134,7 @@
     'Mini Game': { 'zh-CN': '小游戏', 'zh-TW': '小遊戲' },
     'Finance Calculator': { 'zh-CN': '财务计算器', 'zh-TW': '財務計算器' },
     'Contact Form': { 'zh-CN': '联系表单', 'zh-TW': '聯絡表單' },
-    'Build an agent': { 'zh-CN': '构建智能体', 'zh-TW': '構建智能體' },
+    'Build an agent': { 'zh-CN': '构建智能体', 'zh-TW': '構建智慧代理' },
     'Vercel Marketplace': { 'zh-CN': 'Vercel 应用市场', 'zh-TW': 'Vercel 應用市場' },
     'Loading integrations…': { 'zh-CN': '正在加载集成…', 'zh-TW': '正在載入整合…' },
     'Native integrations': { 'zh-CN': '原生集成', 'zh-TW': '原生整合' },

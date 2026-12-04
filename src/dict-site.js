@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
  * path: src/dict-site.js
- * version: 0.9.0
+ * version: 0.11.3
  *
  * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。
  */
@@ -88,7 +88,7 @@
     'Your first deploy': { 'zh-CN': '你的首次部署', 'zh-TW': '您的第一次部署' },
     'View open positions': { 'zh-CN': '查看开放职位', 'zh-TW': '查看開放職缺' },
     'Individual investors': { 'zh-CN': '个人投资者', 'zh-TW': '個人投資者' },
-    'For coding agents': { 'zh-CN': '面向编码智能体', 'zh-TW': '面向編碼智能體' },
+    'For coding agents': { 'zh-CN': '面向编码智能体', 'zh-TW': '面向編碼智慧代理' },
 
     // ── 文档导航 ──
     'Getting Started': { 'zh-CN': '快速开始', 'zh-TW': '快速開始' },
@@ -98,9 +98,9 @@
     'Browse Documentation': { 'zh-CN': '浏览文档', 'zh-TW': '瀏覽文件' },
     'Incremental Migration': { 'zh-CN': '增量迁移', 'zh-TW': '增量遷移' },
     'Production Checklist': { 'zh-CN': '生产环境检查清单', 'zh-TW': '正式環境檢查清單' },
-    'Agent Checklist': { 'zh-CN': '智能体检查清单', 'zh-TW': '智能體檢查清單' },
+    'Agent Checklist': { 'zh-CN': '智能体检查清单', 'zh-TW': '智慧代理檢查清單' },
     'Build AI apps': { 'zh-CN': '构建 AI 应用', 'zh-TW': '構建 AI 應用' },
-    'Run agents and backends': { 'zh-CN': '运行智能体与后端', 'zh-TW': '執行智能體與後端' },
+    'Run agents and backends': { 'zh-CN': '运行智能体与后端', 'zh-TW': '執行智慧代理與後端' },
     'Routing Middleware': { 'zh-CN': '路由中间件', 'zh-TW': '路由中介層' },
     'Background Workers': { 'zh-CN': '后台工作进程', 'zh-TW': '背景工作程序' },
     'Ship and scale': { 'zh-CN': '发布与扩展', 'zh-TW': '發布與擴展' },
@@ -117,12 +117,12 @@
     'Marketplace APIs': { 'zh-CN': '市场 API', 'zh-TW': '市場 API' },
     'Checks': { 'zh-CN': '检查', 'zh-TW': '檢查' },
     'Glossary': { 'zh-CN': '术语表', 'zh-TW': '術語表' },
-    'Set up your agent': { 'zh-CN': '设置你的智能体', 'zh-TW': '設定你的智能體' },
+    'Set up your agent': { 'zh-CN': '设置你的智能体', 'zh-TW': '設定你的智慧代理' },
     'Get AI Gateway key': { 'zh-CN': '获取 AI Gateway 密钥', 'zh-TW': '取得 AI Gateway 金鑰' },
     'Deploy an app': { 'zh-CN': '部署应用', 'zh-TW': '部署應用' },
     'Call a model': { 'zh-CN': '调用模型', 'zh-TW': '呼叫模型' },
-    'Set up your coding agent': { 'zh-CN': '设置编码智能体', 'zh-TW': '設定編碼智能體' },
-    'Vercel agent setup playbook': { 'zh-CN': 'Vercel 智能体设置手册', 'zh-TW': 'Vercel 智能體設定手冊' },
+    'Set up your coding agent': { 'zh-CN': '设置编码智能体', 'zh-TW': '設定編碼智慧代理' },
+    'Vercel agent setup playbook': { 'zh-CN': 'Vercel 智能体设置手册', 'zh-TW': 'Vercel 智慧代理設定手冊' },
     'Claim Deployments': { 'zh-CN': '认领部署', 'zh-TW': '認領部署' },
     'Containers': { 'zh-CN': '容器', 'zh-TW': '容器' },
     "What's new": { 'zh-CN': '最新动态', 'zh-TW': '最新動態' },

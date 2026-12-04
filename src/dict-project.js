@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
  * path: src/dict-project.js
- * version: 0.6.0
+ * version: 0.11.3
  */
 ((ns) => {
   'use strict';
@@ -163,9 +163,9 @@
     'MX Record': { 'zh-CN': 'MX 记录', 'zh-TW': 'MX 記錄' },
 
     // ── 存储 / 环境变量（补充） ──
-    'Create Store': { 'zh-CN': '创建存储', 'zh-TW': '建立儲存庫' },
-    'Store Name': { 'zh-CN': '存储名称', 'zh-TW': '儲存庫名稱' },
-    'Connect Store': { 'zh-CN': '连接存储', 'zh-TW': '連線儲存庫' },
+    'Create Store': { 'zh-CN': '创建存储库', 'zh-TW': '建立儲存庫' },
+    'Store Name': { 'zh-CN': '存储库名称', 'zh-TW': '儲存庫名稱' },
+    'Connect Store': { 'zh-CN': '连接存储库', 'zh-TW': '連線儲存庫' },
     'Connect Database': { 'zh-CN': '连接数据库', 'zh-TW': '連線資料庫' },
     'Create Database': { 'zh-CN': '创建数据库', 'zh-TW': '建立資料庫' },
     'Environment Variable': { 'zh-CN': '环境变量', 'zh-TW': '環境變數' },

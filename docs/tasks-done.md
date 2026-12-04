@@ -113,3 +113,8 @@
 ## 阶段十七：Webhook 添加页（v0.11.2）
 
 - [x] T-60 补 9 条：`Add Webhooks`、项目范围说明、`Specific Projects`、事件说明、POST 句前后片段、`This feature is available on the Pro plan.` 及被链接拆分的 `This feature is available on the` / `Pro plan`，1135 词条
+
+## 阶段十八：词典术语整理（v0.11.3）
+
+- [x] T-61 繁体 Agent 统一为「智慧代理」（15 条由「智能體」改写）；`Secret Key` 繁体统一「金鑰」；`Create Store` / `Store Name` / `Connect Store` 简体统一「存储库」
+- [x] T-61 新建 `docs/术语表.md`（核心术语 26 条 + 不译清单 + 繁体用词约定），新建 `scripts/glossary.mjs` 禁用写法门禁并接入 `npm run check`；README 与项目规范同步

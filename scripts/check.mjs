@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { SAMPLES } from './samples.mjs';
+import { BANNED_TERMS } from './glossary.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -133,6 +134,17 @@ async function main() {
   }
 
   const patterns = ns.dictionary.patterns || [];
+
+  // 2.5) 术语一致性（见 docs/术语表.md 与 scripts/glossary.mjs）
+  for (const src of Object.keys(entries)) {
+    for (const rule of BANNED_TERMS) {
+      const value = entries[src] && entries[src][rule.field];
+      if (value && rule.re.test(value)) {
+        console.error(`✗ 术语不一致: "${src}" → "${value}"，应改用「${rule.fix}」`);
+        errors++;
+      }
+    }
+  }
   const patternSources = new Set();
   patterns.forEach((p, i) => {
     if (Object.prototype.toString.call(p.test) !== '[object RegExp]') {

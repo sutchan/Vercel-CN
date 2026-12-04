@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.6.0
+ * version: 0.11.3
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -23,16 +23,16 @@
     'Feature Flags': { 'zh-CN': '功能开关', 'zh-TW': '功能開關' },
     'Flags Explorer': { 'zh-CN': '功能开关查看器', 'zh-TW': '功能開關檢視器' },
     'Experiments': { 'zh-CN': '实验', 'zh-TW': '實驗' },
-    'Agent Runs': { 'zh-CN': '智能体运行', 'zh-TW': '智能體執行' },
+    'Agent Runs': { 'zh-CN': '智能体运行', 'zh-TW': '智慧代理執行' },
     'AI Traffic': { 'zh-CN': 'AI 流量', 'zh-TW': 'AI 流量' },
     'Vercel Plugin': { 'zh-CN': 'Vercel 插件', 'zh-TW': 'Vercel 外掛' },
-    'Agent Skills': { 'zh-CN': '智能体技能', 'zh-TW': '智能體技能' },
-    'Agent Prompt': { 'zh-CN': '智能体提示词', 'zh-TW': '智能體提示詞' },
-    'Onboard Your Agent': { 'zh-CN': '接入你的智能体', 'zh-TW': '接入你的智能體' },
-    'Paste to Your Agent': { 'zh-CN': '粘贴到你的智能体', 'zh-TW': '貼到你的智能體' },
-    'Waiting for Your Agent': { 'zh-CN': '等待你的智能体', 'zh-TW': '等待你的智能體' },
-    'Agent Onboarded': { 'zh-CN': '智能体已接入', 'zh-TW': '智能體已接入' },
-    'Agent may make mistakes. Verify all outputs.': { 'zh-CN': '智能体可能会出错，请核实所有输出。', 'zh-TW': '智能體可能會出錯，請核實所有輸出。' },
+    'Agent Skills': { 'zh-CN': '智能体技能', 'zh-TW': '智慧代理技能' },
+    'Agent Prompt': { 'zh-CN': '智能体提示词', 'zh-TW': '智慧代理提示詞' },
+    'Onboard Your Agent': { 'zh-CN': '接入你的智能体', 'zh-TW': '接入你的智慧代理' },
+    'Paste to Your Agent': { 'zh-CN': '粘贴到你的智能体', 'zh-TW': '貼到你的智慧代理' },
+    'Waiting for Your Agent': { 'zh-CN': '等待你的智能体', 'zh-TW': '等待你的智慧代理' },
+    'Agent Onboarded': { 'zh-CN': '智能体已接入', 'zh-TW': '智慧代理已接入' },
+    'Agent may make mistakes. Verify all outputs.': { 'zh-CN': '智能体可能会出错，请核实所有输出。', 'zh-TW': '智慧代理可能會出錯，請核實所有輸出。' },
     'No usage this cycle': { 'zh-CN': '本周期无用量', 'zh-TW': '本週期無用量' },
     'Usage Dashboard': { 'zh-CN': '用量仪表盘', 'zh-TW': '用量儀表板' },
     'Projects Dashboard': { 'zh-CN': '项目仪表盘', 'zh-TW': '專案儀表板' },
@@ -58,7 +58,7 @@
     'Mini Game': { 'zh-CN': '小游戏', 'zh-TW': '小遊戲' },
     'Finance Calculator': { 'zh-CN': '财务计算器', 'zh-TW': '財務計算器' },
     'Contact Form': { 'zh-CN': '联系表单', 'zh-TW': '聯絡表單' },
-    'Build an agent': { 'zh-CN': '构建智能体', 'zh-TW': '構建智能體' },
+    'Build an agent': { 'zh-CN': '构建智能体', 'zh-TW': '構建智慧代理' },
     'Vercel Marketplace': { 'zh-CN': 'Vercel 应用市场', 'zh-TW': 'Vercel 應用市場' },
     'Loading integrations…': { 'zh-CN': '正在加载集成…', 'zh-TW': '正在載入整合…' },
     'Native integrations': { 'zh-CN': '原生集成', 'zh-TW': '原生整合' },

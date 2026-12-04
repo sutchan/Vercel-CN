@@ -82,6 +82,7 @@ scripts/build.mjs   打包脚本
 scripts/check.mjs   校验脚本
 scripts/samples.mjs 校验抽样用例
 docs/项目规范.md     项目规范（模块契约 / 词典写法 / 门禁 / 版本文档流程）
+docs/术语表.md       权威译名口径（核心术语 / 不译清单 / 繁体用词约定）
 docs/tasks.md       任务清单（唯一任务源：待办 / 进度 / backlog）
 docs/tasks-done.md  已完成任务归档
 ```
@@ -89,6 +90,7 @@ docs/tasks-done.md  已完成任务归档
 ## 文档
 
 - [项目规范](docs/项目规范.md)：模块契约、词典与规则编写规范、质量门禁、版本与提交流程、覆盖边界
+- [术语表](docs/术语表.md)：权威译名口径，术语改动先改此表，再由 `npm run check` 拦截禁用写法
 - [任务清单](docs/tasks.md)：唯一任务源，未完成项、进度汇总与 backlog
 - [已完成任务](docs/tasks-done.md)：按阶段归档的历史任务
 
