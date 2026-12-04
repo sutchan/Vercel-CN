@@ -74,6 +74,10 @@ export const SAMPLES = [
   ['Collaborate on a Pro Trial', 'zh-CN', '在 Pro 试用版中协作'],
   ['You can also drag and drop your project, or choose a', 'zh-TW', '你也可以拖曳專案，或選擇'],
   ['folder', 'zh-CN', '文件夹'],
+
+  // 属性文案（placeholder / 标题）
+  ['Search Projects', 'zh-TW', '搜尋專案'],
+  ['Ask v0 to build or enter a Git repository URL…', 'zh-CN', '让 v0 构建，或输入 Git 仓库 URL…'],
   [
     'Top paths have moved to Observability inside each project.',
     'zh-CN',

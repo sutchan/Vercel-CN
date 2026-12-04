@@ -91,3 +91,9 @@
 - [x] T-51 依据 Clone Template 页截图补 7 条整句：`Next.js Boilerplate` / `Flask Python Boilerplate` 两个标题、Vite+React / Next.js / Flask / Agent 四条卡片描述、页脚「只需要 Web Analytics 或 Speed Insights？创建一个空项目」
 - [x] T-52 新增 4 条模板规则：`… Boilerplate` 标题、`Get started with … in seconds.`、`… with zero configuration.`、`Deploy … applications with zero configuration.`，覆盖截图之外的同类卡片
 - [x] T-53 新建项目页 `/new` 补 6 条：`Collaborate on a Pro Trial`、拖拽提示整句及其被链接拆分的 `file` / `or a` / `folder` 片段（v0.9.1）；输入框 placeholder 属属性，按规范不处理
+
+## 阶段十三：属性翻译（v0.10.0）
+
+- [x] T-54 scanner 新增属性翻译：`placeholder` / `title` / `aria-label` / `alt` 四类展示属性，独立跳过 `code/pre/contenteditable/data-vc-skip`，不改表单 `value`
+- [x] T-55 属性原文存入 `WeakMap`，语言切换/关闭时 `restoreAll()` 一并还原；增量节点同时处理文本与属性
+- [x] T-56 新增 `src/dict-input.js`：`Search Projects`、`Search Projects...`、`Ask v0 to build or enter a Git repository URL…`；README / 规范 / 任务文档同步，backlog 移除属性翻译

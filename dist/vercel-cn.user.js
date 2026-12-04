@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.9.1
+// @version      0.10.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       Vercel CN
 // @match        https://vercel.com/*
@@ -1131,7 +1131,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
  * path: src/dict-console.js
- * version: 0.9.1
+ * version: 0.10.0
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
  */
@@ -1316,6 +1316,30 @@
     'file': { 'zh-CN': '文件', 'zh-TW': '檔案' },
     'or a': { 'zh-CN': '或', 'zh-TW': '或' },
     'folder': { 'zh-CN': '文件夹', 'zh-TW': '資料夾' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：输入框与属性文案
+ * path: src/dict-input.js
+ * version: 0.10.0
+ *
+ * 覆盖 placeholder / title / aria-label / alt 等展示属性文案。
+ * 这些字符串不是文本节点，由 scanner.translateAttrs 单独处理。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 项目列表搜索 ──
+    'Search Projects': { 'zh-CN': '搜索项目', 'zh-TW': '搜尋專案' },
+    'Search Projects...': { 'zh-CN': '搜索项目…', 'zh-TW': '搜尋專案…' },
+
+    // ── 新建项目页输入框 ──
+    'Ask v0 to build or enter a Git repository URL…': {
+      'zh-CN': '让 v0 构建，或输入 Git 仓库 URL…',
+      'zh-TW': '讓 v0 建置，或輸入 Git 儲存庫 URL…',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -2018,20 +2042,25 @@
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
  * path: src/scanner.js
- * version: 0.1.0
+ * version: 0.10.0
  *
- * 职责：遍历文本节点翻译 / 还原；MutationObserver 监听动态内容增量翻译。
- * 布局安全：仅改写 Text.nodeValue，不改变 DOM 结构。
+ * 职责：文本节点与展示属性的翻译/还原；MutationObserver 增量翻译。
+ * 布局安全：仅改写 Text.nodeValue 与展示属性，不改 DOM 结构。
  */
 ((ns) => {
   'use strict';
-
   const SKIP = ns.config.SKIP_SELECTORS;
+
+  // 可翻译的属性（仅展示型，不影响表单值）
+  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  // 属性翻译的跳过宿主（自身不判定，避免把 input 的 placeholder 一并跳过）
+  const ATTR_SKIP = 'code,pre,script,style,[contenteditable="true"],[data-vc-skip]';
 
   ns.scanner = {
     enabled: false,
     lang: ns.config.DEFAULT_LANG,
     originals: new WeakMap(), // Text 节点 -> 原文（用于还原）
+    attrOriginals: new WeakMap(), // 元素 -> { 属性名: 原文 }
     _observer: null,
     _timer: null,
     _pending: new Set(),
@@ -2096,14 +2125,56 @@
       while ((node = walker.nextNode())) ns.scanner.restoreNode(node);
     },
 
+    // 翻译元素上的展示属性（placeholder / title / aria-label / alt）
+    translateAttrs(root) {
+      if (!root || !ns.scanner.enabled) return;
+      const panelHost = ns.panel && ns.panel._host;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
+        acceptNode: (el) => {
+          if (panelHost && panelHost.contains(el)) return NodeFilter.FILTER_REJECT;
+          if (el.closest(ATTR_SKIP)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      let el;
+      while ((el = walker.nextNode())) {
+        if (ns.scanner.attrOriginals.has(el)) continue;
+        let store = null;
+        for (const attr of ATTRS) {
+          const value = el.getAttribute(attr);
+          if (!value) continue;
+          const trimmed = value.trim();
+          if (!trimmed) continue;
+          const translated = ns.translator.translate(trimmed, ns.scanner.lang);
+          if (translated === null || translated === trimmed) continue;
+          if (!store) store = {};
+          store[attr] = value;
+          el.setAttribute(attr, translated);
+        }
+        if (store) ns.scanner.attrOriginals.set(el, store);
+      }
+    },
+    // 还原元素属性
+    restoreAttrs(root) {
+      if (!root) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let el;
+      while ((el = walker.nextNode())) {
+        const store = ns.scanner.attrOriginals.get(el);
+        if (!store) continue;
+        for (const attr of Object.keys(store)) el.setAttribute(attr, store[attr]);
+        ns.scanner.attrOriginals.delete(el);
+      }
+    },
     // 全量翻译 / 还原
     translateAll() {
       ns.scanner.translateSubtree(document.body);
+      ns.scanner.translateAttrs(document.body);
     },
     restoreAll() {
       ns.scanner.restoreSubtree(document.body);
+      ns.scanner.restoreAttrs(document.body);
     },
-
     // 应用状态（开关 / 语言切换）：先还原再按新状态重译
     applyState(state) {
       const enabled = !!state.enabled;
@@ -2146,7 +2217,10 @@
       }
       for (const node of ns.scanner._pending) {
         if (node.nodeType === Node.TEXT_NODE) ns.scanner.translateNode(node);
-        else ns.scanner.translateSubtree(node);
+        else {
+          ns.scanner.translateSubtree(node);
+          ns.scanner.translateAttrs(node);
+        }
       }
       ns.scanner._pending.clear();
     },

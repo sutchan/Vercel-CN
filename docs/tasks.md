@@ -35,10 +35,10 @@
 | T-50 | 已完成 | 补齐控制台「Create New」菜单 5 条（Domain / Agent / AI Gateway Key / Team Member 等），1063 词条（v0.8.1） |
 | T-51 ~ T-52 | 已完成 | 模板库卡片 7 条 + 4 条模板规则，1070 词条 / 36 规则（v0.9.0） |
 | T-53 | 已完成 | 新建项目页补 6 条（协作按钮 + 拖拽提示含链接片段），1076 词条（v0.9.1） |
+| T-54 ~ T-56 | 已完成 | 属性翻译（placeholder/title/aria-label/alt）+ 新模块 dict-input，1079 词条（v0.10.0） |
 
 ## 后续增强（backlog，暂不实施）
 
-- [ ] 属性翻译（`placeholder` / `title` / `aria-label` / `alt`）
 - [ ] 外部翻译 API 兜底（未命中词典时）
 - [ ] 词典在线更新 / 用户自定义词典
 - [ ] 控制面板拖拽与位置记忆

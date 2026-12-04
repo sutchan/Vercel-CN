@@ -7,6 +7,7 @@
 - 覆盖静态渲染与动态加载的文本内容（`MutationObserver` 监听 + 增量翻译）
 - 保持页面布局不被破坏（仅改写文本节点，跳过代码 / 输入框 / 富文本区域）
 - 内置词典，离线、零依赖、零 CORS 请求
+- 同时翻译文本节点与 `placeholder` / `title` / `aria-label` / `alt`，切换语言或关闭时可完整还原
 - 覆盖站点公开页、项目控制台、用量页与账户设置页（资料 / 令牌 / 会话 / 双重验证）
 - 长句整段翻译：定价特性说明、企业能力、安全页 FAQ 与文档中心卡片描述
 - 模板库卡片：标题与描述的整句翻译（如 `Next.js Boilerplate`、`Get started with …`）
@@ -57,6 +58,7 @@ src/dict-integrations.js 词典子模块：集成 / 市场 / Git 服务商 / 存
 src/dict-site.js    词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
 src/dict-product.js 词典子模块：平台与产品术语
 src/dict-console.js 词典子模块：控制台导航 / 安全与网络
+src/dict-input.js   词典子模块：输入框与属性文案（placeholder / title / alt）
 src/dict-account.js 词典子模块：账户设置 / 令牌 / 会话 / 双重验证
 src/dict-longtext.js 词典子模块：长句（定价特性 / 企业能力）
 src/dict-security.js 词典子模块：长句（安全 FAQ / 防护说明）
@@ -93,5 +95,5 @@ docs/tasks-done.md  已完成任务归档
 
 ## 局限（见 docs/tasks.md 后续增强）
 
-- 仅翻译文本节点，不翻译 `placeholder` / `title` / `aria-label` 等属性
+- 仅翻译文本节点与 `placeholder` / `title` / `aria-label` / `alt` 四类展示属性；表单 `value`、代码块、富文本区域保持原文
 - 词典未覆盖的文案保持英文原文（预留了 API 翻译扩展点，默认关闭）
