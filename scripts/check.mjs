@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { SAMPLES } from './samples.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -145,33 +146,11 @@ async function main() {
     }
   });
 
-  // 3) 翻译引擎抽样
-  const cases = [
-    [ns.translator.translate('Dashboard', 'zh-CN'), '仪表盘'],
-    [ns.translator.translate('Settings', 'zh-TW'), '設定'],
-    [ns.translator.translate('just now', 'zh-CN'), '刚刚'],
-    [ns.translator.translate('3 minutes ago', 'zh-TW'), '3 分鐘前'],
-    [ns.translator.translate('Two-Factor Authentication', 'zh-CN'), '双重身份验证'],
-    [ns.translator.translate('Rollback', 'zh-TW'), '復原'],
-    [ns.translator.translate('Payment Method', 'zh-CN'), '付款方式'],
-    [ns.translator.translate('2 weeks ago', 'zh-TW'), '2 週前'],
-    [ns.translator.translate('5 months ago', 'zh-CN'), '5 个月前'],
-    [ns.translator.translate('less than a minute ago', 'zh-TW'), '不到一分鐘前'],
-    [ns.translator.translate('Serverless Functions', 'zh-CN'), '无服务器函数'],
-    [ns.translator.translate('Cache Miss', 'zh-TW'), '快取未命中'],
-    [ns.translator.translate('Invoice History', 'zh-CN'), '发票历史'],
-    [ns.translator.translate('Last 7 days', 'zh-TW'), '最近 7 天'],
-    [ns.translator.translate('Deployed in 1m 30s', 'zh-CN'), '部署耗时 1 分 30 秒'],
-    [ns.translator.translate('Built in 45s', 'zh-TW'), '構建耗時 45 秒'],
-    [ns.translator.translate('2 days remaining', 'zh-TW'), '剩餘 2 天'],
-    [ns.translator.translate('Deployed in 45s', 'zh-CN'), '部署耗时 45 秒'],
-    [ns.translator.translate('Built in 1m', 'zh-TW'), '構建耗時 1 分鐘'],
-    [ns.translator.translate('Skip to content', 'zh-TW'), '跳至主要內容'],
-    [ns.translator.translate('Web Application Firewall', 'zh-CN'), 'Web 应用防火墙'],
-    [ns.translator.translate('Dec 3, 2026', 'zh-CN'), '2026年12月3日'],
-    [ns.translator.translate('Loading status...', 'zh-TW'), '正在載入狀態…'],
-    [ns.translator.translate('yesterday', 'zh-CN'), '昨天'],
-  ];
+  // 3) 翻译引擎抽样（用例见 scripts/samples.mjs）
+  const cases = SAMPLES.map(([text, lang, want]) => [
+    ns.translator.translate(text, lang),
+    want,
+  ]);
   for (const [got, want] of cases) {
     if (got !== want) {
       console.error(`✗ 翻译抽样不符: 期望 "${want}"，实际 "${got}"`);

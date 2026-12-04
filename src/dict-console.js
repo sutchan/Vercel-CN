@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
  * path: src/dict-console.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
  */
@@ -126,5 +126,43 @@
     'Vercel Sandbox': { 'zh-CN': 'Vercel 沙箱', 'zh-TW': 'Vercel 沙箱' },
     'Vercel Queues': { 'zh-CN': 'Vercel 队列', 'zh-TW': 'Vercel 佇列' },
     'Vercel Workflows': { 'zh-CN': 'Vercel 工作流', 'zh-TW': 'Vercel 工作流程' },
+
+    // ── 用量页 / 项目控制台（补充） ──
+    'Find': { 'zh-CN': '查找', 'zh-TW': '尋找' },
+    'Networking': { 'zh-CN': '网络', 'zh-TW': '網路' },
+    'Fast Origin Transfer': { 'zh-CN': '快速源站传输', 'zh-TW': '快速來源傳輸' },
+    'Private Data Transfer': { 'zh-CN': '私有数据传输', 'zh-TW': '私有資料傳輸' },
+    'PrivateLink Data Transfer': { 'zh-CN': 'PrivateLink 数据传输', 'zh-TW': 'PrivateLink 資料傳輸' },
+    'CDN Request CPU Duration': { 'zh-CN': 'CDN 请求 CPU 耗时', 'zh-TW': 'CDN 請求 CPU 耗時' },
+    'Microfrontends Routing': { 'zh-CN': '微前端路由', 'zh-TW': '微前端路由' },
+    'ISR Reads': { 'zh-CN': 'ISR 读取', 'zh-TW': 'ISR 讀取' },
+    'ISR Writes': { 'zh-CN': 'ISR 写入', 'zh-TW': 'ISR 寫入' },
+    'Reads': { 'zh-CN': '读取', 'zh-TW': '讀取' },
+    'Writes': { 'zh-CN': '写入', 'zh-TW': '寫入' },
+    'Bandwidth': { 'zh-CN': '带宽', 'zh-TW': '頻寬' },
+    'Revalidations': { 'zh-CN': '重新验证', 'zh-TW': '重新驗證' },
+    'Throttles': { 'zh-CN': '限流次数', 'zh-TW': '節流次數' },
+    'Fluid Provisioned Memory': { 'zh-CN': 'Fluid 预置内存', 'zh-TW': 'Fluid 預置記憶體' },
+    'Fluid Active CPU': { 'zh-CN': 'Fluid 活动 CPU', 'zh-TW': 'Fluid 作用中 CPU' },
+    'Execution Units': { 'zh-CN': '执行单元', 'zh-TW': '執行單元' },
+    'CPU Time': { 'zh-CN': 'CPU 时间', 'zh-TW': 'CPU 時間' },
+    'Edge Middleware': { 'zh-CN': '边缘中间件', 'zh-TW': '邊緣中介層' },
+    'Product': { 'zh-CN': '产品', 'zh-TW': '產品' },
+    'Direction': { 'zh-CN': '方向', 'zh-TW': '方向' },
+    'Project': { 'zh-CN': '项目', 'zh-TW': '專案' },
+    'Incoming': { 'zh-CN': '传入', 'zh-TW': '傳入' },
+    'Outgoing': { 'zh-CN': '传出', 'zh-TW': '傳出' },
+    'Last 90 Days': { 'zh-CN': '最近 90 天', 'zh-TW': '最近 90 天' },
+    'Upgrade to Pro': { 'zh-CN': '升级到 Pro', 'zh-TW': '升級至 Pro' },
+    'Open in Observability': { 'zh-CN': '在可观测性中打开', 'zh-TW': '在可觀測性中開啟' },
+    'Build and Deployment': { 'zh-CN': '构建与部署', 'zh-TW': '構建與部署' },
+    'Top paths have moved to Observability inside each project.': {
+      'zh-CN': '热门路径已移至各项目内的可观测性。',
+      'zh-TW': '熱門路徑已移至各專案內的可觀測性。',
+    },
+    "The data transfer between Vercel's CDN and your sites' end users.": {
+      'zh-CN': 'Vercel CDN 与站点最终用户之间的数据传输。',
+      'zh-TW': 'Vercel CDN 與網站終端使用者之間的資料傳輸。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

@@ -40,12 +40,13 @@ src/dict-site.js    词典子模块：站点通用 / 页脚法律 / 登录注册
 src/dict-product.js 词典子模块：平台与产品术语
 src/dict-console.js 词典子模块：控制台导航 / 安全与网络
 src/dict-patterns.js 词典子模块：动态规则
-src/translator.js   翻译引擎（查询 / 缓存 / 扩展点）
+src/translator.js   翻译引擎（查询 / 日期本地化 / 缓存 / 扩展点）
 src/scanner.js      DOM 扫描与动态监听
 src/panel.js        控制面板 UI 与持久化
 src/main.js         主入口编排
 scripts/build.mjs   打包脚本（模块合并 → dist/vercel-cn.user.js）
 scripts/check.mjs   校验脚本（词典完整性 + 跨模块去重 + 语法检查）
+scripts/samples.mjs 校验抽样用例（翻译回归）
 ```
 
 ## 任务清单
@@ -97,6 +98,15 @@ scripts/check.mjs   校验脚本（词典完整性 + 跨模块去重 + 语法检
 - [x] T-32 新增动态规则：加载状态占位、`Mon D, YYYY` 绝对日期
 - [x] T-33 版本号 0.4.0 同步（`package.json` / 模块头 / 构建产物）与文档更新
 
+### 阶段七：控制台用量页修正与日期本地化（v0.5.0）
+
+- [x] T-34 修正纯时长误译：`0s` / `12s` 不再匹配成「N 秒前」，相对时间规则强制要求 `ago`，另补纯时长与 `1m 30s` 组合规则
+- [x] T-35 日期本地化下沉到引擎：`dictionary.months` 月份表 + `translator.localizeDate` 整串识别 `Nov 6` / `Dec 3, 2026` / `Nov 3, 19:00 - Dec 3, 19:00`，删除 12 条月份硬编码规则
+- [x] T-36 用量页对照补词：`Reads` / `Writes` / `Bandwidth` / `Revalidations` / `Throttles` / `Fluid Active CPU` / `Execution Units` / `Edge Middleware` 等 30 条进 `src/dict-console.js`
+- [x] T-37 抽样用例抽离为 `scripts/samples.mjs`（33 条，含 `0s`、日期区间、`Updated 2m ago`、混合语言长句回归），`check.mjs` 保持 ≤200 行
+- [x] T-38 新增 `Updated N ago` / 纯时长规则，规则总数 32 条
+- [x] T-39 版本号 0.5.0 同步（`package.json` / 模块头 / 构建产物）与文档更新
+
 ## 进度与状态
 
 | 任务 | 状态 | 说明 |
@@ -105,6 +115,7 @@ scripts/check.mjs   校验脚本（词典完整性 + 跨模块去重 + 语法检
 | T-11 ~ T-16 | 已完成 | 词典按业务域拆分为 4 个子模块，217 词条 / 12 规则，校验通过 |
 | T-17 ~ T-26 | 已完成 | 词典扩至 8 个子模块，552 词条 / 24 规则，校验通过（v0.3.0） |
 | T-27 ~ T-33 | 已完成 | 对照线上页面补词，词典扩至 11 个子模块，904 词条 / 37 规则，校验通过（v0.4.0） |
+| T-34 ~ T-39 | 已完成 | 用量页修正 + 日期本地化，934 词条 / 32 规则，校验通过（v0.5.0） |
 
 ## 后续增强（backlog，暂不实施）
 

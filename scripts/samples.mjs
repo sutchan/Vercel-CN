@@ -1,0 +1,56 @@
+/**
+ * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
+ * path: scripts/samples.mjs
+ * version: 0.5.0
+ *
+ * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
+ */
+export const SAMPLES = [
+  // 基础词条
+  ['Dashboard', 'zh-CN', '仪表盘'],
+  ['Settings', 'zh-TW', '設定'],
+  ['Two-Factor Authentication', 'zh-CN', '双重身份验证'],
+  ['Rollback', 'zh-TW', '復原'],
+  ['Payment Method', 'zh-CN', '付款方式'],
+  ['Serverless Functions', 'zh-CN', '无服务器函数'],
+  ['Cache Miss', 'zh-TW', '快取未命中'],
+  ['Invoice History', 'zh-CN', '发票历史'],
+  ['Skip to content', 'zh-TW', '跳至主要內容'],
+  ['Web Application Firewall', 'zh-CN', 'Web 应用防火墙'],
+  ['Fluid Active CPU', 'zh-CN', 'Fluid 活动 CPU'],
+
+  // 相对时间
+  ['just now', 'zh-CN', '刚刚'],
+  ['yesterday', 'zh-CN', '昨天'],
+  ['3 minutes ago', 'zh-TW', '3 分鐘前'],
+  ['2 weeks ago', 'zh-TW', '2 週前'],
+  ['5 months ago', 'zh-CN', '5 个月前'],
+  ['less than a minute ago', 'zh-TW', '不到一分鐘前'],
+  ['Updated 2m ago', 'zh-CN', '更新于 2 分钟前'],
+
+  // 纯时长（不应带“前”）
+  ['0s', 'zh-TW', '0 秒'],
+  ['12s', 'zh-CN', '12 秒'],
+  ['Built in 45s', 'zh-TW', '構建耗時 45 秒'],
+  ['Built in 1m', 'zh-TW', '構建耗時 1 分鐘'],
+
+  // 部署耗时 / 倒计时
+  ['Deployed in 1m 30s', 'zh-CN', '部署耗时 1 分 30 秒'],
+  ['Deployed in 45s', 'zh-CN', '部署耗时 45 秒'],
+  ['2 days remaining', 'zh-TW', '剩餘 2 天'],
+
+  // 日期
+  ['Dec 3, 2026', 'zh-CN', '2026年12月3日'],
+  ['Nov 6', 'zh-TW', '11月6日'],
+  ['Nov 3, 19:00 - Dec 3, 19:00', 'zh-CN', '11月3日 19:00 - 12月3日 19:00'],
+
+  // 占位 / 句子
+  ['Loading status...', 'zh-TW', '正在載入狀態…'],
+  ['Last 7 days', 'zh-TW', '最近 7 天'],
+  ['Last 30 Days', 'zh-CN', '最近 30 天'],
+  [
+    'Top paths have moved to Observability inside each project.',
+    'zh-CN',
+    '热门路径已移至各项目内的可观测性。',
+  ],
+];

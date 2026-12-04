@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/translator.js
- * version: 0.1.0
+ * version: 0.5.0
  *
- * 职责：词典/规则查询 + 命中缓存 + 外部 API 扩展点。
+ * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
  */
 ((ns) => {
@@ -20,6 +20,50 @@
     for (const src of Object.keys(entries)) {
       lowerEntries.set(src.toLowerCase(), entries[src]);
     }
+  }
+
+  // 月份缩写统一成 "Nov" 这种首字母大写形式后再查表
+  function monthNo(name) {
+    const map = ns.dictionary.months;
+    if (!map) return null;
+    const key = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+    return map[key] || null;
+  }
+
+  /**
+   * 日期本地化（整串匹配，避免误伤正文）。
+   * 支持：Nov 6 / Nov 3, 19:00 / Dec 3, 2026 / Nov 3, 19:00 - Dec 3, 19:00
+   */
+  function localizeDate(src, lang) {
+    let m = src.match(
+      /^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})\s*[-–]\s*([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})$/
+    );
+    if (m) {
+      const a = monthNo(m[1]);
+      const b = monthNo(m[4]);
+      if (a && b) return `${a}月${m[2]}日 ${m[3]} - ${b}月${m[5]}日 ${m[6]}`;
+      return null;
+    }
+
+    m = src.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})$/);
+    if (m) {
+      const mo = monthNo(m[1]);
+      return mo ? `${mo}月${m[2]}日 ${m[3]}` : null;
+    }
+
+    m = src.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})$/);
+    if (m) {
+      const mo = monthNo(m[1]);
+      return mo ? `${m[3]}年${mo}月${m[2]}日` : null;
+    }
+
+    m = src.match(/^([A-Za-z]{3})\s+(\d{1,2})$/);
+    if (m) {
+      const mo = monthNo(m[1]);
+      return mo ? `${mo}月${m[2]}日` : null;
+    }
+
+    return null;
   }
 
   ns.translator = {
@@ -48,7 +92,10 @@
       const entry = lowerEntries.get(key);
       if (entry && entry[lang]) result = entry[lang];
 
-      // 2) 动态规则（带变量，如时间/数量）
+      // 2) 日期本地化（整串匹配）
+      if (result === null) result = localizeDate(src, lang);
+
+      // 3) 动态规则（带变量，如时间/数量）
       if (result === null) {
         const patterns = ns.dictionary.patterns || [];
         for (const p of patterns) {

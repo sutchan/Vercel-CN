@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
-// @version      0.4.0
+// @version      0.5.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       Vercel CN
 // @match        https://vercel.com/*
@@ -68,7 +68,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典聚合器
  * path: src/dictionary.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 各业务域词条由 dict-*.js 子模块通过 add() 注册，保持单文件 ≤200 行。
  * 公开契约不变：ns.dictionary.entries / ns.dictionary.patterns。
@@ -79,6 +79,22 @@
   ns.dictionary = {
     entries: {},
     patterns: [],
+
+    // 英文月份缩写（供翻译引擎做日期本地化，如 "Nov 3, 19:00 - Dec 3, 19:00"）
+    months: {
+      Jan: 1,
+      Feb: 2,
+      Mar: 3,
+      Apr: 4,
+      May: 5,
+      Jun: 6,
+      Jul: 7,
+      Aug: 8,
+      Sep: 9,
+      Oct: 10,
+      Nov: 11,
+      Dec: 12,
+    },
 
     // 合并词条与规则（供各词典子模块调用）
     add(entries, patterns) {
@@ -93,7 +109,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：导航 / 账号 / 团队角色
  * path: src/dict-nav.js
- * version: 0.4.0
+ * version: 0.5.0
  */
 ((ns) => {
   'use strict';
@@ -234,7 +250,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
  * path: src/dict-project.js
- * version: 0.4.0
+ * version: 0.5.0
  */
 ((ns) => {
   'use strict';
@@ -416,7 +432,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.4.0
+ * version: 0.5.0
  */
 ((ns) => {
   'use strict';
@@ -593,7 +609,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐与结算字段。
  */
@@ -692,7 +708,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置等。
  */
@@ -757,7 +773,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
  * path: src/dict-observe.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
  */
@@ -824,7 +840,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict-integrations.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
@@ -871,7 +887,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
  * path: src/dict-site.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。
  */
@@ -1020,7 +1036,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -1091,7 +1107,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
  * path: src/dict-console.js
- * version: 0.4.0
+ * version: 0.5.0
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
  */
@@ -1216,20 +1232,61 @@
     'Vercel Sandbox': { 'zh-CN': 'Vercel 沙箱', 'zh-TW': 'Vercel 沙箱' },
     'Vercel Queues': { 'zh-CN': 'Vercel 队列', 'zh-TW': 'Vercel 佇列' },
     'Vercel Workflows': { 'zh-CN': 'Vercel 工作流', 'zh-TW': 'Vercel 工作流程' },
+
+    // ── 用量页 / 项目控制台（补充） ──
+    'Find': { 'zh-CN': '查找', 'zh-TW': '尋找' },
+    'Networking': { 'zh-CN': '网络', 'zh-TW': '網路' },
+    'Fast Origin Transfer': { 'zh-CN': '快速源站传输', 'zh-TW': '快速來源傳輸' },
+    'Private Data Transfer': { 'zh-CN': '私有数据传输', 'zh-TW': '私有資料傳輸' },
+    'PrivateLink Data Transfer': { 'zh-CN': 'PrivateLink 数据传输', 'zh-TW': 'PrivateLink 資料傳輸' },
+    'CDN Request CPU Duration': { 'zh-CN': 'CDN 请求 CPU 耗时', 'zh-TW': 'CDN 請求 CPU 耗時' },
+    'Microfrontends Routing': { 'zh-CN': '微前端路由', 'zh-TW': '微前端路由' },
+    'ISR Reads': { 'zh-CN': 'ISR 读取', 'zh-TW': 'ISR 讀取' },
+    'ISR Writes': { 'zh-CN': 'ISR 写入', 'zh-TW': 'ISR 寫入' },
+    'Reads': { 'zh-CN': '读取', 'zh-TW': '讀取' },
+    'Writes': { 'zh-CN': '写入', 'zh-TW': '寫入' },
+    'Bandwidth': { 'zh-CN': '带宽', 'zh-TW': '頻寬' },
+    'Revalidations': { 'zh-CN': '重新验证', 'zh-TW': '重新驗證' },
+    'Throttles': { 'zh-CN': '限流次数', 'zh-TW': '節流次數' },
+    'Fluid Provisioned Memory': { 'zh-CN': 'Fluid 预置内存', 'zh-TW': 'Fluid 預置記憶體' },
+    'Fluid Active CPU': { 'zh-CN': 'Fluid 活动 CPU', 'zh-TW': 'Fluid 作用中 CPU' },
+    'Execution Units': { 'zh-CN': '执行单元', 'zh-TW': '執行單元' },
+    'CPU Time': { 'zh-CN': 'CPU 时间', 'zh-TW': 'CPU 時間' },
+    'Edge Middleware': { 'zh-CN': '边缘中间件', 'zh-TW': '邊緣中介層' },
+    'Product': { 'zh-CN': '产品', 'zh-TW': '產品' },
+    'Direction': { 'zh-CN': '方向', 'zh-TW': '方向' },
+    'Project': { 'zh-CN': '项目', 'zh-TW': '專案' },
+    'Incoming': { 'zh-CN': '传入', 'zh-TW': '傳入' },
+    'Outgoing': { 'zh-CN': '传出', 'zh-TW': '傳出' },
+    'Last 90 Days': { 'zh-CN': '最近 90 天', 'zh-TW': '最近 90 天' },
+    'Upgrade to Pro': { 'zh-CN': '升级到 Pro', 'zh-TW': '升級至 Pro' },
+    'Open in Observability': { 'zh-CN': '在可观测性中打开', 'zh-TW': '在可觀測性中開啟' },
+    'Build and Deployment': { 'zh-CN': '构建与部署', 'zh-TW': '構建與部署' },
+    'Top paths have moved to Observability inside each project.': {
+      'zh-CN': '热门路径已移至各项目内的可观测性。',
+      'zh-TW': '熱門路徑已移至各專案內的可觀測性。',
+    },
+    "The data transfer between Vercel's CDN and your sites' end users.": {
+      'zh-CN': 'Vercel CDN 与站点最终用户之间的数据传输。',
+      'zh-TW': 'Vercel CDN 與網站終端使用者之間的資料傳輸。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
  * path: src/dict-patterns.js
- * version: 0.4.0
+ * version: 0.5.0
  *
- * 规则模板用 $1/$2 占位；顺序：具体 → 宽泛，避免宽泛规则抢先匹配。
+ * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。
+ * 相对时间必须带 ago，避免把 "0s" 这类纯时长误译成 "0 秒前"。
+ * 绝对日期（Nov 3, 19:00 / Dec 3, 2026）由 translator 的日期本地化处理。
  */
 ((ns) => {
   'use strict';
 
   ns.dictionary.add(null, [
+    // ── 固定短语 ──
     { test: /^just now$/i, 'zh-CN': '刚刚', 'zh-TW': '剛剛' },
     { test: /^less than a minute ago$/i, 'zh-CN': '不到一分钟前', 'zh-TW': '不到一分鐘前' },
     { test: /^a minute ago$/i, 'zh-CN': '一分钟前', 'zh-TW': '一分鐘前' },
@@ -1242,6 +1299,8 @@
       'zh-CN': '正在加载状态…',
       'zh-TW': '正在載入狀態…',
     },
+
+    // ── 构建 / 部署 / 刷新耗时（须先于纯时长规则） ──
     {
       test: /^Deployed in (\d+)m\s*(\d+)s$/i,
       'zh-CN': '部署耗时 $1 分 $2 秒',
@@ -1258,11 +1317,6 @@
       'zh-TW': '部署耗時 $1 分鐘',
     },
     {
-      test: /^Built in (\d+)\s*(?:m|mins?|minutes?)$/i,
-      'zh-CN': '构建耗时 $1 分钟',
-      'zh-TW': '構建耗時 $1 分鐘',
-    },
-    {
       test: /^Built in (\d+)m\s*(\d+)s$/i,
       'zh-CN': '构建耗时 $1 分 $2 秒',
       'zh-TW': '構建耗時 $1 分 $2 秒',
@@ -1273,10 +1327,91 @@
       'zh-TW': '構建耗時 $1 秒',
     },
     {
+      test: /^Built in (\d+)\s*(?:m|mins?|minutes?)$/i,
+      'zh-CN': '构建耗时 $1 分钟',
+      'zh-TW': '構建耗時 $1 分鐘',
+    },
+    {
+      test: /^Updated (\d+)\s*(?:s|secs?|seconds?) ago$/i,
+      'zh-CN': '更新于 $1 秒前',
+      'zh-TW': '更新於 $1 秒前',
+    },
+    {
+      test: /^Updated (\d+)\s*(?:m|mins?|minutes?) ago$/i,
+      'zh-CN': '更新于 $1 分钟前',
+      'zh-TW': '更新於 $1 分鐘前',
+    },
+    {
+      test: /^Updated (\d+)\s*(?:h|hrs?|hours?) ago$/i,
+      'zh-CN': '更新于 $1 小时前',
+      'zh-TW': '更新於 $1 小時前',
+    },
+    {
+      test: /^Updated (\d+)\s*(?:d|days?) ago$/i,
+      'zh-CN': '更新于 $1 天前',
+      'zh-TW': '更新於 $1 天前',
+    },
+
+    // ── 相对时间（必须带 ago） ──
+    {
+      test: /^(\d+)\s*(?:s|secs?|seconds?) ago$/i,
+      'zh-CN': '$1 秒前',
+      'zh-TW': '$1 秒前',
+    },
+    {
+      test: /^(\d+)\s*(?:m|mins?|minutes?) ago$/i,
+      'zh-CN': '$1 分钟前',
+      'zh-TW': '$1 分鐘前',
+    },
+    {
+      test: /^(\d+)\s*(?:h|hrs?|hours?) ago$/i,
+      'zh-CN': '$1 小时前',
+      'zh-TW': '$1 小時前',
+    },
+    {
+      test: /^(\d+)\s*(?:d|days?) ago$/i,
+      'zh-CN': '$1 天前',
+      'zh-TW': '$1 天前',
+    },
+    {
+      test: /^(\d+)\s*(?:w|weeks?) ago$/i,
+      'zh-CN': '$1 周前',
+      'zh-TW': '$1 週前',
+    },
+    {
+      test: /^(\d+)\s*(?:mo|mos|months?) ago$/i,
+      'zh-CN': '$1 个月前',
+      'zh-TW': '$1 個月前',
+    },
+    {
+      test: /^(\d+)\s*(?:y|yrs?|years?) ago$/i,
+      'zh-CN': '$1 年前',
+      'zh-TW': '$1 年前',
+    },
+
+    // ── 纯时长（无 ago，用于 CPU / 请求耗时） ──
+    {
+      test: /^(\d+)\s*(?:s|secs?|seconds?)$/i,
+      'zh-CN': '$1 秒',
+      'zh-TW': '$1 秒',
+    },
+    {
+      test: /^(\d+)\s*(?:m|mins?|minutes?)$/i,
+      'zh-CN': '$1 分钟',
+      'zh-TW': '$1 分鐘',
+    },
+    {
+      test: /^(\d+)\s*(?:h|hrs?|hours?)$/i,
+      'zh-CN': '$1 小时',
+      'zh-TW': '$1 小時',
+    },
+    {
       test: /^(\d+)m\s*(\d+)s$/i,
       'zh-CN': '$1 分 $2 秒',
       'zh-TW': '$1 分 $2 秒',
     },
+
+    // ── 倒计时 / 到期 ──
     {
       test: /^(\d+)\s*(?:days?|d)\s+remaining$/i,
       'zh-CN': '剩余 $1 天',
@@ -1292,64 +1427,15 @@
       'zh-CN': '$1 天后到期',
       'zh-TW': '$1 天後到期',
     },
-    {
-      test: /^(\d+)\s*(?:s|secs?|seconds?)(?:\s+ago)?$/i,
-      'zh-CN': '$1 秒前',
-      'zh-TW': '$1 秒前',
-    },
-    {
-      test: /^(\d+)\s*(?:m|mins?|minutes?)(?:\s+ago)?$/i,
-      'zh-CN': '$1 分钟前',
-      'zh-TW': '$1 分鐘前',
-    },
-    {
-      test: /^(\d+)\s*(?:h|hrs?|hours?)(?:\s+ago)?$/i,
-      'zh-CN': '$1 小时前',
-      'zh-TW': '$1 小時前',
-    },
-    {
-      test: /^(\d+)\s*(?:d|days?)(?:\s+ago)?$/i,
-      'zh-CN': '$1 天前',
-      'zh-TW': '$1 天前',
-    },
-    {
-      test: /^(\d+)\s*(?:w|weeks?)(?:\s+ago)?$/i,
-      'zh-CN': '$1 周前',
-      'zh-TW': '$1 週前',
-    },
-    {
-      test: /^(\d+)\s*(?:mo|mos|months?)(?:\s+ago)?$/i,
-      'zh-CN': '$1 个月前',
-      'zh-TW': '$1 個月前',
-    },
-    {
-      test: /^(\d+)\s*(?:y|yrs?|years?)(?:\s+ago)?$/i,
-      'zh-CN': '$1 年前',
-      'zh-TW': '$1 年前',
-    },
-
-    // ── 绝对日期（日志 / 部署列表的 "Dec 3, 2026"） ──
-    { test: /^Jan (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年1月$1日', 'zh-TW': '$2年1月$1日' },
-    { test: /^Feb (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年2月$1日', 'zh-TW': '$2年2月$1日' },
-    { test: /^Mar (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年3月$1日', 'zh-TW': '$2年3月$1日' },
-    { test: /^Apr (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年4月$1日', 'zh-TW': '$2年4月$1日' },
-    { test: /^May (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年5月$1日', 'zh-TW': '$2年5月$1日' },
-    { test: /^Jun (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年6月$1日', 'zh-TW': '$2年6月$1日' },
-    { test: /^Jul (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年7月$1日', 'zh-TW': '$2年7月$1日' },
-    { test: /^Aug (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年8月$1日', 'zh-TW': '$2年8月$1日' },
-    { test: /^Sep (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年9月$1日', 'zh-TW': '$2年9月$1日' },
-    { test: /^Oct (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年10月$1日', 'zh-TW': '$2年10月$1日' },
-    { test: /^Nov (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年11月$1日', 'zh-TW': '$2年11月$1日' },
-    { test: /^Dec (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年12月$1日', 'zh-TW': '$2年12月$1日' },
   ]);
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/translator.js
- * version: 0.1.0
+ * version: 0.5.0
  *
- * 职责：词典/规则查询 + 命中缓存 + 外部 API 扩展点。
+ * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
  */
 ((ns) => {
@@ -1366,6 +1452,50 @@
     for (const src of Object.keys(entries)) {
       lowerEntries.set(src.toLowerCase(), entries[src]);
     }
+  }
+
+  // 月份缩写统一成 "Nov" 这种首字母大写形式后再查表
+  function monthNo(name) {
+    const map = ns.dictionary.months;
+    if (!map) return null;
+    const key = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+    return map[key] || null;
+  }
+
+  /**
+   * 日期本地化（整串匹配，避免误伤正文）。
+   * 支持：Nov 6 / Nov 3, 19:00 / Dec 3, 2026 / Nov 3, 19:00 - Dec 3, 19:00
+   */
+  function localizeDate(src, lang) {
+    let m = src.match(
+      /^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})\s*[-–]\s*([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})$/
+    );
+    if (m) {
+      const a = monthNo(m[1]);
+      const b = monthNo(m[4]);
+      if (a && b) return `${a}月${m[2]}日 ${m[3]} - ${b}月${m[5]}日 ${m[6]}`;
+      return null;
+    }
+
+    m = src.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})$/);
+    if (m) {
+      const mo = monthNo(m[1]);
+      return mo ? `${mo}月${m[2]}日 ${m[3]}` : null;
+    }
+
+    m = src.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})$/);
+    if (m) {
+      const mo = monthNo(m[1]);
+      return mo ? `${m[3]}年${mo}月${m[2]}日` : null;
+    }
+
+    m = src.match(/^([A-Za-z]{3})\s+(\d{1,2})$/);
+    if (m) {
+      const mo = monthNo(m[1]);
+      return mo ? `${mo}月${m[2]}日` : null;
+    }
+
+    return null;
   }
 
   ns.translator = {
@@ -1394,7 +1524,10 @@
       const entry = lowerEntries.get(key);
       if (entry && entry[lang]) result = entry[lang];
 
-      // 2) 动态规则（带变量，如时间/数量）
+      // 2) 日期本地化（整串匹配）
+      if (result === null) result = localizeDate(src, lang);
+
+      // 3) 动态规则（带变量，如时间/数量）
       if (result === null) {
         const patterns = ns.dictionary.patterns || [];
         for (const p of patterns) {

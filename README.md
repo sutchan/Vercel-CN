@@ -7,6 +7,7 @@
 - 覆盖静态渲染与动态加载的文本内容（`MutationObserver` 监听 + 增量翻译）
 - 保持页面布局不被破坏（仅改写文本节点，跳过代码 / 输入框 / 富文本区域）
 - 内置词典，离线、零依赖、零 CORS 请求
+- 日期本地化：整串识别 `Nov 6` / `Dec 3, 2026` / `Nov 3, 19:00 - Dec 3, 19:00` 并转中文格式
 - 浮动控制面板：翻译开关 + 语言切换，偏好持久化到 `localStorage`
 - 语言优先级：简体中文（默认）→ 繁体中文 → 英文
 
@@ -53,13 +54,14 @@ src/dict-integrations.js 词典子模块：集成 / 市场 / Git 服务商 / 存
 src/dict-site.js    词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
 src/dict-product.js 词典子模块：平台与产品术语
 src/dict-console.js 词典子模块：控制台导航 / 安全与网络
-src/dict-patterns.js 词典子模块：动态规则（时间 / 耗时 / 倒计时 / 日期短语）
-src/translator.js   翻译引擎（查询 / 缓存 / API 扩展点）
+src/dict-patterns.js 词典子模块：动态规则（时间 / 耗时 / 倒计时）
+src/translator.js   翻译引擎（查询 / 日期本地化 / 缓存 / API 扩展点）
 src/scanner.js      DOM 扫描与动态监听
 src/panel.js        控制面板 UI 与持久化
 src/main.js         主入口编排
 scripts/build.mjs   打包脚本
 scripts/check.mjs   校验脚本
+scripts/samples.mjs 校验抽样用例
 ```
 
 ## 扩展词典
