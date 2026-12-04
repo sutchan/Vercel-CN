@@ -132,3 +132,7 @@
 ## 阶段二十一：部署详情页（v0.13.0）
 
 - [x] T-64 新建 `src/dict-deploy.js` 15 条：`Deployment Details` / `Latest` / `Current` / `Deployment Summary` / `Static Assets`、部署检查区（标题 / 空态 / 说明 / `Add Checks` / `Not Enabled`）、`Assigning Custom Domains`、底部四张能力卡片描述；`dict-patterns` 新增 10 条徽标规则（`All/HTML/JS/CSS/Image/Misc/PAGE/API/Meta (N)` 与 `N Recommendations`），1150 词条 / 46 规则
+
+## 阶段二十二：仓库首页改版（文档）
+
+- [x] T-65 README 重写：顶部徽标与一句话定位、控制面板展开 / 收起实拍图（`docs/assets/panel.png`、`panel-collapsed.png`）、Private 仓库安装权限说明、使用说明（开关 / 语言 / 收起 / 拖动）、覆盖范围与门禁摘要；目录结构收敛为模块职责，详细清单保留在项目规范
