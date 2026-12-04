@@ -84,6 +84,9 @@
 - [x] T-47 抓取 12 个公开页面（首页 / 定价 / 企业 / 安全 / AI / 文档 / 更新日志 / 客户 / 集成 / 模板 / 登录 / 注册），抽取长度 45–220 字符的整行文本，过滤已覆盖词条后得到 232 条候选
 - [x] T-48 新增三个长句子模块共 59 条：`dict-longtext.js`（定价特性 + 企业能力 22 条）、`dict-security.js`（安全 FAQ / 防护说明 12 条）、`dict-docs.js`（文档中心卡片 26 条）；剔除含内联链接、被拆分半句的条目
 - [x] T-49 补 3 条长句抽样回归，版本 0.8.0 同步，README / 项目规范 / 任务文档更新
+
+## 阶段十一·附：控制台 Create New 菜单（v0.8.1）
+
 - [x] T-50 依据控制台 `Create New` 下拉菜单截图补齐 5 条：`Create New` / `Domain` / `Agent` / `AI Gateway Key` / `Team Member`（v0.8.1）
 
 ## 阶段十二：模板库卡片（v0.9.0）
@@ -117,3 +120,7 @@
 ## 阶段十八：词典术语整理（v0.11.3）
 
 - [x] T-61 术语整理：繁体 Agent 统一「智慧代理」（15 条由「智能體」改写）、`Secret Key` 繁体统一「金鑰」、`Create Store` / `Store Name` / `Connect Store` 简体统一「存储库」；新建 `docs/术语表.md`（核心术语 + 不译清单 + 繁体用词约定）与 `scripts/glossary.mjs` 门禁（接入 `npm run check`），README 与项目规范同步
+
+## 阶段十九：文档全面同步（2026-12-04）
+
+- [x] T-62 规范升 V1.1：属性翻译写入交付约束与 scanner 契约、术语表纳入文档体系与门禁清单、版本粒度改为「整页覆盖 minor / 零星词条与术语修正 patch」；README 版本与目录补 `glossary.mjs`；`tasks.md` 子模块数改正为 17、候选方向更新；`tasks-done` 将 T-50 归入 v0.8.1 独立阶段；术语表补相关文档互链
