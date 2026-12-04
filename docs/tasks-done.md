@@ -140,3 +140,7 @@
 ## 阶段二十三：添加域名弹窗（v0.14.0）
 
 - [x] T-66 `Add Domains` 弹窗 6 条：标题、说明整段（环境别名语义）、`Or paste multiple domains`、`Connect to an environment`、`Redirect to Another Domain`、`No Redirect`；`dict-patterns` 新增 `Add N Domains`、`NNN Temporary / Permanent Redirect` 3 条规则，1156 词条 / 49 规则
+
+## 阶段二十四：连接器页（v0.15.0）
+
+- [x] T-67 `dict-integrations` 新增连接器 7 条：`Connector(s)`、`Search connectors`（搜索框属性）、`Link Connector`、`Create Connector`、`No connectors connected`、空态说明整段；顶部 `Connect` 与「了解更多」沿用既有词条，1163 词条 / 49 规则

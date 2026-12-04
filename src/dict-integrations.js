@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict-integrations.js
- * version: 0.11.3
+ * version: 0.15.0
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
@@ -59,5 +59,17 @@
     // 段落被 Pro plan 链接拆开时的片段兜底
     'This feature is available on the': { 'zh-CN': '此功能在', 'zh-TW': '此功能在' },
     'Pro plan': { 'zh-CN': 'Pro 方案', 'zh-TW': 'Pro 方案' },
+
+    // ── 连接器（Connect / Connectors） ──
+    'Connector': { 'zh-CN': '连接器', 'zh-TW': '連接器' },
+    'Connectors': { 'zh-CN': '连接器', 'zh-TW': '連接器' },
+    'Search connectors': { 'zh-CN': '搜索连接器', 'zh-TW': '搜尋連接器' },
+    'Link Connector': { 'zh-CN': '关联连接器', 'zh-TW': '關聯連接器' },
+    'Create Connector': { 'zh-CN': '创建连接器', 'zh-TW': '建立連接器' },
+    'No connectors connected': { 'zh-CN': '尚未连接任何连接器', 'zh-TW': '尚未連結任何連接器' },
+    'Link an existing team connector or create a new one to access third-party APIs from this project.': {
+      'zh-CN': '关联团队已有的连接器，或新建一个，以便在此项目中访问第三方 API。',
+      'zh-TW': '關聯團隊已有的連接器，或建立一個新的，以便在此專案中存取第三方 API。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
