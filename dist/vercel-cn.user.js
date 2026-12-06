@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.18.0
+// @version      0.18.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -720,7 +720,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.18.0
+ * version: 0.18.1
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
  */
@@ -905,6 +905,12 @@
       'zh-CN': '向套餐添加功能，并管理团队正在使用的功能。',
       'zh-TW': '為方案新增功能，並管理團隊正在使用的功能。',
     },
+
+    // ── 支出管理 / 预算 ──
+    'Set budgets across your team. Usage can count toward multiple budgets.': { 'zh-CN': '为整个团队设置预算。用量可计入多个预算。', 'zh-TW': '為整個團隊設定預算。用量可計入多個預算。' },
+    'AI Gateway budgets': { 'zh-CN': 'AI Gateway 预算', 'zh-TW': 'AI Gateway 預算' },
+    'are managed separately.': { 'zh-CN': '单独管理。', 'zh-TW': '單獨管理。' },
+    'Upgrade to Pro to set budgets and configure notifications, webhooks, and automatic pausing at spend thresholds.': { 'zh-CN': '升级到 Pro 后即可设置预算，并配置通知、Webhook，以及在支出阈值处自动暂停。', 'zh-TW': '升級至 Pro 後即可設定預算，並設定通知、Webhook，以及在支出門檻自動暫停。' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

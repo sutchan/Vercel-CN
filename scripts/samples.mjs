@@ -65,6 +65,7 @@ export const SAMPLES = [
   ['Hobby Plan', 'zh-CN', 'Hobby 套餐'],
   ['No payment methods added', 'zh-TW', '尚未新增付款方式'],
   ['Auto-reload', 'zh-CN', '自动充值'],
+  ['Upgrade to Pro to set budgets and configure notifications, webhooks, and automatic pausing at spend thresholds.', 'zh-CN', '升级到 Pro 后即可设置预算，并配置通知、Webhook，以及在支出阈值处自动暂停。'],
 
   // 部署详情页
   ['Deployment Details', 'zh-TW', '部署詳情'],
