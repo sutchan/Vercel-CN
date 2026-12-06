@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（安全）
  * path: src/dict-security.js
- * version: 0.8.0
+ * version: 0.19.0
  *
  * 安全页的 FAQ 答复、防护能力与隔离说明等整句文案。
  * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
@@ -54,5 +54,16 @@
       'zh-CN': 'Vercel 上的 Enterprise 团队拥有独立构建基础设施，与 Hobby/Pro 账户隔离。',
       'zh-TW': 'Vercel 上的 Enterprise 團隊擁有獨立建置基礎設施，與 Hobby/Pro 帳戶隔離。',
     },
+
+    // ── OIDC 策略 ──
+    'OIDC Policies': { 'zh-CN': 'OIDC 策略', 'zh-TW': 'OIDC 原則' },
+    'Configure policies that exchange OIDC tokens from external identity providers for Vercel CLI, VCR, or Turborepo CLI access tokens.': {
+      'zh-CN': '配置策略，将外部身份提供商的 OIDC 令牌交换为 Vercel CLI、VCR 或 Turborepo CLI 访问令牌。',
+      'zh-TW': '設定原則，將外部身分供應商的 OIDC 權杖交換為 Vercel CLI、VCR 或 Turborepo CLI 存取權杖。',
+    },
+    'Vercel CLI Policies': { 'zh-CN': 'Vercel CLI 策略', 'zh-TW': 'Vercel CLI 原則' },
+    'VCR Policies': { 'zh-CN': 'VCR 策略', 'zh-TW': 'VCR 原則' },
+    'Turborepo CLI Policies': { 'zh-CN': 'Turborepo CLI 策略', 'zh-TW': 'Turborepo CLI 原則' },
+    'Learn more about OIDC Policies for': { 'zh-CN': '了解 OIDC 策略详情，适用于', 'zh-TW': '進一步瞭解適用於' },
   });
 })((window.VercelCN = window.VercelCN || {}));

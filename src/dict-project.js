@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
  * path: src/dict-project.js
- * version: 0.14.0
+ * version: 0.19.0
  */
 ((ns) => {
   'use strict';
@@ -144,6 +144,12 @@
     'Preview Comments': { 'zh-CN': '预览评论', 'zh-TW': '預覽留言' },
     'Comments': { 'zh-CN': '评论', 'zh-TW': '留言' },
     'Deployment Retention': { 'zh-CN': '部署保留期', 'zh-TW': '部署保留期' },
+    'Deployment Retention Policy': { 'zh-CN': '部署保留策略', 'zh-TW': '部署保留原則' },
+    'Set how long deployments are kept for new projects in this team. Visit Project settings to review or change individual projects.': { 'zh-CN': '设置本团队新项目部署的保留时长。可前往项目设置查看或修改单个项目。', 'zh-TW': '設定此團隊新專案部署的保留時長。可前往專案設定檢視或變更個別專案。' },
+    'Canceled Deployments': { 'zh-CN': '已取消部署', 'zh-TW': '已取消部署' },
+    'Errored Deployments': { 'zh-CN': '错误部署', 'zh-TW': '錯誤部署' },
+    'Apply this policy to all existing projects': { 'zh-CN': '将此策略应用到所有现有项目', 'zh-TW': '將此原則套用至所有現有專案' },
+    'Learn more about Deployment Retention Policy': { 'zh-CN': '了解部署保留策略详情', 'zh-TW': '進一步瞭解部署保留原則' },
 
     // ── 域名（补充） ──
     'Custom Domain': { 'zh-CN': '自定义域名', 'zh-TW': '自訂網域' },

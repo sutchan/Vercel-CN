@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.6.0
+ * version: 0.19.0
  *
- * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置等。
+ * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发与缓存等。
  */
 ((ns) => {
   'use strict';
@@ -60,5 +60,32 @@
     'Cache Hit': { 'zh-CN': '缓存命中', 'zh-TW': '快取命中' },
     'Cache Miss': { 'zh-CN': '缓存未命中', 'zh-TW': '快取未命中' },
     'Data Cache': { 'zh-CN': '数据缓存', 'zh-TW': '資料快取' },
+
+    // ── 构建机器与并发 ──
+    'Build Machines': { 'zh-CN': '构建机器', 'zh-TW': '構建機器' },
+    "Choose your team's default build machine for new projects.": { 'zh-CN': '为新项目选择团队默认构建机器。', 'zh-TW': '為新專案選擇團隊預設構建機器。' },
+    'Upgrade to the Pro Plan to set Elastic or Turbo as the default machine for your team.': { 'zh-CN': '升级到 Pro 方案后，可为团队将 Elastic 或 Turbo 设为默认机器。', 'zh-TW': '升級至 Pro 方案後，可為團隊將 Elastic 或 Turbo 設為預設機器。' },
+    'Basic': { 'zh-CN': 'Basic', 'zh-TW': 'Basic' },
+    '2 vCPUs and 8 GB memory, cost-effective builds for smaller projects': { 'zh-CN': '2 vCPU 与 8 GB 内存，适合较小项目的高性价比构建。', 'zh-TW': '2 vCPU 與 8 GB 記憶體，適合較小專案的高性價比構建。' },
+    'or learn more about': { 'zh-CN': '或了解更多关于', 'zh-TW': '或進一步瞭解' },
+    'On-Demand Concurrent Builds': { 'zh-CN': '按需并发构建', 'zh-TW': '按需並行構建' },
+    'Skip the build queue to run deployments in parallel. Usage costs apply per build minute.': { 'zh-CN': '跳过构建队列以并行运行部署。用量按构建分钟计费。', 'zh-TW': '略過構建佇列以平行執行部署。用量按構建分鐘計費。' },
+    'Run All Builds Immediately': { 'zh-CN': '立即运行所有构建', 'zh-TW': '立即執行所有構建' },
+    'All builds skip the queue and run in parallel.': { 'zh-CN': '所有构建将跳过队列并并行运行。', 'zh-TW': '所有構建將略過佇列並平行執行。' },
+    'Run up to One Build per Branch': { 'zh-CN': '每个分支最多运行一个构建', 'zh-TW': '每個分支最多執行一個構建' },
+    'One build per branch at a time. Branches run in parallel.': { 'zh-CN': '每个分支一次运行一个构建。分支之间并行运行。', 'zh-TW': '每個分支一次執行一個構建。分支之間平行執行。' },
+    'Disable On-Demand Concurrent Builds': { 'zh-CN': '禁用按需并发构建', 'zh-TW': '停用按需並行構建' },
+    'Run one build at a time. Others queue.': { 'zh-CN': '一次运行一个构建，其余排队。', 'zh-TW': '一次執行一個構建，其餘排入佇列。' },
+    'Immediate': { 'zh-CN': '立即', 'zh-TW': '立即' },
+    'Per Branch': { 'zh-CN': '按分支', 'zh-TW': '按分支' },
+    'Learn more about On-Demand Concurrent Builds': { 'zh-CN': '了解按需并发构建详情', 'zh-TW': '進一步瞭解按需並行構建' },
+
+    // ── 远程缓存 ──
+    'Remote Caching': { 'zh-CN': '远程缓存', 'zh-TW': '遠端快取' },
+    'Speed up builds by sharing a cache across your team.': { 'zh-CN': '在团队内共享缓存以加快构建。', 'zh-TW': '在團隊內共享快取以加快構建。' },
+    'Builds, tests, and lints reuse cached results from your team and CI.': { 'zh-CN': '构建、测试与 lint 可复用团队和 CI 的缓存结果。', 'zh-TW': '構建、測試與 lint 可重複使用團隊和 CI 的快取結果。' },
+    'Clear Remote Cache': { 'zh-CN': '清除远程缓存', 'zh-TW': '清除遠端快取' },
+    "Delete all cached artifacts in your team's": { 'zh-CN': '删除团队的所有缓存产物', 'zh-TW': '刪除團隊的所有快取產物' },
+    'Learn more about Remote Caching': { 'zh-CN': '了解远程缓存详情', 'zh-TW': '進一步瞭解遠端快取' },
   });
 })((window.VercelCN = window.VercelCN || {}));

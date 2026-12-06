@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.18.1
+ * version: 0.19.0
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
  */
@@ -116,7 +116,6 @@
     'Observability tools': { 'zh-CN': '可观测性工具', 'zh-TW': '可觀測性工具' },
     'Advanced WAF Protection': { 'zh-CN': '高级 WAF 防护', 'zh-TW': '進階 WAF 防護' },
     'Elastic Build Machines': { 'zh-CN': '弹性构建机器', 'zh-TW': '彈性構建機器' },
-    'On-demand concurrent builds': { 'zh-CN': '按需并发构建', 'zh-TW': '按需並行構建' },
     'Enterprise-grade paid add-ons': { 'zh-CN': '企业级付费附加项', 'zh-TW': '企業級付費附加項' },
     'Upgrading to paid Pro enables Elastic for eligible projects by default. Machine size is selected automatically. Build CPU-minute usage can vary and may incur charges.': {
       'zh-CN': '升级到付费 Pro 后，符合条件的项目默认启用 Elastic。机器规格自动选择；构建 CPU 分钟用量可能不同，并可能产生费用。',

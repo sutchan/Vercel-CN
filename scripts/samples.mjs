@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.5.0
+ * version: 0.19.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -66,6 +66,12 @@ export const SAMPLES = [
   ['No payment methods added', 'zh-TW', '尚未新增付款方式'],
   ['Auto-reload', 'zh-CN', '自动充值'],
   ['Upgrade to Pro to set budgets and configure notifications, webhooks, and automatic pausing at spend thresholds.', 'zh-CN', '升级到 Pro 后即可设置预算，并配置通知、Webhook，以及在支出阈值处自动暂停。'],
+  ['On-Demand Concurrent Builds', 'zh-CN', '按需并发构建'],
+  ['Remote Caching', 'zh-TW', '遠端快取'],
+  ['OIDC Policies', 'zh-CN', 'OIDC 策略'],
+  ['Deployment Retention Policy', 'zh-TW', '部署保留原則'],
+  ['Apply this policy to all existing projects', 'zh-CN', '将此策略应用到所有现有项目'],
+  ['Learn more about', 'zh-TW', '進一步瞭解'],
 
   // 部署详情页
   ['Deployment Details', 'zh-TW', '部署詳情'],

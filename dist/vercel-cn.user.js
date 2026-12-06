@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.18.1
+// @version      0.19.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -310,7 +310,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
  * path: src/dict-project.js
- * version: 0.14.0
+ * version: 0.19.0
  */
 ((ns) => {
   'use strict';
@@ -453,6 +453,12 @@
     'Preview Comments': { 'zh-CN': '预览评论', 'zh-TW': '預覽留言' },
     'Comments': { 'zh-CN': '评论', 'zh-TW': '留言' },
     'Deployment Retention': { 'zh-CN': '部署保留期', 'zh-TW': '部署保留期' },
+    'Deployment Retention Policy': { 'zh-CN': '部署保留策略', 'zh-TW': '部署保留原則' },
+    'Set how long deployments are kept for new projects in this team. Visit Project settings to review or change individual projects.': { 'zh-CN': '设置本团队新项目部署的保留时长。可前往项目设置查看或修改单个项目。', 'zh-TW': '設定此團隊新專案部署的保留時長。可前往專案設定檢視或變更個別專案。' },
+    'Canceled Deployments': { 'zh-CN': '已取消部署', 'zh-TW': '已取消部署' },
+    'Errored Deployments': { 'zh-CN': '错误部署', 'zh-TW': '錯誤部署' },
+    'Apply this policy to all existing projects': { 'zh-CN': '将此策略应用到所有现有项目', 'zh-TW': '將此原則套用至所有現有專案' },
+    'Learn more about Deployment Retention Policy': { 'zh-CN': '了解部署保留策略详情', 'zh-TW': '進一步瞭解部署保留原則' },
 
     // ── 域名（补充） ──
     'Custom Domain': { 'zh-CN': '自定义域名', 'zh-TW': '自訂網域' },
@@ -543,7 +549,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.6.0
+ * version: 0.19.0
  */
 ((ns) => {
   'use strict';
@@ -616,6 +622,7 @@
     'Updated': { 'zh-CN': '已更新', 'zh-TW': '已更新' },
     'Created': { 'zh-CN': '已创建', 'zh-TW': '已建立' },
     'Learn more': { 'zh-CN': '了解更多', 'zh-TW': '了解更多' },
+    'Learn more about': { 'zh-CN': '了解更多关于', 'zh-TW': '進一步瞭解' },
     'Read the docs': { 'zh-CN': '阅读文档', 'zh-TW': '閱讀文件' },
     'Documentation': { 'zh-CN': '文档', 'zh-TW': '文件' },
     'Support': { 'zh-CN': '支持', 'zh-TW': '支援' },
@@ -720,7 +727,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.18.1
+ * version: 0.19.0
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
  */
@@ -835,7 +842,6 @@
     'Observability tools': { 'zh-CN': '可观测性工具', 'zh-TW': '可觀測性工具' },
     'Advanced WAF Protection': { 'zh-CN': '高级 WAF 防护', 'zh-TW': '進階 WAF 防護' },
     'Elastic Build Machines': { 'zh-CN': '弹性构建机器', 'zh-TW': '彈性構建機器' },
-    'On-demand concurrent builds': { 'zh-CN': '按需并发构建', 'zh-TW': '按需並行構建' },
     'Enterprise-grade paid add-ons': { 'zh-CN': '企业级付费附加项', 'zh-TW': '企業級付費附加項' },
     'Upgrading to paid Pro enables Elastic for eligible projects by default. Machine size is selected automatically. Build CPU-minute usage can vary and may incur charges.': {
       'zh-CN': '升级到付费 Pro 后，符合条件的项目默认启用 Elastic。机器规格自动选择；构建 CPU 分钟用量可能不同，并可能产生费用。',
@@ -917,9 +923,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.6.0
+ * version: 0.19.0
  *
- * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置等。
+ * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发与缓存等。
  */
 ((ns) => {
   'use strict';
@@ -976,6 +982,33 @@
     'Cache Hit': { 'zh-CN': '缓存命中', 'zh-TW': '快取命中' },
     'Cache Miss': { 'zh-CN': '缓存未命中', 'zh-TW': '快取未命中' },
     'Data Cache': { 'zh-CN': '数据缓存', 'zh-TW': '資料快取' },
+
+    // ── 构建机器与并发 ──
+    'Build Machines': { 'zh-CN': '构建机器', 'zh-TW': '構建機器' },
+    "Choose your team's default build machine for new projects.": { 'zh-CN': '为新项目选择团队默认构建机器。', 'zh-TW': '為新專案選擇團隊預設構建機器。' },
+    'Upgrade to the Pro Plan to set Elastic or Turbo as the default machine for your team.': { 'zh-CN': '升级到 Pro 方案后，可为团队将 Elastic 或 Turbo 设为默认机器。', 'zh-TW': '升級至 Pro 方案後，可為團隊將 Elastic 或 Turbo 設為預設機器。' },
+    'Basic': { 'zh-CN': 'Basic', 'zh-TW': 'Basic' },
+    '2 vCPUs and 8 GB memory, cost-effective builds for smaller projects': { 'zh-CN': '2 vCPU 与 8 GB 内存，适合较小项目的高性价比构建。', 'zh-TW': '2 vCPU 與 8 GB 記憶體，適合較小專案的高性價比構建。' },
+    'or learn more about': { 'zh-CN': '或了解更多关于', 'zh-TW': '或進一步瞭解' },
+    'On-Demand Concurrent Builds': { 'zh-CN': '按需并发构建', 'zh-TW': '按需並行構建' },
+    'Skip the build queue to run deployments in parallel. Usage costs apply per build minute.': { 'zh-CN': '跳过构建队列以并行运行部署。用量按构建分钟计费。', 'zh-TW': '略過構建佇列以平行執行部署。用量按構建分鐘計費。' },
+    'Run All Builds Immediately': { 'zh-CN': '立即运行所有构建', 'zh-TW': '立即執行所有構建' },
+    'All builds skip the queue and run in parallel.': { 'zh-CN': '所有构建将跳过队列并并行运行。', 'zh-TW': '所有構建將略過佇列並平行執行。' },
+    'Run up to One Build per Branch': { 'zh-CN': '每个分支最多运行一个构建', 'zh-TW': '每個分支最多執行一個構建' },
+    'One build per branch at a time. Branches run in parallel.': { 'zh-CN': '每个分支一次运行一个构建。分支之间并行运行。', 'zh-TW': '每個分支一次執行一個構建。分支之間平行執行。' },
+    'Disable On-Demand Concurrent Builds': { 'zh-CN': '禁用按需并发构建', 'zh-TW': '停用按需並行構建' },
+    'Run one build at a time. Others queue.': { 'zh-CN': '一次运行一个构建，其余排队。', 'zh-TW': '一次執行一個構建，其餘排入佇列。' },
+    'Immediate': { 'zh-CN': '立即', 'zh-TW': '立即' },
+    'Per Branch': { 'zh-CN': '按分支', 'zh-TW': '按分支' },
+    'Learn more about On-Demand Concurrent Builds': { 'zh-CN': '了解按需并发构建详情', 'zh-TW': '進一步瞭解按需並行構建' },
+
+    // ── 远程缓存 ──
+    'Remote Caching': { 'zh-CN': '远程缓存', 'zh-TW': '遠端快取' },
+    'Speed up builds by sharing a cache across your team.': { 'zh-CN': '在团队内共享缓存以加快构建。', 'zh-TW': '在團隊內共享快取以加快構建。' },
+    'Builds, tests, and lints reuse cached results from your team and CI.': { 'zh-CN': '构建、测试与 lint 可复用团队和 CI 的缓存结果。', 'zh-TW': '構建、測試與 lint 可重複使用團隊和 CI 的快取結果。' },
+    'Clear Remote Cache': { 'zh-CN': '清除远程缓存', 'zh-TW': '清除遠端快取' },
+    "Delete all cached artifacts in your team's": { 'zh-CN': '删除团队的所有缓存产物', 'zh-TW': '刪除團隊的所有快取產物' },
+    'Learn more about Remote Caching': { 'zh-CN': '了解远程缓存详情', 'zh-TW': '進一步瞭解遠端快取' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -1950,7 +1983,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（安全）
  * path: src/dict-security.js
- * version: 0.8.0
+ * version: 0.19.0
  *
  * 安全页的 FAQ 答复、防护能力与隔离说明等整句文案。
  * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
@@ -2003,6 +2036,17 @@
       'zh-CN': 'Vercel 上的 Enterprise 团队拥有独立构建基础设施，与 Hobby/Pro 账户隔离。',
       'zh-TW': 'Vercel 上的 Enterprise 團隊擁有獨立建置基礎設施，與 Hobby/Pro 帳戶隔離。',
     },
+
+    // ── OIDC 策略 ──
+    'OIDC Policies': { 'zh-CN': 'OIDC 策略', 'zh-TW': 'OIDC 原則' },
+    'Configure policies that exchange OIDC tokens from external identity providers for Vercel CLI, VCR, or Turborepo CLI access tokens.': {
+      'zh-CN': '配置策略，将外部身份提供商的 OIDC 令牌交换为 Vercel CLI、VCR 或 Turborepo CLI 访问令牌。',
+      'zh-TW': '設定原則，將外部身分供應商的 OIDC 權杖交換為 Vercel CLI、VCR 或 Turborepo CLI 存取權杖。',
+    },
+    'Vercel CLI Policies': { 'zh-CN': 'Vercel CLI 策略', 'zh-TW': 'Vercel CLI 原則' },
+    'VCR Policies': { 'zh-CN': 'VCR 策略', 'zh-TW': 'VCR 原則' },
+    'Turborepo CLI Policies': { 'zh-CN': 'Turborepo CLI 策略', 'zh-TW': 'Turborepo CLI 原則' },
+    'Learn more about OIDC Policies for': { 'zh-CN': '了解 OIDC 策略详情，适用于', 'zh-TW': '進一步瞭解適用於' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
