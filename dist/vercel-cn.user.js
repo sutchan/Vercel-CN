@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.19.0
+// @version      0.19.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -727,7 +727,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.19.0
+ * version: 0.19.1
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
  */
@@ -765,6 +765,9 @@
     // ── 发票 ──
     'Invoice History': { 'zh-CN': '发票历史', 'zh-TW': '發票紀錄' },
     'Download Invoice': { 'zh-CN': '下载发票', 'zh-TW': '下載發票' },
+    'All Invoices': { 'zh-CN': '全部发票', 'zh-TW': '全部發票' },
+    'No Invoices': { 'zh-CN': '暂无发票', 'zh-TW': '尚無發票' },
+    "You currently don't have any invoices.": { 'zh-CN': '你当前还没有任何发票。', 'zh-TW': '你目前還沒有任何發票。' },
     // ── 定价与席位 ──
     'Popular': { 'zh-CN': '最受欢迎', 'zh-TW': '最受歡迎' },
     'Custom': { 'zh-CN': '定制', 'zh-TW': '自訂' },
