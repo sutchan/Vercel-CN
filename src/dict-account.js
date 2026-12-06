@@ -1,10 +1,10 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账户设置 / 令牌 / 会话
  * path: src/dict-account.js
- * version: 0.16.0
+ * version: 0.20.0
  *
  * 覆盖 /account/settings 及其子页：个人资料、登录方式、邮箱、
- * 访问令牌、会话管理、双重验证、通知渠道与危险操作。
+ * 访问令牌、会话管理、双重验证、通知渠道、团队成员与邀请、危险操作。
  * 依据：vercel.com/docs/accounts 的界面截图与 Vercel 令牌创建流程文档。
  */
 ((ns) => {
@@ -185,5 +185,16 @@
       'zh-CN': '评论通知按部署管理，可通过工具栏菜单修改偏好。',
       'zh-TW': '留言通知按部署管理，可透過工具列選單修改偏好。',
     },
+
+    // ── 团队成员 ──
+    'Manage team members and invitations': { 'zh-CN': '管理团队成员与邀请', 'zh-TW': '管理團隊成員與邀請' },
+    'Invite Members': { 'zh-CN': '邀请成员', 'zh-TW': '邀請成員' },
+    'Add new members to your team by entering their email address and assigning a role': { 'zh-CN': '输入邮箱地址并分配角色，即可向团队添加新成员。', 'zh-TW': '輸入電子郵件地址並指派角色，即可新增團隊成員。' },
+    'Add more': { 'zh-CN': '添加更多', 'zh-TW': '新增更多' },
+    'Start a free trial of the': { 'zh-CN': '开始免费试用', 'zh-TW': '開始免費試用' },
+    'to invite Team Members.': { 'zh-CN': '以邀请团队成员。', 'zh-TW': '以邀請團隊成員。' },
+    'All Team Roles': { 'zh-CN': '所有团队角色', 'zh-TW': '所有團隊角色' },
+    '2FA Status': { 'zh-CN': '双重验证状态', 'zh-TW': '雙重驗證狀態' },
+    'Date': { 'zh-CN': '日期', 'zh-TW': '日期' },
   });
 })((window.VercelCN = window.VercelCN || {}));

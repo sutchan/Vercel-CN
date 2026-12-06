@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.19.1
+ * version: 0.20.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -66,6 +66,9 @@ export const SAMPLES = [
   ['No payment methods added', 'zh-TW', '尚未新增付款方式'],
   ['All Invoices', 'zh-CN', '全部发票'],
   ['No Invoices', 'zh-TW', '尚無發票'],
+  ['Invite Members', 'zh-CN', '邀请成员'],
+  ['All Team Roles', 'zh-TW', '所有團隊角色'],
+  ['2FA Status', 'zh-CN', '双重验证状态'],
   ['Auto-reload', 'zh-CN', '自动充值'],
   ['Upgrade to Pro to set budgets and configure notifications, webhooks, and automatic pausing at spend thresholds.', 'zh-CN', '升级到 Pro 后即可设置预算，并配置通知、Webhook，以及在支出阈值处自动暂停。'],
   ['On-Demand Concurrent Builds', 'zh-CN', '按需并发构建'],
