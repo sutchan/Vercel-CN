@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.20.0
+// @version      0.21.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1626,10 +1626,10 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：Agent 创建向导
  * path: src/dict-agent.js
- * version: 0.11.0
+ * version: 0.21.0
  *
- * 覆盖 vercel.com 智能体创建页（Create an Agent）的模板、命名、
- * 指令、渠道与连接区块。品牌名（Slack / GitHub / Linq / Linear /
+ * 覆盖 vercel.com 智能体创建向导与设置页：模板、命名、
+ * 指令、渠道、连接、审查与调查区块。品牌名（Slack / GitHub / Linq / Linear /
  * Notion / Resend / Stripe / Sanity）保留原文。
  */
 ((ns) => {
@@ -1687,6 +1687,24 @@
       'zh-TW': '選用：讓智慧代理存取其他服務的工具與資料。',
     },
     'Search connections...': { 'zh-CN': '搜索连接…', 'zh-TW': '搜尋連結…' },
+
+    // ── 智能体设置 ──
+    'Vercel Agent': { 'zh-CN': 'Vercel 智能体', 'zh-TW': 'Vercel 智慧代理' },
+    'Ask questions and get help in the dashboard.': { 'zh-CN': '在仪表盘中提问并获取帮助。', 'zh-TW': '在儀表板中提問並取得協助。' },
+    'Enable Chat': { 'zh-CN': '启用对话', 'zh-TW': '啟用對話' },
+    'Code Reviews': { 'zh-CN': '代码审查', 'zh-TW': '程式碼審查' },
+    'Catch bugs before they reach production with AI-powered code reviews.': { 'zh-CN': '通过 AI 驱动的代码审查，在缺陷进入生产环境前发现它们。', 'zh-TW': '透過 AI 驅動的程式碼審查，在缺陷進入正式環境前發現它們。' },
+    'Review PRs And Build Failures Automatically': { 'zh-CN': '自动审查 PR 与构建失败', 'zh-TW': '自動審查 PR 與建置失敗' },
+    'Security Reviews': { 'zh-CN': '安全审查', 'zh-TW': '安全審查' },
+    'Find vulnerabilities in your code changes.': { 'zh-CN': '发现代码变更中的漏洞。', 'zh-TW': '找出程式碼變更中的漏洞。' },
+    'Review Changes Automatically': { 'zh-CN': '自动审查变更', 'zh-TW': '自動審查變更' },
+    'Requires Observability Plus': { 'zh-CN': '需要 Observability Plus', 'zh-TW': '需要 Observability Plus' },
+    'Understand and fix anomalies quicker with Vercel Agent investigations. On Pro, alerts and 10 included investigations are available through Observability Plus.': {
+      'zh-CN': '借助 Vercel 智能体调查更快理解并修复异常。Pro 方案下，可通过 Observability Plus 使用告警和 10 次包含的调查。',
+      'zh-TW': '透過 Vercel 智慧代理調查更快理解並修復異常。Pro 方案下，可透過 Observability Plus 使用警示和 10 次包含的調查。',
+    },
+    'Investigate Anomalies Automatically': { 'zh-CN': '自动调查异常', 'zh-TW': '自動調查異常' },
+    '$0 Credit Available. Enable usage billing to continue paid Vercel Agent work.': { 'zh-CN': '可用额度 $0。请启用用量账单，以继续付费使用 Vercel 智能体。', 'zh-TW': '可用額度 $0。請啟用用量帳單，以繼續付費使用 Vercel 智慧代理。' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.20.0
+ * version: 0.21.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -90,6 +90,8 @@ export const SAMPLES = [
   // 智能体创建页
   ['Create an Agent', 'zh-TW', '建立智慧代理'],
   ['Start from scratch and choose your own agent settings.', 'zh-CN', '从零开始，自定义智能体设置。'],
+  ['Code Reviews', 'zh-TW', '程式碼審查'],
+  ['Investigate Anomalies Automatically', 'zh-CN', '自动调查异常'],
   ['Choose the channels your agent can access.', 'zh-TW', '選擇智慧代理可存取的頻道。'],
   ['Search connections...', 'zh-CN', '搜索连接…'],
 
