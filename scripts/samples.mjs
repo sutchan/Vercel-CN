@@ -59,6 +59,9 @@ export const SAMPLES = [
   ['Deployment Ready', 'zh-CN', '部署就绪'],
   ['Feature Requests', 'zh-TW', '功能要求'],
   ['Comment notifications are managed per deployment, change your preference via the toolbar menu.', 'zh-CN', '评论通知按部署管理，可通过工具栏菜单修改偏好。'],
+  ['Team URL', 'zh-CN', '团队 URL'],
+  ['Pre-Production Deployments', 'zh-TW', '預生產部署'],
+  ['Data Preferences', 'zh-CN', '数据偏好'],
 
   // 部署详情页
   ['Deployment Details', 'zh-TW', '部署詳情'],

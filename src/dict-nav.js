@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：导航 / 账号 / 团队角色
  * path: src/dict-nav.js
- * version: 0.6.0
+ * version: 0.17.0
  */
 ((ns) => {
   'use strict';
@@ -80,6 +80,64 @@
     'Access': { 'zh-CN': '访问权限', 'zh-TW': '存取權' },
     'Permissions': { 'zh-CN': '权限', 'zh-TW': '權限' },
     'Audit Log': { 'zh-CN': '审计日志', 'zh-TW': '稽核日誌' },
+
+    // ── 团队设置 ──
+    'Team URL': { 'zh-CN': '团队 URL', 'zh-TW': '團隊 URL' },
+    'Team Avatar': { 'zh-CN': '团队头像', 'zh-TW': '團隊頭像' },
+    'This is your team\'s visible name within Vercel. For example, the name of your company or department.': {
+      'zh-CN': '这是团队在 Vercel 中的可见名称，例如公司或部门名称。',
+      'zh-TW': '這是團隊在 Vercel 中的可見名稱，例如公司或部門名稱。',
+    },
+    'This is your team\'s URL namespace on Vercel. Within it, your team can inspect their projects, check out any recent activity, or configure settings to their liking.': {
+      'zh-CN': '这是团队在 Vercel 上的 URL 命名空间。团队可在其中查看项目、最近活动，或按偏好配置设置。',
+      'zh-TW': '這是團隊在 Vercel 上的 URL 命名空間。團隊可在其中檢視專案、近期活動，或依偏好調整設定。',
+    },
+    'This is your team\'s avatar.': { 'zh-CN': '这是团队的头像。', 'zh-TW': '這是團隊的頭像。' },
+    'By default, the URL of every new Preview Deployment ends with': {
+      'zh-CN': '默认情况下，每个新预览部署的 URL 都以',
+      'zh-TW': '預設情況下，每個新預覽部署的 URL 都以',
+    },
+    '. This setting allows you to choose your own custom domain in place of this suffix.': {
+      'zh-CN': '结尾。可在此选择自定义域名替代此后缀。',
+      'zh-TW': '結尾。可在此選擇自訂網域取代此後綴。',
+    },
+    'This is your team\'s ID within Vercel.': { 'zh-CN': '这是团队在 Vercel 中的 ID。', 'zh-TW': '這是團隊在 Vercel 中的 ID。' },
+    'Used when interacting with the Vercel API.': {
+      'zh-CN': '与 Vercel API 交互时使用。',
+      'zh-TW': '與 Vercel API 互動時使用。',
+    },
+    'Vercel Toolbar': { 'zh-CN': 'Vercel 工具栏', 'zh-TW': 'Vercel 工具列' },
+    'Enable the Vercel Toolbar on your Deployments.': {
+      'zh-CN': '在部署上启用 Vercel 工具栏。',
+      'zh-TW': '在部署上啟用 Vercel 工具列。',
+    },
+    'Pre-Production Deployments': { 'zh-CN': '预生产部署', 'zh-TW': '預生產部署' },
+    'Production Deployments': { 'zh-CN': '生产部署', 'zh-TW': '正式部署' },
+    'Default (on)': { 'zh-CN': '默认（开启）', 'zh-TW': '預設（開啟）' },
+    'To use the toolbar in production your team members need the': {
+      'zh-CN': '要在生产环境中使用工具栏，团队成员需要',
+      'zh-TW': '若要在正式環境使用工具列，團隊成員需要',
+    },
+    'Chrome extension': { 'zh-CN': 'Chrome 扩展程序', 'zh-TW': 'Chrome 擴充功能' },
+    'or to enable the toolbar for that domain in the toolbar menu.': {
+      'zh-CN': '，或在工具栏菜单中为该域名启用工具栏。',
+      'zh-TW': '，或在工具列選單中為該網域啟用工具列。',
+    },
+    'Learn more about using the': { 'zh-CN': '了解如何使用', 'zh-TW': '進一步瞭解使用' },
+    'toolbar in production': { 'zh-CN': '生产环境工具栏', 'zh-TW': '正式環境工具列' },
+    'Allow this setting to be overridden on the project level.': {
+      'zh-CN': '允许在项目级别覆盖此设置。',
+      'zh-TW': '允許在專案層級覆寫此設定。',
+    },
+    'Learn more about the Vercel Toolbar': {
+      'zh-CN': '了解 Vercel 工具栏详情',
+      'zh-TW': '進一步瞭解 Vercel 工具列',
+    },
+    'Data Preferences': { 'zh-CN': '数据偏好', 'zh-TW': '資料偏好' },
+    'Vercel may train on and share code and chat data with AI model providers for training purposes only. If you turn this on, we will share data going forward for projects owned by this team.': {
+      'zh-CN': 'Vercel 可能仅为训练目的，将代码和聊天数据提供给 AI 模型提供商用于训练。开启后，我们将分享该团队所属项目后续的数据。',
+      'zh-TW': 'Vercel 可能僅為訓練目的，將程式碼和聊天資料提供給 AI 模型供應商進行訓練。開啟後，我們將分享此團隊所擁有專案往後的資料。',
+    },
 
     // ── 账户资料（补充） ──
     'Account Security': { 'zh-CN': '账户安全', 'zh-TW': '帳戶安全' },
