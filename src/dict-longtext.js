@@ -1,10 +1,10 @@
 /**
- * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业）
+ * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业 / 安全设置）
  * path: src/dict-longtext.js
- * version: 0.8.0
+ * version: 0.24.0
  *
- * 定价页特性说明与 Enterprise 能力描述等整句文案。
- * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
+ * 定价特性、企业能力与安全设置页等整句说明文案。
+ * 文案取自 vercel.com 公开页面或控制台截图的整行文本，逐条与原文完全一致。
  */
 ((ns) => {
   'use strict';
@@ -97,6 +97,36 @@
     "A dedicated TAM manages escalations, understands your stack, and helps keep your team and roadmap on track.": {
       'zh-CN': '专属 TAM 负责升级处理、熟悉你的技术栈，并帮助团队与路线图保持正轨。',
       'zh-TW': '專屬 TAM 負責升級處理、熟悉你的技術架構，並協助團隊與藍圖保持正軌。',
+    },
+
+    // ── 安全与隐私设置说明 ──
+    "Revoke tokens created by team members. Tokens created before the revoke time can no longer access this team's resources.": {
+      'zh-CN': '吊销团队成员创建的令牌。在吊销时间之前创建的令牌将无法再访问该团队资源。',
+      'zh-TW': '撤銷團隊成員建立的權杖。在撤銷時間之前建立的權杖將無法再存取此團隊資源。',
+    },
+    'Add up to 5 Git scopes to limit other Vercel teams from deploying repositories from the protected scope. Multiple teams can share the same scope.': {
+      'zh-CN': '最多可添加 5 个 Git 范围，以限制其他 Vercel 团队从受保护范围部署仓库。多个团队可以共享同一范围。',
+      'zh-TW': '最多可新增 5 個 Git 範圍，以限制其他 Vercel 團隊從受保護範圍部署儲存庫。多個團隊可以共用同一範圍。',
+    },
+    "Block builds for commits that aren't verified by GitHub across every project in this team. Projects can override this setting.": {
+      'zh-CN': '拦截未由 GitHub 验证的提交在该团队所有项目中的构建。项目可覆盖此设置。',
+      'zh-TW': '封鎖未由 GitHub 驗證的提交在這個團隊所有專案中的建置。專案可覆寫此設定。',
+    },
+    'Require each key to use a different secret value in Production than in Preview, Development, and custom environments.': {
+      'zh-CN': '要求每个密钥在生产环境与预览、开发及自定义环境中使用不同的密钥值。',
+      'zh-TW': '要求每個金鑰在正式環境與預覽、開發及自訂環境中使用不同的金鑰值。',
+    },
+    'Configure sign-in, directory sync, and managed users with your identity provider.': {
+      'zh-CN': '通过身份提供商配置登录、目录同步和受管理用户。',
+      'zh-TW': '透過身分供應商設定登入、目錄同步和受管理使用者。',
+    },
+    'Provision and authenticate new users entirely through your identity provider. Requires enforced SAML, Directory Sync, and at least one verified domain to enable.': {
+      'zh-CN': '完全通过身份提供商配置并认证新用户。启用需强制 SAML、目录同步以及至少一个已验证域名。',
+      'zh-TW': '完全透過身分供應商佈建並驗證新使用者。啟用需強制 SAML、目錄同步以及至少一個已驗證網域。',
+    },
+    'Let installed apps authenticate team members through trusted issuers while preserving their team and project permissions.': {
+      'zh-CN': '允许已安装应用通过受信任颁发者认证团队成员，同时保留其团队与项目权限。',
+      'zh-TW': '允許已安裝應用程式透過受信任簽發者驗證團隊成員，同時保留其團隊與專案權限。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

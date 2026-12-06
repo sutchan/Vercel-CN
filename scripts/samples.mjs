@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.23.0
+ * version: 0.24.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -49,6 +49,9 @@ export const SAMPLES = [
   ['Get notified when usage or errors spike across your projects.', 'zh-CN', '当项目用量或错误激增时收到通知。'],
   ['Drains', 'zh-TW', '日誌匯出'],
   ['Upgrade to Pro to create your first Drain.', 'zh-CN', '升级到 Pro 以创建第一个日志导出。'],
+  ['Security Dashboard', 'zh-TW', '安全儀表板'],
+  ['Two-Factor Authentication Enforcement', 'zh-CN', '双重验证强制策略'],
+  ['1 high priority issue remaining', 'zh-TW', '剩餘 1 個高優先級問題'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
 
