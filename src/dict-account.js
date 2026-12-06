@@ -1,10 +1,10 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账户设置 / 令牌 / 会话
  * path: src/dict-account.js
- * version: 0.11.1
+ * version: 0.16.0
  *
  * 覆盖 /account/settings 及其子页：个人资料、登录方式、邮箱、
- * 访问令牌、会话管理、双重验证与危险操作。
+ * 访问令牌、会话管理、双重验证、通知渠道与危险操作。
  * 依据：vercel.com/docs/accounts 的界面截图与 Vercel 令牌创建流程文档。
  */
 ((ns) => {
@@ -137,5 +137,53 @@
     'Danger Zone': { 'zh-CN': '危险区域', 'zh-TW': '危險區域' },
     'Delete your account': { 'zh-CN': '删除你的账户', 'zh-TW': '刪除你的帳戶' },
     'Transfer Ownership': { 'zh-CN': '转移所有权', 'zh-TW': '轉移所有權' },
+
+    // ── 通知设置 ──
+    'Web': { 'zh-CN': '网页', 'zh-TW': '網頁' },
+    'Push': { 'zh-CN': '推送', 'zh-TW': '推送' },
+    'SMS': { 'zh-CN': '短信', 'zh-TW': '簡訊' },
+    'Mute': { 'zh-CN': '静音', 'zh-TW': '靜音' },
+    'No projects': { 'zh-CN': '无项目', 'zh-TW': '無專案' },
+    'Subscribe Device': { 'zh-CN': '订阅设备', 'zh-TW': '訂閱裝置' },
+    'Feature Requests': { 'zh-CN': '功能请求', 'zh-TW': '功能要求' },
+    'Team join and role change requests': {
+      'zh-CN': '团队加入与角色变更请求',
+      'zh-TW': '團隊加入與角色變更請求',
+    },
+    'Deployment Access Requests': { 'zh-CN': '部署访问请求', 'zh-TW': '部署存取請求' },
+    'Deployment Failures': { 'zh-CN': '部署失败', 'zh-TW': '部署失敗' },
+    'Deployment Ready': { 'zh-CN': '部署就绪', 'zh-TW': '部署就緒' },
+    'Renewals': { 'zh-CN': '续期', 'zh-TW': '續約' },
+    'Transfers': { 'zh-CN': '转移', 'zh-TW': '轉移' },
+    'Integration Updates': { 'zh-CN': '集成更新', 'zh-TW': '整合更新' },
+    'Schema Validation Errors': { 'zh-CN': 'Schema 校验错误', 'zh-TW': 'Schema 驗證錯誤' },
+    'Size Limit Alerts': { 'zh-CN': '大小限制告警', 'zh-TW': '大小限制警示' },
+    'Import detection': { 'zh-CN': '导入检测', 'zh-TW': '匯入偵測' },
+    'New Resource Detected': { 'zh-CN': '检测到新资源', 'zh-TW': '偵測到新資源' },
+    'Git Integrations': { 'zh-CN': 'Git 集成', 'zh-TW': 'Git 整合' },
+    'Manage your personal notification settings for the Tanox team.': {
+      'zh-CN': '管理 Tanox 团队的个人通知设置。',
+      'zh-TW': '管理 Tanox 團隊的個人通知設定。',
+    },
+    'Receive notifications in your Vercel notification inbox.': {
+      'zh-CN': '在 Vercel 通知收件箱中接收通知。',
+      'zh-TW': '在 Vercel 通知收件匣中接收通知。',
+    },
+    'Receive notifications at your selected email address.': {
+      'zh-CN': '发送到所选邮箱接收通知。',
+      'zh-TW': '傳送至所選電子郵件地址接收通知。',
+    },
+    'Receive notifications on subscribed devices.': {
+      'zh-CN': '在已订阅设备上接收通知。',
+      'zh-TW': '在已訂閱裝置上接收通知。',
+    },
+    'Select projects to mute notifications for.': {
+      'zh-CN': '选择要静音通知的项目。',
+      'zh-TW': '選擇要靜音通知的專案。',
+    },
+    'Comment notifications are managed per deployment, change your preference via the toolbar menu.': {
+      'zh-CN': '评论通知按部署管理，可通过工具栏菜单修改偏好。',
+      'zh-TW': '留言通知按部署管理，可透過工具列選單修改偏好。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

@@ -56,6 +56,9 @@ export const SAMPLES = [
   ['Choose which team or organization opens when you visit the dashboard.', 'zh-CN', '选择访问仪表盘时打开的团队或组织。'],
   ['No Expiration', 'zh-TW', '永不過期'],
   ['Copy your token now', 'zh-CN', '立即复制你的令牌'],
+  ['Deployment Ready', 'zh-CN', '部署就绪'],
+  ['Feature Requests', 'zh-TW', '功能要求'],
+  ['Comment notifications are managed per deployment, change your preference via the toolbar menu.', 'zh-CN', '评论通知按部署管理，可通过工具栏菜单修改偏好。'],
 
   // 部署详情页
   ['Deployment Details', 'zh-TW', '部署詳情'],
