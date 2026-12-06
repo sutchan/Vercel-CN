@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict-integrations.js
- * version: 0.22.0
+ * version: 0.24.1
  *
- * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段，以及连接器权限设置。
+ * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段、连接器权限设置与应用管理。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
  */
 ((ns) => {
@@ -78,5 +78,14 @@
     'Connector Manager': { 'zh-CN': '连接器管理员', 'zh-TW': '連接器管理員' },
     'permission to:': { 'zh-CN': '权限以：', 'zh-TW': '權限以：' },
     'Create and manage connectors': { 'zh-CN': '创建并管理连接器', 'zh-TW': '建立並管理連接器' },
+
+    // ── 应用管理 ──
+    'Apps': { 'zh-CN': '应用', 'zh-TW': '應用程式' },
+    'Grant apps access to your team or create and manage your own apps.': {
+      'zh-CN': '向应用授予团队访问权限，或创建并管理你自己的应用。',
+      'zh-TW': '授予應用程式存取團隊的權限，或建立並管理你自己的應用程式。',
+    },
+    'Create App': { 'zh-CN': '创建应用', 'zh-TW': '建立應用程式' },
+    'No Apps found.': { 'zh-CN': '未找到应用。', 'zh-TW': '找不到應用程式。' },
   });
 })((window.VercelCN = window.VercelCN || {}));
