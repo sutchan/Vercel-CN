@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.22.0
+// @version      0.23.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1018,7 +1018,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
  * path: src/dict-observe.js
- * version: 0.6.0
+ * version: 0.23.0
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
  */
@@ -1078,6 +1078,10 @@
     'Create Alert': { 'zh-CN': '创建告警', 'zh-TW': '建立警示' },
     'Log Drains': { 'zh-CN': '日志导出', 'zh-TW': '日誌匯出' },
     'Add Drain': { 'zh-CN': '添加日志导出', 'zh-TW': '新增日誌匯出' },
+    'Drains': { 'zh-CN': '日志导出', 'zh-TW': '日誌匯出' },
+    'Forward Vercel data to third-party providers or your own custom endpoints.': { 'zh-CN': '将 Vercel 数据转发到第三方服务商或你自己的自定义端点。', 'zh-TW': '將 Vercel 資料轉發至第三方服務供應商或自訂端點。' },
+    'Get started with Drains': { 'zh-CN': '开始使用日志导出', 'zh-TW': '開始使用日誌匯出' },
+    'Upgrade to Pro to create your first Drain.': { 'zh-CN': '升级到 Pro 以创建第一个日志导出。', 'zh-TW': '升級至 Pro 以建立第一個日誌匯出。' },
     'Sampling': { 'zh-CN': '采样', 'zh-TW': '取樣' },
   });
 })((window.VercelCN = window.VercelCN || {}));
