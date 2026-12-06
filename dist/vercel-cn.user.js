@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.24.1
+// @version      0.24.2
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -926,9 +926,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.19.0
+ * version: 0.24.2
  *
- * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发与缓存等。
+ * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存与 CI 设置等。
  */
 ((ns) => {
   'use strict';
@@ -1012,6 +1012,16 @@
     'Clear Remote Cache': { 'zh-CN': '清除远程缓存', 'zh-TW': '清除遠端快取' },
     "Delete all cached artifacts in your team's": { 'zh-CN': '删除团队的所有缓存产物', 'zh-TW': '刪除團隊的所有快取產物' },
     'Learn more about Remote Caching': { 'zh-CN': '了解远程缓存详情', 'zh-TW': '進一步瞭解遠端快取' },
+
+    // ── CI 设置 ──
+    'Set Up Vercel CI': { 'zh-CN': '设置 Vercel CI', 'zh-TW': '設定 Vercel CI' },
+    'Add Filter': { 'zh-CN': '添加筛选器', 'zh-TW': '新增篩選器' },
+    'Choose a repository, analyze its Turbo tasks, and create a setup pull request.': {
+      'zh-CN': '选择一个仓库，分析其 Turbo 任务，并创建设置拉取请求。',
+      'zh-TW': '選擇一個儲存庫，分析其 Turbo 任務，並建立設定拉取請求。',
+    },
+    'Set Up Repository': { 'zh-CN': '设置仓库', 'zh-TW': '設定儲存庫' },
+    'Set Up Manually': { 'zh-CN': '手动设置', 'zh-TW': '手動設定' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

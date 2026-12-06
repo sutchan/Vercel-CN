@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.24.1
+ * version: 0.24.2
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -54,6 +54,8 @@ export const SAMPLES = [
   ['1 high priority issue remaining', 'zh-TW', '剩餘 1 個高優先級問題'],
   ['Create App', 'zh-CN', '创建应用'],
   ['No Apps found.', 'zh-TW', '找不到應用程式。'],
+  ['Set Up Repository', 'zh-CN', '设置仓库'],
+  ['Set Up Manually', 'zh-TW', '手動設定'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
 
