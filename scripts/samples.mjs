@@ -62,6 +62,9 @@ export const SAMPLES = [
   ['Team URL', 'zh-CN', '团队 URL'],
   ['Pre-Production Deployments', 'zh-TW', '預生產部署'],
   ['Data Preferences', 'zh-CN', '数据偏好'],
+  ['Hobby Plan', 'zh-CN', 'Hobby 套餐'],
+  ['No payment methods added', 'zh-TW', '尚未新增付款方式'],
+  ['Auto-reload', 'zh-CN', '自动充值'],
 
   // 部署详情页
   ['Deployment Details', 'zh-TW', '部署詳情'],

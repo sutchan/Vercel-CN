@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.17.0
+// @version      0.18.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -720,9 +720,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.6.0
+ * version: 0.18.0
  *
- * 仅补充通用账单模块（dict-common.js）之外的套餐与结算字段。
+ * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
  */
 ((ns) => {
   'use strict';
@@ -813,6 +813,98 @@
     'Access Security': { 'zh-CN': '访问安全', 'zh-TW': '存取安全' },
     'Query engine': { 'zh-CN': '查询引擎', 'zh-TW': '查詢引擎' },
     'Advanced metrics': { 'zh-CN': '高级指标', 'zh-TW': '進階指標' },
+
+    // ── 套餐升级与权益 ──
+    'Hobby Plan': { 'zh-CN': 'Hobby 套餐', 'zh-TW': 'Hobby 方案' },
+    'Invoices': { 'zh-CN': '发票', 'zh-TW': '發票' },
+    'Unlock on-demand usage, collaboration, and faster builds.': {
+      'zh-CN': '解锁按需用量、协作与更快的构建。',
+      'zh-TW': '解鎖按需用量、協作與更快的建置。',
+    },
+    'Get started with $20 in credit.': { 'zh-CN': '使用 $20 额度即可开始。', 'zh-TW': '用 $20 額度即可開始。' },
+    'Flexible usage credit': { 'zh-CN': '灵活用量额度', 'zh-TW': '彈性用量額度' },
+    '$20 /month included': { 'zh-CN': '已含 $20 / 月', 'zh-TW': '已含 $20 / 月' },
+    'Flat Rate CDN with traffic spike protection': {
+      'zh-CN': '固定费率 CDN，含流量峰值防护',
+      'zh-TW': '固定費率 CDN，含流量峰值防護',
+    },
+    'Team Collaboration': { 'zh-CN': '团队协作', 'zh-TW': '團隊協作' },
+    'Free domain': { 'zh-CN': '免费域名', 'zh-TW': '免費網域' },
+    'Free Viewer Seats': { 'zh-CN': '免费查看者席位', 'zh-TW': '免費檢視者席次' },
+    'Global network': { 'zh-CN': '全球网络', 'zh-TW': '全球網路' },
+    'Observability tools': { 'zh-CN': '可观测性工具', 'zh-TW': '可觀測性工具' },
+    'Advanced WAF Protection': { 'zh-CN': '高级 WAF 防护', 'zh-TW': '進階 WAF 防護' },
+    'Elastic Build Machines': { 'zh-CN': '弹性构建机器', 'zh-TW': '彈性構建機器' },
+    'On-demand concurrent builds': { 'zh-CN': '按需并发构建', 'zh-TW': '按需並行構建' },
+    'Enterprise-grade paid add-ons': { 'zh-CN': '企业级付费附加项', 'zh-TW': '企業級付費附加項' },
+    'Upgrading to paid Pro enables Elastic for eligible projects by default. Machine size is selected automatically. Build CPU-minute usage can vary and may incur charges.': {
+      'zh-CN': '升级到付费 Pro 后，符合条件的项目默认启用 Elastic。机器规格自动选择；构建 CPU 分钟用量可能不同，并可能产生费用。',
+      'zh-TW': '升級到付費 Pro 後，符合條件的專案預設啟用 Elastic。機器規格自動選擇；建置 CPU 分鐘用量可能不同，並可能產生費用。',
+    },
+    'Learn more about Elastic Build Machines': {
+      'zh-CN': '了解弹性构建机器详情',
+      'zh-TW': '進一步瞭解彈性構建機器',
+    },
+    'Learn more about Pricing and Plans': {
+      'zh-CN': '了解定价与套餐详情',
+      'zh-TW': '進一步瞭解定價與方案',
+    },
+
+    // ── 付款方式 ──
+    'Payments for domains, add-ons, and other usage are made using the default card.': {
+      'zh-CN': '域名、附加项及其他用量将使用默认卡片支付。',
+      'zh-TW': '網域、附加項及其他用量將使用預設卡片支付。',
+    },
+    'No payment methods added': { 'zh-CN': '尚未添加付款方式', 'zh-TW': '尚未新增付款方式' },
+    'At most, three credit cards can be added.': {
+      'zh-CN': '最多可添加三张信用卡。',
+      'zh-TW': '最多可新增三張信用卡。',
+    },
+    'Add Card': { 'zh-CN': '添加卡片', 'zh-TW': '新增卡片' },
+
+    // ── AI Gateway 额度 ──
+    'AI Gateway Credit': { 'zh-CN': 'AI Gateway 额度', 'zh-TW': 'AI Gateway 額度' },
+    'Purchase credit for AI Gateway. These are separate from any credit included in your Pro plan.': {
+      'zh-CN': '购买 AI Gateway 额度。该额度与 Pro 套餐内含额度相互独立。',
+      'zh-TW': '購買 AI Gateway 額度。此額度與 Pro 方案內含額度相互獨立。',
+    },
+    'Current Balance': { 'zh-CN': '当前余额', 'zh-TW': '目前餘額' },
+    'Buy AI Gateway Credit': { 'zh-CN': '购买 AI Gateway 额度', 'zh-TW': '購買 AI Gateway 額度' },
+    'Auto-reload': { 'zh-CN': '自动充值', 'zh-TW': '自動儲值' },
+    'Off': { 'zh-CN': '关闭', 'zh-TW': '關閉' },
+    'Credit expires 1 year after purchase.': {
+      'zh-CN': '额度在购买 1 年后到期。',
+      'zh-TW': '額度於購買 1 年後到期。',
+    },
+    'Learn more about AI Gateway Credit': {
+      'zh-CN': '了解 AI Gateway 额度详情',
+      'zh-TW': '進一步瞭解 AI Gateway 額度',
+    },
+
+    // ── 固定费率 CDN ──
+    'Fixed CDN pricing with built-in protection for single day spikes in usage. Exceeding capacity may move you to the next tier at the start of your next billing cycle.': {
+      'zh-CN': '固定费率 CDN 定价内置单日用量峰值保护。超出容量后，可能在下一账单周期开始时升级到下一等级。',
+      'zh-TW': '固定費率 CDN 定價內建單日用量峰值保護。超出容量後，可能在下一帳單週期開始時升級到下一級別。',
+    },
+    'Hobby Allocation': { 'zh-CN': 'Hobby 配额', 'zh-TW': 'Hobby 額度' },
+    '1M CDN Requests and 100 GB Data transfer': {
+      'zh-CN': '100 万次 CDN 请求与 100 GB 数据传输',
+      'zh-TW': '100 萬次 CDN 請求與 100 GB 資料傳輸',
+    },
+    'Exclude projects from capacity (optional)': {
+      'zh-CN': '从容量配额中排除项目（可选）',
+      'zh-TW': '從容量配額中排除專案（選用）',
+    },
+    'Learn more about Fixed Rate CDN': {
+      'zh-CN': '了解固定费率 CDN 详情',
+      'zh-TW': '進一步瞭解固定費率 CDN',
+    },
+
+    // ── 附加项 ──
+    'Add features to your plan and manage the ones your team uses.': {
+      'zh-CN': '向套餐添加功能，并管理团队正在使用的功能。',
+      'zh-TW': '為方案新增功能，並管理團隊正在使用的功能。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
