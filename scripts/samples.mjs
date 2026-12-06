@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.21.0
+ * version: 0.22.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -98,6 +98,8 @@ export const SAMPLES = [
   // Webhook 添加页
   ['Add Webhooks', 'zh-CN', '添加 Webhook'],
   ['Select the events the webhook will listen to. At least one must be selected.', 'zh-TW', '選擇此 Webhook 要監聽的事件。至少須選擇一項。'],
+  ['Connector Permissions', 'zh-CN', '连接器权限'],
+  ['Create and manage connectors', 'zh-TW', '建立並管理連接器'],
   ['This feature is available on the Pro plan.', 'zh-CN', '此功能在 Pro 方案中可用。'],
 
   // 长句
