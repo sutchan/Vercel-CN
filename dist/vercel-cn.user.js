@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.28.6
+// @version      0.28.7
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -677,7 +677,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.28.2
+ * version: 0.28.7
  */
 ((ns) => {
   'use strict';
@@ -826,6 +826,17 @@
     'Manage Domains': { 'zh-CN': '管理域名', 'zh-TW': '管理網域' },
     'Import Directory': { 'zh-CN': '导入目录', 'zh-TW': '匯入目錄' },
     'View Git Repository': { 'zh-CN': '查看 Git 仓库', 'zh-TW': '檢視 Git 儲存庫' },
+
+    // ── 团队切换弹窗 ──
+    'Teams...': { 'zh-CN': '团队...', 'zh-TW': '團隊...' },
+    'Teams you create and join appear here for quick context switching.': {
+      'zh-CN': '你创建和加入的团队会显示在这里，便于快速切换上下文。',
+      'zh-TW': '你建立並加入的團隊會顯示在這裡，便於快速切換上下文。',
+    },
+    'Collaborate with others in a shared workspace.': {
+      'zh-CN': '与他人在共享工作区中协作。',
+      'zh-TW': '與他人在共享工作區中協作。',
+    },
 
     // ── 状态 / 空态（补充） ──
     'In progress': { 'zh-CN': '进行中', 'zh-TW': '進行中' },

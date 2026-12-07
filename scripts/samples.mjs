@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.28.6
+ * version: 0.28.7
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -80,6 +80,8 @@ export const SAMPLES = [
   ['Set Up Bot Management', 'zh-CN', '设置机器人管理'],
   ['No Runtime Logs in the Last 30 Minutes', 'zh-CN', '最近 30 分钟内无运行日志'],
   ['Request Logs', 'zh-TW', '請求日誌'],
+  ['Teams you create and join appear here for quick context switching.', 'zh-CN', '你创建和加入的团队会显示在这里，便于快速切换上下文。'],
+  ['Collaborate with others in a shared workspace.', 'zh-TW', '與他人在共享工作區中協作。'],
   ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
