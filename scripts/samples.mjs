@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.25.0
+ * version: 0.26.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -60,6 +60,9 @@ export const SAMPLES = [
   ['Create an API Key', 'zh-TW', '建立 API 金鑰'],
   ['Buy Paid AI Gateway Credit', 'zh-CN', '购买付费 AI Gateway 额度'],
   ['Your key is shown once. Export it in the terminal running the example.', 'zh-TW', '金鑰只會顯示一次。請在執行範例的終端機中匯出。'],
+  ['Upgrade and Get Token Pass', 'zh-CN', '升级并获取 Token Pass'],
+  ['More Tokens with Token Pass', 'zh-TW', '用 Token Pass 獲得更多 Token'],
+  ['Est. 5x more tokens', 'zh-CN', '预计多 5 倍 Token'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
 

@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.25.0
+ * version: 0.26.0
  *
- * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置与 AI Gateway 入门等。
+ * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
 ((ns) => {
   'use strict';
@@ -110,5 +110,19 @@
     'View all supported models': { 'zh-CN': '查看所有受支持的模型', 'zh-TW': '檢視所有支援的模型' },
     'Coding Agents': { 'zh-CN': '编码智能体', 'zh-TW': '編碼智慧代理' },
     'Start with the Eve Chat Template': { 'zh-CN': '从 Eve 聊天模板开始', 'zh-TW': '從 Eve 聊天範本開始' },
+
+    // ── Token Pass ──
+    'Pay $30/mo. Get $150/mo.': { 'zh-CN': '支付 $30/月，获得 $150/月。', 'zh-TW': '支付 $30/月，獲得 $150/月。' },
+    'Zero data retention on every request': { 'zh-CN': '每次请求均不保留数据', 'zh-TW': '每次請求皆不保留資料' },
+    'Works in fx, Claude Code, Codex, Cline, and OpenCode': {
+      'zh-CN': '适用于 fx、Claude Code、Codex、Cline 与 OpenCode',
+      'zh-TW': '適用於 fx、Claude Code、Codex、Cline 與 OpenCode',
+    },
+    'More models coming soon...': { 'zh-CN': '更多模型即将推出...', 'zh-TW': '更多模型即將推出...' },
+    'Token Pass is available on Pro teams.': { 'zh-CN': 'Token Pass 面向 Pro 团队提供。', 'zh-TW': 'Token Pass 適用於 Pro 團隊。' },
+    'Upgrade and Get Token Pass': { 'zh-CN': '升级并获取 Token Pass', 'zh-TW': '升級並取得 Token Pass' },
+    'More Tokens with Token Pass': { 'zh-CN': '用 Token Pass 获得更多 Token', 'zh-TW': '用 Token Pass 獲得更多 Token' },
+    'Est. 10x more tokens': { 'zh-CN': '预计多 10 倍 Token', 'zh-TW': '預估多 10 倍 Token' },
+    'Est. 5x more tokens': { 'zh-CN': '预计多 5 倍 Token', 'zh-TW': '預估多 5 倍 Token' },
   });
 })((window.VercelCN = window.VercelCN || {}));

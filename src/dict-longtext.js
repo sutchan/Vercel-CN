@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业 / 安全设置）
  * path: src/dict-longtext.js
- * version: 0.25.0
+ * version: 0.26.0
  *
- * 定价特性、企业能力、安全设置页与 AI Gateway 入门说明等整句文案。
+ * 定价特性、企业能力、安全设置页、AI Gateway 入门与 Token Pass 说明等整句文案。
  * 文案取自 vercel.com 公开页面或控制台截图的整行文本，逐条与原文完全一致。
  */
 ((ns) => {
@@ -157,6 +157,20 @@
     'A chat app built on the AI SDK, with streaming and one-line model switching through AI Gateway.': {
       'zh-CN': '一个基于 AI SDK 构建的聊天应用，通过 AI Gateway 支持流式传输与一行模型切换。',
       'zh-TW': '一個以 AI SDK 建置的聊天應用程式，透過 AI Gateway 支援串流與一行模型切換。',
+    },
+
+    // ── Token Pass 说明 ──
+    'Build your projects or run your agents with $150 of credit for $30 from our preferred provider.': {
+      'zh-CN': '借助我们优选服务商提供的服务，花 $30 即可获得 $150 额度，用于构建项目或运行智能体。',
+      'zh-TW': '藉由我們首選服務商提供的服務，花 $30 即可獲得 $150 額度，用於建置專案或執行智慧代理。',
+    },
+    'Tokens from $150 of Token Pass credit, compared with $30 spent directly with each provider.': {
+      'zh-CN': '对比直接向各服务商花费 $30，Token Pass 的 $150 额度可获得的 Token 数量。',
+      'zh-TW': '對比直接向各服務商花費 $30，Token Pass 的 $150 額度可獲得的 Token 數量。',
+    },
+    "Estimates use list prices as of December 2026, with 3 input tokens for every output token and each model's Token Pass cache hit rate on AI Gateway applied to input. Direct DeepSeek prices use peak rates.": {
+      'zh-CN': '估算采用 2026 年 12 月的目录价，按每 1 个输出 Token 对应 3 个输入 Token 计算，并将各模型在 AI Gateway 上的 Token Pass 缓存命中率应用于输入。DeepSeek 直接定价采用峰值费率。',
+      'zh-TW': '估算採用 2026 年 12 月的目錄價，按每 1 個輸出 Token 對應 3 個輸入 Token 計算，並將各模型在 AI Gateway 上的 Token Pass 快取命中率應用於輸入。DeepSeek 直接定價採用峰值費率。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
