@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.28.0
+ * version: 0.28.1
  *
- * 覆盖部署详情页（Deployment Details）、部署设置推荐项与活跃分支空态的摘要、静态资源、部署检查、
+ * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片。带计数的资源徽标由 dict-patterns 规则处理。
  */
 ((ns) => {
@@ -58,5 +58,17 @@
     'Active Branches': { 'zh-CN': '活跃分支', 'zh-TW': '活躍分支' },
     'No Active Branches': { 'zh-CN': '暂无活跃分支', 'zh-TW': '尚無活躍分支' },
     'Commit using our Git connections.': { 'zh-CN': '通过 Git 连接提交。', 'zh-TW': '透過 Git 連線提交。' },
+
+    // ── 工具栏二维码弹窗 ──
+    'Visit with Toolbar': { 'zh-CN': '用工具栏访问', 'zh-TW': '透過工具列造訪' },
+    'Scan this QR code to open with the toolbar on a different device.': {
+      'zh-CN': '扫描此二维码，在其他设备上打开工具栏。',
+      'zh-TW': '掃描此 QR Code，在其他裝置上開啟工具列。',
+    },
+    'Get easy access to the toolbar on your production deployments:': {
+      'zh-CN': '轻松访问生产部署上的工具栏：',
+      'zh-TW': '輕鬆存取正式部署上的工具列：',
+    },
+    'Install Extension': { 'zh-CN': '安装扩展程序', 'zh-TW': '安裝擴充功能' },
   });
 })((window.VercelCN = window.VercelCN || {}));
