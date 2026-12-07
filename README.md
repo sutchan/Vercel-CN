@@ -26,7 +26,7 @@
 - **日期本地化**：`Nov 6`、`Dec 3, 2026`、`Nov 3, 19:00 - Dec 3, 19:00` 等整串转中文格式
 - **中文面板**：深色紧凑卡片，分段语言控件，可拖动、可收起
 
-当前版本 **0.28.7**：19 个词典子模块（18 个业务域 + 1 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
+当前版本 **0.29.0**：19 个词典子模块（18 个业务域 + 1 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
 
 ## 安装
 
@@ -81,9 +81,10 @@ npm run check     # 语法 + 行数上限 + 跨模块重复 + 术语 + 产物版
 npm run test:dom  # jsdom 回归：动态文本 / 属性重译、还原、语言切换
 npm run test      # check + test:dom 一起跑
 npm run build     # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
+npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录候选到 .tmp/collected/
 ```
 
-- 版本唯一权威：`package.json` 的 `version`，构建时写入脚本头。
+- 版本唯一权威：根目录 `VERSION`，构建时写入脚本头。
 - `npm run check` 会逐模块独立加载，拦截重复词条、缺语言、重复正则、术语禁用写法、超过 200 行的源文件、`dist` 版本不一致与抽样不符。
 - 单个源文件 ≤ 200 行；`dist/` 为构建产物，请勿直接编辑。
 - CI（GitHub Actions）依次执行 `check → test:dom → build → git diff --exit-code`，产物与源码不一致会直接失败。
@@ -109,6 +110,10 @@ scripts/check.mjs    校验脚本
 scripts/dom-test.mjs DOM 回归测试（jsdom）
 scripts/samples.mjs  抽样用例
 scripts/glossary.mjs 术语禁用写法门禁
+scripts/urls.mjs     Vercel 已知页面 URL 清单（采集工具内置数据源）
+scripts/dict-store.mjs 词典加载（供采集工具比对已收录词条）
+scripts/extract.mjs   页面文案提取与噪音过滤
+scripts/collect.mjs  字符串采集 CLI（公开页抓取 + 候选报告）
 docs/项目规范.md      模块契约 / 词典写法 / 质量门禁 / 版本流程
 docs/术语表.md        权威译名口径（核心术语 / 不译清单 / 繁体约定）
 docs/CHANGELOG.md    变更日志（按版本记录功能与修复）
@@ -124,6 +129,12 @@ docs/tasks-done.md   已完成任务归档
 - 动态规则：在 `src/dict-patterns.js` 新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）
 
 新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；属性文案统一放 `src/dict-input.js`。术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run test` 与 `npm run build`。
+
+### 采集辅助
+
+`npm run collect` 按 `scripts/urls.mjs` 内置清单抓取可匿名访问的公开页，提取文本节点与四类展示属性，与现有词典比对后把未收录候选写入 `.tmp/collected/strings.md`（同名 JSON 供机器读取）。登录态页面只列入清单、不抓取；候选词条仍需对照截图 / 官方文档取证后再入词典，工具不自动改写 `src/`。
+
+常用参数：`--list` 只列 URL 清单；`--public` 仅公开页；`--group <public|console|account>`；`--url <path>`；`--out <dir>`。
 
 ## 文档
 
