@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
  * path: src/dict-patterns.js
- * version: 0.28.0
+ * version: 0.29.2
  *
  * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。
  * 相对时间必须带 ago，避免把 "0s" 这类纯时长误译成 "0 秒前"。
@@ -31,11 +31,7 @@
       'zh-CN': '部署耗时 $1 分 $2 秒',
       'zh-TW': '部署耗時 $1 分 $2 秒',
     },
-    {
-      test: /^Deployed in (\d+)\s*(?:s|secs?|seconds?)$/i,
-      'zh-CN': '部署耗时 $1 秒',
-      'zh-TW': '部署耗時 $1 秒',
-    },
+    { test: /^Deployed in (\d+)\s*(?:s|secs?|seconds?)$/i, 'zh-CN': '部署耗时 $1 秒', 'zh-TW': '部署耗時 $1 秒' },
     {
       test: /^Deployed in (\d+)\s*(?:m|mins?|minutes?)$/i,
       'zh-CN': '部署耗时 $1 分钟',
@@ -172,6 +168,7 @@
     { test: /^Meta \((\d+)\)$/i, 'zh-CN': '元数据（$1）', 'zh-TW': '中繼資料（$1）' },
     { test: /^(\d+) Recommendations?$/i, 'zh-CN': '$1 条建议', 'zh-TW': '$1 項建議' },
     { test: /^(\d+) online$/i, 'zh-CN': '$1 个在线', 'zh-TW': '$1 個線上' },
+    { test: /^(\d+) warning lines?$/i, 'zh-CN': '$1 条警告日志', 'zh-TW': '$1 條警告日誌' },
 
     // ── 域名去向（如 "Add 0 Domains" / "307 Temporary Redirect"） ──
     { test: /^Add (\d+) Domains?$/i, 'zh-CN': '添加 $1 个域名', 'zh-TW': '新增 $1 個網域' },

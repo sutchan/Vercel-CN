@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.29.1
+ * version: 0.29.2
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -86,6 +86,8 @@ export const SAMPLES = [
   ['Slack Integration', 'zh-TW', 'Slack 整合'],
   ['Quick Navigation', 'zh-CN', '快速导航'],
   ['Roll out features gradually, run A/B tests, and toggle changes instantly, all without a redeploy.', 'zh-TW', '逐步發布功能、進行 A/B 測試並即時切換變更，全程無需重新部署。'],
+  ['Find in logs', 'zh-CN', '在日志中查找'],
+  ['6 warning lines', 'zh-TW', '6 條警告日誌'],
   ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
