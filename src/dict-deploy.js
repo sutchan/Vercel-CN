@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.13.0
+ * version: 0.28.0
  *
- * 覆盖部署详情页（Deployment Details）的摘要、静态资源、部署检查、
+ * 覆盖部署详情页（Deployment Details）、部署设置推荐项与活跃分支空态的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片。带计数的资源徽标由 dict-patterns 规则处理。
  */
 ((ns) => {
@@ -35,5 +35,28 @@
     'Monitor app health & performance': { 'zh-CN': '监控应用健康与性能', 'zh-TW': '監控應用程式健康與效能' },
     'Performance metrics from real users': { 'zh-CN': '来自真实用户的性能指标', 'zh-TW': '來自真實使用者的效能指標' },
     'Analyze visitors & traffic in real-time': { 'zh-CN': '实时分析访客与流量', 'zh-TW': '即時分析訪客與流量' },
+
+    // ── 部署设置推荐项 ──
+    'Recommendations': { 'zh-CN': '建议', 'zh-TW': '建議' },
+    'Build Multiple Deployments Simultaneously': { 'zh-CN': '同时构建多个部署', 'zh-TW': '同時建置多個部署' },
+    'Never wait for a queued build.': { 'zh-CN': '无需等待排队中的构建。', 'zh-TW': '無需等待佇列中的建置。' },
+    'Prevent Frontend-Backend Mismatches': { 'zh-CN': '防止前后端不匹配', 'zh-TW': '防止前後端不匹配' },
+    'Automatically sync client and server versions to avoid deployment conflicts.': {
+      'zh-CN': '自动同步客户端与服务端版本，避免部署冲突。',
+      'zh-TW': '自動同步用戶端與伺服器版本，避免部署衝突。',
+    },
+    'Prioritize Production Builds': { 'zh-CN': '优先生产构建', 'zh-TW': '優先正式建置' },
+    'To update your Production Deployment, push to the main branch.': {
+      'zh-CN': '要更新生产部署，请推送到 main 分支。',
+      'zh-TW': '若要更新正式部署，請推送到 main 分支。',
+    },
+    'Add Custom Domain': { 'zh-CN': '添加自定义域名', 'zh-TW': '新增自訂網域' },
+    'Enable Web Analytics': { 'zh-CN': '启用网站分析', 'zh-TW': '啟用網站分析' },
+    'Upgrade to Speed Insights Plus': { 'zh-CN': '升级到 Speed Insights Plus', 'zh-TW': '升級至 Speed Insights Plus' },
+
+    // ── 活跃分支空态 ──
+    'Active Branches': { 'zh-CN': '活跃分支', 'zh-TW': '活躍分支' },
+    'No Active Branches': { 'zh-CN': '暂无活跃分支', 'zh-TW': '尚無活躍分支' },
+    'Commit using our Git connections.': { 'zh-CN': '通过 Git 连接提交。', 'zh-TW': '透過 Git 連線提交。' },
   });
 })((window.VercelCN = window.VercelCN || {}));
