@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.19.0
+ * version: 0.28.2
  */
 ((ns) => {
   'use strict';
@@ -144,6 +144,12 @@
     'Refresh page': { 'zh-CN': '刷新页面', 'zh-TW': '重新整理頁面' },
     'Try again': { 'zh-CN': '重试', 'zh-TW': '重試' },
     'Go back': { 'zh-CN': '返回', 'zh-TW': '返回' },
+
+    // ── 项目更多操作菜单 ──
+    'Add Favorite': { 'zh-CN': '添加收藏', 'zh-TW': '加入收藏' },
+    'Manage Domains': { 'zh-CN': '管理域名', 'zh-TW': '管理網域' },
+    'Import Directory': { 'zh-CN': '导入目录', 'zh-TW': '匯入目錄' },
+    'View Git Repository': { 'zh-CN': '查看 Git 仓库', 'zh-TW': '檢視 Git 儲存庫' },
 
     // ── 状态 / 空态（补充） ──
     'In progress': { 'zh-CN': '进行中', 'zh-TW': '進行中' },
