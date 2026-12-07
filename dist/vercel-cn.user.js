@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.28.5
+// @version      0.28.6
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1214,7 +1214,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
  * path: src/dict-observe.js
- * version: 0.23.0
+ * version: 0.28.6
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
  */
@@ -1267,6 +1267,21 @@
     'Error Rate': { 'zh-CN': '错误率', 'zh-TW': '錯誤率' },
     'Requests': { 'zh-CN': '请求数', 'zh-TW': '請求數' },
     'Queries': { 'zh-CN': '查询', 'zh-TW': '查詢' },
+
+    // ── 运行时日志空态 ──
+    'No Runtime Logs in the Last 30 Minutes': {
+      'zh-CN': '最近 30 分钟内无运行日志',
+      'zh-TW': '最近 30 分鐘內無運行日誌',
+    },
+    'Runtime logs show console output and errors from your Functions and services.': {
+      'zh-CN': '运行日志显示函数和服务的控制台输出及错误。',
+      'zh-TW': '運行日誌顯示函式與服務的主控台輸出及錯誤。',
+    },
+    'Other Data Sources': { 'zh-CN': '其他数据源', 'zh-TW': '其他資料來源' },
+    'Function duration and memory': { 'zh-CN': '函数耗时与内存', 'zh-TW': '函式耗時與記憶體' },
+    'HTTP traffic served by Vercel': { 'zh-CN': '由 Vercel 提供的 HTTP 流量', 'zh-TW': '由 Vercel 服務的 HTTP 流量' },
+    'Request Logs': { 'zh-CN': '请求日志', 'zh-TW': '請求日誌' },
+    'Logs grouped by request': { 'zh-CN': '按请求分组的日志', 'zh-TW': '依請求分組的日誌' },
 
     // ── 告警 / 日志导出 ──
     'Alerts': { 'zh-CN': '告警', 'zh-TW': '警示' },
