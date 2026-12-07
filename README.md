@@ -251,6 +251,8 @@ docs/tasks-done.md   已完成任务归档
 - [已完成任务](docs/tasks-done.md)：按阶段与版本归档
 - [Releases](https://github.com/sutchan/Vercel-cn/releases)：版本发布说明
 - [Wiki](https://github.com/sutchan/Vercel-cn/wiki)：安装、常见问题与术语速查
+- [项目主页](https://sutchan.github.io/Vercel-cn/)：GitHub Pages 落地页（含结构化数据）
+- [llms.txt](llms.txt)：机器可读索引，供 AI 引擎与抓取工具引用
 - [Issues](https://github.com/sutchan/Vercel-cn/issues)：缺陷反馈与词条建议
 
 ## 许可
