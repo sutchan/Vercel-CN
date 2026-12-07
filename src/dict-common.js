@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.28.7
+ * version: 0.29.1
  */
 ((ns) => {
   'use strict';
@@ -181,6 +181,12 @@
     'Get started': { 'zh-CN': '开始使用', 'zh-TW': '開始使用' },
     'View documentation': { 'zh-CN': '查看文档', 'zh-TW': '檢視文件' },
     'Give feedback': { 'zh-CN': '提供反馈', 'zh-TW': '提供意見' },
+
+    // ── Tips 推荐卡片：标题与按钮 ──
+    'Enable Push Notifications': { 'zh-CN': '启用推送通知', 'zh-TW': '啟用推送通知' },
+    'Setup': { 'zh-CN': '设置', 'zh-TW': '設定' },
+    'Try it': { 'zh-CN': '试用', 'zh-TW': '試用' },
+    'Add a Credit Card': { 'zh-CN': '添加信用卡', 'zh-TW': '新增信用卡' },
 
     // ── 法律与站点信息 ──
     'Legal': { 'zh-CN': '法律条款', 'zh-TW': '法律條款' },

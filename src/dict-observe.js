@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
  * path: src/dict-observe.js
- * version: 0.28.6
+ * version: 0.29.1
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
  */
@@ -44,6 +44,14 @@
     'Good': { 'zh-CN': '良好', 'zh-TW': '良好' },
     'Slow': { 'zh-CN': '慢', 'zh-TW': '慢' },
     'Fast': { 'zh-CN': '快', 'zh-TW': '快' },
+    'Monitor your website performance with Core Web Vitals and real user data': {
+      'zh-CN': '通过核心网页指标与真实用户数据监控网站性能',
+      'zh-TW': '透過核心網頁指標與真實使用者資料監控網站效能',
+    },
+    'Receive instant updates with alerts on desktop or mobile.': {
+      'zh-CN': '在桌面端或移动端接收即时更新提醒。',
+      'zh-TW': '在桌面或行動裝置接收即時更新通知。',
+    },
 
     // ── 可观测性 ──
     'Tracing': { 'zh-CN': '追踪', 'zh-TW': '追蹤' },

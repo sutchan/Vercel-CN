@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.28.7
+ * version: 0.29.1
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -82,6 +82,10 @@ export const SAMPLES = [
   ['Request Logs', 'zh-TW', '請求日誌'],
   ['Teams you create and join appear here for quick context switching.', 'zh-CN', '你创建和加入的团队会显示在这里，便于快速切换上下文。'],
   ['Collaborate with others in a shared workspace.', 'zh-TW', '與他人在共享工作區中協作。'],
+  ['Code reviews that catch bugs before they reach production.', 'zh-CN', '在缺陷进入生产环境前完成代码审查。'],
+  ['Slack Integration', 'zh-TW', 'Slack 整合'],
+  ['Quick Navigation', 'zh-CN', '快速导航'],
+  ['Roll out features gradually, run A/B tests, and toggle changes instantly, all without a redeploy.', 'zh-TW', '逐步發布功能、進行 A/B 測試並即時切換變更，全程無需重新部署。'],
   ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],

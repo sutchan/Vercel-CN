@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：Agent 创建向导
  * path: src/dict-agent.js
- * version: 0.21.0
+ * version: 0.29.1
  *
  * 覆盖 vercel.com 智能体创建向导与设置页：模板、命名、
  * 指令、渠道、连接、审查与调查区块。品牌名（Slack / GitHub / Linq / Linear /
@@ -80,5 +80,20 @@
     },
     'Investigate Anomalies Automatically': { 'zh-CN': '自动调查异常', 'zh-TW': '自動調查異常' },
     '$0 Credit Available. Enable usage billing to continue paid Vercel Agent work.': { 'zh-CN': '可用额度 $0。请启用用量账单，以继续付费使用 Vercel 智能体。', 'zh-TW': '可用額度 $0。請啟用用量帳單，以繼續付費使用 Vercel 智慧代理。' },
+
+    // ── Tips 推荐卡片：编码智能体 ──
+    'Install Coding Agent Plugin': { 'zh-CN': '安装编码智能体插件', 'zh-TW': '安裝編碼智慧代理外掛程式' },
+    "Give your coding agent full context on Vercel's platform, APIs, and best practices.": {
+      'zh-CN': '为编码智能体提供 Vercel 平台、API 与最佳实践的完整上下文。',
+      'zh-TW': '為編碼智慧代理提供 Vercel 平台、API 與最佳實踐的完整脈絡。',
+    },
+    'Eve is the fastest way to go from zero to a working AI agent.': {
+      'zh-CN': 'Eve 是从零开始构建可用 AI 智能体的最快方式。',
+      'zh-TW': 'Eve 是從零開始建置可用 AI 智慧代理的最快方式。',
+    },
+    'Code reviews that catch bugs before they reach production.': {
+      'zh-CN': '在缺陷进入生产环境前完成代码审查。',
+      'zh-TW': '在缺陷進入正式環境前完成程式碼審查。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

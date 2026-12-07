@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.19.1
+ * version: 0.29.1
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
  */
@@ -147,6 +147,7 @@
 
     // ── AI Gateway 额度 ──
     'AI Gateway Credit': { 'zh-CN': 'AI Gateway 额度', 'zh-TW': 'AI Gateway 額度' },
+    'AI Gateway Credits': { 'zh-CN': 'AI Gateway 额度', 'zh-TW': 'AI Gateway 額度' },
     'Purchase credit for AI Gateway. These are separate from any credit included in your Pro plan.': {
       'zh-CN': '购买 AI Gateway 额度。该额度与 Pro 套餐内含额度相互独立。',
       'zh-TW': '購買 AI Gateway 額度。此額度與 Pro 方案內含額度相互獨立。',

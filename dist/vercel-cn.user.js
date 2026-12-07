@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.29.0
+// @version      0.29.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -509,7 +509,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.27.0
+ * version: 0.29.1
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -590,13 +590,18 @@
       'zh-CN': '永久删除此项目及其所有部署、域名、环境变量、无服务器函数和设置。',
       'zh-TW': '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。',
     },
+    'Find Domain': { 'zh-CN': '查找域名', 'zh-TW': '尋找網域' },
+    'Free .app or .dev Domain with Pro': {
+      'zh-CN': 'Pro 赠送免费 .app 或 .dev 域名',
+      'zh-TW': 'Pro 免費贈送 .app 或 .dev 網域',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.28.5
+ * version: 0.29.1
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片。带计数的资源徽标由 dict-patterns 规则处理。
@@ -671,13 +676,20 @@
       'zh-TW': '輕鬆存取正式部署上的工具列：',
     },
     'Install Extension': { 'zh-CN': '安装扩展程序', 'zh-TW': '安裝擴充功能' },
+
+    // ── Tips 推荐卡片：Chrome 扩展 ──
+    'Vercel Chrome Extension': { 'zh-CN': 'Vercel Chrome 扩展', 'zh-TW': 'Vercel Chrome 擴充功能' },
+    'Install the Chrome extension to get Vercel Toolbar on your production site.': {
+      'zh-CN': '安装 Chrome 扩展，在生产站点上使用 Vercel 工具栏。',
+      'zh-TW': '安裝 Chrome 擴充功能，在生產網站上使用 Vercel 工具列。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
  * path: src/dict-common.js
- * version: 0.28.7
+ * version: 0.29.1
  */
 ((ns) => {
   'use strict';
@@ -858,6 +870,12 @@
     'View documentation': { 'zh-CN': '查看文档', 'zh-TW': '檢視文件' },
     'Give feedback': { 'zh-CN': '提供反馈', 'zh-TW': '提供意見' },
 
+    // ── Tips 推荐卡片：标题与按钮 ──
+    'Enable Push Notifications': { 'zh-CN': '启用推送通知', 'zh-TW': '啟用推送通知' },
+    'Setup': { 'zh-CN': '设置', 'zh-TW': '設定' },
+    'Try it': { 'zh-CN': '试用', 'zh-TW': '試用' },
+    'Add a Credit Card': { 'zh-CN': '添加信用卡', 'zh-TW': '新增信用卡' },
+
     // ── 法律与站点信息 ──
     'Legal': { 'zh-CN': '法律条款', 'zh-TW': '法律條款' },
     'Terms of Service': { 'zh-CN': '服务条款', 'zh-TW': '服務條款' },
@@ -872,7 +890,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.19.1
+ * version: 0.29.1
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
  */
@@ -1018,6 +1036,7 @@
 
     // ── AI Gateway 额度 ──
     'AI Gateway Credit': { 'zh-CN': 'AI Gateway 额度', 'zh-TW': 'AI Gateway 額度' },
+    'AI Gateway Credits': { 'zh-CN': 'AI Gateway 额度', 'zh-TW': 'AI Gateway 額度' },
     'Purchase credit for AI Gateway. These are separate from any credit included in your Pro plan.': {
       'zh-CN': '购买 AI Gateway 额度。该额度与 Pro 套餐内含额度相互独立。',
       'zh-TW': '購買 AI Gateway 額度。此額度與 Pro 方案內含額度相互獨立。',
@@ -1071,7 +1090,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.28.3
+ * version: 0.29.1
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
@@ -1205,6 +1224,15 @@
     'View all supported models': { 'zh-CN': '查看所有受支持的模型', 'zh-TW': '檢視所有支援的模型' },
     'Coding Agents': { 'zh-CN': '编码智能体', 'zh-TW': '編碼智慧代理' },
     'Start with the Eve Chat Template': { 'zh-CN': '从 Eve 聊天模板开始', 'zh-TW': '從 Eve 聊天範本開始' },
+    'AI Gateway for Claude Code': { 'zh-CN': '面向 Claude Code 的 AI Gateway', 'zh-TW': '適用於 Claude Code 的 AI Gateway' },
+    'Use 400+ AI models with zero markup through Vercel AI Gateway.': {
+      'zh-CN': '通过 Vercel AI Gateway 以零加价使用 400 多个 AI 模型。',
+      'zh-TW': '透過 Vercel AI Gateway 以零加價使用 400 多個 AI 模型。',
+    },
+    'Use AI Gateway as your Claude Code provider for automatic failover and zero downtime.': {
+      'zh-CN': '将 AI Gateway 用作 Claude Code 服务商，实现自动故障转移与零停机。',
+      'zh-TW': '將 AI Gateway 作為 Claude Code 服務商，實現自動容錯移轉與零停機。',
+    },
 
     // ── Token Pass ──
     'Pay $30/mo. Get $150/mo.': { 'zh-CN': '支付 $30/月，获得 $150/月。', 'zh-TW': '支付 $30/月，獲得 $150/月。' },
@@ -1225,7 +1253,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
  * path: src/dict-observe.js
- * version: 0.28.6
+ * version: 0.29.1
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
  */
@@ -1268,6 +1296,14 @@
     'Good': { 'zh-CN': '良好', 'zh-TW': '良好' },
     'Slow': { 'zh-CN': '慢', 'zh-TW': '慢' },
     'Fast': { 'zh-CN': '快', 'zh-TW': '快' },
+    'Monitor your website performance with Core Web Vitals and real user data': {
+      'zh-CN': '通过核心网页指标与真实用户数据监控网站性能',
+      'zh-TW': '透過核心網頁指標與真實使用者資料監控網站效能',
+    },
+    'Receive instant updates with alerts on desktop or mobile.': {
+      'zh-CN': '在桌面端或移动端接收即时更新提醒。',
+      'zh-TW': '在桌面或行動裝置接收即時更新通知。',
+    },
 
     // ── 可观测性 ──
     'Tracing': { 'zh-CN': '追踪', 'zh-TW': '追蹤' },
@@ -1311,7 +1347,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict-integrations.js
- * version: 0.24.1
+ * version: 0.29.1
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段、连接器权限设置与应用管理。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
@@ -1331,6 +1367,11 @@
     'Scopes': { 'zh-CN': '权限范围', 'zh-TW': '權限範圍' },
     'Git Provider': { 'zh-CN': 'Git 服务商', 'zh-TW': 'Git 服務商' },
     'Git Providers': { 'zh-CN': 'Git 服务商', 'zh-TW': 'Git 服務商' },
+    'Slack Integration': { 'zh-CN': 'Slack 集成', 'zh-TW': 'Slack 整合' },
+    'Get updates on deployment status, comments, and projects directly in your Slack channels.': {
+      'zh-CN': '直接在 Slack 频道中接收部署状态、评论与项目更新。',
+      'zh-TW': '直接在 Slack 頻道中接收部署狀態、留言與專案更新。',
+    },
 
     // ── 存储接入 ──
     'Store': { 'zh-CN': '存储库', 'zh-TW': '儲存庫' },
@@ -1576,7 +1617,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.11.3
+ * version: 0.29.1
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -1641,13 +1682,21 @@
     'Request an Integration': { 'zh-CN': '申请集成', 'zh-TW': '申請整合' },
     'Searching': { 'zh-CN': '搜索中', 'zh-TW': '搜尋中' },
     'Loading status…': { 'zh-CN': '正在加载状态…', 'zh-TW': '正在載入狀態…' },
+
+    // ── Tips 推荐卡片 ──
+    'Quick Navigation': { 'zh-CN': '快速导航', 'zh-TW': '快速導覽' },
+    'Try Vercel Flags': { 'zh-CN': '试用 Vercel Flags', 'zh-TW': '試用 Vercel Flags' },
+    'to find anything in the dashboard.': {
+      'zh-CN': '即可在仪表盘中查找任何内容。',
+      'zh-TW': '即可在儀表板中尋找任何內容。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
  * path: src/dict-console.js
- * version: 0.10.1
+ * version: 0.29.1
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
  */
@@ -1870,7 +1919,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：Agent 创建向导
  * path: src/dict-agent.js
- * version: 0.21.0
+ * version: 0.29.1
  *
  * 覆盖 vercel.com 智能体创建向导与设置页：模板、命名、
  * 指令、渠道、连接、审查与调查区块。品牌名（Slack / GitHub / Linq / Linear /
@@ -1949,13 +1998,28 @@
     },
     'Investigate Anomalies Automatically': { 'zh-CN': '自动调查异常', 'zh-TW': '自動調查異常' },
     '$0 Credit Available. Enable usage billing to continue paid Vercel Agent work.': { 'zh-CN': '可用额度 $0。请启用用量账单，以继续付费使用 Vercel 智能体。', 'zh-TW': '可用額度 $0。請啟用用量帳單，以繼續付費使用 Vercel 智慧代理。' },
+
+    // ── Tips 推荐卡片：编码智能体 ──
+    'Install Coding Agent Plugin': { 'zh-CN': '安装编码智能体插件', 'zh-TW': '安裝編碼智慧代理外掛程式' },
+    "Give your coding agent full context on Vercel's platform, APIs, and best practices.": {
+      'zh-CN': '为编码智能体提供 Vercel 平台、API 与最佳实践的完整上下文。',
+      'zh-TW': '為編碼智慧代理提供 Vercel 平台、API 與最佳實踐的完整脈絡。',
+    },
+    'Eve is the fastest way to go from zero to a working AI agent.': {
+      'zh-CN': 'Eve 是从零开始构建可用 AI 智能体的最快方式。',
+      'zh-TW': 'Eve 是從零開始建置可用 AI 智慧代理的最快方式。',
+    },
+    'Code reviews that catch bugs before they reach production.': {
+      'zh-CN': '在缺陷进入生产环境前完成代码审查。',
+      'zh-TW': '在缺陷進入正式環境前完成程式碼審查。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账户设置 / 令牌 / 会话
  * path: src/dict-account.js
- * version: 0.20.0
+ * version: 0.29.1
  *
  * 覆盖 /account/settings 及其子页：个人资料、登录方式、邮箱、
  * 访问令牌、会话管理、双重验证、通知渠道、团队成员与邀请、危险操作。
@@ -2156,7 +2220,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业 / 安全设置）
  * path: src/dict-longtext.js
- * version: 0.26.0
+ * version: 0.29.1
  *
  * 定价特性、企业能力、安全设置页、AI Gateway 入门与 Token Pass 说明等整句文案。
  * 文案取自 vercel.com 公开页面或控制台截图的整行文本，逐条与原文完全一致。
@@ -2326,6 +2390,24 @@
     "Estimates use list prices as of December 2026, with 3 input tokens for every output token and each model's Token Pass cache hit rate on AI Gateway applied to input. Direct DeepSeek prices use peak rates.": {
       'zh-CN': '估算采用 2026 年 12 月的目录价，按每 1 个输出 Token 对应 3 个输入 Token 计算，并将各模型在 AI Gateway 上的 Token Pass 缓存命中率应用于输入。DeepSeek 直接定价采用峰值费率。',
       'zh-TW': '估算採用 2026 年 12 月的目錄價，按每 1 個輸出 Token 對應 3 個輸入 Token 計算，並將各模型在 AI Gateway 上的 Token Pass 快取命中率應用於輸入。DeepSeek 直接定價採用峰值費率。',
+    },
+
+    // ── Tips 推荐卡片长句 ──
+    'Get $5 in Free AI Gateway Credit each month. You can use this credit only with eligible models, which have lower rate limits. Your card won\'t be charged.': {
+      'zh-CN': '每月获得 $5 免费 AI Gateway 额度。该额度仅可用于费率限制较低的符合条件模型，不会向你的卡片扣费。',
+      'zh-TW': '每月獲得 $5 免費 AI Gateway 額度。此額度僅可用於費率限制較低的合資格模型，不會向你的卡片收費。',
+    },
+    'Roll out features gradually, run A/B tests, and toggle changes instantly, all without a redeploy.': {
+      'zh-CN': '逐步发布功能、开展 A/B 测试并即时切换变更，全程无需重新部署。',
+      'zh-TW': '逐步發布功能、進行 A/B 測試並即時切換變更，全程無需重新部署。',
+    },
+    'Pro includes a free first-year domain on .app, .dev, and other eligible TLDs.': {
+      'zh-CN': 'Pro 包含 .app、.dev 及其他符合条件后缀的首年免费域名。',
+      'zh-TW': 'Pro 包含 .app、.dev 及其他合資格後綴的首年免費網域。',
+    },
+    'Keep CDN costs predictable, even when traffic suddenly spikes.': {
+      'zh-CN': '即使流量突然激增，CDN 成本依然可控可预测。',
+      'zh-TW': '即使流量突然飆升，CDN 成本仍維持可預測。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

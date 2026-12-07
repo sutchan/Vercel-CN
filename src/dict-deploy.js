@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.28.5
+ * version: 0.29.1
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片。带计数的资源徽标由 dict-patterns 规则处理。
@@ -76,5 +76,12 @@
       'zh-TW': '輕鬆存取正式部署上的工具列：',
     },
     'Install Extension': { 'zh-CN': '安装扩展程序', 'zh-TW': '安裝擴充功能' },
+
+    // ── Tips 推荐卡片：Chrome 扩展 ──
+    'Vercel Chrome Extension': { 'zh-CN': 'Vercel Chrome 扩展', 'zh-TW': 'Vercel Chrome 擴充功能' },
+    'Install the Chrome extension to get Vercel Toolbar on your production site.': {
+      'zh-CN': '安装 Chrome 扩展，在生产站点上使用 Vercel 工具栏。',
+      'zh-TW': '安裝 Chrome 擴充功能，在生產網站上使用 Vercel 工具列。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

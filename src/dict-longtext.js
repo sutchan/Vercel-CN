@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业 / 安全设置）
  * path: src/dict-longtext.js
- * version: 0.26.0
+ * version: 0.29.1
  *
  * 定价特性、企业能力、安全设置页、AI Gateway 入门与 Token Pass 说明等整句文案。
  * 文案取自 vercel.com 公开页面或控制台截图的整行文本，逐条与原文完全一致。
@@ -171,6 +171,24 @@
     "Estimates use list prices as of December 2026, with 3 input tokens for every output token and each model's Token Pass cache hit rate on AI Gateway applied to input. Direct DeepSeek prices use peak rates.": {
       'zh-CN': '估算采用 2026 年 12 月的目录价，按每 1 个输出 Token 对应 3 个输入 Token 计算，并将各模型在 AI Gateway 上的 Token Pass 缓存命中率应用于输入。DeepSeek 直接定价采用峰值费率。',
       'zh-TW': '估算採用 2026 年 12 月的目錄價，按每 1 個輸出 Token 對應 3 個輸入 Token 計算，並將各模型在 AI Gateway 上的 Token Pass 快取命中率應用於輸入。DeepSeek 直接定價採用峰值費率。',
+    },
+
+    // ── Tips 推荐卡片长句 ──
+    'Get $5 in Free AI Gateway Credit each month. You can use this credit only with eligible models, which have lower rate limits. Your card won\'t be charged.': {
+      'zh-CN': '每月获得 $5 免费 AI Gateway 额度。该额度仅可用于费率限制较低的符合条件模型，不会向你的卡片扣费。',
+      'zh-TW': '每月獲得 $5 免費 AI Gateway 額度。此額度僅可用於費率限制較低的合資格模型，不會向你的卡片收費。',
+    },
+    'Roll out features gradually, run A/B tests, and toggle changes instantly, all without a redeploy.': {
+      'zh-CN': '逐步发布功能、开展 A/B 测试并即时切换变更，全程无需重新部署。',
+      'zh-TW': '逐步發布功能、進行 A/B 測試並即時切換變更，全程無需重新部署。',
+    },
+    'Pro includes a free first-year domain on .app, .dev, and other eligible TLDs.': {
+      'zh-CN': 'Pro 包含 .app、.dev 及其他符合条件后缀的首年免费域名。',
+      'zh-TW': 'Pro 包含 .app、.dev 及其他合資格後綴的首年免費網域。',
+    },
+    'Keep CDN costs predictable, even when traffic suddenly spikes.': {
+      'zh-CN': '即使流量突然激增，CDN 成本依然可控可预测。',
+      'zh-TW': '即使流量突然飆升，CDN 成本仍維持可預測。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

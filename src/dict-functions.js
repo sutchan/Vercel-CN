@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.28.3
+ * version: 0.29.1
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
@@ -135,6 +135,15 @@
     'View all supported models': { 'zh-CN': '查看所有受支持的模型', 'zh-TW': '檢視所有支援的模型' },
     'Coding Agents': { 'zh-CN': '编码智能体', 'zh-TW': '編碼智慧代理' },
     'Start with the Eve Chat Template': { 'zh-CN': '从 Eve 聊天模板开始', 'zh-TW': '從 Eve 聊天範本開始' },
+    'AI Gateway for Claude Code': { 'zh-CN': '面向 Claude Code 的 AI Gateway', 'zh-TW': '適用於 Claude Code 的 AI Gateway' },
+    'Use 400+ AI models with zero markup through Vercel AI Gateway.': {
+      'zh-CN': '通过 Vercel AI Gateway 以零加价使用 400 多个 AI 模型。',
+      'zh-TW': '透過 Vercel AI Gateway 以零加價使用 400 多個 AI 模型。',
+    },
+    'Use AI Gateway as your Claude Code provider for automatic failover and zero downtime.': {
+      'zh-CN': '将 AI Gateway 用作 Claude Code 服务商，实现自动故障转移与零停机。',
+      'zh-TW': '將 AI Gateway 作為 Claude Code 服務商，實現自動容錯移轉與零停機。',
+    },
 
     // ── Token Pass ──
     'Pay $30/mo. Get $150/mo.': { 'zh-CN': '支付 $30/月，获得 $150/月。', 'zh-TW': '支付 $30/月，獲得 $150/月。' },

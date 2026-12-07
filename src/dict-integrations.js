@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict-integrations.js
- * version: 0.24.1
+ * version: 0.29.1
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段、连接器权限设置与应用管理。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
@@ -21,6 +21,11 @@
     'Scopes': { 'zh-CN': '权限范围', 'zh-TW': '權限範圍' },
     'Git Provider': { 'zh-CN': 'Git 服务商', 'zh-TW': 'Git 服務商' },
     'Git Providers': { 'zh-CN': 'Git 服务商', 'zh-TW': 'Git 服務商' },
+    'Slack Integration': { 'zh-CN': 'Slack 集成', 'zh-TW': 'Slack 整合' },
+    'Get updates on deployment status, comments, and projects directly in your Slack channels.': {
+      'zh-CN': '直接在 Slack 频道中接收部署状态、评论与项目更新。',
+      'zh-TW': '直接在 Slack 頻道中接收部署狀態、留言與專案更新。',
+    },
 
     // ── 存储接入 ──
     'Store': { 'zh-CN': '存储库', 'zh-TW': '儲存庫' },

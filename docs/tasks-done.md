@@ -259,3 +259,7 @@
 ## 阶段五十二：字符串采集工具（v0.29.0，2026-12-07）
 
 - [x] T-95 新增 `scripts/urls.mjs` 内置已知页面 URL 清单，`scripts/dict-store.mjs` 词典加载比对，`scripts/extract.mjs` 文案提取与噪音过滤，`scripts/collect.mjs` 采集 CLI 与候选报告；登录态页面仅列清单不抓取；1498 词条 / 51 规则
+
+## 阶段五十三：Tips 推荐弹窗卡片（v0.29.1，2026-12-07）
+
+- [x] T-96 按 Tips 弹窗截图补卡片标题、描述句与按钮文案 27 条（智能体 / 速度分析 / 推送通知 / Chrome 扩展 / AI Gateway 额度 / 快速导航 / Slack 集成 / Claude Code / 编码智能体插件 / Vercel Flags / 免费域名 / 固定费率 CDN）；1525 词条 / 51 规则

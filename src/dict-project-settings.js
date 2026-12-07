@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.27.0
+ * version: 0.29.1
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -81,6 +81,11 @@
     'Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.': {
       'zh-CN': '永久删除此项目及其所有部署、域名、环境变量、无服务器函数和设置。',
       'zh-TW': '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。',
+    },
+    'Find Domain': { 'zh-CN': '查找域名', 'zh-TW': '尋找網域' },
+    'Free .app or .dev Domain with Pro': {
+      'zh-CN': 'Pro 赠送免费 .app 或 .dev 域名',
+      'zh-TW': 'Pro 免費贈送 .app 或 .dev 網域',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
