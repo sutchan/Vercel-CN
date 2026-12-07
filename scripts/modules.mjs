@@ -9,6 +9,7 @@ export const MODULES = [
   'dictionary',
   'dict-nav',
   'dict-project',
+  'dict-project-settings',
   'dict-deploy',
   'dict-common',
   'dict-billing',

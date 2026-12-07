@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.26.0
+ * version: 0.27.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -63,6 +63,10 @@ export const SAMPLES = [
   ['Upgrade and Get Token Pass', 'zh-CN', '升级并获取 Token Pass'],
   ['More Tokens with Token Pass', 'zh-TW', '用 Token Pass 獲得更多 Token'],
   ['Est. 5x more tokens', 'zh-CN', '预计多 5 倍 Token'],
+  ['Project Tier', 'zh-TW', '專案層級'],
+  ['for $100 per month.', 'zh-CN', '，每月 $100。'],
+  ['Pause Project', 'zh-CN', '暂停项目'],
+  ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
 

@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.26.0
+// @version      0.27.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -503,6 +503,93 @@
     'Encrypted': { 'zh-CN': '已加密', 'zh-TW': '已加密' },
     'Read-only': { 'zh-CN': '只读', 'zh-TW': '唯讀' },
     'Read/Write': { 'zh-CN': '读写', 'zh-TW': '讀寫' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
+ * path: src/dict-project-settings.js
+ * version: 0.27.0
+ *
+ * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 名称 / 头像 / ID ──
+    'Used to identify your Project on the Dashboard, Vercel CLI, and in the URL of your Deployments.': {
+      'zh-CN': '用于在仪表盘、Vercel CLI 以及部署 URL 中标识你的项目。',
+      'zh-TW': '用於在儀表板、Vercel CLI 以及部署網址中識別你的專案。',
+    },
+    "This is your project's avatar. Click it or drop an image to upload.": {
+      'zh-CN': '这是项目头像。点击它或拖放图片即可上传。',
+      'zh-TW': '這是專案頭像。點擊它或拖放圖片即可上傳。',
+    },
+    'An avatar is optional but recommended.': {
+      'zh-CN': '头像为可选项，但建议设置。',
+      'zh-TW': '頭像為選用項目，但建議設定。',
+    },
+
+    // ── 项目层级 ──
+    'Project Tier': { 'zh-CN': '项目层级', 'zh-TW': '專案層級' },
+    'Upgrade this project for deeper bot signals, anomaly alerts, and enhanced log context. Requires a Pro team plan.': {
+      'zh-CN': '升级此项目可获得更深入的机器人信号、异常告警与增强日志上下文。需要 Pro 团队方案。',
+      'zh-TW': '升級此專案可獲得更深入的機器人訊號、異常警示與增強日誌脈絡。需要 Pro 團隊方案。',
+    },
+    'Learn about Priority Projects': { 'zh-CN': '了解优先项目', 'zh-TW': '瞭解優先專案' },
+
+    // ── 工具栏与预览后缀 ──
+    'Default (controlled at the team level)': { 'zh-CN': '默认（在团队层级控制）', 'zh-TW': '預設（在團隊層級控制）' },
+    'This setting allows you to choose your own custom domain in place of this suffix.': {
+      'zh-CN': '可在此选择自定义域名替代此后缀。',
+      'zh-TW': '可在此選擇自訂網域取代此後綴。',
+    },
+    'This takes precedence over the team-level preview deployment suffix.': {
+      'zh-CN': '此设置优先于团队层级的预览部署后缀。',
+      'zh-TW': '此設定優先於團隊層級的預覽部署後綴。',
+    },
+    'This feature is available on the Pro plan for $100 per month.': {
+      'zh-CN': '此功能在 Pro 方案中可用，每月 $100。',
+      'zh-TW': '此功能在 Pro 方案中可用，每月 $100。',
+    },
+    // 段落被 Pro plan 链接拆开时的尾部片段兜底
+    'for $100 per month.': { 'zh-CN': '，每月 $100。', 'zh-TW': '，每月 $100。' },
+
+    // ── 数据偏好 ──
+    'Vercel may train on and share code and chat data with AI model providers for training purposes only. If you turn this off, we will not share data going forward for this project.': {
+      'zh-CN': 'Vercel 可能仅为训练目的，将代码和聊天数据提供给 AI 模型提供商用于训练。关闭后，我们将不再分享该项目后续的数据。',
+      'zh-TW': 'Vercel 可能僅為訓練目的，將程式碼和聊天資料提供給 AI 模型供應商進行訓練。關閉後，我們將不再分享此專案往後的資料。',
+    },
+    "Improve models with this project's data": {
+      'zh-CN': '使用此项目的数据改进模型',
+      'zh-TW': '使用此專案的資料改進模型',
+    },
+    'Disabled globally at Team level. To manage, open Team Settings.': {
+      'zh-CN': '已在团队层级全局禁用。如需管理，请打开团队设置。',
+      'zh-TW': '已在團隊層級全域停用。如需管理，請開啟團隊設定。',
+    },
+
+    // ── 转移 / 暂停 / 删除 ──
+    'Transfer your project to another team without downtime or workflow interruptions.': {
+      'zh-CN': '将项目转移到另一个团队，无需停机或中断工作流。',
+      'zh-TW': '將專案轉移到另一個團隊，無需停機或中斷工作流程。',
+    },
+    'Transferring Projects': { 'zh-CN': '转移项目', 'zh-TW': '轉移專案' },
+    'Pause Project': { 'zh-CN': '暂停项目', 'zh-TW': '暫停專案' },
+    'Temporarily stop serving your Production Deployment so the project stops using metered resources. You can resume it at any time.': {
+      'zh-CN': '暂时停止服务生产部署，使项目不再使用计费资源。可随时恢复。',
+      'zh-TW': '暫時停止服務正式部署，使專案不再使用計費資源。可隨時恢復。',
+    },
+    'Preview Deployments, settings, and data are unaffected.': {
+      'zh-CN': '预览部署、设置与数据不受影响。',
+      'zh-TW': '預覽部署、設定與資料不受影響。',
+    },
+    'Learn more about pausing projects': { 'zh-CN': '了解暂停项目详情', 'zh-TW': '進一步瞭解暫停專案' },
+    'Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.': {
+      'zh-CN': '永久删除此项目及其所有部署、域名、环境变量、无服务器函数和设置。',
+      'zh-TW': '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
