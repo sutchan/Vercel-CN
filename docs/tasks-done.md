@@ -267,3 +267,7 @@
 ## 阶段五十四：构建日志界面文案（v0.29.2，2026-12-07）
 
 - [x] T-97 `dict-input` 补日志搜索占位 Find in logs 1 条；`dict-patterns` 补警告计数标签规则（N warning lines）1 条；终端命令与输出按代码边界不译；1526 词条 / 52 规则
+
+## 阶段五十五：仓库页 SEO/GEO（2026-12-07）
+
+- [x] T-98 仓库页 SEO/GEO 全量改造：README 按「定义 → 对比 → 安装 → 使用 → FAQ → 事实表」重构；新增 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`CITATION.cff`、`llms.txt` 与 Issue/PR 模板；新增 `docs/index.html` Pages 落地页（title / description / canonical / OG / Twitter + SoftwareApplication 与 FAQPage 两段 JSON-LD）、`docs/assets/social-preview.png`（1280×640）与 `docs/seo-geo.md`（基线、关键词矩阵、评估口径）；线上配置 About 中英双语描述、15 个 Topics、Website 指向 Pages、社交预览上传、Wiki 启用并落 5 页、Release `v0.29.2` 结构化正文、Pages 以 `main` / `docs` 启用；文档改动不升版

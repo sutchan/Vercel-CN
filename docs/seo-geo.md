@@ -209,16 +209,17 @@ file docs/assets/social-preview.png   # macOS/Linux
 
 | 指标 | 优化前 | 优化后 | 采集日期 |
 |---|---|---|---|
-| 页面 title | 纯英文描述 | 待采集 | — |
-| About 描述 | 纯英文 | 待采集 | — |
-| Topics 数量 | 0 | 15（目标） | — |
-| Website 字段 | 空 | Pages 地址 | — |
-| Social preview | 默认 | 自制卡片 | — |
-| README 二级标题数 | 11 | ≥ 14 | — |
-| 治理文件数量 | 1（LICENSE） | 5（+CONTRIBUTING/CoC/SECURITY/CITATION/llms.txt） | — |
-| Releases 数 | 1（v0.6.0） | ≥ 2（含 v0.29.2） | — |
-| Wiki 页面数 | 0（未启用） | 5 | — |
-| 14 天 Views / Clones | 待采集 | 待采集 | — |
+| 页面 title | 纯英文描述 | 中英双语描述（`GitHub - sutchan/Vercel-cn: 把 vercel.com 界面… · GitHub`） | 2026-12-07 |
+| About 描述 | 纯英文 | 中英双语，中文关键词前置（含「中文翻译 / 油猴脚本 / 1526 条离线词典」） | 2026-12-07 |
+| Topics 数量 | 0 | 15 | 2026-12-07 |
+| Website 字段 | 空 | https://sutchan.github.io/Vercel-cn/ | 2026-12-07 |
+| Social preview | 默认 | 自制 1280×640 卡片（Settings 预览已生效） | 2026-12-07 |
+| README 二级标题数 | 11 | 14（另有 5 个三级标题） | 2026-12-07 |
+| 治理文件数量 | 1（LICENSE） | 6（+CONTRIBUTING/CoC/SECURITY/CITATION/llms.txt） | 2026-12-07 |
+| Releases 数 | 1（v0.6.0） | 2（v0.6.0 + v0.29.2 结构化正文） | 2026-12-07 |
+| Wiki 页面数 | 0（未启用） | 5（Home / 安装与使用 / 常见问题 / 术语速查 / 开发与门禁） | 2026-12-07 |
+| Pages 落地页 | 未启用 | 已启用（`main` / `docs`），HTTP 200，title/canonical/OG/JSON-LD 齐全 | 2026-12-07 |
+| 14 天 Views / Clones | 待采集 | 待采集（需 7–30 天观察窗口） | — |
 
 ## 7. 风险与边界
 
