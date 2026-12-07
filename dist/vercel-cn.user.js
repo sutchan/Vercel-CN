@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.28.4
+// @version      0.28.5
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -596,7 +596,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.28.4
+ * version: 0.28.5
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片。带计数的资源徽标由 dict-patterns 规则处理。
@@ -653,6 +653,7 @@
     'Add Custom Domain': { 'zh-CN': '添加自定义域名', 'zh-TW': '新增自訂網域' },
     'Enable Web Analytics': { 'zh-CN': '启用网站分析', 'zh-TW': '啟用網站分析' },
     'Upgrade to Speed Insights Plus': { 'zh-CN': '升级到 Speed Insights Plus', 'zh-TW': '升級至 Speed Insights Plus' },
+    'Set Up Bot Management': { 'zh-CN': '设置机器人管理', 'zh-TW': '設定機器人管理' },
 
     // ── 活跃分支空态 ──
     'Active Branches': { 'zh-CN': '活跃分支', 'zh-TW': '活躍分支' },
