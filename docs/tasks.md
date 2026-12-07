@@ -15,7 +15,11 @@
 
 ## 当前任务
 
-暂无进行中的任务。下一轮候选（需先补需求说明再立项）：
+| 编号 | 任务 | 验收口径 |
+|------|------|----------|
+| T-98 | 仓库页 SEO / GEO 优化 | README 结构重构 + 治理文件（CONTRIBUTING / CODE_OF_CONDUCT / SECURITY / CITATION / llms.txt）+ Pages 落地页与 JSON-LD + 社交预览图；About 描述 / Topics / Website / Social preview 配置完成；补 `v0.29.2` Release 与 Wiki 5 页；产出 `docs/seo-geo.md` 含基线、关键词矩阵与评估方法；`npm run test` 通过 |
+
+暂无其他进行中的任务。下一轮候选（需先补需求说明再立项）：
 
 - 控制台其他内页（项目设置 / 集成详情 / 团队成员）按截图逐页补齐
 - 登录态团队设置页（成员 / 角色 / 权限）截图对照与补词

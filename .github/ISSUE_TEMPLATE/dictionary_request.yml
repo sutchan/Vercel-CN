@@ -1,0 +1,49 @@
+name: 词条补充建议
+description: 建议新增未收录的界面文案词条
+title: "[Dict] "
+labels: ["dictionary"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        新增词条需可取证（截图 / 官方文档），并按 `docs/术语表.md` 的译名口径处理。
+        若只是想讨论某页整体覆盖，可用「功能建议」模板。
+  - type: input
+    id: page
+    attributes:
+      label: 页面路径
+      placeholder: https://vercel.com/...
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: 建议归属的子模块
+      description: 例如 src/dict-deploy.js；不确定可留空
+      placeholder: src/dict-*.js
+  - type: textarea
+    id: entries
+    attributes:
+      label: 原文与建议译文
+      description: 一行一条，格式：`Original` → 简体 / 繁體
+      placeholder: |
+        Deployment Protection → 部署保护 / 部署保護
+        Skew Protection → 偏移保护 / 偏移保護
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 取证材料
+      description: 页面截图或官方文档链接
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已对照 docs/术语表.md，确认译名不冲突
+          required: true
+        - label: 我理解无法取证的词条不会被合入
+          required: true

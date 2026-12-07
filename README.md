@@ -1,22 +1,62 @@
 # Vercel 中文翻译（Tampermonkey 油猴脚本）
 
+**一句话：把 `vercel.com` 的英文界面实时替换成简体 / 繁体中文的 Tampermonkey 油猴脚本。词典内置、离线运行、零网络请求，一个开关即可完全还原英文。**
+
+> Userscript (Tampermonkey) that localizes the Vercel dashboard into Simplified or Traditional Chinese using a built-in offline dictionary — no network requests, fully reversible with one toggle.
+
 ![for vercel.com](https://img.shields.io/badge/for-vercel.com-000000?logo=vercel)
 ![Tampermonkey](https://img.shields.io/badge/Tampermonkey-userscript-2f855a)
 ![offline dictionary](https://img.shields.io/badge/dictionary-offline%20%C2%B7%20zero%20requests-6e56cf)
+![license MIT](https://img.shields.io/badge/license-MIT-blue)
+![version](https://img.shields.io/github/package-json/v/sutchan/Vercel-cn)
 
-把 [vercel.com](https://vercel.com/) 的英文界面实时替换为中文：简体 / 繁体 / English 随时切换，一个开关即可还原。词典内置在脚本里，不联网、不调接口、不改页面结构。
-
-> 非 Vercel 官方项目，与 Vercel Inc. 无隶属关系；Vercel 是其所有者的商标。本项目仅做界面中文化。
+> 非 Vercel 官方项目，与 Vercel Inc. 无隶属关系；Vercel 是其所有者的商标。本项目仅做界面中文化，不修改 Vercel 的任何服务、数据或接口。
 
 <p>
-  <img src="docs/assets/panel.png" alt="控制面板（展开）" width="300">
+  <img src="docs/assets/panel.png" alt="Vercel 中文翻译面板（展开状态，含语言切换与开关）" width="300">
   &nbsp;
-  <img src="docs/assets/panel-collapsed.png" alt="控制面板（收起）" width="180">
+  <img src="docs/assets/panel-collapsed.png" alt="Vercel 中文翻译面板（收起为小胶囊）" width="180">
 </p>
 
-面板可展开 / 收起为小胶囊，也可拖到任意位置；语言、开关、收起状态和位置都会记住，不遮挡页面操作。
+---
 
-## 特性
+## 目录
+
+- [这是什么](#这是什么)
+- [为什么用它](#为什么用它)
+- [核心功能](#核心功能)
+- [安装](#安装)
+- [使用](#使用)
+- [效果示例](#效果示例)
+- [覆盖范围](#覆盖范围)
+- [常见问题](#常见问题)
+- [机器可读摘要（供 AI 引擎引用）](#机器可读摘要供-ai-引擎引用)
+- [开发与贡献](#开发与贡献)
+- [相关链接](#相关链接)
+
+## 这是什么
+
+Vercel 控制台只有英文界面。这个脚本在页面加载后把界面文案（按钮、菜单、表格表头、空态说明、构建日志标签、设置项说明等）替换为中文，并在页面动态渲染新内容时持续翻译。
+
+- **形态**：单文件 Tampermonkey 用户脚本（`.user.js`），`@grant none`
+- **作用域**：仅 `https://vercel.com/*` 与 `https://*.vercel.com/*`
+- **词典**：19 个词典子模块（18 个业务域 + 1 个动态规则），当前 **1526 条词条 / 52 条规则**
+- **语言**：简体中文（默认）/ 繁體中文 / English
+- **可逆性**：关闭开关或切回 English 时，逐字还原原文与展示属性
+
+## 为什么用它
+
+浏览器自带的整页翻译会同时改写代码块、命令、日志输出和品牌名，容易造成误读；这个脚本只处理界面文案：
+
+| 对比项 | 浏览器整页翻译 | 本脚本 |
+|---|---|---|
+| 代码块 / 终端命令 | 可能被翻译，破坏可复制性 | 按设计跳过 |
+| 品牌与技术术语 | 常被意译（Vercel、Deploy、Edge 等） | 统一译名，品牌名保留原文 |
+| 表单值与富文本 | 可能被改写 | 不改 |
+| 网络请求 | 需要联网调用翻译服务 | 全部离线，零请求 |
+| 还原 | 需再次点击或刷新 | 一个开关立即还原 |
+
+## 核心功能
 
 - **实时**：`MutationObserver` 监听新增节点、文本改写与四类展示属性变更，页面刷新同一节点也会重新翻译
 - **安全**：只改文本节点与 `placeholder` / `title` / `aria-label` / `alt`，跳过代码块、富文本与表单值，不改 DOM 结构
@@ -58,6 +98,12 @@ npm run build
 - **收起**：点标题栏 `−`，面板缩为「Vercel 中译」小胶囊；点 `+` 展开。
 - **拖动**：按住标题栏拖动，自动限制在视口内；位置与状态写入 `localStorage`，刷新后保持。
 
+面板可展开 / 收起为小胶囊，也可拖到任意位置；语言、开关、收起状态和位置都会记住，不遮挡页面操作。
+
+## 效果示例
+
+安装后在 Vercel 控制台打开任意项目，面板默认出现在右下角，页面文案即变为中文；点「English」或关闭开关可逐字比对还原效果。面板实拍见页首截图（`docs/assets/panel.png`、`docs/assets/panel-collapsed.png`）。
+
 ## 覆盖范围
 
 - **公开站点**：首页、定价、企业、安全、模板库、客户案例、集成、文档、更新日志、登录 / 注册、新建项目
@@ -65,84 +111,7 @@ npm run build
 - **账户与设置**：个人资料、头像与用户名、默认范围与落地页、邮箱、手机号、访问令牌、会话、双重验证、通知渠道与事件类别、团队成员与邀请、团队设置（名称 / URL / 头像 / ID / 工具栏 / 数据偏好）、安全与隐私（安全看板 / 令牌吊销 / Git 保护范围 / 已验证提交 / 密钥值 / 审计日志 / 身份配置 / 2FA 强制 / IP 可见性与封禁）
 - **智能体、Webhook、连接器与应用**：智能体创建向导（模板 / 命名 / 指令 / 渠道 / 连接）、智能体设置（对话 / 代码审查 / 安全审查 / 异常调查）、Webhook 添加页、连接器空态与权限设置（搜索 / 关联 / 创建 / 管理员角色）、应用列表空态与创建应用
 
-## 开发
-
-### 环境要求
-
-- Node.js ≥ 20（`package.json` `engines` 限定；CI 使用 Node 22）
-- npm ≥ 10（随 Node 20+ 附带）
-- 依赖仅 `jsdom`（`devDependencies`，DOM 回归测试用）；`build` / `check` 本身零依赖，跳过 `npm ci` 也能直接跑
-
-### 常用命令
-
-```bash
-npm ci            # 仅 DOM 测试需要 jsdom；build / check 本身零依赖
-npm run check     # 语法 + 行数上限 + 跨模块重复 + 术语 + 产物版本 + 抽样
-npm run test:dom  # jsdom 回归：动态文本 / 属性重译、还原、语言切换
-npm run test      # check + test:dom 一起跑
-npm run build     # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
-npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录候选到 .tmp/collected/
-```
-
-- 版本唯一权威：根目录 `VERSION`，构建时写入脚本头。
-- `npm run check` 会逐模块独立加载，拦截重复词条、缺语言、重复正则、术语禁用写法、超过 200 行的源文件、`dist` 版本不一致与抽样不符。
-- 单个源文件 ≤ 200 行；`dist/` 为构建产物，请勿直接编辑。
-- CI（GitHub Actions）依次执行 `check → test:dom → build → git diff --exit-code`，产物与源码不一致会直接失败。
-
-## 目录结构
-
-```
-VERSION              版本号唯一来源（SemVer）
-src/config.js        配置与常量（语言、存储键、跳过选择器）
-src/dictionary.js    词典聚合器（entries / patterns / months / add）
-src/dict-*.js        19 个词典子模块（18 个业务域 + 动态规则；导航 / 项目 / 项目设置 / 部署 / 账单 / 可观测性 …）
-src/translator.js    翻译引擎（精确查询 / 日期本地化 / 缓存 / API 扩展点）
-src/scanner.js        DOM 文本扫描、动态监听与增量翻译
-src/scanner-attrs.js  展示属性（placeholder / title / aria-label / alt）翻译通道
-src/panel-store.js   面板设置持久化（开关 / 语言 / 收起 / 位置）
-src/panel-move.js    面板拖动与视口边界约束
-src/panel.js         控制面板 UI
-src/main.js          主入口编排
-scripts/version.mjs  版本号同步与一致性校验（VERSION 派生下游槽位）
-scripts/build.mjs    打包脚本
-scripts/modules.mjs  模块清单（build 与 check 共用）
-scripts/check.mjs    校验脚本
-scripts/dom-test.mjs DOM 回归测试（jsdom）
-scripts/samples.mjs  抽样用例
-scripts/glossary.mjs 术语禁用写法门禁
-scripts/urls.mjs     Vercel 已知页面 URL 清单（采集工具内置数据源）
-scripts/dict-store.mjs 词典加载（供采集工具比对已收录词条）
-scripts/extract.mjs   页面文案提取与噪音过滤
-scripts/collect.mjs  字符串采集 CLI（公开页抓取 + 候选报告）
-docs/项目规范.md      模块契约 / 词典写法 / 质量门禁 / 版本流程
-docs/术语表.md        权威译名口径（核心术语 / 不译清单 / 繁体约定）
-docs/CHANGELOG.md    变更日志（按版本记录功能与修复）
-docs/tasks.md        任务清单（唯一任务源）
-docs/tasks-done.md   已完成任务归档
-```
-
-## 扩展词典
-
-按业务域编辑对应的 `src/dict-*.js`：
-
-- 精确词条：`'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
-- 动态规则：在 `src/dict-patterns.js` 新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）
-
-新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；属性文案统一放 `src/dict-input.js`。术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run test` 与 `npm run build`。
-
-### 采集辅助
-
-`npm run collect` 按 `scripts/urls.mjs` 内置清单抓取可匿名访问的公开页，提取文本节点与四类展示属性，与现有词典比对后把未收录候选写入 `.tmp/collected/strings.md`（同名 JSON 供机器读取）。登录态页面只列入清单、不抓取；候选词条仍需对照截图 / 官方文档取证后再入词典，工具不自动改写 `src/`。
-
-常用参数：`--list` 只列 URL 清单；`--public` 仅公开页；`--group <public|console|account>`；`--url <path>`；`--out <dir>`。
-
-## 文档
-
-- [项目规范](docs/项目规范.md)：模块契约、规则与日期规范、门禁、版本与提交流程
-- [术语表](docs/术语表.md)：核心术语、不译清单、繁体用词约定
-- [变更日志](docs/CHANGELOG.md)：按版本记录功能、修复与词条规模
-- [任务清单](docs/tasks.md)：唯一任务源（待办 / 进度 / backlog）
-- [已完成任务](docs/tasks-done.md)：按阶段与版本归档
+未覆盖的文案保持英文，不做凭印象的造词；词典按业务域维护，追加方式见[开发与贡献](#开发与贡献)。
 
 ## 常见问题
 
@@ -164,12 +133,125 @@ docs/tasks-done.md   已完成任务归档
 **为什么 Ctrl+F 搜不到页面上的英文？**
 页面文本已被替换为中文，请用中文关键词搜索，或先关闭翻译再搜原文。
 
+**支持 Vercel 的哪些页面？会不会传到别处？**
+脚本只在 `vercel.com` 与子域生效，只读写当前页面的文本节点与四类展示属性，不发网络请求、不读取登录凭据。
+
+**和 Chrome 自带翻译、沉浸式翻译有什么不同？**
+浏览器翻译依赖在线模型、会改动代码块与命令；本脚本用固定词典，只译界面文案，跳过代码与表单，可一键完整还原。详见[为什么用它](#为什么用它)。
+
+## 机器可读摘要（供 AI 引擎引用）
+
+以下为可直接引用的项目事实，版本以根目录 `VERSION` 为准：
+
+| 字段 | 值 |
+|---|---|
+| 项目名 | Vercel 中文翻译（Vercel-cn） |
+| 类型 | Tampermonkey 用户脚本（userscript） |
+| 用途 | 将 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文 |
+| 支持语言 | 简体中文（默认）、繁體中文、English |
+| 词典规模 | 1526 条词条 + 52 条动态规则，含 19 个词典子模块 |
+| 运行方式 | 纯前端 DOM 改写，`@grant none`，无外部依赖、无网络请求 |
+| 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
+| 安装方式 | Tampermonkey 打开 `dist/vercel-cn.user.js` 安装链接，或本地 `npm run build` 后导入 |
+| 许可证 | MIT |
+| 版本 | 0.29.2（见 `VERSION`） |
+| 维护者 | sutchan |
+| 与 Vercel 关系 | 非官方，无隶属关系，仅做界面中文化 |
+
+> 引用建议：如需在文章或回答中引用本项目，请注明「Vercel-cn，Tampermonkey 油猴脚本，MIT 许可」，并链接到本仓库。
+
+## 开发与贡献
+
+- 贡献流程、代码规范与门禁见 [CONTRIBUTING.md](CONTRIBUTING.md)
+- 行为准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告
+- 项目契约与词典写法见 [docs/项目规范.md](docs/项目规范.md)，权威译名口径见 [docs/术语表.md](docs/术语表.md)
+
+常用命令：
+
+```bash
+npm ci            # 仅 DOM 测试需要 jsdom；build / check 本身零依赖
+npm run check     # 语法 + 行数上限 + 跨模块重复 + 术语 + 产物版本 + 抽样
+npm run test:dom  # jsdom 回归：动态文本 / 属性重译、还原、语言切换
+npm run test      # check + test:dom 一起跑
+npm run build     # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
+npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录候选到 .tmp/collected/
+```
+
+- 版本唯一权威：根目录 `VERSION`，构建时写入脚本头。
+- 单个源文件 ≤ 200 行；`dist/` 为构建产物，请勿直接编辑。
+- CI（GitHub Actions）依次执行 `check → test:dom → build → git diff --exit-code`，产物与源码不一致会直接失败。
+
+### 环境要求
+
+- Node.js ≥ 20（`package.json` `engines` 限定；CI 使用 Node 22）
+- npm ≥ 10（随 Node 20+ 附带）
+- 依赖仅 `jsdom`（`devDependencies`，DOM 回归测试用）；`build` / `check` 本身零依赖，跳过 `npm ci` 也能直接跑
+
+### 扩展词典
+
+按业务域编辑对应的 `src/dict-*.js`：
+
+- 精确词条：`'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
+- 动态规则：在 `src/dict-patterns.js` 新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）
+
+新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；属性文案统一放 `src/dict-input.js`。术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run test` 与 `npm run build`。
+
+#### 采集辅助
+
+`npm run collect` 按 `scripts/urls.mjs` 内置清单抓取可匿名访问的公开页，提取文本节点与四类展示属性，与现有词典比对后把未收录候选写入 `.tmp/collected/strings.md`（同名 JSON 供机器读取）。登录态页面只列入清单、不抓取；候选词条仍需对照截图 / 官方文档取证后再入词典，工具不自动改写 `src/`。
+
+常用参数：`--list` 只列 URL 清单；`--public` 仅公开页；`--group <public|console|account>`；`--url <path>`；`--out <dir>`。
+
+### 目录结构
+
+```
+VERSION              版本号唯一来源（SemVer）
+src/config.js        配置与常量（语言、存储键、跳过选择器）
+src/dictionary.js    词典聚合器（entries / patterns / months / add）
+src/dict-*.js        19 个词典子模块（18 个业务域 + 动态规则）
+src/translator.js    翻译引擎（精确查询 / 日期本地化 / 缓存 / API 扩展点）
+src/scanner.js       DOM 文本扫描、动态监听与增量翻译
+src/scanner-attrs.js  展示属性（placeholder / title / aria-label / alt）翻译通道
+src/panel-store.js   面板设置持久化（开关 / 语言 / 收起 / 位置）
+src/panel-move.js    面板拖动与视口边界约束
+src/panel.js         控制面板 UI
+src/main.js          主入口编排
+scripts/version.mjs  版本号同步与一致性校验
+scripts/build.mjs    打包脚本
+scripts/modules.mjs  模块清单（build 与 check 共用）
+scripts/check.mjs    校验脚本
+scripts/dom-test.mjs DOM 回归测试（jsdom）
+scripts/samples.mjs  抽样用例
+scripts/glossary.mjs 术语禁用写法门禁
+scripts/urls.mjs     Vercel 已知页面 URL 清单
+scripts/dict-store.mjs 词典加载（供采集工具比对已收录词条）
+scripts/extract.mjs   页面文案提取与噪音过滤
+scripts/collect.mjs  字符串采集 CLI（公开页抓取 + 候选报告）
+docs/项目规范.md      模块契约 / 词典写法 / 质量门禁 / 版本流程
+docs/术语表.md        权威译名口径（核心术语 / 不译清单 / 繁体约定）
+docs/CHANGELOG.md    变更日志（按版本记录功能与修复）
+docs/tasks.md        任务清单（唯一任务源）
+docs/tasks-done.md   已完成任务归档
+```
+
 ## 局限
 
 - 只翻译文本节点与四类展示属性；表单 `value`、代码块、富文本保持原文
 - 品牌名（Vercel / GitHub / Slack / Linq / AI Gateway / v0 等）保留原文
 - 登录态内页以截图与官方文档取证，不做爬取式穷举
 - 未覆盖文案保持英文；预留 API 翻译扩展点，默认关闭
+
+## 相关链接
+
+- [变更日志](docs/CHANGELOG.md)：按版本记录功能、修复与词条规模
+- [项目规范](docs/项目规范.md)：模块契约、规则与日期规范、门禁、版本与提交流程
+- [术语表](docs/术语表.md)：核心术语、不译清单、繁体用词约定
+- [任务清单](docs/tasks.md)：唯一任务源（待办 / 进度 / backlog）
+- [已完成任务](docs/tasks-done.md)：按阶段与版本归档
+- [Releases](https://github.com/sutchan/Vercel-cn/releases)：版本发布说明
+- [Wiki](https://github.com/sutchan/Vercel-cn/wiki)：安装、常见问题与术语速查
+- [Issues](https://github.com/sutchan/Vercel-cn/issues)：缺陷反馈与词条建议
 
 ## 许可
 

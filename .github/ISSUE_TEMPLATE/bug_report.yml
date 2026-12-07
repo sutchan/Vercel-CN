@@ -1,0 +1,63 @@
+name: 缺陷报告
+description: 反馈未翻译文案、译文错误、还原异常或面板问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量附截图与页面路径，便于按 `docs/项目规范.md` 的取证优先级复现。
+        安全问题请勿在此提交，请按 SECURITY.md 私下报告。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 文案未翻译（仍是英文）
+        - 译文不准确 / 术语不符合术语表
+        - 关闭开关或切 English 后未还原
+        - 面板遮挡、拖动或收起异常
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 页面路径
+      description: 例如 https://vercel.com/sut/~/deployments 或 /account/tokens
+      placeholder: https://vercel.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 当前显示
+      description: 原英文文案或错误中文译文（可截图）
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望译文
+      description: 建议的中文译法；若涉及术语，请对照 docs/术语表.md
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 看到 ...
+  - type: input
+    id: versions
+    attributes:
+      label: 环境
+      description: 浏览器 / Tampermonkey 版本 / 脚本版本（VERSION 或脚本头 @version）
+      placeholder: Chrome 143 / Tampermonkey 5.x / Vercel-cn 0.29.2
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或补充信息
+      description: 可直接拖拽图片到此处

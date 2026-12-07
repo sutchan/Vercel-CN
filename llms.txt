@@ -1,0 +1,33 @@
+# Vercel 中文翻译（Vercel-cn）
+
+> 把 vercel.com 与 Vercel 控制台界面实时替换为简体 / 繁体中文的 Tampermonkey 油猴脚本。内置 1526 条离线词典与 52 条动态规则，零网络请求，可一键完整还原。MIT 许可。
+>
+> Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese with a built-in offline dictionary — no network requests, fully reversible.
+
+## 关键事实
+
+- 项目类型：Tampermonkey 用户脚本（`.user.js`），`@grant none`，无外部依赖
+- 作用域：`https://vercel.com/*`、`https://*.vercel.com/*`
+- 支持语言：简体中文（默认）、繁體中文、English
+- 词典：19 个子模块，1526 条词条 + 52 条规则
+- 可逆性：关闭开关即逐字还原原文与展示属性
+- 许可证：MIT
+- 版本权威：仓库根目录 `VERSION`
+
+## Docs
+
+- [README](https://github.com/sutchan/Vercel-cn/blob/main/README.md)：项目简介、功能、安装、使用与常见问题
+- [安装脚本](https://raw.githubusercontent.com/sutchan/Vercel-cn/main/dist/vercel-cn.user.js)：Tampermonkey 一键安装地址
+- [变更日志](https://github.com/sutchan/Vercel-cn/blob/main/docs/CHANGELOG.md)：按版本记录功能与词条规模
+- [项目规范](https://github.com/sutchan/Vercel-cn/blob/main/docs/项目规范.md)：模块契约、质量门禁与版本流程
+- [术语表](https://github.com/sutchan/Vercel-cn/blob/main/docs/术语表.md)：权威译名口径与不译清单
+- [贡献指南](https://github.com/sutchan/Vercel-cn/blob/main/CONTRIBUTING.md)
+- [行为准则](https://github.com/sutchan/Vercel-cn/blob/main/CODE_OF_CONDUCT.md)
+- [安全策略](https://github.com/sutchan/Vercel-cn/blob/main/SECURITY.md)
+
+## Optional
+
+- [任务清单](https://github.com/sutchan/Vercel-cn/blob/main/docs/tasks.md)：未完成任务与 backlog
+- [已完成任务](https://github.com/sutchan/Vercel-cn/blob/main/docs/tasks-done.md)
+- [引用信息](https://github.com/sutchan/Vercel-cn/blob/main/CITATION.cff)
+- [Wiki](https://github.com/sutchan/Vercel-cn/wiki)
