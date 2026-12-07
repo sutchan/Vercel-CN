@@ -1,7 +1,7 @@
 /**
  * 校验脚本：语法检查 + 词典完整性 + 翻译引擎抽样
  * path: scripts/check.mjs
- * version: 0.15.1
+ * version: 0.27.0
  */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,7 @@ import vm from 'node:vm';
 import { MODULES } from './modules.mjs';
 import { SAMPLES } from './samples.mjs';
 import { BANNED_TERMS } from './glossary.mjs';
+import { readVersionFile, checkVersionConsistency } from './version.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = MODULES;
@@ -94,18 +95,12 @@ async function main() {
     }
   }
 
-  const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+  const version = await readVersionFile();
 
-  // 2.2) 构建产物版本必须与 package.json 一致（dist 入库）
-  try {
-    const bundle = await readFile(join(root, 'dist', 'vercel-cn.user.js'), 'utf8');
-    const found = bundle.match(/^\/\/ @version\s+(\S+)/m);
-    if (!found || found[1] !== pkg.version) {
-      console.error(`✗ dist 版本 ${found ? found[1] : '(缺失)'} 与 package.json ${pkg.version} 不一致`);
-      errors++;
-    }
-  } catch {
-    console.error('✗ 缺少 dist/vercel-cn.user.js，请先 npm run build');
+  // 2.2) 所有受管版本槽位必须与根目录 VERSION 一致（dist 入库）
+  const versionErrors = await checkVersionConsistency();
+  for (const versionError of versionErrors) {
+    console.error(`✗ ${versionError}`);
     errors++;
   }
 
@@ -176,7 +171,7 @@ async function main() {
   }
 
   console.log(
-    `词典词条: ${entriesCount}, 规则: ${patterns.length}, 版本: ${pkg.version}`
+    `词典词条: ${entriesCount}, 规则: ${patterns.length}, 版本: ${version}`
   );
   if (errors === 0) {
     console.log('✓ 校验通过');

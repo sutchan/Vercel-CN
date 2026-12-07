@@ -1,20 +1,21 @@
 /**
  * 打包脚本：按依赖顺序合并 src/ 模块，生成单文件油猴脚本 dist/vercel-cn.user.js
  * path: scripts/build.mjs
- * version: 0.15.1
+ * version: 0.27.0
  *
- * 版本号从 package.json 读取（唯一权威来源），注入脚本头 @version。
+ * 版本号从根目录 VERSION 读取（唯一权威来源），注入脚本头 @version。
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { MODULES } from './modules.mjs';
+import { readVersionFile } from './version.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 // 模块顺序统一维护在 scripts/modules.mjs
 
-// 生成脚本头（@version 来自 package.json）
+// 生成脚本头（@version 来自根目录 VERSION）
 function header(version) {
   return `// ==UserScript==
 // @name         Vercel 中文翻译
@@ -40,8 +41,7 @@ function header(version) {
 }
 
 async function main() {
-  const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-  const version = pkg.version;
+  const version = await readVersionFile();
 
   let bundle = header(version);
   for (const mod of MODULES) {

@@ -1,7 +1,7 @@
 # 变更日志（CHANGELOG）
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 风格，版本号遵循语义化版本。
-版本唯一权威是根目录 `package.json` 的 `version`；构建产物 `dist/vercel-cn.user.js` 的 `@version` 由构建注入。
+版本唯一权威是根目录 `VERSION`；`package.json`、锁文件、构建产物 `@version` 与当前文档版本均由其派生并通过校验对齐。
 
 升版粒度约定（详见[项目规范](./项目规范.md) §10）：
 
@@ -13,7 +13,7 @@
 
 ## [Unreleased]
 
-暂无。
+- 版本号改为根目录 `VERSION` 单一来源，补充 package.json、锁文件、产物与当前文档版本的同步及一致性校验。
 
 ## [0.27.0] - 2026-12-07
 

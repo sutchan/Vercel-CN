@@ -16,6 +16,8 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "test:dom": "node scripts/dom-test.mjs",
+    "version:sync": "node scripts/version.mjs sync",
+    "version:check": "node scripts/version.mjs check",
     "test": "npm run check && npm run test:dom"
   },
   "license": "MIT",

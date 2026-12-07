@@ -91,6 +91,7 @@ npm run build     # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
 ## 目录结构
 
 ```
+VERSION              版本号唯一来源（SemVer）
 src/config.js        配置与常量（语言、存储键、跳过选择器）
 src/dictionary.js    词典聚合器（entries / patterns / months / add）
 src/dict-*.js        19 个词典子模块（18 个业务域 + 动态规则；导航 / 项目 / 项目设置 / 部署 / 账单 / 可观测性 …）
@@ -101,6 +102,7 @@ src/panel-store.js   面板设置持久化（开关 / 语言 / 收起 / 位置�
 src/panel-move.js    面板拖动与视口边界约束
 src/panel.js         控制面板 UI
 src/main.js          主入口编排
+scripts/version.mjs  版本号同步与一致性校验（VERSION 派生下游槽位）
 scripts/build.mjs    打包脚本
 scripts/modules.mjs  模块清单（build 与 check 共用）
 scripts/check.mjs    校验脚本
