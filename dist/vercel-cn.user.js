@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.24.2
+// @version      0.25.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -926,9 +926,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.24.2
+ * version: 0.25.0
  *
- * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存与 CI 设置等。
+ * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置与 AI Gateway 入门等。
  */
 ((ns) => {
   'use strict';
@@ -1022,6 +1022,19 @@
     },
     'Set Up Repository': { 'zh-CN': '设置仓库', 'zh-TW': '設定儲存庫' },
     'Set Up Manually': { 'zh-CN': '手动设置', 'zh-TW': '手動設定' },
+
+    // ── AI Gateway 入门 ──
+    'Get Started with AI Gateway': { 'zh-CN': '开始使用 AI Gateway', 'zh-TW': '開始使用 AI Gateway' },
+    'Create an API Key': { 'zh-CN': '创建 API 密钥', 'zh-TW': '建立 API 金鑰' },
+    'Create a New Key': { 'zh-CN': '创建新密钥', 'zh-TW': '建立新金鑰' },
+    'Buy Paid AI Gateway Credit': { 'zh-CN': '购买付费 AI Gateway 额度', 'zh-TW': '購買付費 AI Gateway 額度' },
+    'Use Free AI Gateway Credit': { 'zh-CN': '使用免费 AI Gateway 额度', 'zh-TW': '使用免費 AI Gateway 額度' },
+    'Export Your API Key': { 'zh-CN': '导出你的 API 密钥', 'zh-TW': '匯出你的 API 金鑰' },
+    'Terminal': { 'zh-CN': '终端', 'zh-TW': '終端機' },
+    'Make Your First Request': { 'zh-CN': '发起你的第一个请求', 'zh-TW': '發出你的第一個請求' },
+    'View all supported models': { 'zh-CN': '查看所有受支持的模型', 'zh-TW': '檢視所有支援的模型' },
+    'Coding Agents': { 'zh-CN': '编码智能体', 'zh-TW': '編碼智慧代理' },
+    'Start with the Eve Chat Template': { 'zh-CN': '从 Eve 聊天模板开始', 'zh-TW': '從 Eve 聊天範本開始' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -1944,9 +1957,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业 / 安全设置）
  * path: src/dict-longtext.js
- * version: 0.24.0
+ * version: 0.25.0
  *
- * 定价特性、企业能力与安全设置页等整句说明文案。
+ * 定价特性、企业能力、安全设置页与 AI Gateway 入门说明等整句文案。
  * 文案取自 vercel.com 公开页面或控制台截图的整行文本，逐条与原文完全一致。
  */
 ((ns) => {
@@ -2070,6 +2083,36 @@
     'Let installed apps authenticate team members through trusted issuers while preserving their team and project permissions.': {
       'zh-CN': '允许已安装应用通过受信任颁发者认证团队成员，同时保留其团队与项目权限。',
       'zh-TW': '允許已安裝應用程式透過受信任簽發者驗證團隊成員，同時保留其團隊與專案權限。',
+    },
+
+    // ── AI Gateway 入门说明 ──
+    'Use AI Gateway to power your coding agents, personal agents, or projects. One API key to access over 400 models with routing and spend tracking.': {
+      'zh-CN': '使用 AI Gateway 为编码智能体、个人智能体或项目提供支持。一个 API 密钥即可访问 400 多个模型，并支持路由与支出跟踪。',
+      'zh-TW': '使用 AI Gateway 為編碼智慧代理、個人智慧代理或專案提供支援。一個 API 金鑰即可存取 400 多個模型，並支援路由與支出追蹤。',
+    },
+    'Your AI Gateway API key is used to authenticate requests, track spend, and set budgets.': {
+      'zh-CN': '你的 AI Gateway API 密钥用于认证请求、跟踪支出并设置预算。',
+      'zh-TW': '你的 AI Gateway API 金鑰用於驗證請求、追蹤支出並設定預算。',
+    },
+    'Use all available models without AI Gateway rate limits.': {
+      'zh-CN': '在不受 AI Gateway 速率限制的情况下使用所有可用模型。',
+      'zh-TW': '在不受 AI Gateway 速率限制的情況下使用所有可用模型。',
+    },
+    'Your key is shown once. Export it in the terminal running the example.': {
+      'zh-CN': '密钥仅显示一次。请在运行示例的终端中导出它。',
+      'zh-TW': '金鑰只會顯示一次。請在執行範例的終端機中匯出。',
+    },
+    'Try a model through AI Gateway with cURL, the AI SDK, Chat Completions, Messages API, or a coding agent.': {
+      'zh-CN': '通过 cURL、AI SDK、Chat Completions、Messages API 或编码智能体，借助 AI Gateway 试用一个模型。',
+      'zh-TW': '透過 cURL、AI SDK、Chat Completions、Messages API 或編碼智慧代理，經由 AI Gateway 試用一個模型。',
+    },
+    'Uses the AI Gateway API key exported in your shell.': {
+      'zh-CN': '使用你在 shell 中导出的 AI Gateway API 密钥。',
+      'zh-TW': '使用你在 shell 中匯出的 AI Gateway API 金鑰。',
+    },
+    'A chat app built on the AI SDK, with streaming and one-line model switching through AI Gateway.': {
+      'zh-CN': '一个基于 AI SDK 构建的聊天应用，通过 AI Gateway 支持流式传输与一行模型切换。',
+      'zh-TW': '一個以 AI SDK 建置的聊天應用程式，透過 AI Gateway 支援串流與一行模型切換。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

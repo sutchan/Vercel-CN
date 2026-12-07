@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.24.2
+ * version: 0.25.0
  *
- * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存与 CI 设置等。
+ * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置与 AI Gateway 入门等。
  */
 ((ns) => {
   'use strict';
@@ -97,5 +97,18 @@
     },
     'Set Up Repository': { 'zh-CN': '设置仓库', 'zh-TW': '設定儲存庫' },
     'Set Up Manually': { 'zh-CN': '手动设置', 'zh-TW': '手動設定' },
+
+    // ── AI Gateway 入门 ──
+    'Get Started with AI Gateway': { 'zh-CN': '开始使用 AI Gateway', 'zh-TW': '開始使用 AI Gateway' },
+    'Create an API Key': { 'zh-CN': '创建 API 密钥', 'zh-TW': '建立 API 金鑰' },
+    'Create a New Key': { 'zh-CN': '创建新密钥', 'zh-TW': '建立新金鑰' },
+    'Buy Paid AI Gateway Credit': { 'zh-CN': '购买付费 AI Gateway 额度', 'zh-TW': '購買付費 AI Gateway 額度' },
+    'Use Free AI Gateway Credit': { 'zh-CN': '使用免费 AI Gateway 额度', 'zh-TW': '使用免費 AI Gateway 額度' },
+    'Export Your API Key': { 'zh-CN': '导出你的 API 密钥', 'zh-TW': '匯出你的 API 金鑰' },
+    'Terminal': { 'zh-CN': '终端', 'zh-TW': '終端機' },
+    'Make Your First Request': { 'zh-CN': '发起你的第一个请求', 'zh-TW': '發出你的第一個請求' },
+    'View all supported models': { 'zh-CN': '查看所有受支持的模型', 'zh-TW': '檢視所有支援的模型' },
+    'Coding Agents': { 'zh-CN': '编码智能体', 'zh-TW': '編碼智慧代理' },
+    'Start with the Eve Chat Template': { 'zh-CN': '从 Eve 聊天模板开始', 'zh-TW': '從 Eve 聊天範本開始' },
   });
 })((window.VercelCN = window.VercelCN || {}));
