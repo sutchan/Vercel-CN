@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.28.2
+// @version      0.28.3
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1054,7 +1054,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.28.0
+ * version: 0.28.3
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
@@ -1160,6 +1160,21 @@
     },
     'Set Up Repository': { 'zh-CN': '设置仓库', 'zh-TW': '設定儲存庫' },
     'Set Up Manually': { 'zh-CN': '手动设置', 'zh-TW': '手動設定' },
+    'Choose how to set up Vercel CI. Both methods end with a pull request for you to merge.': {
+      'zh-CN': '选择如何设置 Vercel CI。两种方式最终都会生成一个拉取请求，供你合并。',
+      'zh-TW': '選擇如何設定 Vercel CI。兩種方式最終都會產生一個拉取請求，供你合併。',
+    },
+    'With an Agent': { 'zh-CN': '通过智能体', 'zh-TW': '透過智慧代理' },
+    'Install the Vercel CI skill in your repository, then ask your coding agent to set up Vercel CI.': {
+      'zh-CN': '在仓库中安装 Vercel CI 技能，然后让你的编码智能体设置 Vercel CI。',
+      'zh-TW': '在儲存庫中安裝 Vercel CI 技能，然後請你的編碼智慧代理設定 Vercel CI。',
+    },
+    'Manually': { 'zh-CN': '手动', 'zh-TW': '手動' },
+    'Choose tasks and Shared Environment Variables step by step.': {
+      'zh-CN': '逐步选择任务和共享环境变量。',
+      'zh-TW': '逐步選擇任務與共用環境變數。',
+    },
+    'Start Setup': { 'zh-CN': '开始设置', 'zh-TW': '開始設定' },
 
     // ── AI Gateway 入门 ──
     'Get Started with AI Gateway': { 'zh-CN': '开始使用 AI Gateway', 'zh-TW': '開始使用 AI Gateway' },

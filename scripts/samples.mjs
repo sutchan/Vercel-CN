@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.28.2
+ * version: 0.28.3
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -73,6 +73,8 @@ export const SAMPLES = [
   ['Install Extension', 'zh-TW', '安裝擴充功能'],
   ['Manage Domains', 'zh-CN', '管理域名'],
   ['View Git Repository', 'zh-TW', '檢視 Git 儲存庫'],
+  ['With an Agent', 'zh-CN', '通过智能体'],
+  ['Start Setup', 'zh-TW', '開始設定'],
   ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
