@@ -22,7 +22,7 @@
 
 ## [0.43.1] - 2026-12-08
 
-- 缺陷修复：翻译查询前对源文本做内部空白归一化，将换行 / 制表 / 连续缩进空格折叠为单空格，兼容 React JSX 多行渲染带进文本节点的缩进空白；修复已收录的引导页标题与长句因内部空白不一致而整串不命中的问题；词条 / 规则数不变（1841 词条 / 60 规则），不改 DOM 结构、不影响原文还原
+- 缺陷修复：翻译查询前对源文本做内部空白归一化，将换行 / 制表 / 连续缩进空格折叠为单空格，兼容 React JSX 多行渲染带进文本节点的缩进空白；修复已收录的引导页标题与长句因内部空白不一致而整串不命中的问题；词条 / 规则数不变（1843 词条 / 64 规则），不改 DOM 结构、不影响原文还原
 
 ## [0.44.0] - 2026-12-08
 
@@ -32,11 +32,11 @@
 - 统计口径统一为 GitHub Release 中 `vercel-cn.user.js` 附件的累计下载次数：安装链接（站点、README、Pages 落地页）全部改指 `releases/latest/download/vercel-cn.user.js`；脚本头新增 `@downloadURL` / `@updateURL` 指向同一地址，油猴自动更新也计入
 - README 顶部新增安装下载量徽章（`github/downloads/.../total`，同口径）；新增「展示页与下载量」章节，写明 Vercel 部署方式（根 `vercel.json` 设 `outputDirectory: site`，或 Root Directory 指向 `site`）
 - 新增根 `vercel.json` 与 `site/vercel.json`（clean URLs、静态资源长缓存）；展示页图片复用 `docs/assets` 副本
-- 文档：`docs/项目规范.md` 升 V1.31（目录与展示页/统计口径条款）；README、`llms.txt`、`CITATION.cff`、`docs/index.html` 版本与链接同步；词条规模维持 1841 条 / 60 规则
+- 文档：`docs/项目规范.md` 升 V1.31（目录与展示页/统计口径条款）；README、`llms.txt`、`CITATION.cff`、`docs/index.html` 版本与链接同步；词条规模维持 1843 条 / 64 规则
 
 ## [0.43.0] - 2026-12-08
 
-- 删除项目确认弹窗覆盖：永久删除说明、`delete my project` 确认提示共 2 条静态词条；新增输入项目名确认（`To confirm, type "<name>"`）与不可撤销警告（`Deleting <name> cannot be undone.`）2 条动态规则；1841 词条 / 60 规则
+- 删除项目确认弹窗覆盖：永久删除说明、`delete my project` 确认提示共 2 条静态词条；新增输入项目名确认（`To confirm, type "<name>"`）与不可撤销警告（`Deleting <name> cannot be undone.`）2 条动态规则；1843 词条 / 64 规则
 - 代码质量、安全与可维护性审计：
   - 面板重构：`panel.js` 改为全程 `createElement` 构建（移除 `innerHTML` 注入面），根节点加 `data-vc-skip` 与 `data-vc-role`，语义化 ID 统一 `vercel-cn-panel-*` 前缀（语言按钮 `vercel-cn-panel-lang-<code>`），ID 与样式常量拆到新模块 `panel-style.js`
   - 修复：面板自身文本此前会被扫描器翻译（页面上出现 `English` 等词条时会误改面板按钮），现由 `config.SKIP_SELECTORS` + `data-vc-skip` 双重隔离

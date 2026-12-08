@@ -1716,7 +1716,14 @@
     'Bypasses': { 'zh-CN': '绕过缓存', 'zh-TW': '略過快取' },
     'Error Rate (5xx)': { 'zh-CN': '错误率 (5xx)', 'zh-TW': '錯誤率 (5xx)' },
     'TTFB (p90)': { 'zh-CN': 'TTFB (p90)', 'zh-TW': 'TTFB (p90)' },
-  });
+  },
+  [
+    // 时间范围下拉（如 Last 5 min / Last hour / Last 6 hours / Last 3 days）
+    { test: /^Last (\d+) min$/i, 'zh-CN': '最近 $1 分钟', 'zh-TW': '最近 $1 分鐘' },
+    { test: /^Last hour$/i, 'zh-CN': '最近 1 小时', 'zh-TW': '最近 1 小時' },
+    { test: /^Last (\d+) hours$/i, 'zh-CN': '最近 $1 小时', 'zh-TW': '最近 $1 小時' },
+    { test: /^Last (\d+) days$/i, 'zh-CN': '最近 $1 天', 'zh-TW': '最近 $1 天' },
+  ]);
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
@@ -2163,6 +2170,16 @@
     "If you don't see data after 30 seconds, please check for content blockers and try to navigate between pages on your site.": {
       'zh-CN': '若 30 秒后仍看不到数据，请检查内容拦截器，并尝试在站点内切换页面。',
       'zh-TW': '若 30 秒後仍看不到資料，請檢查內容封鎖器，並嘗試在網站內切換頁面。',
+    },
+
+    // ── CDN 页说明与升级引导 ──
+    "Manage Vercel's global Content Delivery Network.": {
+      'zh-CN': '管理 Vercel 全球内容分发网络。',
+      'zh-TW': '管理 Vercel 全球內容傳遞網路。',
+    },
+    'Increase request limits by upgrading to Pro.': {
+      'zh-CN': '升级到 Pro 以提高请求额度。',
+      'zh-TW': '升級至 Pro 以提高請求額度。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
