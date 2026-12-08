@@ -167,5 +167,14 @@
     },
     'Created project': { 'zh-CN': '已创建项目', 'zh-TW': '已建立專案' },
     'You deployed': { 'zh-CN': '你部署了', 'zh-TW': '你部署了' },
+
+    // ── 项目设置·高级（Advanced）页 ──
+    'Directory Listing': { 'zh-CN': '目录列表', 'zh-TW': '目錄列表' },
+    'Version Drift Protection': { 'zh-CN': '版本偏移保护', 'zh-TW': '版本偏移保護' },
+    'Bulk Redirects': { 'zh-CN': '批量重定向', 'zh-TW': '批次重新導向' },
+    'Included Redirects': { 'zh-CN': '已含重定向', 'zh-TW': '已含重新導向' },
+    'Additional Redirects': { 'zh-CN': '额外重定向', 'zh-TW': '額外重新導向' },
+    'Included': { 'zh-CN': '已含', 'zh-TW': '已含' },
+    'additional': { 'zh-CN': '额外', 'zh-TW': '額外' },
   });
 })((window.VercelCN = window.VercelCN || {}));

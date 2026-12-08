@@ -159,5 +159,23 @@
       'zh-CN': '本项目的事件与变更记录。',
       'zh-TW': '本專案的事件與變更記錄。',
     },
+
+    // ── 项目设置·高级（Advanced）页说明 ──
+    'If no index file is present within a directory, the directory contents will be displayed.': {
+      'zh-CN': '若目录中不存在索引文件，将列出该目录的内容。',
+      'zh-TW': '若目錄中沒有索引檔案，將列出該目錄的內容。',
+    },
+    'Prevent application errors like asset 404s and other unexpected behavior when different versions of your application run on client and server.': {
+      'zh-CN': '当客户端与服务端运行的应用版本不一致时，避免资源 404 等应用错误及其他异常行为。',
+      'zh-TW': '當用戶端與伺服器執行的應用程式版本不一致時，避免資源 404 等應用程式錯誤及其他異常行為。',
+    },
+    'Set the amount of redirects that can be added to your project.': {
+      'zh-CN': '设置可添加到本项目的重定向数量。',
+      'zh-TW': '設定可新增到本專案的重新導向數量。',
+    },
+    'You must upgrade to a Pro plan to manage Bulk Redirects.': {
+      'zh-CN': '须升级到 Pro 套餐才能管理批量重定向。',
+      'zh-TW': '須升級至 Pro 方案才能管理批次重新導向。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

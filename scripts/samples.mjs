@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.37.0
+ * version: 0.38.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -290,4 +290,13 @@ export const SAMPLES = [
   ['System changed the avatar of project', 'zh-TW', '系統更換了專案頭像'],
   ['Created project', 'zh-CN', '已创建项目'],
   ['December 2026', 'zh-CN', '2026年12月'],
+
+  // 项目设置·高级（Advanced）页
+  ['Directory Listing', 'zh-CN', '目录列表'],
+  ['Version Drift Protection', 'zh-TW', '版本偏移保護'],
+  ['Bulk Redirects', 'zh-CN', '批量重定向'],
+  ['Included Redirects', 'zh-TW', '已含重新導向'],
+  ['Additional Redirects', 'zh-CN', '额外重定向'],
+  ['If no index file is present within a directory, the directory contents will be displayed.', 'zh-CN', '若目录中不存在索引文件，将列出该目录的内容。'],
+  ['You must upgrade to a Pro plan to manage Bulk Redirects.', 'zh-TW', '須升級至 Pro 方案才能管理批次重新導向。'],
 ];
