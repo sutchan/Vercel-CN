@@ -403,3 +403,11 @@
 - [x] 拆分：`dict-patterns.js`（192 行）拆出 `dict-patterns-domain.js`（24 行）；抽样用例新增 `samples-domain.mjs`，`samples-pages.mjs` 回落至 195 行
 - [x] 回归：`dom-test` 补 select / option 三态断言（生产 → Production → 正式），与文本、属性通道同批验证
 - [x] 文档：规范升 V1.32；CHANGELOG / README / llms.txt / CITATION / 两个落地页同步 1863 条 / 65 规则与 v0.45.2
+
+## 阶段八十五：src 源码子目录分组（结构重构，未切版本，2026-12-08）
+
+- [x] T-130 `src/` 按职责分子目录：`core/`（config / dictionary / translator）、`dict/`（22 业务域 + 2 动态规则，文件名去掉 `dict-` 前缀）、`scan/`（scanner / scanner-attrs）、`panel/`（panel 系列），`main.js` 留 `src/` 根；`git mv` 保留历史
+- [x] `scripts/modules.mjs` 清单键改为相对 `src/` 的子目录路径，合并顺序不变；`check.mjs` 词典前缀过滤改 `dict/`、去重检测 dictionary 路径同步；`dom-test.mjs` 去掉第二处硬编码模块清单，复用 MODULES；`dict-store.mjs` 复用清单无需改
+- [x] 文档：规范升 V1.33（目录树 / 依赖顺序 / 词典条款）；README、术语表、urls.mjs scope 标签、nextjs-migration 路径口径同步；产物 `path:` 注释随源码路径更新，功能代码零变化，1863 词条 / 65 规则不变
+- [x] 门禁：`check` / `version:check` / `test:dom` / `build` 全绿；产物与重构前仅文件头注释行差异
+

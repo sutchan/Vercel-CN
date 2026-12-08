@@ -43,10 +43,10 @@
 
 ## 3. 目标目录结构（App Router 静态导出）
 
-建议展示页 Next 工程**独立成子包**（`site/` 自带 `package.json` 与依赖树），与根目录油猴脚本门禁隔离，避免 `next/react` 污染脚本产物的依赖清单。
+展示页 Next 源码落在 `src/site/`，与油猴脚本打包源分区；`site/` 保留为静态导出产物目录（部署口径不变）。`src/site/` **不进入** `scripts/modules.mjs` 的打包清单，`build.mjs` / `check.mjs` 只处理脚本模块，天然隔离，避免 Next / React 代码被拼进 `dist/vercel-cn.user.js`。
 
 ```
-site/
+src/site/                     # Next 展示页源码（App Router，独立依赖）
 ├── app/
 │   ├── layout.jsx            # 全局 metadata、字体栈、JSON-LD 骨架、防闪烁内联脚本
 │   ├── page.jsx              # 首页，组合下列区块组件
@@ -62,9 +62,14 @@ site/
 │       ├── Faq.jsx            # FAQ（原生 details/summary）
 │       └── SiteFooter.jsx     # 页脚链接
 ├── public/
-│   └── assets/               # 现 site/assets 三张图迁入
-├── next.config.js             # output: 'export'；images.unoptimized = true
-└── package.json               # next / react / react-dom（独立子包依赖）
+│   └── assets/               # 现 site/assets 三张图迁入源码 public
+├── next.config.js             # output: 'export'；images.unoptimized = true；导出目录指向 ../site
+└── package.json               # next / react / react-dom（独立子包依赖，不进根脚本清单）
+
+site/                         # Next 静态导出产物目录（Vercel 部署口径不变）
+├── index.html
+├── assets/
+└── vercel.json
 ```
 
 组件分工原则：
@@ -87,9 +92,10 @@ site/
 
 ## 5. 与现有工程、门禁、规范的衔接
 
-- **根门禁不变**：`check` / `test:dom` / `build` 仍只针对 `src/` 词典与 `dist/` 产物；Next 构建在 `site/` 独立脚本（`next build` 静态导出）。
+- **根门禁不变**：`check` / `test:dom` / `build` 仍只处理 `scripts/modules.mjs` 清单内的脚本模块与 `dist/` 产物；门禁按清单精确加载 `src/<mod>.js`，不递归扫描 `src/site/`，Next 构建在 `src/site/` 独立脚本（`next build` 静态导出到 `site/`）。
+- **依赖隔离**：`next` / `react` / `react-dom` 只登记在 `src/site/` 子包 `package.json`，不进根脚本 `package.json` 与 `package-lock.json`，避免污染油猴脚本的零依赖产物清单。
 - **CI**：可新增一条可选 job 跑 `site/` 的 Next 构建；现有词典/产物门禁保持不变。本机仅跑轻量门禁，编译验证以 CI 为准。
-- **规范 §14 需同步改写**：展示页来源从「`site/index.html` 单文件、零外部依赖」改为「Next App Router 静态导出工程（`site/app/`）」；元素 ID 前缀 `site-*` / `cta-*` / `faq-*` 约定保留；不得移除 Hero、功能、截图、安装、统计、FAQ 任一区块。
+- **规范 §14 需同步改写**：展示页来源从「`site/index.html` 单文件、零外部依赖」改为「Next App Router 静态导出工程（`src/site/`，产物输出到 `site/`）」；元素 ID 前缀 `site-*` / `cta-*` / `faq-*` 约定保留；不得移除 Hero、功能、截图、安装、统计、FAQ 任一区块。
 - **版本槽位**：现网展示页静态写当前版本号；迁移后可由构建期读取根 `VERSION` 注入，避免双写漂移。
 - **回滚策略**：现 `site/index.html` 保留至 Next 工程在 CI 构建通过、页面渲染与统计/主题验证完成后，再行替换；替换前不删除旧文件。
 
@@ -133,10 +139,15 @@ site/
 - **口径隔离**：安装脚本与下载量统计仍走 GitHub Release，不与 Blob 资源混用；Blob 仅承载展示素材与运行时产物。
 - **凭证边界**：上传/写 Blob 只在服务端或受控 CI 执行，前端不暴露写凭证。
 
-## 8. 待确认决策（工程落地前）
+## 8. 决策状态（工程落地前）
+
+已确认（2026-12-08）：
+- 展示页以 Next.js 源码形式承接，源码落点 `src/site/`，与脚本打包源隔离。
+- 路由范式：App Router（`app/` 目录）。
+
+待立项拍板：
 1. 渲染形态：静态导出（推荐）/ SSR-ISR / 混合。
-2. 路由范式：App Router（推荐）/ Pages Router。
-3. 迁移范围：仅 `site/`（推荐）/ 含 `docs/` 落地页。
-4. Blob 深度：仅分析（推荐）/ 分析并落地接入素材或缓存。
+2. 迁移范围：仅 `site/`（推荐）/ 含 `docs/` 落地页。
+3. Blob 深度：仅分析（推荐）/ 分析并落地接入素材或缓存。
 
 确认后再执行依赖安装、目录搭建与规范 §14 改写；现网 `site/index.html` 在 Next 构建与验证通过前保持可用。

@@ -110,12 +110,13 @@
 | T-126 | 已完成 | Caches 缓存管理页：缓存层级卡片（ISR 缓存 / 缓存命中率）、缓存顺序按钮、清除缓存 / 历史记录页签、缓存标签 / 原始图片 / 全部内容选项、清除按钮及层级说明、运行时空态、编程清除说明、清除提问与三类选项副标长句共 18 条静态词条；指标短词归 dict-observe，短标题与长句归 dict-pricing；1861 词条 / 64 规则（v0.45.0） |
 | T-127 | 已完成 | 展示页深色 / 浅色主题切换：CSS 变量双主题，默认跟随系统、手动选择持久化到 localStorage，导航新增日月切换按钮与防闪烁首屏脚本，浅色配色全量适配；词典 / 规则数不变，1861 词条 / 64 规则（v0.45.2） |
 | T-128 | 已完成 | 域名详情抽屉：DNS 传播提示句与 Learn about DNS propagation 链接、`View DNS Records & More for <domain>` 动态规则、307 / 308 重定向规则归位共 2 条词条 + 1 条规则；根因修复 scanner 对原生 `select` 的 `option` 文案放行（仅改文本、不改 value），`Production` 等环境选项随词条生效；`dict-patterns.js` 超 200 行，拆出 `dict-patterns-domain`；samples 拆出 `samples-domain.mjs`；DOM 回归补 select 选项断言；1863 词条 / 65 规则（v0.45.2） |
+| T-130 | 已完成 | `src/` 源码子目录分组：`core/` `dict/` `scan/` `panel/`，modules.mjs 清单键改子目录路径，合并顺序与词典契约不变；dom-test 复用统一清单；规范升 V1.33；纯结构重构未切版本，产物功能零变化，1863 词条 / 65 规则 |
 
 ## 后续增强（backlog，暂不实施）
 
 - [ ] 外部翻译 API 兜底（未命中词典时）
 - [ ] 词典在线更新 / 用户自定义词典
-- [ ] T-129 展示页迁移 Next.js：方案与 Blob 选型见 `docs/nextjs-migration.md`；待确认渲染形态（静态导出 / SSR-ISR / 混合）、路由范式（App / Pages Router）、迁移范围（仅 `site/` / 含 `docs/` 落地页）、Blob 交付深度后立项；现网 `site/index.html` 在 Next 工程 CI 构建与主题/统计验证通过前保持可用
+- [ ] T-129 展示页迁移 Next.js：方案与 Blob 选型见 `docs/nextjs-migration.md`；已确认以 Next 源码承接、落点 `src/site/`（与脚本打包源隔离）、App Router；待拍板渲染形态（静态导出 / SSR-ISR / 混合）、迁移范围（仅 `site/` / 含 `docs/` 落地页）、Blob 交付深度后立项；现网 `site/index.html` 在 Next 工程 CI 构建与主题/统计验证通过前保持可用
 
 ## 任务流转
 
