@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.30.0
+// @version      0.31.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -509,7 +509,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.30.0
+ * version: 0.31.0
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -640,13 +640,46 @@
       'zh-CN': '为此项目的所有部署定义保留期限。超过设定时间后部署将被删除。',
       'zh-TW': '為此專案的所有部署定義保留期限。超過設定時間後部署將被刪除。',
     },
+
+    // ── 部署保护：分享链接 / 例外 / 允许列表 / Sourcemaps ──
+    'Shareable Links': { 'zh-CN': '可分享链接', 'zh-TW': '可分享連結' },
+    "Give collaborators outside your Vercel team access to protected deployments.": {
+      'zh-CN': '让 Vercel 团队之外的协作者也能访问受保护部署。',
+      'zh-TW': '讓 Vercel 團隊之外的協作者也能存取受保護部署。',
+    },
+    "Create links for any deployment's up-to-date URL from the Share button on a deployment page, or from the toolbar on a Preview deployment. Shareable Links bypass Vercel Authentication, Password Protection, and Trusted IPs when those features are enabled. Active links for this project are listed below.": {
+      'zh-CN': '可在部署页面的分享按钮或预览部署工具栏中，为任一部署的最新 URL 创建链接。启用后，可分享链接将绕过 Vercel 身份验证、密码保护与受信任 IP。本项目的有效链接列于下方。',
+      'zh-TW': '可在部署頁面的分享按鈕或預覽部署工具列中，為任一部署的最新 URL 建立連結。啟用後，可分享連結將繞過 Vercel 身分驗證、密碼保護與受信任 IP。本專案的有效連結列於下方。',
+    },
+    'No active shareable links': { 'zh-CN': '暂无可用分享链接', 'zh-TW': '尚無可用分享連結' },
+    "Links created from the Share button on this project's deployments will appear here.": {
+      'zh-CN': '从本项目部署的分享按钮创建的链接将显示在此处。',
+      'zh-TW': '從本專案部署的分享按鈕建立的連結將顯示在此處。',
+    },
+    'View All in Team Settings': { 'zh-CN': '在团队设置中查看全部', 'zh-TW': '在團隊設定中檢視全部' },
+    'Deployment Protection Exceptions': { 'zh-CN': '部署保护例外', 'zh-TW': '部署保護例外' },
+    'Specify pre-production domains to exclude from Deployment Protection. Listed domains are unprotected and publicly accessible.': {
+      'zh-CN': '指定需要排除在部署保护之外的预生产域名。列出的域名不受保护，可公开访问。',
+      'zh-TW': '指定需要排除在部署保護之外的預生產網域。列出的網域不受保護，可公開存取。',
+    },
+    'OPTIONS Allowlist': { 'zh-CN': 'OPTIONS 允许列表', 'zh-TW': 'OPTIONS 允許清單' },
+    'Specify paths where OPTIONS requests bypass deployment protection. This allows CORS preflight requests, which browsers send without authentication. Any OPTIONS request whose path starts with a listed prefix bypasses protection.': {
+      'zh-CN': '指定 OPTIONS 请求绕过部署保护的路径。这样可放行浏览器在未认证情况下发送的 CORS 预检请求。路径以所列前缀开头的 OPTIONS 请求将绕过保护。',
+      'zh-TW': '指定 OPTIONS 要求繞過部署保護的路徑。這樣可放行瀏覽器在未驗證情況下傳送的 CORS 預檢要求。路徑以所列前置詞開頭的 OPTIONS 要求將繞過保護。',
+    },
+    'Allow OPTIONS Requests': { 'zh-CN': '允许 OPTIONS 请求', 'zh-TW': '允許 OPTIONS 要求' },
+    'Protected Sourcemaps': { 'zh-CN': '受保护 Sourcemaps', 'zh-TW': '受保護 Sourcemaps' },
+    'Ensures sourcemaps are only accessible to authenticated team members.': {
+      'zh-CN': '确保 Sourcemap 仅可供已认证的团队成员访问。',
+      'zh-TW': '確保 Sourcemap 僅可供已驗證的團隊成員存取。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.30.0
+ * version: 0.31.0
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片，以及新建项目多服务导入页表单与操作。带计数的资源徽标由 dict-patterns 规则处理。
@@ -793,6 +826,48 @@
       'zh-CN': '将此提示词粘贴到 Claude Code、Codex 或 Cursor，以完成 Vercel 设置。',
       'zh-TW': '將此提示詞貼上到 Claude Code、Codex 或 Cursor，以完成 Vercel 設定。',
     },
+
+    // ── 部署保护 ──
+    'Vercel Authentication': { 'zh-CN': 'Vercel 身份验证', 'zh-TW': 'Vercel 身分驗證' },
+    'Visitors must be logged in to Vercel and a member of your team to view your deployments.': {
+      'zh-CN': '访客必须登录 Vercel 并加入你的团队，才能查看你的部署。',
+      'zh-TW': '訪客必須登入 Vercel 並加入你的團隊，才能查看你的部署。',
+    },
+    'Require Log In': { 'zh-CN': '要求登录', 'zh-TW': '要求登入' },
+    'Visitors must enter a password to view your deployments.': {
+      'zh-CN': '访客必须输入密码才能查看你的部署。',
+      'zh-TW': '訪客必須輸入密碼才能查看你的部署。',
+    },
+    'Require Password': { 'zh-CN': '要求密码', 'zh-TW': '要求密碼' },
+    'for $20 per project each month.': { 'zh-CN': '，每个项目每月 $20。', 'zh-TW': '，每個專案每月 $20。' },
+    'Trusted Sources': { 'zh-CN': '受信任来源', 'zh-TW': '受信任來源' },
+    "Let trusted projects and services access this project's protected deployments using short-lived OIDC tokens. Use it for service-to-service calls, CI, or local tooling.": {
+      'zh-CN': '允许受信任的项目与服务通过短期 OIDC 令牌访问本项目的受保护部署。可用于服务间调用、CI 或本地工具。',
+      'zh-TW': '允許受信任的專案與服務透過短期 OIDC 權杖存取本專案的受保護部署。可用於服務間呼叫、CI 或本機工具。',
+    },
+    'This project': { 'zh-CN': '本项目', 'zh-TW': '本專案' },
+    'All tokens can access matching environments, development tokens can access preview': {
+      'zh-CN': '所有令牌可访问匹配的环境，开发令牌可访问预览',
+      'zh-TW': '所有權杖可存取匹配的環境，開發權杖可存取預覽',
+    },
+    'Add trusted source': { 'zh-CN': '添加受信任来源', 'zh-TW': '新增受信任來源' },
+    'Trusted IPs': { 'zh-CN': '受信任 IP', 'zh-TW': '受信任 IP' },
+    'Restrict access to deployments to visitors from specific IP addresses only. A maximum of 20 IP addresses can be added.': {
+      'zh-CN': '仅允许来自特定 IP 地址的访客访问部署。最多可添加 20 个 IP 地址。',
+      'zh-TW': '僅允許來自特定 IP 位址的訪客存取部署。最多可新增 20 個 IP 位址。',
+    },
+    'Require Trusted IP': { 'zh-CN': '要求受信任 IP', 'zh-TW': '要求受信任 IP' },
+    'IP / CIDR': { 'zh-CN': 'IP / CIDR', 'zh-TW': 'IP / CIDR' },
+    'Protection Bypass for Automation': { 'zh-CN': '自动化绕过保护', 'zh-TW': '自動化繞過保護' },
+    "Let automation services access this project's protected deployments. To bypass Deployment Protection, send the x-vercel-protection-bypass header with any value below. Designate one secret as the VERCEL_AUTOMATION_BYPASS_SECRET system environment variable to make it available to all deployments.": {
+      'zh-CN': '允许自动化服务访问本项目的受保护部署。要绕过部署保护，请发送 x-vercel-protection-bypass 请求头，取值为下方任一值。将其中一个密钥设为 VERCEL_AUTOMATION_BYPASS_SECRET 系统环境变量，即可供所有部署使用。',
+      'zh-TW': '允許自動化服務存取本專案的受保護部署。要繞過部署保護，請傳送 x-vercel-protection-bypass 要求標頭，取值為下方任一值。將其中一個金鑰設為 VERCEL_AUTOMATION_BYPASS_SECRET 系統環境變數，即可供所有部署使用。',
+    },
+    'Add a secret that can be used to bypass Deployment Protection for this project.': {
+      'zh-CN': '添加一个可用于绕过本项目部署保护的密钥。',
+      'zh-TW': '新增一個可用於繞過本專案部署保護的金鑰。',
+    },
+    'Add Secret': { 'zh-CN': '添加密钥', 'zh-TW': '新增金鑰' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

@@ -295,3 +295,7 @@
 ## 阶段六十一：构建与部署设置页（v0.30.0，2026-12-08）
 
 - [x] T-104 项目设置「构建与部署」页 27 条：`dict-project-settings` 补框架设置标题与说明、开发命令、覆盖开关、根目录说明与前后片段、忽略构建步骤说明与行为 / 自动下拉、Node 版本说明、滚动发布说明、优先生产构建说明、保留策略说明；`dict-functions` 补构建机器说明与 Pro 提示、自定义机器、Basic 机器提示、机器类型链接、按需并发说明与三选项副标；`dict-deploy` 补部署检查说明；`dict-security` 补 OIDC 策略拆分两句版长句；命令示例占位与 Basic / Elastic / Turbo 档名按边界保留原文；`scripts/samples.mjs` 补 6 条回归用例；1581 词条 / 52 规则
+
+## 阶段六十二：部署保护设置页（v0.31.0，2026-12-08）
+
+- [x] T-105 项目设置「部署保护」页 32 条：`dict-deploy` 补 Vercel 身份验证与登录开关、密码说明与开关、付费片段、受信任来源说明与条目、受信任 IP 说明与开关、IP/CIDR 标签、自动化绕过保护标题 / 说明 / 占位与添加密钥按钮；`dict-project-settings` 补可分享链接标题与两段说明、空态文案、团队设置查看全部、保护例外标题与说明、OPTIONS 允许列表标题 / 说明 / 开关、Sourcemaps 标题与说明；请求头 x-vercel-protection-bypass、环境变量 VERCEL_AUTOMATION_BYPASS_SECRET、CIDR、CORS 等标识按边界保留原文；`scripts/samples.mjs` 补 6 条回归用例；1613 词条 / 52 规则

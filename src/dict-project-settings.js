@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.30.0
+ * version: 0.31.0
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -131,6 +131,39 @@
     'Define a retention period for all Deployments for this Project. Deployments will be deleted after the defined time.': {
       'zh-CN': '为此项目的所有部署定义保留期限。超过设定时间后部署将被删除。',
       'zh-TW': '為此專案的所有部署定義保留期限。超過設定時間後部署將被刪除。',
+    },
+
+    // ── 部署保护：分享链接 / 例外 / 允许列表 / Sourcemaps ──
+    'Shareable Links': { 'zh-CN': '可分享链接', 'zh-TW': '可分享連結' },
+    "Give collaborators outside your Vercel team access to protected deployments.": {
+      'zh-CN': '让 Vercel 团队之外的协作者也能访问受保护部署。',
+      'zh-TW': '讓 Vercel 團隊之外的協作者也能存取受保護部署。',
+    },
+    "Create links for any deployment's up-to-date URL from the Share button on a deployment page, or from the toolbar on a Preview deployment. Shareable Links bypass Vercel Authentication, Password Protection, and Trusted IPs when those features are enabled. Active links for this project are listed below.": {
+      'zh-CN': '可在部署页面的分享按钮或预览部署工具栏中，为任一部署的最新 URL 创建链接。启用后，可分享链接将绕过 Vercel 身份验证、密码保护与受信任 IP。本项目的有效链接列于下方。',
+      'zh-TW': '可在部署頁面的分享按鈕或預覽部署工具列中，為任一部署的最新 URL 建立連結。啟用後，可分享連結將繞過 Vercel 身分驗證、密碼保護與受信任 IP。本專案的有效連結列於下方。',
+    },
+    'No active shareable links': { 'zh-CN': '暂无可用分享链接', 'zh-TW': '尚無可用分享連結' },
+    "Links created from the Share button on this project's deployments will appear here.": {
+      'zh-CN': '从本项目部署的分享按钮创建的链接将显示在此处。',
+      'zh-TW': '從本專案部署的分享按鈕建立的連結將顯示在此處。',
+    },
+    'View All in Team Settings': { 'zh-CN': '在团队设置中查看全部', 'zh-TW': '在團隊設定中檢視全部' },
+    'Deployment Protection Exceptions': { 'zh-CN': '部署保护例外', 'zh-TW': '部署保護例外' },
+    'Specify pre-production domains to exclude from Deployment Protection. Listed domains are unprotected and publicly accessible.': {
+      'zh-CN': '指定需要排除在部署保护之外的预生产域名。列出的域名不受保护，可公开访问。',
+      'zh-TW': '指定需要排除在部署保護之外的預生產網域。列出的網域不受保護，可公開存取。',
+    },
+    'OPTIONS Allowlist': { 'zh-CN': 'OPTIONS 允许列表', 'zh-TW': 'OPTIONS 允許清單' },
+    'Specify paths where OPTIONS requests bypass deployment protection. This allows CORS preflight requests, which browsers send without authentication. Any OPTIONS request whose path starts with a listed prefix bypasses protection.': {
+      'zh-CN': '指定 OPTIONS 请求绕过部署保护的路径。这样可放行浏览器在未认证情况下发送的 CORS 预检请求。路径以所列前缀开头的 OPTIONS 请求将绕过保护。',
+      'zh-TW': '指定 OPTIONS 要求繞過部署保護的路徑。這樣可放行瀏覽器在未驗證情況下傳送的 CORS 預檢要求。路徑以所列前置詞開頭的 OPTIONS 要求將繞過保護。',
+    },
+    'Allow OPTIONS Requests': { 'zh-CN': '允许 OPTIONS 请求', 'zh-TW': '允許 OPTIONS 要求' },
+    'Protected Sourcemaps': { 'zh-CN': '受保护 Sourcemaps', 'zh-TW': '受保護 Sourcemaps' },
+    'Ensures sourcemaps are only accessible to authenticated team members.': {
+      'zh-CN': '确保 Sourcemap 仅可供已认证的团队成员访问。',
+      'zh-TW': '確保 Sourcemap 僅可供已驗證的團隊成員存取。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
