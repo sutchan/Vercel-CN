@@ -268,14 +268,14 @@
 
 - [x] T-97 `dict-input` 补日志搜索占位 Find in logs 1 条；`dict-patterns` 补警告计数标签规则（N warning lines）1 条；终端命令与输出按代码边界不译；1526 词条 / 52 规则
 
-## 阶段五十五：AI Gateway 入门页复核（v0.29.3，2026-12-08）
-
-- [x] T-98 `dict-functions` 补额度徽标 $0.00 Credit 1 条，免费额度说明链接前后片段 2 条；示例 prompt 与代码块按边界不译；1529 词条 / 52 规则
-
 ## 阶段五十五：仓库页 SEO/GEO（2026-12-07）
 
 - [x] T-98 仓库页 SEO/GEO 全量改造：README 按「定义 → 对比 → 安装 → 使用 → FAQ → 事实表」重构；新增 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`CITATION.cff`、`llms.txt` 与 Issue/PR 模板；新增 `docs/index.html` Pages 落地页（title / description / canonical / OG / Twitter + SoftwareApplication 与 FAQPage 两段 JSON-LD）、`docs/assets/social-preview.png`（1280×640）与 `docs/seo-geo.md`（基线、关键词矩阵、评估口径）；线上配置 About 中英双语描述、15 个 Topics、Website 指向 Pages、社交预览上传、Wiki 启用并落 5 页、Release `v0.29.2` 结构化正文、Pages 以 `main` / `docs` 启用；文档改动不升版
 
 ## 阶段五十六：文档全面同步（2026-12-08）
 
-- [x] T-99 全部项目文档对齐现状：`docs/项目规范.md` 升 V1.27（文档体系补 `.github` 模板与 `docs/assets/`、新增对外元信息与 SEO 文档同步条款、版本槽位补 `CITATION.cff`、可见性表述与 Public 现状对齐、验收清单加文档一致性项）；`docs/CHANGELOG.md` 补「文档与仓库治理」Unreleased 小节；`llms.txt` 补当前版本、Pages / Wiki / Release / SEO 方案入口并去重；`CITATION.cff` 补 `date-released`、主页改指 Pages、关键词对齐 Topics；README 相关链接补 SEO 方案；`docs/术语表.md` 补 Wiki 速查页同步口径；`docs/seo-geo.md` 更新复核日期。无功能与词条变化，版本仍为 0.29.2
+- [x] T-99 全部项目文档对齐现状：`docs/项目规范.md` 升 V1.27（文档体系补 `.github` 模板与 `docs/assets/`、新增对外元信息与 SEO 文档同步条款、版本槽位补 `CITATION.cff`、可见性表述与 Public 现状对齐、验收清单加文档一致性项）；`docs/CHANGELOG.md` 补「文档与仓库治理」Unreleased 小节；`llms.txt` 补当前版本、Pages / Wiki / Release / SEO 方案入口并去重；`CITATION.cff` 补 `date-released`、主页改指 Pages、关键词对齐 Topics；README 相关链接补 SEO 方案；`docs/术语表.md` 补 Wiki 速查页同步口径；`docs/seo-geo.md` 更新复核日期。本次文档批次不引入功能与词条变化（同批功能发布见 v0.29.3）
+
+## 阶段五十七：AI Gateway 额度文案（v0.29.3，2026-12-08）
+
+- [x] T-100 `dict-functions` 补 AI Gateway 入门页 3 条：额度徽标 `$0.00 Credit`、免费额度说明链接前后片段 2 条（每月含 $5、仅限部分模型且受速率限制）、卡片验证说明（验证卡片但不扣费）；示例 prompt 与请求代码块按边界保留原文；`scripts/samples.mjs` 补 3 条回归用例；同步 README 词条数与事实表、`docs/index.html`、`llms.txt`、`CITATION.cff` 与 CHANGELOG；1529 词条 / 52 规则

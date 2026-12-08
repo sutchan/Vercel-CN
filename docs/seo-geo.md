@@ -1,7 +1,7 @@
 # 仓库页 SEO / GEO 优化方案（Vercel-cn）
 
 > 适用范围：`https://github.com/sutchan/Vercel-cn` 仓库页与其对外可索引内容（README、Releases、Wiki、GitHub Pages 落地页）。
-> 更新时间：2026-12-07 ｜ 对应版本：0.29.2（本文为文档改动，不升版本号）
+> 更新时间：2026-12-08（文档同步复核；线上配置与 2026-12-07 一致）｜ 对应版本：0.29.3（本文为文档改动，不升版本号）
 
 ## 1. 目标与定位
 
@@ -63,7 +63,7 @@
 采用双语、前置中文关键词、后置英文术语：
 
 ```
-把 vercel.com 界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本 · 1526 条离线词典，零请求、可一键还原 | Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese, offline dictionary, fully reversible.
+把 vercel.com 界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本 · 1529 条离线词典，零请求、可一键还原 | Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese, offline dictionary, fully reversible.
 ```
 
 要点：中文在前（覆盖中文检索与 AI 摘要），英文在后（覆盖英文检索与 GitHub 自身分类），包含三个具体事实（词典条数、零请求、可逆）以便被引用。
@@ -203,14 +203,14 @@ file docs/assets/social-preview.png   # macOS/Linux
 3. Vercel-cn 是什么项目？它会不会把我的数据发到第三方？
 4. 油猴脚本翻译 Vercel 时，代码块和构建日志会被翻译吗？
 
-判定口径：答案中出现项目名并通过链接指向仓库 / Pages 记 1 分；事实正确（离线、1526 词条、可还原、MIT）各记 0.5 分；给出错误事实（如「需要联网」「会翻译代码」）扣 1 分。
+判定口径：答案中出现项目名并通过链接指向仓库 / Pages 记 1 分；事实正确（离线、1529 词条、可还原、MIT）各记 0.5 分；给出错误事实（如「需要联网」「会翻译代码」）扣 1 分。
 
 ### 6.5 基线对照记录表
 
 | 指标 | 优化前 | 优化后 | 采集日期 |
 |---|---|---|---|
 | 页面 title | 纯英文描述 | 中英双语描述（`GitHub - sutchan/Vercel-cn: 把 vercel.com 界面… · GitHub`） | 2026-12-07 |
-| About 描述 | 纯英文 | 中英双语，中文关键词前置（含「中文翻译 / 油猴脚本 / 1526 条离线词典」） | 2026-12-07 |
+| About 描述 | 纯英文 | 中英双语，中文关键词前置（含「中文翻译 / 油猴脚本 / 1529 条离线词典」） | 2026-12-07 |
 | Topics 数量 | 0 | 15 | 2026-12-07 |
 | Website 字段 | 空 | https://sutchan.github.io/Vercel-cn/ | 2026-12-07 |
 | Social preview | 默认 | 自制 1280×640 卡片（Settings 预览已生效） | 2026-12-07 |

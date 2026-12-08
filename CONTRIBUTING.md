@@ -10,6 +10,7 @@
 | [docs/术语表.md](docs/术语表.md) | 权威译名口径、不译清单、繁体用词约定 |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | 历史版本与词条规模 |
 | [docs/tasks.md](docs/tasks.md) | 唯一任务源（待办 / backlog） |
+| [docs/seo-geo.md](docs/seo-geo.md) | 仓库页 SEO/GEO 方案与评估口径；改 About / Topics / Wiki / Release 文案前先看这里 |
 
 ## 环境准备
 
