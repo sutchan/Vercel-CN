@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.29.4
+ * version: 0.29.5
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -95,6 +95,10 @@ export const SAMPLES = [
   ['Application Preset', 'zh-TW', '應用程式預設'],
   ['Choose where you want to create the project and give it a name.', 'zh-CN', '选择要创建项目的位置并为其命名。'],
   ['Multiple applications detected in this directory. They can be imported as standalone projects or grouped into a single project using', 'zh-TW', '在此目錄中偵測到多個應用程式。它們可作為獨立專案匯入，或透過'],
+  ['Build and Output Settings', 'zh-CN', '构建与输出设置'],
+  ['Deploying', 'zh-TW', '部署中'],
+  ['Deployment queued...', 'zh-CN', '部署排队中…'],
+  ['Tip: Share previews with clients behind a password with', 'zh-TW', '提示：與客戶分享預覽，可透過'],
   ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],

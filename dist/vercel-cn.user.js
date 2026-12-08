@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.29.4
+// @version      0.29.5
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -601,7 +601,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.29.4
+ * version: 0.29.5
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片，以及新建项目多服务导入页表单与操作。带计数的资源徽标由 dict-patterns 规则处理。
@@ -708,6 +708,15 @@
     "Once you're ready, start deploying to see the progress here...": {
       'zh-CN': '准备好后即可开始部署，在此查看进度…',
       'zh-TW': '準備好後即可開始部署，在此檢視進度…',
+    },
+
+    // ── 部署中状态 ──
+    'Build and Output Settings': { 'zh-CN': '构建与输出设置', 'zh-TW': '建置與輸出設定' },
+    'Deploying': { 'zh-CN': '部署中', 'zh-TW': '部署中' },
+    'Deployment queued...': { 'zh-CN': '部署排队中…', 'zh-TW': '部署佇列中…' },
+    'Tip: Share previews with clients behind a password with': {
+      'zh-CN': '提示：与客户分享预览，可通过',
+      'zh-TW': '提示：與客戶分享預覽，可透過',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
