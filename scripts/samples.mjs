@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.34.1
+ * version: 0.37.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -278,4 +278,16 @@ export const SAMPLES = [
   ['Store multiple TBs of cache dependencies, build artifacts, and other data per drive', 'zh-TW', '每個 Drives 可儲存數 TB 的快取相依套件、建置產物及其他資料。'],
   ['Mount drive snapshots in multiple sandboxes for point-in-time, read-only access', 'zh-CN', '在多个 Sandbox 中挂载 Drives 快照，实现按时间点的只读访问。'],
   ['Start with one command', 'zh-TW', '一條命令即可開始'],
+
+  // 项目活动（Activity）页
+  ['A log of events and changes for this project.', 'zh-CN', '本项目的事件与变更记录。'],
+  ['All Time', 'zh-TW', '全部時間'],
+  ['Filter by Event', 'zh-CN', '按事件筛选'],
+  ['All users...', 'zh-TW', '所有使用者…'],
+  ['assigned an alias to', 'zh-CN', '将别名分配给'],
+  ['Added domain', 'zh-TW', '已新增網域'],
+  ['Deleted domain', 'zh-CN', '已删除域名'],
+  ['System changed the avatar of project', 'zh-TW', '系統更換了專案頭像'],
+  ['Created project', 'zh-CN', '已创建项目'],
+  ['December 2026', 'zh-CN', '2026年12月'],
 ];

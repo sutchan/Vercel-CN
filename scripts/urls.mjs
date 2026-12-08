@@ -37,6 +37,7 @@ export const SITE_URLS = [
   { group: 'console', path: '/dashboard/[team]/[project]/deployments', title: '部署列表', auth: true, scope: 'dict-deploy' },
   { group: 'console', path: '/dashboard/[team]/[project]/settings/deployments', title: '部署设置', auth: true, scope: 'dict-deploy' },
   { group: 'console', path: '/dashboard/[team]/[project]/domains', title: '域名', auth: true, scope: 'dict-project' },
+  { group: 'console', path: '/dashboard/[team]/[project]/activity', title: '项目活动流', auth: true, scope: 'dict-product / dict-docs / dict-input' },
   { group: 'console', path: '/dashboard/[team]/[project]/integrations', title: '项目集成', auth: true, scope: 'dict-integrations' },
   { group: 'console', path: '/dashboard/[team]/[project]/functions', title: '函数', auth: true, scope: 'dict-functions' },
   { group: 'console', path: '/dashboard/[team]/[project]/observability', title: '可观测性', auth: true, scope: 'dict-observe' },

@@ -29,5 +29,8 @@
 
     // ── Passport 连接下拉 ──
     'Select connection': { 'zh-CN': '选择连接', 'zh-TW': '選擇連線' },
+
+    // ── 项目活动页用户搜索 ──
+    'All users...': { 'zh-CN': '所有用户…', 'zh-TW': '所有使用者…' },
   });
 })((window.VercelCN = window.VercelCN || {}));

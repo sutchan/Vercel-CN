@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.36.0
+// @version      0.37.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -96,6 +96,22 @@
       Oct: 10,
       Nov: 11,
       Dec: 12,
+    },
+
+    // 英文月份全称（供活动流等月份分组标题，如 "December 2026"）
+    monthsFull: {
+      January: 1,
+      February: 2,
+      March: 3,
+      April: 4,
+      May: 5,
+      June: 6,
+      July: 7,
+      August: 8,
+      September: 9,
+      October: 10,
+      November: 11,
+      December: 12,
     },
 
     // 合并词条与规则（供各词典子模块调用）
@@ -2214,6 +2230,21 @@
       'zh-CN': '创建一个 Drives 并在新的 Sandbox 中挂载。',
       'zh-TW': '建立一個 Drives 並在新的 Sandbox 中掛載。',
     },
+
+    // ── 项目活动（Activity）页 ──
+    'All Time': { 'zh-CN': '全部时间', 'zh-TW': '全部時間' },
+    'Filter by Event': { 'zh-CN': '按事件筛选', 'zh-TW': '依事件篩選' },
+    'You renamed project': { 'zh-CN': '你重命名了项目', 'zh-TW': '你重新命名了專案' },
+    'assigned an alias to': { 'zh-CN': '将别名分配给', 'zh-TW': '將別名指派給' },
+    'You added domain': { 'zh-CN': '你添加了域名', 'zh-TW': '你新增了網域' },
+    'Added domain': { 'zh-CN': '已添加域名', 'zh-TW': '已新增網域' },
+    'Deleted domain': { 'zh-CN': '已删除域名', 'zh-TW': '已刪除網域' },
+    'System changed the avatar of project': {
+      'zh-CN': '系统更换了项目头像',
+      'zh-TW': '系統更換了專案頭像',
+    },
+    'Created project': { 'zh-CN': '已创建项目', 'zh-TW': '已建立專案' },
+    'You deployed': { 'zh-CN': '你部署了', 'zh-TW': '你部署了' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -2443,6 +2474,9 @@
 
     // ── Passport 连接下拉 ──
     'Select connection': { 'zh-CN': '选择连接', 'zh-TW': '選擇連線' },
+
+    // ── 项目活动页用户搜索 ──
+    'All users...': { 'zh-CN': '所有用户…', 'zh-TW': '所有使用者…' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -3292,6 +3326,12 @@
       'zh-CN': '管理安全计算网络的项目环境配置。如需创建网络，请联系支持。',
       'zh-TW': '管理安全運算網路的專案環境設定。如需建立網路，請聯絡支援。',
     },
+
+    // ── 项目活动（Activity）页副标 ──
+    'A log of events and changes for this project.': {
+      'zh-CN': '本项目的事件与变更记录。',
+      'zh-TW': '本專案的事件與變更記錄。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -3525,6 +3565,14 @@
     return map[key] || null;
   }
 
+  // 月份全称统一成 "December" 这种首字母大写形式后再查表
+  function fullMonthNo(name) {
+    const map = ns.dictionary.monthsFull;
+    if (!map) return null;
+    const key = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+    return map[key] || null;
+  }
+
   /**
    * 日期本地化（整串匹配，避免误伤正文）。
    * 支持：Nov 6 / Nov 3, 19:00 / Dec 3, 2026 / Nov 3, 19:00 - Dec 3, 19:00
@@ -3556,6 +3604,13 @@
     if (m) {
       const mo = monthNo(m[1]);
       return mo ? `${mo}月${m[2]}日` : null;
+    }
+
+    // 月份分组标题，如 "December 2026"
+    m = src.match(/^([A-Za-z]+) (\d{4})$/);
+    if (m) {
+      const mo = fullMonthNo(m[1]);
+      return mo ? `${m[2]}年${mo}月` : null;
     }
 
     return null;

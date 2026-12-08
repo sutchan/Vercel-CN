@@ -29,6 +29,22 @@
       Dec: 12,
     },
 
+    // 英文月份全称（供活动流等月份分组标题，如 "December 2026"）
+    monthsFull: {
+      January: 1,
+      February: 2,
+      March: 3,
+      April: 4,
+      May: 5,
+      June: 6,
+      July: 7,
+      August: 8,
+      September: 9,
+      October: 10,
+      November: 11,
+      December: 12,
+    },
+
     // 合并词条与规则（供各词典子模块调用）
     add(entries, patterns) {
       Object.assign(ns.dictionary.entries, entries);

@@ -153,5 +153,11 @@
       'zh-CN': '管理安全计算网络的项目环境配置。如需创建网络，请联系支持。',
       'zh-TW': '管理安全運算網路的專案環境設定。如需建立網路，請聯絡支援。',
     },
+
+    // ── 项目活动（Activity）页副标 ──
+    'A log of events and changes for this project.': {
+      'zh-CN': '本项目的事件与变更记录。',
+      'zh-TW': '本專案的事件與變更記錄。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

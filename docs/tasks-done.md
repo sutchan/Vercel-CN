@@ -335,3 +335,7 @@
 ## 阶段七十一：Drives 产品页（v0.36.0，2026-12-08）
 
 - [x] T-114 Drives 产品页：`dict-product` 补页面说明与「Learn more about drives」链接、Get Started 标题、三条要点（跨会话持久化 / 每盘数 TB 存储 / 多沙箱挂载快照只读）、命令区标题与说明共 8 条；Drives / Sandbox 品牌名与 TypeScript 代码块按边界保留原文；`scripts/samples.mjs` 补 6 条回归用例；1709 词条 / 57 规则
+
+## 阶段七十二：项目活动页（v0.37.0，2026-12-08）
+
+- [x] T-115 项目「活动」（Activity）页：`dict-product` 补全部时间、按事件筛选与重命名 / 别名分配 / 域名增删 / 头像更换 / 创建项目 / 部署等事件片段，`dict-docs` 补事件记录副标，`dict-input` 补用户搜索占位共 12 条；`translator.localizeDate` 扩展月份全称分组标题（`December 2026` → `2026年12月`）；`scripts/samples.mjs` 补 10 条回归用例；1721 词条 / 57 规则

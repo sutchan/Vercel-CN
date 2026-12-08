@@ -152,5 +152,20 @@
       'zh-CN': '创建一个 Drives 并在新的 Sandbox 中挂载。',
       'zh-TW': '建立一個 Drives 並在新的 Sandbox 中掛載。',
     },
+
+    // ── 项目活动（Activity）页 ──
+    'All Time': { 'zh-CN': '全部时间', 'zh-TW': '全部時間' },
+    'Filter by Event': { 'zh-CN': '按事件筛选', 'zh-TW': '依事件篩選' },
+    'You renamed project': { 'zh-CN': '你重命名了项目', 'zh-TW': '你重新命名了專案' },
+    'assigned an alias to': { 'zh-CN': '将别名分配给', 'zh-TW': '將別名指派給' },
+    'You added domain': { 'zh-CN': '你添加了域名', 'zh-TW': '你新增了網域' },
+    'Added domain': { 'zh-CN': '已添加域名', 'zh-TW': '已新增網域' },
+    'Deleted domain': { 'zh-CN': '已删除域名', 'zh-TW': '已刪除網域' },
+    'System changed the avatar of project': {
+      'zh-CN': '系统更换了项目头像',
+      'zh-TW': '系統更換了專案頭像',
+    },
+    'Created project': { 'zh-CN': '已创建项目', 'zh-TW': '已建立專案' },
+    'You deployed': { 'zh-CN': '你部署了', 'zh-TW': '你部署了' },
   });
 })((window.VercelCN = window.VercelCN || {}));

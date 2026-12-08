@@ -30,6 +30,14 @@
     return map[key] || null;
   }
 
+  // 月份全称统一成 "December" 这种首字母大写形式后再查表
+  function fullMonthNo(name) {
+    const map = ns.dictionary.monthsFull;
+    if (!map) return null;
+    const key = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+    return map[key] || null;
+  }
+
   /**
    * 日期本地化（整串匹配，避免误伤正文）。
    * 支持：Nov 6 / Nov 3, 19:00 / Dec 3, 2026 / Nov 3, 19:00 - Dec 3, 19:00
@@ -61,6 +69,13 @@
     if (m) {
       const mo = monthNo(m[1]);
       return mo ? `${mo}月${m[2]}日` : null;
+    }
+
+    // 月份分组标题，如 "December 2026"
+    m = src.match(/^([A-Za-z]+) (\d{4})$/);
+    if (m) {
+      const mo = fullMonthNo(m[1]);
+      return mo ? `${m[2]}年${mo}月` : null;
     }
 
     return null;
