@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.33.0
+ * version: 0.33.1
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -87,6 +87,18 @@
       'zh-CN': '备用区域在 Pro 与 Enterprise 套餐中可用。升级到 Pro。',
       'zh-TW': '備用區域在 Pro 與 Enterprise 方案中可用。升級至 Pro。',
     },
+
+    // ── 微前端空态 ──
+    'Configure microfrontends to split apart large applications, incrementally migrate sites, or improve your developer velocity.': {
+      'zh-CN': '配置微前端，可拆分大型应用、逐步迁移站点，或提升开发效率。',
+      'zh-TW': '設定微前端，可拆分大型應用、逐步遷移網站，或提升開發效率。',
+    },
+    'This project is not a microfrontend': { 'zh-CN': '本项目不是微前端', 'zh-TW': '本專案不是微前端' },
+    'Create a new microfrontends group to get started.': {
+      'zh-CN': '创建一个新的微前端组以开始使用。',
+      'zh-TW': '建立一個新的微前端群組以開始使用。',
+    },
+    'Create Group': { 'zh-CN': '创建组', 'zh-TW': '建立群組' },
 
     // ── Tips 推荐卡片 ──
     'Quick Navigation': { 'zh-CN': '快速导航', 'zh-TW': '快速導覽' },

@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.33.0
+ * version: 0.33.1
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -230,4 +230,8 @@ export const SAMPLES = [
   ],
   ['Free autoscaling Postgres', 'zh-CN', '免费自动扩缩容 Postgres'],
   ['created. Review the recommended integrations below, then deploy.', 'zh-TW', '已建立。請查看下方推薦的整合，然後部署。'],
+
+  // 微前端空态页
+  ['This project is not a microfrontend', 'zh-CN', '本项目不是微前端'],
+  ['Create Group', 'zh-TW', '建立群組'],
 ];
