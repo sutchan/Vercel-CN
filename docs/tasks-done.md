@@ -382,7 +382,7 @@
 - [x] 安装下载量：GitHub API 读取 Release 附件 `vercel-cn.user.js` 的 `download_count`（页面 10 分钟本地缓存、离线保留上次值），同屏展示 Stars、词条数与版本
 - [x] 统计口径统一：安装链接（站点 / README / Pages 落地页）改指 `releases/latest/download/vercel-cn.user.js`；构建头新增 `@downloadURL` / `@updateURL`
 - [x] Vercel 部署就绪：根 `vercel.json`（`outputDirectory: site`）与 `site/vercel.json`（clean URLs、静态资源缓存头）；README 补部署步骤与域名回填要求
-- [x] README 顶部新增 `github/downloads/.../total` 徽章；`llms.txt` 补展示页条目；规范升 V1.30；CHANGELOG [0.44.0]
+- [x] README 顶部新增 `github/downloads/.../total` 徽章；`llms.txt` 补展示页条目；规范升 V1.31；CHANGELOG [0.44.0]
 
 ## 阶段八十二：CDN 观测页（v0.44.0，2026-12-08）
 

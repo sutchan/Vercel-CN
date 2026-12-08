@@ -19,6 +19,7 @@
 - 仓库设置上线：About 中英双语描述（230 字符）、15 个 Topics、Website 指向 Pages、社交预览上传、Wiki 启用并落 5 页、Pages 以 `main` / `docs` 启用、`v0.29.2` Release 结构化正文
 - 文档全面同步（2026-12-08）：`docs/项目规范.md` 升 V1.27（文档体系补模板与 `docs/assets/`、新增对外元信息同步条款、版本槽位补 `CITATION.cff`、可见性表述与现状对齐、验收清单增加文档一致性项）；`llms.txt` 补 Pages / Wiki / Release 与方案文档入口；`CITATION.cff` 补 `date-released` 并把主页指向 Pages；README 相关链接补项目主页与 `llms.txt`；任务 T-98 / T-99 / T-100 归档
 - 文档批次本身不含功能与词条变化；同批功能发布见 [0.29.3]
+- 文档同步（2026-12-08）：展示页 `site/index.html` 与 Pages 落地页 `docs/index.html` 的词典规模、软件版本对齐到 0.45.0 / 1861 条 / 64 规则；`docs/tasks-done.md` 阶段八十一的规范版本更正为 V1.31
 
 ## [0.43.1] - 2026-12-08
 
