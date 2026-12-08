@@ -1,7 +1,7 @@
 /**
  * 校验脚本：语法检查 + 词典完整性 + 翻译引擎抽样
  * path: scripts/check.mjs
- * version: 0.43.1
+ * version: 0.44.0
  */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

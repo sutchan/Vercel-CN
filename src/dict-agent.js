@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：Agent 创建向导
  * path: src/dict-agent.js
- * version: 0.29.1
+ * version: 0.44.0
  *
  * 覆盖 vercel.com 智能体创建向导与设置页：模板、命名、
  * 指令、渠道、连接、审查与调查区块。品牌名（Slack / GitHub / Linq / Linear /

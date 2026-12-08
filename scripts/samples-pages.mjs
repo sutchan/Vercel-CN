@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例（第 2 部分：设置页 / 活动页 / 定价与结账 / 域名筛选）
  * path: scripts/samples-pages.mjs
- * version: 0.43.1
+ * version: 0.44.0
  *
  * 由 scripts/samples.mjs 聚合导出；新增设置类词条用例请追加到此文件。
  */
@@ -156,4 +156,20 @@ export const SAMPLES_PAGES = [
   ['To confirm, type "delete my project"', 'zh-TW', '請輸入 "delete my project" 以確認'],
   ['To confirm, type "topo-haus"', 'zh-CN', '请输入 "topo-haus" 以确认'],
   ['Deleting topo-haus cannot be undone.', 'zh-TW', '刪除 topo-haus 後無法撤銷。'],
+
+  // CDN 观测页
+  ['View Routing Order', 'zh-CN', '查看路由顺序'],
+  ['CDN Caching', 'zh-CN', 'CDN 缓存'],
+  ['Hit Rate', 'zh-CN', '命中率'],
+  ['Misses', 'zh-CN', '缓存未命中'],
+  ['Bypasses', 'zh-CN', '绕过缓存'],
+  ['Error Rate (5xx)', 'zh-CN', '错误率 (5xx)'],
+  ['TTFB (p90)', 'zh-CN', 'TTFB (p90)'],
+  ["Manage Vercel's global Content Delivery Network.", 'zh-CN', '管理 Vercel 全球内容分发网络。'],
+  ['Increase request limits by upgrading to Pro.', 'zh-CN', '升级到 Pro 以提高请求额度。'],
+  ['Last 5 min', 'zh-CN', '最近 5 分钟'],
+  ['Last hour', 'zh-CN', '最近 1 小时'],
+  ['Last 6 hours', 'zh-CN', '最近 6 小时'],
+  ['Last 3 days', 'zh-CN', '最近 3 天'],
+  ['Last 14 days', 'zh-TW', '最近 14 天'],
 ];

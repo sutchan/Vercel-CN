@@ -22,7 +22,7 @@
 
 ## [0.43.1] - 2026-12-08
 
-- 缺陷修复：翻译查询前对源文本做内部空白归一化，将换行 / 制表 / 连续缩进空格折叠为单空格，兼容 React JSX 多行渲染带进文本节点的缩进空白；修复已收录的引导页标题与长句因内部空白不一致而整串不命中的问题；词条 / 规则数不变（1843 词条 / 64 规则），不改 DOM 结构、不影响原文还原
+- 缺陷修复：翻译查询前对源文本做内部空白归一化，将换行 / 制表 / 连续缩进空格折叠为单空格，兼容 React JSX 多行渲染带进文本节点的缩进空白；修复已收录的引导页标题与长句因内部空白不一致而整串不命中的问题；词条 / 规则数不变（1834 词条 / 60 规则），不改 DOM 结构、不影响原文还原
 
 ## [0.44.0] - 2026-12-08
 
@@ -32,7 +32,8 @@
 - 统计口径统一为 GitHub Release 中 `vercel-cn.user.js` 附件的累计下载次数：安装链接（站点、README、Pages 落地页）全部改指 `releases/latest/download/vercel-cn.user.js`；脚本头新增 `@downloadURL` / `@updateURL` 指向同一地址，油猴自动更新也计入
 - README 顶部新增安装下载量徽章（`github/downloads/.../total`，同口径）；新增「展示页与下载量」章节，写明 Vercel 部署方式（根 `vercel.json` 设 `outputDirectory: site`，或 Root Directory 指向 `site`）
 - 新增根 `vercel.json` 与 `site/vercel.json`（clean URLs、静态资源长缓存）；展示页图片复用 `docs/assets` 副本
-- 文档：`docs/项目规范.md` 升 V1.31（目录与展示页/统计口径条款）；README、`llms.txt`、`CITATION.cff`、`docs/index.html` 版本与链接同步；词条规模维持 1843 条 / 64 规则
+- CDN 观测页词条：路由顺序按钮、CDN 缓存、命中率、缓存未命中、绕过缓存、错误率 (5xx)、TTFB (p90) 指标与页说明、升级引导长句共 9 条静态词条；新增分钟 / 小时 / 天时间范围下拉 4 条动态规则
+- 文档：`docs/项目规范.md` 升 V1.31（目录与展示页/统计口径条款）；README、`llms.txt`、`CITATION.cff`、`docs/index.html` 版本与链接同步；最终规模 1843 条 / 64 规则
 
 ## [0.43.0] - 2026-12-08
 

@@ -1,7 +1,7 @@
 /**
  * Vercel 已知页面 URL 清单（词库采集工具的内置数据源）
  * path: scripts/urls.mjs
- * version: 0.29.0
+ * version: 0.44.0
  *
  * 字段说明：
  * - group: 页面分组（public 可匿名抓取；console / account 为登录态，仅列入清单供截图取证）
