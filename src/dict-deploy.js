@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.29.5
+ * version: 0.29.6
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片，以及新建项目多服务导入页表单与操作。带计数的资源徽标由 dict-patterns 规则处理。
@@ -117,6 +117,32 @@
     'Tip: Share previews with clients behind a password with': {
       'zh-CN': '提示：与客户分享预览，可通过',
       'zh-TW': '提示：與客戶分享預覽，可透過',
+    },
+
+    // ── 部署成功结果页 ──
+    'Deployed to Production': { 'zh-CN': '已部署到生产环境', 'zh-TW': '已部署至正式環境' },
+    'You deployed a new project to': {
+      'zh-CN': '你已将新项目部署到',
+      'zh-TW': '你已將新專案部署到',
+    },
+    'in 1 minute.': { 'zh-CN': '，耗时 1 分钟。', 'zh-TW': '，耗時 1 分鐘。' },
+    'Continue to': { 'zh-CN': '继续前往', 'zh-TW': '繼續前往' },
+    'Add a Custom Domain to your project.': {
+      'zh-CN': '为你的项目添加自定义域名。',
+      'zh-TW': '為你的專案新增自訂網域。',
+    },
+    'Enable Speed Insights': { 'zh-CN': '启用速度分析', 'zh-TW': '啟用速度分析' },
+    'Track how visitors experience your site over time.': {
+      'zh-CN': '跟踪访客随时间对网站的使用体验。',
+      'zh-TW': '追蹤訪客隨時間對網站的使用體驗。',
+    },
+    'Make Your Agent a Vercel Expert': {
+      'zh-CN': '让你的智能体成为 Vercel 专家',
+      'zh-TW': '讓你的智慧代理成為 Vercel 專家',
+    },
+    'Paste this prompt into Claude Code, Codex, or Cursor to set up Vercel.': {
+      'zh-CN': '将此提示词粘贴到 Claude Code、Codex 或 Cursor，以完成 Vercel 设置。',
+      'zh-TW': '將此提示詞貼上到 Claude Code、Codex 或 Cursor，以完成 Vercel 設定。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

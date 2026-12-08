@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.29.5
+ * version: 0.29.6
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -99,6 +99,10 @@ export const SAMPLES = [
   ['Deploying', 'zh-TW', '部署中'],
   ['Deployment queued...', 'zh-CN', '部署排队中…'],
   ['Tip: Share previews with clients behind a password with', 'zh-TW', '提示：與客戶分享預覽，可透過'],
+  ['Deployed to Production', 'zh-CN', '已部署到生产环境'],
+  ['You deployed a new project to', 'zh-TW', '你已將新專案部署到'],
+  ['Enable Speed Insights', 'zh-CN', '启用速度分析'],
+  ['Paste this prompt into Claude Code, Codex, or Cursor to set up Vercel.', 'zh-TW', '將此提示詞貼上到 Claude Code、Codex 或 Cursor，以完成 Vercel 設定。'],
   ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],
