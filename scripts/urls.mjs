@@ -23,6 +23,7 @@ export const SITE_URLS = [
   { group: 'public', path: '/templates', title: '模板库', auth: false, scope: 'dict-project / dict-patterns' },
   { group: 'public', path: '/integrations', title: '集成市场', auth: false, scope: 'dict-integrations' },
   { group: 'public', path: '/docs', title: '文档首页', auth: false, scope: 'dict-docs' },
+  { group: 'public', path: '/docs/analytics/limits-and-pricing', title: 'Analytics 额度与定价文档', auth: false, scope: 'dict-docs / dict-pricing' },
   { group: 'public', path: '/changelog', title: '更新日志', auth: false, scope: 'dict-site' },
   { group: 'public', path: '/new', title: '新建项目', auth: false, scope: 'dict-project' },
   { group: 'public', path: '/login', title: '登录', auth: false, scope: 'dict-site' },

@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.39.0
+ * version: 0.40.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -309,4 +309,15 @@ export const SAMPLES = [
   ['Respects visitor privacy', 'zh-TW', '尊重訪客隱私'],
   ['Understand which pages people visit and where visitors come from.', 'zh-CN', '了解访客浏览了哪些页面，以及他们来自哪里。'],
   ["Web Analytics doesn't rely on cookies and doesn't store personal information.", 'zh-TW', 'Web Analytics 不依賴 Cookie，也不儲存個人資訊。'],
+
+  // Analytics 额度与定价文档页
+  ['Included Events', 'zh-CN', '已含事件'],
+  ['Reporting Window', 'zh-TW', '報告窗口'],
+  ['Metric', 'zh-CN', '指标'],
+  ['Description', 'zh-TW', '描述'],
+  ['FAQ', 'zh-CN', '常见问题'],
+  ['Pricing for Web Analytics', 'zh-TW', 'Web Analytics 定價'],
+  ['Experience Vercel Pro for free', 'zh-CN', '免费体验 Vercel Pro'],
+  ['What is the reporting window?', 'zh-TW', '什麼是報告窗口？'],
+  ['Pro and Enterprise teams will be billed per collected event.', 'zh-CN', 'Pro 与企业版团队按已采集事件逐条计费。'],
 ];

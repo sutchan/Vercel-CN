@@ -347,3 +347,7 @@
 ## 阶段七十四：网站分析页（v0.39.0，2026-12-08）
 
 - [x] T-117 网站分析（Web Analytics）页：`dict-observe` 补跳出率指标、页面 / 路由 / 主机名 / 来源页签、示例数据标签、额度定价链接及三张引导卡片标题共 10 条，`dict-docs` 补页面副标与三段卡片说明共 4 条；Cookie / Web Analytics 按边界保留；`scripts/samples.mjs` 补 8 条回归用例；1746 词条 / 57 规则
+
+## 阶段七十五：Analytics 额度与定价文档页（v0.40.0，2026-12-08）
+
+- [x] T-118 文档站 Analytics 额度与定价页：`dict-pricing` 补额度表表头 / 套餐标签与计费、试用说明句共 41 条，`dict-observe` 补事件定义、用量共享、报告窗口等 FAQ 共 7 条；长句按定价域与分析域分流以解除 `dict-docs` 200 行上限；`scripts/urls.mjs` 登记该公开文档路径，`scripts/samples.mjs` 补 9 条回归用例；1794 词条 / 57 规则

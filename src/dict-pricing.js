@@ -50,5 +50,86 @@
       'zh-TW': 'SAML 單一登入、HIPAA BAA 等',
     },
     'Learn more about pricing': { 'zh-CN': '了解定价详情', 'zh-TW': '進一步瞭解定價' },
+
+    // ── Web Analytics 额度与定价文档表 ──
+    'Included Events': { 'zh-CN': '已含事件', 'zh-TW': '已含事件' },
+    'Additional Events': { 'zh-CN': '额外事件', 'zh-TW': '額外事件' },
+    'Included Projects': { 'zh-CN': '已含项目', 'zh-TW': '已含專案' },
+    'Reporting Window': { 'zh-CN': '报告窗口', 'zh-TW': '報告窗口' },
+    'Properties on Custom Events': { 'zh-CN': '自定义事件属性', 'zh-TW': '自訂事件屬性' },
+    'Metric': { 'zh-CN': '指标', 'zh-TW': '指標' },
+    'Description': { 'zh-CN': '描述', 'zh-TW': '描述' },
+    'Priced': { 'zh-CN': '计费', 'zh-TW': '計費' },
+    'Optimize': { 'zh-CN': '优化', 'zh-TW': '最佳化' },
+    'FAQ': { 'zh-CN': '常见问题', 'zh-TW': '常見問題' },
+    'Billing information': { 'zh-CN': '账单信息', 'zh-TW': '帳單資訊' },
+    'Pricing for Web Analytics': { 'zh-CN': 'Web Analytics 定价', 'zh-TW': 'Web Analytics 定價' },
+    'Pro with Web Analytics Plus': { 'zh-CN': 'Pro + Web Analytics Plus', 'zh-TW': 'Pro + Web Analytics Plus' },
+    'Web Analytics Plus add-on': { 'zh-CN': 'Web Analytics Plus 附加项', 'zh-TW': 'Web Analytics Plus 附加項' },
+    'Manage and Optimize pricing': { 'zh-CN': '管理与优化定价', 'zh-TW': '管理與最佳化定價' },
+    'None': { 'zh-CN': '无', 'zh-TW': '無' },
+    'collected events': { 'zh-CN': '已采集事件', 'zh-TW': '已採集事件' },
+    'custom event': { 'zh-CN': '自定义事件', 'zh-TW': '自訂事件' },
+    'pause': { 'zh-CN': '暂停', 'zh-TW': '暫停' },
+    'trial will end': { 'zh-CN': '试用将结束', 'zh-TW': '試用即將結束' },
+    'manage and optimize Observability usage': { 'zh-CN': '管理与优化可观测性用量', 'zh-TW': '管理與最佳化可觀測性用量' },
+    'send you notifications': { 'zh-CN': '向你发送通知', 'zh-TW': '向你傳送通知' },
+    'set up Spend Management': { 'zh-CN': '设置支出管理', 'zh-TW': '設定支出管理' },
+    'using a webhook': { 'zh-CN': '使用 Webhook', 'zh-TW': '使用 Webhook' },
+    'will not pay for any additional usage': { 'zh-CN': '不会为任何额外用量付费', 'zh-TW': '不會為任何額外用量付費' },
+    'Troubleshooting': { 'zh-CN': '故障排查', 'zh-TW': '疑難排解' },
+
+    // ── Web Analytics 计费 / 试用说明句 ──
+    'On every billing cycle, Hobby teams receive the included event allowance listed above.': {
+      'zh-CN': '每个账单周期，爱好者团队均可获得上文所列的已含事件额度。',
+      'zh-TW': '每個帳單週期，愛好者團隊均可獲得上文所列的已含事件額度。',
+    },
+    'The number of page views and custom events tracked': {
+      'zh-CN': '已追踪的页面浏览量与自定义事件数量',
+      'zh-TW': '已追蹤的頁面瀏覽量與自訂事件數量',
+    },
+    'Web Analytics are free for Hobby users within the usage limits detailed above.': {
+      'zh-CN': '在上文所列用量限额内，Web Analytics 对爱好者用户免费。',
+      'zh-TW': '在上文所列用量限額內，Web Analytics 對愛好者使用者免費。',
+    },
+    'Wait 7 days before Vercel will start collecting events again': {
+      'zh-CN': '等待 7 天后 Vercel 才会重新开始采集事件',
+      'zh-TW': '等待 7 天後 Vercel 才會重新開始採集事件',
+    },
+    'Upgrade to Pro to capture more events, send custom events, and access an extended reporting window.': {
+      'zh-CN': '升级到 Pro 以采集更多事件、发送自定义事件，并使用更长的报告窗口。',
+      'zh-TW': '升級至 Pro 以採集更多事件、傳送自訂事件，並使用更長的報告窗口。',
+    },
+    'You can sign up for Pro and start a trial using the button below.': {
+      'zh-CN': '你可以通过下方按钮注册 Pro 并开始试用。',
+      'zh-TW': '你可以透過下方按鈕註冊 Pro 並開始試用。',
+    },
+    'Experience Vercel Pro for free': { 'zh-CN': '免费体验 Vercel Pro', 'zh-TW': '免費體驗 Vercel Pro' },
+    'Unlock the full potential of Vercel Pro during your 14-day trial with $20 in credits. Benefit from Pro features like team collaboration and enhanced analytics.': {
+      'zh-CN': '在 14 天试用期内使用 $20 额度充分体验 Vercel Pro 的全部能力，享受团队协作、增强分析等 Pro 功能。',
+      'zh-TW': '在 14 天試用期內使用 $20 額度充分體驗 Vercel Pro 的全部能力，享受團隊協作、增強分析等 Pro 功能。',
+    },
+    'Start your free Pro trial': { 'zh-CN': '开始免费 Pro 试用', 'zh-TW': '開始免費 Pro 試用' },
+    'Note that while you will not be charged during the time of the trial, once the trial ends, you will be charged for the events collected during the trial': {
+      'zh-CN': '请注意，试用期间不会收费，但试用结束后，将对试用期间采集的事件计费',
+      'zh-TW': '請注意，試用期間不會收費，但試用結束後，將對試用期間採集的事件計費',
+    },
+    'Analytics data is not collected while your project is paused, but becomes accessible again once you upgrade to Pro.': {
+      'zh-CN': '项目暂停期间不会采集分析数据，但升级到 Pro 后可重新访问。',
+      'zh-TW': '專案暫停期間不會採集分析資料，但升級至 Pro 後可重新存取。',
+    },
+    'When enabled, all projects within the team have access to additional features.': {
+      'zh-CN': '启用后，团队内所有项目均可使用额外功能。',
+      'zh-TW': '啟用後，團隊內所有專案均可使用額外功能。',
+    },
+    'To upgrade to Web Analytics Plus:': { 'zh-CN': '升级到 Web Analytics Plus：', 'zh-TW': '升級至 Web Analytics Plus：' },
+    "Hobby teams won't be billed beyond their allocation. Instead, collection will be paused after the 3 days grace period.": {
+      'zh-CN': '爱好者团队不会超出额度计费；超过后，经过 3 天宽限期将暂停采集。',
+      'zh-TW': '愛好者團隊不會超出額度計費；超出後，經過 3 天寬限期將暫停採集。',
+    },
+    'Pro and Enterprise teams will be billed per collected event.': {
+      'zh-CN': 'Pro 与企业版团队按已采集事件逐条计费。',
+      'zh-TW': 'Pro 與企業版團隊按已採集事件逐條計費。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
