@@ -1,6 +1,6 @@
 {
   "name": "vercel-cn",
-  "version": "0.45.0",
+  "version": "0.45.1",
   "description": "为 vercel.com 提供实时中文翻译的 Tampermonkey 油猴脚本",
   "type": "module",
   "private": true,
