@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vercel 中文翻译 · 油猴脚本（Vercel-cn）— 官方展示页</title>
+<meta name="description" content="Vercel-cn：把 vercel.com 与 Vercel 控制台实时翻译成简体 / 繁体中文的 Tampermonkey 油猴脚本。1841 条离线词条、58+ 条动态规则、零网络请求、一键还原，MIT 开源。">
+<meta name="keywords" content="Vercel 中文, Vercel 汉化, Vercel 翻译, Vercel 中文插件, Tampermonkey, 油猴脚本, 界面本地化">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vercel-cn">
+<meta property="og:title" content="Vercel 中文翻译 · 油猴脚本（Vercel-cn）">
+<meta property="og:description" content="实时把 Vercel 控制台翻译成中文：1841 条离线词条、零请求、可一键还原。">
+<meta property="og:image" content="assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath d='M32 14 50 44H14z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000;--bg-2:#0a0a0a;--card:#0d0d0d;--line:#232323;--line-soft:#1a1a1a;
+  --fg:#f2f2f2;--fg-dim:#a1a1a1;--accent:#0070f3;--accent-2:#7cc4ff;
+  --radius:14px;--max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;max-width:var(--max);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px;color:var(--fg)}
+.brand svg{width:20px;height:20px}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--fg-dim)}
+.nav-links a{color:var(--fg-dim)}
+.nav-links a:hover{color:var(--fg);text-decoration:none}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:13px}
+.nav-cta:hover{text-decoration:none;background:#e8e8e8}
+.hero{position:relative;padding:88px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% 0 auto 0;height:520px;background:radial-gradient(60% 60% at 50% 0%,rgba(0,112,243,.28),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--fg-dim);margin-bottom:18px}
+.dot{width:6px;height:6px;border-radius:50%;background:#3fb950}
+h1{font-size:44px;line-height:1.16;margin:0 0 16px;letter-spacing:-.5px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#fff 20%,#7cc4ff 75%,#5aa9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:17px;color:#b9b9c0;max-width:560px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid transparent;transition:transform .12s ease,background .16s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:#fff;color:#000}
+.btn-primary:hover{background:#eaeaea}
+.btn-ghost{border-color:#2a2a2a;color:var(--fg);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn svg{width:16px;height:16px}
+.hero-shot{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,#111,#0a0a0a);padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.hero-shot img{border-radius:8px}
+.shot-cap{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--fg-dim)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.stat .k{font-size:12px;color:var(--fg-dim);letter-spacing:.3px}
+.stat .v{font-size:30px;font-weight:700;letter-spacing:-.6px;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:13px;font-weight:500;color:var(--fg-dim);margin-left:4px}
+.stat .sub{font-size:12px;color:#6f6f77;margin-top:2px}
+section{padding:72px 0;border-top:1px solid var(--line-soft)}
+.sec-head{margin-bottom:34px}
+.sec-head h2{font-size:26px;margin:0 0 10px;letter-spacing:-.3px}
+.sec-head p{color:var(--fg-dim);margin:0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ico{width:34px;height:34px;border-radius:9px;background:rgba(0,112,243,.14);color:#7cc4ff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card h3{font-size:15px;margin:0 0 8px}
+.card p{margin:0;color:#a8a8b0;font-size:13.5px}
+.shots{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.shots figcaption{font-size:12.5px;color:var(--fg-dim);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px 22px}
+.step .no{position:absolute;top:-14px;left:20px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step h3{margin:8px 0 8px;font-size:15px}
+.step p{margin:0;color:#a8a8b0;font-size:13.5px}
+.step code{display:inline-block;margin-top:10px;background:#141414;border:1px solid #262626;border-radius:8px;padding:6px 9px;font-size:12.5px;color:#d7d7de;word-break:break-all}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.spec .row{display:flex;justify-content:space-between;gap:18px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:13.5px}
+.spec .row span{color:var(--fg-dim)}
+.spec .row b{font-weight:600;text-align:right}
+.faq{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+details[open]{border-color:#2c2c2c}
+summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:#8a8a92}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:#a8a8b0;font-size:13.5px}
+footer{border-top:1px solid var(--line-soft);padding:34px 0 48px;color:#8a8a92;font-size:12.5px}
+.foot-inner{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (max-width:960px){
+  .hero-grid,.shots,.cards,.steps,.spec{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:34px}
+  .nav-links{display:none}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vercel 中文翻译（Vercel-cn）",
+  "alternateName": ["Vercel 汉化油猴脚本", "Vercel Chinese Userscript"],
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Chrome, Edge, Firefox, Safari（需 Tampermonkey）",
+  "description": "把 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文的 Tampermonkey 油猴脚本，内置 1841 条离线词条，零网络请求，可一键完整还原。",
+  "softwareVersion": "0.44.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/sutchan/Vercel-cn",
+  "downloadUrl": "https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js",
+  "author": {"@type": "Person", "name": "sutchan", "url": "https://github.com/sutchan"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+  "inLanguage": ["zh-CN", "zh-TW"],
+  "featureList": ["Vercel 控制台实时中文化", "简体 / 繁体 / English 一键切换", "离线词典，零网络请求", "关闭开关即完整还原英文原文", "跳过代码块与表单，不破坏可复制内容"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Vercel 界面怎么显示中文？", "acceptedAnswer": {"@type": "Answer", "text": "安装 Tampermonkey 后打开展示页的安装按钮即可；脚本只在 vercel.com 与其子域生效，刷新页面后界面文案自动变为中文。"}},
+    {"@type": "Question", "name": "安装下载量是怎么统计的？", "acceptedAnswer": {"@type": "Answer", "text": "以 GitHub Release 中 vercel-cn.user.js 附件的下载次数为口径，由 GitHub API 提供并显示在本页；仓库 README 同步展示同口径徽章。"}},
+    {"@type": "Question", "name": "这个脚本需要联网吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。词条内置在脚本文件中，运行时不发任何网络请求，也不读取登录凭据。"}},
+    {"@type": "Question", "name": "关闭翻译后能完全恢复英文吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。关闭面板开关或切回 English 时，脚本逐字还原文本与 placeholder / title / aria-label / alt 四类展示属性，页面新写入的内容不会被误覆盖。"}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="visually-hidden" href="#main" style="position:absolute;left:-9999px">跳到正文</a>
+
+<header class="nav" id="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" id="site-brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 58 52H6z" fill="#fff"/></svg>
+      <span>Vercel 中文翻译</span>
+    </a>
+    <nav class="nav-links" id="site-nav-links" aria-label="主导航">
+      <a href="#features" id="nav-features">功能</a>
+      <a href="#screenshots" id="nav-screenshots">截图</a>
+      <a href="#install" id="nav-install">安装</a>
+      <a href="#faq" id="nav-faq">常见问题</a>
+      <a href="https://github.com/sutchan/Vercel-cn" id="nav-github">GitHub</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js" id="nav-install-cta">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      安装脚本
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow" id="site-eyebrow"><span class="dot"></span>v0.44.0 · MIT 开源 · 零网络请求</span>
+          <h1 id="site-title">把 Vercel 控制台<br><em>变成中文</em></h1>
+          <p class="lede" id="site-lede">Vercel-cn 是一个 Tampermonkey 油猴脚本：页面加载后把按钮、菜单、表头、空态说明与设置项实时替换为简体 / 繁体中文，关闭开关即可逐字还原英文。</p>
+          <div class="cta" id="site-cta">
+            <a class="btn btn-primary" href="https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js" id="cta-install">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 19h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              一键安装脚本
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/sutchan/Vercel-cn" id="cta-repo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1.5.9 1.5 2.3 1 2.9.8.1-.6.3-1 .6-1.3-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.7 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="currentColor"/></svg>
+              查看源码
+            </a>
+          </div>
+        </div>
+        <div class="hero-shot" id="site-hero-shot">
+          <img src="assets/panel.png" width="640" height="360" alt="Vercel 中文翻译控制面板（展开状态，含语言切换、开关与收起按钮）">
+          <div class="shot-cap"><span>控制面板 · 展开状态</span><span class="mono">position:fixed</span></div>
+        </div>
+      </div>
+
+      <div class="stats" id="site-stats" aria-live="polite">
+        <div class="stat">
+          <div class="k">安装下载量</div>
+          <div class="v"><span id="stat-downloads">—</span><small>次</small></div>
+          <div class="sub" id="stat-downloads-sub">GitHub Release 附件口径</div>
+        </div>
+        <div class="stat">
+          <div class="k">GitHub Stars</div>
+          <div class="v"><span id="stat-stars">—</span><small>★</small></div>
+          <div class="sub">开源收藏数</div>
+        </div>
+        <div class="stat">
+          <div class="k">离线词条</div>
+          <div class="v"><span id="stat-entries">1841</span><small>条</small></div>
+          <div class="sub">动态规则 60 条</div>
+        </div>
+        <div class="stat">
+          <div class="k">当前版本</div>
+          <div class="v" id="stat-version">v0.44.0</div>
+          <div class="sub" id="stats-updated">数据来自 GitHub API</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="heading-features">为什么用它</h2>
+        <p>为「每天都要看英文控制台」的人设计：翻译要准、要可逆、要不打扰。</p>
+      </div>
+      <div class="cards" id="feature-cards">
+        <article class="card">
+          <div class="ico">⟳</div>
+          <h3>实时跟随页面</h3>
+          <p>监听 DOM 新增节点、文本改写与四类展示属性，页面动态渲染的新内容同样会被翻译。</p>
+        </article>
+        <article class="card">
+          <div class="ico">⌘</div>
+          <h3>整句级词典</h3>
+          <p>1841 条离线词条按业务域组织，长句整段收录，不拆半句；术语以独立术语表为唯一口径。</p>
+        </article>
+        <article class="card">
+          <div class="ico">↺</div>
+          <h3>完全可逆</h3>
+          <p>关闭开关或切回 English，逐字还原原文与 placeholder / title / aria-label / alt，不残留中文。</p>
+        </article>
+        <article class="card">
+          <div class="ico">◈</div>
+          <h3>不碰代码与表单</h3>
+          <p>跳过代码块、pre、输入框与富文本，只翻译界面文案，日志与命令始终可直接复制。</p>
+        </article>
+        <article class="card">
+          <div class="ico">⏻</div>
+          <h3>零网络请求</h3>
+          <p>词条内置在脚本中，不请求接口、不上报页面内容、不读取登录态数据，离线也能用。</p>
+        </article>
+        <article class="card">
+          <div class="ico">◎</div>
+          <h3>中文控制面板</h3>
+          <p>右下角浮动面板：一键开关、简繁切换、拖动与收起，位置与偏好本地记住。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="heading-screenshots">实际效果</h2>
+        <p>面板贴合 Vercel 深色风格，展开与收起都保持轻量、不遮挡页面布局。</p>
+      </div>
+      <div class="shots" id="shot-grid">
+        <figure id="shot-panel">
+          <img src="assets/panel.png" width="760" height="428" alt="展开状态的中文控制面板，包含简体中文 / 繁體中文 / English 与翻译开关">
+          <figcaption>展开状态：语言分段控件 + 翻译开关 + 收起按钮</figcaption>
+        </figure>
+        <figure id="shot-collapsed">
+          <img src="assets/panel-collapsed.png" width="360" height="203" alt="收起后的中文控制面板小胶囊">
+          <figcaption>收起状态：收成小胶囊，随时点开</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="heading-install">三步安装</h2>
+        <p>Chrome / Edge / Firefox / Safari 均可，前提是已安装 Tampermonkey（或兼容的油猴管理器）。</p>
+      </div>
+      <div class="steps" id="install-steps">
+        <div class="step">
+          <span class="no">1</span>
+          <h3>安装 Tampermonkey</h3>
+          <p>在浏览器扩展商店安装 Tampermonkey，并在扩展列表里确认它处于启用状态。</p>
+        </div>
+        <div class="step">
+          <span class="no">2</span>
+          <h3>点「一键安装脚本」</h3>
+          <p>页面会跳到 GitHub Release 的脚本附件，油猴识别后弹出安装确认，点「安装」即可。</p>
+          <code class="mono">releases/latest/download/vercel-cn.user.js</code>
+        </div>
+        <div class="step">
+          <span class="no">3</span>
+          <h3>刷新 Vercel 页面</h3>
+          <p>打开 vercel.com 或任一项目控制台并刷新，界面即变中文；脚本更新后会自动提示升级。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="heading-specs">运行约束</h2>
+        <p>边界写得越清楚，越不容易误伤你的页面。</p>
+      </div>
+      <div class="spec" id="spec-rows">
+        <div class="row"><span>作用域</span><b class="mono">vercel.com / *.vercel.com</b></div>
+        <div class="row"><span>授权</span><b class="mono">@grant none</b></div>
+        <div class="row"><span>改写范围</span><b>文本节点 + 4 类展示属性</b></div>
+        <div class="row"><span>不翻译</span><b>代码块 / 表单值 / 富文本</b></div>
+        <div class="row"><span>网络请求</span><b>无（完全离线）</b></div>
+        <div class="row"><span>许可证</span><b>MIT</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="heading-faq">常见问题</h2>
+        <p>安装、统计口径与还原机制都在这里。</p>
+      </div>
+      <div class="faq" id="faq-list">
+        <details id="faq-install" open>
+          <summary>Vercel 界面怎么显示中文？</summary>
+          <p>安装 Tampermonkey 后点本页的「一键安装脚本」，油猴会弹出安装确认；装好后刷新 vercel.com 页面，界面文案即变为中文。脚本只在 vercel.com 与子域生效，不影响其他网站。</p>
+        </details>
+        <details id="faq-count">
+          <summary>安装下载量是怎么统计的？</summary>
+          <p>口径是 GitHub Release 中 <span class="mono">vercel-cn.user.js</span> 附件的累计下载次数，由 GitHub API 提供并实时读取；仓库 README 上的下载徽章使用同一口径。它统计的是「脚本文件被下载的次数」，不是浏览器里唯一安装设备数。</p>
+        </details>
+        <details id="faq-offline">
+          <summary>需要联网吗？会上报我的页面内容吗？</summary>
+          <p>脚本运行时不发任何网络请求：词条内置在文件中，不调用翻译接口，也不读取 Cookie 或登录凭据。唯一联网行为是浏览器检查脚本更新。</p>
+        </details>
+        <details id="faq-restore">
+          <summary>关闭后能完全恢复英文吗？</summary>
+          <p>可以。关闭面板开关或切回 English 时，脚本会逐字还原文本与四类展示属性；若页面在此期间改写过同一节点，则保留页面新值，不会被旧译文覆盖。</p>
+        </details>
+        <details id="faq-coverage">
+          <summary>没覆盖到的文案会怎样？</summary>
+          <p>未命中词条的文案保持英文原样，不会出现半中半英的机器翻译；可在 GitHub 提 Issue 附截图，按「截图取证 → 落词条 → 补回归用例」的流程补齐。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer">
+  <div class="wrap foot-inner">
+    <span>非 Vercel 官方项目，与 Vercel Inc. 无隶属关系；Vercel 是其所有者的商标。本项目仅做界面中文化。</span>
+    <span>
+      <a href="https://github.com/sutchan/Vercel-cn" id="footer-github">GitHub</a> ·
+      <a href="https://github.com/sutchan/Vercel-cn/blob/main/LICENSE" id="footer-license">MIT</a> ·
+      <a href="https://github.com/sutchan/Vercel-cn/releases" id="footer-releases">Releases</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api.github.com/repos/sutchan/Vercel-cn';
+  var CACHE_KEY = 'vercel-cn:site-stats';
+  var CACHE_TTL = 10 * 60 * 1000;
+
+  function fmt(n) {
+    return typeof n === 'number' ? n.toLocaleString('zh-CN') : '—';
+  }
+
+  function paint(data) {
+    if (!data) return;
+    if (typeof data.downloads === 'number') {
+      document.getElementById('stat-downloads').textContent = fmt(data.downloads);
+      document.getElementById('stat-downloads-sub').textContent = 'GitHub Release 附件累计下载';
+    }
+    if (typeof data.stars === 'number') {
+      document.getElementById('stat-stars').textContent = fmt(data.stars);
+    }
+    if (data.version) {
+      document.getElementById('stat-version').textContent = 'v' + data.version;
+    }
+    var updated = document.getElementById('stats-updated');
+    if (updated) updated.textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function readCache() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var box = JSON.parse(raw);
+      if (!box || !box.at || Date.now() - box.at > CACHE_TTL) return null;
+      return box.data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeCache(data) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: data }));
+    } catch (e) {
+      /* 隐私模式下静默失败 */
+    }
+  }
+
+  function load() {
+    var cached = readCache();
+    if (cached) paint(cached);
+    Promise.all([
+      fetch(API, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }),
+      fetch(API + '/releases', { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }),
+    ])
+      .then(function (res) {
+        var repo = res[0];
+        var releases = res[1];
+        if (!repo && !releases) return;
+        var downloads = 0;
+        if (Array.isArray(releases)) {
+          releases.forEach(function (rel) {
+            (rel.assets || []).forEach(function (asset) {
+              if (asset && asset.name === 'vercel-cn.user.js') downloads += asset.download_count || 0;
+            });
+          });
+        }
+        var data = {
+          downloads: downloads,
+          stars: repo && typeof repo.stargazers_count === 'number' ? repo.stargazers_count : undefined,
+          version: releases && releases[0] && releases[0].tag_name ? String(releases[0].tag_name).replace(/^v/, '') : undefined,
+        };
+        writeCache(data);
+        paint(data);
+      })
+      .catch(function () {
+        /* 离线或限流时保留缓存值 */
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', load, { once: true });
+  } else {
+    load();
+  }
+})();
+</script>
+</body>
+</html>

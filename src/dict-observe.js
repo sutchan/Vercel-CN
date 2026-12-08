@@ -174,5 +174,21 @@
       'zh-CN': '从设置功能开关追踪开始。',
       'zh-TW': '從設定功能開關追蹤開始。',
     },
-  });
+
+    // ── CDN 观测指标 ──
+    'View Routing Order': { 'zh-CN': '查看路由顺序', 'zh-TW': '檢視路由順序' },
+    'CDN Caching': { 'zh-CN': 'CDN 缓存', 'zh-TW': 'CDN 快取' },
+    'Hit Rate': { 'zh-CN': '命中率', 'zh-TW': '命中率' },
+    'Misses': { 'zh-CN': '缓存未命中', 'zh-TW': '快取未命中' },
+    'Bypasses': { 'zh-CN': '绕过缓存', 'zh-TW': '略過快取' },
+    'Error Rate (5xx)': { 'zh-CN': '错误率 (5xx)', 'zh-TW': '錯誤率 (5xx)' },
+    'TTFB (p90)': { 'zh-CN': 'TTFB (p90)', 'zh-TW': 'TTFB (p90)' },
+  },
+  [
+    // 时间范围下拉（如 Last 5 min / Last hour / Last 6 hours / Last 3 days）
+    { test: /^Last (\d+) min$/i, 'zh-CN': '最近 $1 分钟', 'zh-TW': '最近 $1 分鐘' },
+    { test: /^Last hour$/i, 'zh-CN': '最近 1 小时', 'zh-TW': '最近 1 小時' },
+    { test: /^Last (\d+) hours$/i, 'zh-CN': '最近 $1 小时', 'zh-TW': '最近 $1 小時' },
+    { test: /^Last (\d+) days$/i, 'zh-CN': '最近 $1 天', 'zh-TW': '最近 $1 天' },
+  ]);
 })((window.VercelCN = window.VercelCN || {}));

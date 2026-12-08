@@ -375,3 +375,11 @@
 ## 阶段八十：引擎内部空白归一化缺陷修复（v0.43.1，2026-12-08）
 
 - [x] T-123 排查引导页已收录标题 / 长句未命中根因：jsdom 探针确认词典层全部 HIT，问题为 React JSX 多行渲染把换行与缩进空格带进文本节点，整串与单行规整词典键不匹配；`translator.translate()` 查询前将内部连续空白（换行 / 制表 / 多空格）折叠为单空格，不改 DOM 结构、不影响原文还原；`scripts/samples-pages.mjs` 补 1 条内部空白折叠回归用例；词条 / 规则数不变，1834 词条 / 60 规则
+
+## 阶段八十：展示页与安装下载量（v0.44.0，2026-12-08）
+
+- [x] T-123 新增 `site/index.html` 展示页：Hero / 功能卡片 / 截图 / 三步安装 / 运行约束 / FAQ，语义化 ID 覆盖 `site-*`、`cta-*`、`faq-*`，附 SoftwareApplication + FAQPage 结构化数据；图片走 `site/assets` 本地副本，零外部依赖
+- [x] 安装下载量：GitHub API 读取 Release 附件 `vercel-cn.user.js` 的 `download_count`（页面 10 分钟本地缓存、离线保留上次值），同屏展示 Stars、词条数与版本
+- [x] 统计口径统一：安装链接（站点 / README / Pages 落地页）改指 `releases/latest/download/vercel-cn.user.js`；构建头新增 `@downloadURL` / `@updateURL`
+- [x] Vercel 部署就绪：根 `vercel.json`（`outputDirectory: site`）与 `site/vercel.json`（clean URLs、静态资源缓存头）；README 补部署步骤与域名回填要求
+- [x] README 顶部新增 `github/downloads/.../total` 徽章；`llms.txt` 补展示页条目；规范升 V1.30；CHANGELOG [0.44.0]

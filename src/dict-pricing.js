@@ -160,5 +160,15 @@
       'zh-CN': '若 30 秒后仍看不到数据，请检查内容拦截器，并尝试在站点内切换页面。',
       'zh-TW': '若 30 秒後仍看不到資料，請檢查內容封鎖器，並嘗試在網站內切換頁面。',
     },
+
+    // ── CDN 页说明与升级引导 ──
+    "Manage Vercel's global Content Delivery Network.": {
+      'zh-CN': '管理 Vercel 全球内容分发网络。',
+      'zh-TW': '管理 Vercel 全球內容傳遞網路。',
+    },
+    'Increase request limits by upgrading to Pro.': {
+      'zh-CN': '升级到 Pro 以提高请求额度。',
+      'zh-TW': '升級至 Pro 以提高請求額度。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

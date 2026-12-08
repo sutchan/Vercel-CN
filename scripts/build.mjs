@@ -1,7 +1,7 @@
 /**
  * 打包脚本：按依赖顺序合并 src/ 模块，生成单文件油猴脚本 dist/vercel-cn.user.js
  * path: scripts/build.mjs
- * version: 0.27.0
+ * version: 0.44.0
  *
  * 版本号从根目录 VERSION 读取（唯一权威来源），注入脚本头 @version。
  */
@@ -21,6 +21,8 @@ function header(version) {
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
+// @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
+// @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @version      ${version}
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan

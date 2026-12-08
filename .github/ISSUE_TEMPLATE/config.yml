@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: 安全问题私下报告
-    url: https://github.com/sutchan/Vercel-cn/blob/main/SECURITY.md
+    url: https://github.com/sutchan/Vercel-cn/blob/main/.github/SECURITY.md
     about: 请勿在公开 issue 中披露漏洞细节
   - name: 安装与常见问题
     url: https://github.com/sutchan/Vercel-cn#常见问题
     about: 安装失败、页面无变化、面板使用等先看 FAQ
   - name: 贡献流程与门禁
-    url: https://github.com/sutchan/Vercel-cn/blob/main/CONTRIBUTING.md
+    url: https://github.com/sutchan/Vercel-cn/blob/main/.github/CONTRIBUTING.md
     about: 提交前请确认本地 npm run test 通过

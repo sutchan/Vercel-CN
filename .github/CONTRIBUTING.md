@@ -6,11 +6,11 @@
 
 | 文档 | 用途 |
 |---|---|
-| [docs/项目规范.md](docs/项目规范.md) | 模块契约、词典写法、质量门禁、版本流程（约束性纲领） |
-| [docs/术语表.md](docs/术语表.md) | 权威译名口径、不译清单、繁体用词约定 |
-| [docs/CHANGELOG.md](docs/CHANGELOG.md) | 历史版本与词条规模 |
-| [docs/tasks.md](docs/tasks.md) | 唯一任务源（待办 / backlog） |
-| [docs/seo-geo.md](docs/seo-geo.md) | 仓库页 SEO/GEO 方案与评估口径；改 About / Topics / Wiki / Release 文案前先看这里 |
+| [docs/项目规范.md](../docs/项目规范.md) | 模块契约、词典写法、质量门禁、版本流程（约束性纲领） |
+| [docs/术语表.md](../docs/术语表.md) | 权威译名口径、不译清单、繁体用词约定 |
+| [docs/CHANGELOG.md](../docs/CHANGELOG.md) | 历史版本与词条规模 |
+| [docs/tasks.md](../docs/tasks.md) | 唯一任务源（待办 / backlog） |
+| [docs/seo-geo.md](../docs/seo-geo.md) | 仓库页 SEO/GEO 方案与评估口径；改 About / Topics / Wiki / Release 文案前先看这里 |
 
 ## 环境准备
 
@@ -29,7 +29,7 @@ npm run build     # 重新生成 dist/vercel-cn.user.js
 ## 可以贡献什么
 
 - **词条补充**：Vercel 界面出现未翻译文案（附截图与页面路径）
-- **术语修正**：现有译名不符合 [术语表](docs/术语表.md)
+- **术语修正**：现有译名不符合 [术语表](../docs/术语表.md)
 - **缺陷修复**：翻译错位、还原不完整、面板交互问题
 - **工程改进**：构建、校验、DOM 测试、采集工具
 
@@ -83,4 +83,4 @@ git diff --exit-code dist/  # 确认产物漂移已提交
 
 ## 许可
 
-提交即表示你同意以 [MIT](LICENSE) 许可贡献你的改动。
+提交即表示你同意以 [MIT](../LICENSE) 许可贡献你的改动。

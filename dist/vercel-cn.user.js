@@ -2,7 +2,9 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.43.1
+// @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
+// @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
+// @version      0.44.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1705,6 +1707,15 @@
       'zh-CN': '从设置功能开关追踪开始。',
       'zh-TW': '從設定功能開關追蹤開始。',
     },
+
+    // ── CDN 观测指标 ──
+    'View Routing Order': { 'zh-CN': '查看路由顺序', 'zh-TW': '檢視路由順序' },
+    'CDN Caching': { 'zh-CN': 'CDN 缓存', 'zh-TW': 'CDN 快取' },
+    'Hit Rate': { 'zh-CN': '命中率', 'zh-TW': '命中率' },
+    'Misses': { 'zh-CN': '缓存未命中', 'zh-TW': '快取未命中' },
+    'Bypasses': { 'zh-CN': '绕过缓存', 'zh-TW': '略過快取' },
+    'Error Rate (5xx)': { 'zh-CN': '错误率 (5xx)', 'zh-TW': '錯誤率 (5xx)' },
+    'TTFB (p90)': { 'zh-CN': 'TTFB (p90)', 'zh-TW': 'TTFB (p90)' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

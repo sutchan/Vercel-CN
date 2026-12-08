@@ -9,6 +9,7 @@
 ![offline dictionary](https://img.shields.io/badge/dictionary-offline%20%C2%B7%20zero%20requests-6e56cf)
 ![license MIT](https://img.shields.io/badge/license-MIT-blue)
 ![version](https://img.shields.io/github/package-json/v/sutchan/Vercel-cn)
+![install downloads](https://img.shields.io/github/downloads/sutchan/Vercel-cn/total?label=%E5%AE%89%E8%A3%85%E4%B8%8B%E8%BD%BD%E9%87%8F&logo=github&color=ff6a00)
 
 > 非 Vercel 官方项目，与 Vercel Inc. 无隶属关系；Vercel 是其所有者的商标。本项目仅做界面中文化，不修改 Vercel 的任何服务、数据或接口。
 
@@ -26,6 +27,7 @@
 - [为什么用它](#为什么用它)
 - [核心功能](#核心功能)
 - [安装](#安装)
+- [展示页与下载量](#展示页与下载量)
 - [使用](#使用)
 - [效果示例](#效果示例)
 - [覆盖范围](#覆盖范围)
@@ -40,7 +42,7 @@ Vercel 控制台只有英文界面。这个脚本在页面加载后把界面文�
 
 - **形态**：单文件 Tampermonkey 用户脚本（`.user.js`），`@grant none`
 - **作用域**：仅 `https://vercel.com/*` 与 `https://*.vercel.com/*`
-- **词典**：23 个词典子模块（22 个业务域 + 1 个动态规则），当前 **1834 条词条 / 60 条规则**
+- **词典**：23 个词典子模块（22 个业务域 + 1 个动态规则），当前 **1841 条词条 / 60 条规则**
 - **语言**：简体中文（默认）/ 繁體中文 / English
 - **可逆性**：关闭开关或切回 English 时，逐字还原原文与展示属性
 
@@ -60,25 +62,27 @@ Vercel 控制台只有英文界面。这个脚本在页面加载后把界面文�
 
 - **实时**：`MutationObserver` 监听新增节点、文本改写与四类展示属性变更，页面刷新同一节点也会重新翻译
 - **安全**：只改文本节点与 `placeholder` / `title` / `aria-label` / `alt`，跳过代码块、富文本与表单值，不改 DOM 结构
-- **离线**：内置词典 **1834 词条 / 60 条动态规则**，运行时零依赖、零 CORS 请求
+- **离线**：内置词典 **1841 词条 / 60 条动态规则**，运行时零依赖、零 CORS 请求
 - **可逆**：切语言或关闭开关时完整还原原文与属性
 - **长句整段翻译**：定价 / 企业 / 安全 FAQ / 文档卡片，不拆半句
 - **日期本地化**：`Nov 6`、`Dec 3, 2026`、`Nov 3, 19:00 - Dec 3, 19:00` 等整串转中文格式
 - **中文面板**：深色紧凑卡片，分段语言控件，可拖动、可收起
 - **可定位可验证**：面板与注入节点统一 `vercel-cn-*` 语义化 ID（如 `vercel-cn-panel-toggle`、`vercel-cn-panel-lang-zh-cn`），面板以 `data-vc-skip` 标记自身、不参与翻译，便于控制台调试与自动化测试
 
-当前版本 **0.43.1**：23 个词典子模块（22 个业务域 + 1 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
+当前版本 **0.44.0**：23 个词典子模块（22 个业务域 + 1 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
 
 ## 安装
 
-> 仓库为公开仓库，`raw.githubusercontent.com` 安装链接可直接访问；如遇网络受限，改用下面的「手动安装」。
+> 安装走 GitHub Release 附件（可统计下载量）；`raw.githubusercontent.com` 仅作镜像，如遇网络受限改用下面的「手动安装」。
 
 ### 一键安装
 
 1. 安装 [Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge / Firefox / Safari 均可）。
 2. 打开安装链接，确认页点「安装」：
 
-**[安装 Vercel 中文翻译](https://raw.githubusercontent.com/sutchan/Vercel-cn/main/dist/vercel-cn.user.js)**
+**[安装 Vercel 中文翻译](https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js)**
+
+安装链接指向最新 Release 的脚本附件，每次安装/更新都会被 GitHub 计入下载量，仓库徽章与本项目展示页读取同一口径。镜像链接（不计入统计）：`https://raw.githubusercontent.com/sutchan/Vercel-cn/main/dist/vercel-cn.user.js`。
 
 ### 手动安装
 
@@ -91,6 +95,15 @@ npm run build
 打开 Tampermonkey → 新建脚本，粘贴 `dist/vercel-cn.user.js` 内容保存；或用「实用工具 → 从文件导入」。
 
 `@match` 已限定 `https://vercel.com/*` 与 `https://*.vercel.com/*`，只在 Vercel 域名生效。
+
+## 展示页与下载量
+
+展示页在 `site/`（单文件 HTML + 本地图片，零构建、零外部依赖）：功能卡片、面板截图、三步安装、运行约束、FAQ，以及**安装下载量 / GitHub Stars** 实时统计。
+
+- 统计口径：GitHub Release 中 `vercel-cn.user.js` 附件的累计下载次数（GitHub API 读取，页面本地缓存 10 分钟，离线或限流时保留上次值）。README 顶部徽章 `github/downloads/.../total` 使用同一口径。
+- 安装链接统一指向 `releases/latest/download/vercel-cn.user.js`，因此从展示页、README 或油猴自动更新触发的下载都会被计数；`raw.githubusercontent.com` 仅作镜像，不计入统计。
+- 部署到 Vercel：`New Project → Import sutchan/Vercel-cn → Framework Preset: Other`，根目录的 `vercel.json` 已设 `"outputDirectory": "site"`，无需构建命令；若把 Root Directory 设为 `site`，则由 `site/vercel.json` 提供 clean URLs 与静态资源缓存头。
+- 部署完成后把正式域名回填到本文件、`site/index.html`（`og:url` / JSON-LD）与 `docs/seo-geo.md` §6.5，保证三处一致。
 
 ## 使用
 
@@ -150,12 +163,12 @@ npm run build
 | 类型 | Tampermonkey 用户脚本（userscript） |
 | 用途 | 将 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文 |
 | 支持语言 | 简体中文（默认）、繁體中文、English |
-| 词典规模 | 1834 条词条 + 60 条动态规则，含 23 个词典子模块 |
+| 词典规模 | 1841 条词条 + 60 条动态规则，含 23 个词典子模块 |
 | 运行方式 | 纯前端 DOM 改写，`@grant none`，无外部依赖、无网络请求 |
 | 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
 | 安装方式 | Tampermonkey 打开 `dist/vercel-cn.user.js` 安装链接，或本地 `npm run build` 后导入 |
 | 许可证 | MIT |
-| 版本 | 0.43.1（见 `VERSION`） |
+| 版本 | 0.44.0（见 `VERSION`） |
 | 维护者 | sutchan |
 | 与 Vercel 关系 | 非官方，无隶属关系，仅做界面中文化 |
 
@@ -163,9 +176,9 @@ npm run build
 
 ## 开发与贡献
 
-- 贡献流程、代码规范与门禁见 [CONTRIBUTING.md](CONTRIBUTING.md)
-- 行为准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告
+- 贡献流程、代码规范与门禁见 [CONTRIBUTING.md](.github/CONTRIBUTING.md)
+- 行为准则见 [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
+- 安全问题请按 [SECURITY.md](.github/SECURITY.md) 私下报告
 - 项目契约与词典写法见 [docs/项目规范.md](docs/项目规范.md)，权威译名口径见 [docs/术语表.md](docs/术语表.md)
 
 常用命令：

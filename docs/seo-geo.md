@@ -138,9 +138,9 @@ GitHub 仓库页的 `<title>` 由「仓库名 + About 描述」拼成，无法�
 | 文件 / 位置 | 动作 |
 |---|---|
 | `README.md` | 重构为「定义 → 目录 → 对比 → 功能 → 安装 → 使用 → 示例 → 覆盖 → FAQ → 事实表 → 开发 → 链接」 |
-| `CONTRIBUTING.md` | 新增贡献指南（环境、词条流程、门禁、提交规范） |
-| `CODE_OF_CONDUCT.md` | 新增行为准则（Contributor Covenant 2.1 改编） |
-| `SECURITY.md` | 新增安全策略与私下报告路径 |
+| `.github/CONTRIBUTING.md` | 新增贡献指南（环境、词条流程、门禁、提交规范） |
+| `.github/CODE_OF_CONDUCT.md` | 新增行为准则（Contributor Covenant 2.1 改编） |
+| `.github/SECURITY.md` | 新增安全策略与私下报告路径 |
 | `CITATION.cff` | 新增引用信息 |
 | `llms.txt` | 新增机器可读索引 |
 | `.github/ISSUE_TEMPLATE/*` | 新增缺陷 / 词条模板与 config |
@@ -158,7 +158,7 @@ GitHub 仓库页的 `<title>` 由「仓库名 + About 描述」拼成，无法�
 
 ```bash
 # 关键文件齐备
-ls README.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CITATION.cff llms.txt docs/index.html docs/assets/social-preview.png
+ls README.md .github/CONTRIBUTING.md .github/CODE_OF_CONDUCT.md .github/SECURITY.md CITATION.cff llms.txt docs/index.html docs/assets/social-preview.png
 
 # README 结构完整性（应全部命中）
 grep -c '^## ' README.md
