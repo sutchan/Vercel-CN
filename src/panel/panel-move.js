@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 面板拖动与边界约束
- * path: src/panel-move.js
+ * path: src/panel/panel-move.js
  * version: 0.45.2
  *
  * 职责：按住标题栏拖动面板、把面板限制在视口内、位置持久化。

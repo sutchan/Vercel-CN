@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
- * path: src/dict-observe.js
+ * path: src/dict/observe.js
  * version: 0.45.2
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。

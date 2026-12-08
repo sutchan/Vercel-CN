@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
- * path: src/dict-site.js
+ * path: src/dict/site.js
  * version: 0.45.2
  *
  * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。

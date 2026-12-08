@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
- * path: src/translator.js
+ * path: src/core/translator.js
  * version: 0.45.2
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。

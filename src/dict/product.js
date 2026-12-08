@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
- * path: src/dict-product.js
+ * path: src/dict/product.js
  * version: 0.45.2
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。

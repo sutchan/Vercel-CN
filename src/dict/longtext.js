@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业 / 安全设置）
- * path: src/dict-longtext.js
+ * path: src/dict/longtext.js
  * version: 0.45.2
  *
  * 定价特性、企业能力、安全设置页、AI Gateway 入门与 Token Pass 说明等整句文案。

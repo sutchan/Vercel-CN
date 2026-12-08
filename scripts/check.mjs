@@ -17,7 +17,7 @@ const SRC = MODULES;
 const MAX_LINES = 200;
 
 // 词典子模块清单（用于跨模块重复词条检测）
-const DICT_MODULES = SRC.filter((name) => name.startsWith('dict-'));
+const DICT_MODULES = SRC.filter((name) => name.startsWith('dict/'));
 
 // 仅做语法解析（不执行），new Function 构造失败即存在语法错误
 function syntaxCheck(code, name) {
@@ -103,7 +103,7 @@ async function main() {
   for (const name of DICT_MODULES) {
     const box = { window: {} };
     vm.createContext(box);
-    for (const f of ['dictionary', name]) {
+    for (const f of ['core/dictionary', name]) {
       vm.runInContext(await readFile(join(root, 'src', f + '.js'), 'utf8'), box, {
         filename: f + '.js',
       });

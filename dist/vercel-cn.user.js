@@ -22,7 +22,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 配置与常量模块
- * path: src/config.js
+ * path: src/core/config.js
  * version: 0.45.2
  */
 ((ns) => {
@@ -73,7 +73,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典聚合器
- * path: src/dictionary.js
+ * path: src/core/dictionary.js
  * version: 0.45.2
  *
  * 各业务域词条由 dict-*.js 子模块通过 add() 注册，保持单文件 ≤200 行。
@@ -139,7 +139,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：导航 / 账号 / 团队角色
- * path: src/dict-nav.js
+ * path: src/dict/nav.js
  * version: 0.45.2
  */
 ((ns) => {
@@ -338,7 +338,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
- * path: src/dict-project.js
+ * path: src/dict/project.js
  * version: 0.45.2
  */
 ((ns) => {
@@ -537,7 +537,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
- * path: src/dict-project-settings.js
+ * path: src/dict/project-settings.js
  * version: 0.45.2
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
@@ -738,7 +738,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
- * path: src/dict-deploy.js
+ * path: src/dict/deploy.js
  * version: 0.45.2
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
@@ -934,7 +934,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
- * path: src/dict-common.js
+ * path: src/dict/common.js
  * version: 0.45.2
  */
 ((ns) => {
@@ -1135,7 +1135,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
- * path: src/dict-billing.js
+ * path: src/dict/billing.js
  * version: 0.45.2
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
@@ -1335,7 +1335,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
- * path: src/dict-functions.js
+ * path: src/dict/functions.js
  * version: 0.45.2
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
@@ -1534,7 +1534,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
- * path: src/dict-observe.js
+ * path: src/dict/observe.js
  * version: 0.45.2
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
@@ -1731,7 +1731,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
- * path: src/dict-integrations.js
+ * path: src/dict/integrations.js
  * version: 0.45.2
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段、连接器权限设置与应用管理。
@@ -1841,7 +1841,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
- * path: src/dict-site.js
+ * path: src/dict/site.js
  * version: 0.45.2
  *
  * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。
@@ -2014,7 +2014,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：定价页权益清单
- * path: src/dict-pricing.js
+ * path: src/dict/pricing.js
  * version: 0.45.2
  *
  * 覆盖 vercel.com 定价卡的「What's included」标题、各功能副标与页脚链接；
@@ -2207,7 +2207,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：升级 Pro 结账弹窗
- * path: src/dict-checkout.js
+ * path: src/dict/checkout.js
  * version: 0.45.2
  *
  * 覆盖「升级 Tanox to Pro」结账弹窗：升级说明、已含额度、账单地址表单、
@@ -2312,7 +2312,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：构建状态与升级引导
- * path: src/dict-build.js
+ * path: src/dict/build.js
  * version: 0.45.2
  *
  * 覆盖部署详情页的构建状态、生产构建日志行与「升级 Pro 换取更快构建」卡片。
@@ -2340,7 +2340,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：域名筛选与操作
- * path: src/dict-domain.js
+ * path: src/dict/domain.js
  * version: 0.45.2
  *
  * 覆盖域名列表的筛选弹窗（环境 / Git 分支 / 重定向 / 验证）与顶部搜索、添加、购买按钮。
@@ -2366,7 +2366,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
- * path: src/dict-product.js
+ * path: src/dict/product.js
  * version: 0.45.2
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
@@ -2557,7 +2557,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
- * path: src/dict-console.js
+ * path: src/dict/console.js
  * version: 0.45.2
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
@@ -2752,7 +2752,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：输入框与属性文案
- * path: src/dict-input.js
+ * path: src/dict/input.js
  * version: 0.45.2
  *
  * 覆盖 placeholder / title / aria-label / alt 等展示属性文案。
@@ -2789,7 +2789,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：Agent 创建向导
- * path: src/dict-agent.js
+ * path: src/dict/agent.js
  * version: 0.45.2
  *
  * 覆盖 vercel.com 智能体创建向导与设置页：模板、命名、
@@ -2900,7 +2900,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账户设置 / 令牌 / 会话
- * path: src/dict-account.js
+ * path: src/dict/account.js
  * version: 0.45.2
  *
  * 覆盖 /account/settings 及其子页：个人资料、登录方式、邮箱、
@@ -3101,7 +3101,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业 / 安全设置）
- * path: src/dict-longtext.js
+ * path: src/dict/longtext.js
  * version: 0.45.2
  *
  * 定价特性、企业能力、安全设置页、AI Gateway 入门与 Token Pass 说明等整句文案。
@@ -3296,7 +3296,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（安全）
- * path: src/dict-security.js
+ * path: src/dict/security.js
  * version: 0.45.2
  *
  * 安全与隐私设置页的看板、令牌吊销、Git 范围、提交验证、密钥、审计日志、
@@ -3491,7 +3491,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（文档中心）
- * path: src/dict-docs.js
+ * path: src/dict/docs.js
  * version: 0.45.2
  *
  * 文档中心卡片的功能描述（部署 / 缓存 / 安全 / AI 等）。
@@ -3691,7 +3691,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
- * path: src/dict-patterns.js
+ * path: src/dict/patterns.js
  * version: 0.45.2
  *
  * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。
@@ -3884,7 +3884,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：域名去向与 DNS 动态规则
- * path: src/dict-patterns-domain.js
+ * path: src/dict/patterns-domain.js
  * version: 0.45.2
  *
  * 由 dict-patterns.js 拆出的域名相关规则（Add N Domains / 30x 重定向 / DNS 记录入口）。
@@ -3908,7 +3908,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
- * path: src/translator.js
+ * path: src/core/translator.js
  * version: 0.45.2
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
@@ -4067,7 +4067,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
- * path: src/scanner.js
+ * path: src/scan/scanner.js
  * version: 0.45.2
  *
  * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。
@@ -4242,7 +4242,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 展示属性翻译通道
- * path: src/scanner-attrs.js
+ * path: src/scan/scanner-attrs.js
  * version: 0.45.2
  *
  * 职责：placeholder / title / aria-label / alt 的翻译与还原。
@@ -4322,7 +4322,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 面板设置持久化
- * path: src/panel-store.js
+ * path: src/panel/panel-store.js
  * version: 0.45.2
  *
  * 职责：读写 localStorage 中的面板设置（开关 / 语言 / 收起状态 / 位置）。
@@ -4365,7 +4365,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 控制面板样式常量
- * path: src/panel-style.js
+ * path: src/panel/panel-style.js
  * version: 0.45.2
  *
  * 从 panel.js 拆出的纯样式表，避免面板模块超过 200 行；全部内联，避免与宿主样式冲突。
@@ -4398,7 +4398,7 @@
 })((window.VercelCN = window.VercelCN || {}));
 /**
  * Vercel 中文翻译油猴脚本 — 面板拖动与边界约束
- * path: src/panel-move.js
+ * path: src/panel/panel-move.js
  * version: 0.45.2
  *
  * 职责：按住标题栏拖动面板、把面板限制在视口内、位置持久化。
@@ -4494,7 +4494,7 @@
 
 /**
  * Vercel 中文翻译油猴脚本 — 控制面板 UI 与持久化模块
- * path: src/panel.js
+ * path: src/panel/panel.js
  * version: 0.45.2
  *
  * 职责：浮动控制面板（开关 + 语言切换 + 收起/拖动）+ localStorage 持久化。

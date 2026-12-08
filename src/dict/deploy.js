@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
- * path: src/dict-deploy.js
+ * path: src/dict/deploy.js
  * version: 0.45.2
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、

@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：域名筛选与操作
- * path: src/dict-domain.js
+ * path: src/dict/domain.js
  * version: 0.45.2
  *
  * 覆盖域名列表的筛选弹窗（环境 / Git 分支 / 重定向 / 验证）与顶部搜索、添加、购买按钮。

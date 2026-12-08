@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
- * path: src/dict-project.js
+ * path: src/dict/project.js
  * version: 0.45.2
  */
 ((ns) => {

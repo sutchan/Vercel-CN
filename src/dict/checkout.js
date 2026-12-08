@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：升级 Pro 结账弹窗
- * path: src/dict-checkout.js
+ * path: src/dict/checkout.js
  * version: 0.45.2
  *
  * 覆盖「升级 Tanox to Pro」结账弹窗：升级说明、已含额度、账单地址表单、

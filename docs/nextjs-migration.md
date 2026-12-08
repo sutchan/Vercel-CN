@@ -108,7 +108,7 @@ site/
 |---|---|---|---|---|
 | 界面截图素材（panel / panel-collapsed / social-preview） | git 内 `site/assets/` | 共约 70 KB，二进制 PNG | **暂不需要，留 git** | 体积极小，随版本追溯更简单；待截图套数增多、分辨率提高或素材频繁替换时，再评估迁 Blob。 |
 | 油猴脚本产物 `dist/vercel-cn.user.js` | Release 附件 | 281 KB，分发载体 | **不适合** | 安装口径要求 latest Release 附件下载计数；Blob 链接不计入 GitHub Release 下载量，会破坏现有统计口径。 |
-| 词典词条 / 规则（`src/dict-*.js`） | git 源码 | 1863 词条 / 65 规则，文本 | **不适合** | 需版本 diff、CI 校验、编译进脚本，是核心源码资产，必须留 git。 |
+| 词典词条 / 规则（`src/dict/*.js`） | git 源码 | 1863 词条 / 65 规则，文本 | **不适合** | 需版本 diff、CI 校验、编译进脚本，是核心源码资产，必须留 git。 |
 | 运行时统计缓存（下载量 / Stars / 版本） | 客户端 localStorage，10 分钟 | 小体积、低频读、可重建 | **不需要 Blob** | 属会话/短期缓存，对象存储不适合高频读写；现状 localStorage 已足够。若改服务端缓存，应选 KV / 内存，而非 Blob。 |
 | 文档 / 台账（CHANGELOG、术语表、tasks、README） | git 文本 | 需版本追溯与评审 | **不适合** | 文本资产走 git，便于 diff、评审与回溯。 |
 | 发布说明 / 版本快照 | GitHub Release body | 文本、随版本 | **不适合** | 由 Release 管理，不进对象存储。 |

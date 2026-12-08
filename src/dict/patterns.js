@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
- * path: src/dict-patterns.js
+ * path: src/dict/patterns.js
  * version: 0.45.2
  *
  * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。

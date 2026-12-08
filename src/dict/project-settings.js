@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
- * path: src/dict-project-settings.js
+ * path: src/dict/project-settings.js
  * version: 0.45.2
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。

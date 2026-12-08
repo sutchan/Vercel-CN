@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 配置与常量模块
- * path: src/config.js
+ * path: src/core/config.js
  * version: 0.45.2
  */
 ((ns) => {

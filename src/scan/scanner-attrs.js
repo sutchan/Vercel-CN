@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 展示属性翻译通道
- * path: src/scanner-attrs.js
+ * path: src/scan/scanner-attrs.js
  * version: 0.45.2
  *
  * 职责：placeholder / title / aria-label / alt 的翻译与还原。

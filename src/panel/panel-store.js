@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 面板设置持久化
- * path: src/panel-store.js
+ * path: src/panel/panel-store.js
  * version: 0.45.2
  *
  * 职责：读写 localStorage 中的面板设置（开关 / 语言 / 收起状态 / 位置）。

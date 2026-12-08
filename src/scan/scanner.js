@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
- * path: src/scanner.js
+ * path: src/scan/scanner.js
  * version: 0.45.2
  *
  * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。

@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（文档中心）
- * path: src/dict-docs.js
+ * path: src/dict/docs.js
  * version: 0.45.2
  *
  * 文档中心卡片的功能描述（部署 / 缓存 / 安全 / AI 等）。

@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账户设置 / 令牌 / 会话
- * path: src/dict-account.js
+ * path: src/dict/account.js
  * version: 0.45.2
  *
  * 覆盖 /account/settings 及其子页：个人资料、登录方式、邮箱、

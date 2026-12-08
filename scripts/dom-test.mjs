@@ -11,12 +11,9 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { JSDOM } from 'jsdom';
+import { MODULES } from './modules.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MODULES = [
-  'config', 'dictionary', 'dict-patterns', 'dict-patterns-domain', 'dict-input', 'dict-project', 'translator',
-  'scanner', 'scanner-attrs', 'panel-store', 'panel-style', 'panel-move', 'panel',
-];
 
 const dom = new JSDOM(
   '<!doctype html><body><p id="t">2 days ago</p><select id="s"><option>Production</option></select><input id="i" placeholder="Search Projects"></body>',
@@ -24,6 +21,7 @@ const dom = new JSDOM(
 );
 const { window } = dom;
 for (const name of MODULES) {
+  if (name === 'main') continue;
   window.eval(await readFile(join(root, 'src', name + '.js'), 'utf8'));
 }
 const ns = window.VercelCN;

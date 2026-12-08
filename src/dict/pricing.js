@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：定价页权益清单
- * path: src/dict-pricing.js
+ * path: src/dict/pricing.js
  * version: 0.45.2
  *
  * 覆盖 vercel.com 定价卡的「What's included」标题、各功能副标与页脚链接；

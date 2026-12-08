@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
- * path: src/dict-console.js
+ * path: src/dict/console.js
  * version: 0.45.2
  *
  * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。

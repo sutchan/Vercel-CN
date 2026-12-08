@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（安全）
- * path: src/dict-security.js
+ * path: src/dict/security.js
  * version: 0.45.2
  *
  * 安全与隐私设置页的看板、令牌吊销、Git 范围、提交验证、密钥、审计日志、

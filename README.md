@@ -204,12 +204,12 @@ npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录�
 
 ### 扩展词典
 
-按业务域编辑对应的 `src/dict-*.js`：
+按业务域编辑对应的 `src/dict/*.js`：
 
 - 精确词条：`'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
-- 动态规则：在 `src/dict-patterns.js` 新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）
+- 动态规则：在 `src/dict/patterns.js` 新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）
 
-新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；属性文案统一放 `src/dict-input.js`。术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run test` 与 `npm run build`。
+新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；属性文案统一放 `src/dict/input.js`。术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run test` 与 `npm run build`。
 
 #### 采集辅助
 
@@ -221,17 +221,17 @@ npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录�
 
 ```
 VERSION              版本号唯一来源（SemVer）
-src/config.js        配置与常量（语言、存储键、跳过选择器）
-src/dictionary.js    词典聚合器（entries / patterns / months / add）
-src/dict-*.js        24 个词典子模块（22 个业务域 + 动态规则）
-src/translator.js    翻译引擎（精确查询 / 日期本地化 / 缓存 / API 扩展点）
-src/scanner.js       DOM 文本扫描、动态监听与增量翻译
-src/scanner-attrs.js  展示属性（placeholder / title / aria-label / alt）翻译通道
-src/panel-store.js   面板设置持久化（开关 / 语言 / 收起 / 位置）
-src/panel-style.js   面板样式表与语义化 ID 常量
-src/panel-move.js    面板拖动与视口边界约束
-src/panel.js         控制面板 UI（createElement 构建，不用 innerHTML）
 src/main.js          主入口编排
+src/core/config.js   配置与常量（语言、存储键、跳过选择器）
+src/core/dictionary.js 词典聚合器（entries / patterns / months / add）
+src/core/translator.js 翻译引擎（精确查询 / 日期本地化 / 缓存 / API 扩展点）
+src/dict/            24 个词典子模块（22 个业务域 + 动态规则），按业务域分文件
+src/scan/scanner.js  DOM 文本扫描、动态监听与增量翻译
+src/scan/scanner-attrs.js 展示属性（placeholder / title / aria-label / alt）翻译通道
+src/panel/panel-store.js  面板设置持久化（开关 / 语言 / 收起 / 位置）
+src/panel/panel-style.js  面板样式表与语义化 ID 常量
+src/panel/panel-move.js   面板拖动与视口边界约束
+src/panel/panel.js        控制面板 UI（createElement 构建，不用 innerHTML）
 scripts/version.mjs  版本号同步与一致性校验
 scripts/build.mjs    打包脚本
 scripts/modules.mjs  模块清单（build 与 check 共用）

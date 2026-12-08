@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：域名去向与 DNS 动态规则
- * path: src/dict-patterns-domain.js
+ * path: src/dict/patterns-domain.js
  * version: 0.45.2
  *
  * 由 dict-patterns.js 拆出的域名相关规则（Add N Domains / 30x 重定向 / DNS 记录入口）。

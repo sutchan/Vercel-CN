@@ -1,6 +1,6 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典聚合器
- * path: src/dictionary.js
+ * path: src/core/dictionary.js
  * version: 0.45.2
  *
  * 各业务域词条由 dict-*.js 子模块通过 add() 注册，保持单文件 ≤200 行。
