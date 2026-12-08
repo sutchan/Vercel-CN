@@ -338,4 +338,11 @@ export const SAMPLES = [
   ['No data found for selected period.', 'zh-TW', '所選時段內尚無資料。'],
   ['No flags', 'zh-CN', '暂无功能开关'],
   ['Get started by setting up flag tracking.', 'zh-TW', '從設定功能開關追蹤開始。'],
+  ['Search any domain', 'zh-CN', '搜索任意域名'],
+  ['Add Existing', 'zh-TW', '新增現有網域'],
+  ['Buy', 'zh-CN', '购买'],
+  ['Git Branch', 'zh-TW', 'Git 分支'],
+  ['All Branches', 'zh-CN', '所有分支'],
+  ['Redirect To', 'zh-TW', '重新導向至'],
+  ['All Domains', 'zh-CN', '所有域名'],
 ];

@@ -359,3 +359,7 @@
 ## 阶段七十七：网站分析开始使用引导页（v0.42.0，2026-12-08）
 
 - [x] T-120 网站分析（Web Analytics）开始使用引导页：`dict-observe` 补国家/地区、操作系统维度页签、所选时段空态、功能开关空态及自定义事件 / 功能开关卡片说明共 8 条；`dict-pricing` 补三步接入引导（装包 / React 组件 / 部署访问）标题与说明共 9 条；`dict-agent` 补 Vercel 智能体自动接入条共 3 条；`Get Started`、`Total`、`No Custom Events` 复用既有词条；`scripts/samples.mjs` 补 8 条回归用例；1824 词条 / 58 规则
+
+## 阶段七十八：域名筛选弹窗（v0.42.1，2026-12-08）
+
+- [x] T-121 域名列表筛选弹窗：新增 `dict-domain` 子模块，覆盖任意域名搜索占位、Add Existing 与 Buy 按钮、Git Branch / Redirect To 标签、All Branches / All Domains 下拉共 7 条；环境 / 所有环境 / 不重定向 / 验证复用既有词条；`scripts/samples.mjs` 补 7 条回归用例；1832 词条 / 58 规则

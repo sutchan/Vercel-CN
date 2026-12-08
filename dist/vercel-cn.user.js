@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.42.0
+// @version      0.42.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -834,6 +834,7 @@
       'zh-CN': '此仓库在部署前需要一个 vercel.json 来配置其服务。可使用下方的智能体提示词开始。',
       'zh-TW': '此儲存庫在部署前需要一個 vercel.json 來設定其服務。可使用下方的智慧代理提示詞開始。',
     },
+    'New repository detected': { 'zh-CN': '检测到新仓库', 'zh-TW': '偵測到新儲存庫' },
     "Once you're ready, start deploying to see the progress here...": {
       'zh-CN': '准备好后即可开始部署，在此查看进度…',
       'zh-TW': '準備好後即可開始部署，在此檢視進度…',
@@ -2263,6 +2264,27 @@
       'zh-CN': '升级 Pro 获取更快构建',
       'zh-TW': '升級 Pro 取得更快建置',
     },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：域名筛选与操作
+ * path: src/dict-domain.js
+ * version: 0.42.1
+ *
+ * 覆盖域名列表的筛选弹窗（环境 / Git 分支 / 重定向 / 验证）与顶部搜索、添加、购买按钮。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    'Search any domain': { 'zh-CN': '搜索任意域名', 'zh-TW': '搜尋任一網域' },
+    'Add Existing': { 'zh-CN': '添加已有域名', 'zh-TW': '新增現有網域' },
+    Buy: { 'zh-CN': '购买', 'zh-TW': '購買' },
+    'Git Branch': { 'zh-CN': 'Git 分支', 'zh-TW': 'Git 分支' },
+    'All Branches': { 'zh-CN': '所有分支', 'zh-TW': '所有分支' },
+    'Redirect To': { 'zh-CN': '重定向到', 'zh-TW': '重新導向至' },
+    'All Domains': { 'zh-CN': '所有域名', 'zh-TW': '所有網域' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

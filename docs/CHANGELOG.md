@@ -20,6 +20,10 @@
 - 文档全面同步（2026-12-08）：`docs/项目规范.md` 升 V1.27（文档体系补模板与 `docs/assets/`、新增对外元信息同步条款、版本槽位补 `CITATION.cff`、可见性表述与现状对齐、验收清单增加文档一致性项）；`llms.txt` 补 Pages / Wiki / Release 与方案文档入口；`CITATION.cff` 补 `date-released` 并把主页指向 Pages；README 相关链接补项目主页与 `llms.txt`；任务 T-98 / T-99 / T-100 归档
 - 文档批次本身不含功能与词条变化；同批功能发布见 [0.29.3]
 
+## [0.42.1] - 2026-12-08
+
+- 域名列表筛选弹窗新增 `dict-domain` 子模块：任意域名搜索占位、Add Existing / Buy 按钮、Git Branch / Redirect To 标签、All Branches / All Domains 下拉共 7 条；环境与验证为既有词条，Git 与域名按术语口径处理；1832 词条 / 58 规则
+
 ## [0.42.0] - 2026-12-08
 
 - 网站分析（Web Analytics）开始使用引导页整批覆盖 20 条：三步接入引导（安装包 / React 组件 / 部署访问站点）标题与说明、Vercel 智能体自动接入条、国家/地区与操作系统等维度页签、所选时段空态，以及自定义事件 / 功能开关两张卡片的空态标题与说明；接入长句按域分流 `dict-pricing`，智能体条归 `dict-agent`；1824 词条 / 58 规则

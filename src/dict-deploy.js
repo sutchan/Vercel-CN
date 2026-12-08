@@ -109,6 +109,7 @@
       'zh-CN': '此仓库在部署前需要一个 vercel.json 来配置其服务。可使用下方的智能体提示词开始。',
       'zh-TW': '此儲存庫在部署前需要一個 vercel.json 來設定其服務。可使用下方的智慧代理提示詞開始。',
     },
+    'New repository detected': { 'zh-CN': '检测到新仓库', 'zh-TW': '偵測到新儲存庫' },
     "Once you're ready, start deploying to see the progress here...": {
       'zh-CN': '准备好后即可开始部署，在此查看进度…',
       'zh-TW': '準備好後即可開始部署，在此檢視進度…',
