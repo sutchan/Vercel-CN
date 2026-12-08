@@ -320,10 +320,14 @@
 
 - [x] T-110 项目设置「安全」页 18 条：`dict-docs` 补构建日志与源码保护、Git Fork 保护、OIDC 联邦后端访问、最近删除部署保留策略四段说明与对应标题；`dict-product` 补颁发者模式、Global 与令牌字段（Claim / Kind / Issuer / Subject / Issued At / Not Before）及最近删除部署空态；OIDC / JWT / SAML 等缩写按边界保留原文；`scripts/samples.mjs` 补 4 条回归用例；顺带落地已登记未提交的 `dict-pricing` 模块（定价权益副标 12 条）并补齐其余 6 条抽样；1681 词条 / 52 规则
 
-## 阶段六十八：项目设置网络页（v0.34.1，2026-12-08）
+## 阶段六十八：项目设置网络页（v0.35.0，2026-12-08）
 
-- [x] T-111 项目设置「网络」页 4 条：`dict-docs` 补页面连接说明、Advanced Networking 标题、静态 IP 与 AWS PrivateLink 出站说明、安全计算网络环境配置说明；AWS / PrivateLink 等品牌与缩写按边界保留原文；`scripts/samples.mjs` 补 2 条回归用例；1685 词条 / 52 规则
+- [x] T-111 项目设置「网络」页 4 条：`dict-docs` 补页面连接说明、Advanced Networking 标题、静态 IP 与 AWS PrivateLink 出站说明、安全计算网络环境配置说明；AWS / PrivateLink 等品牌与缩写按边界保留原文；`scripts/samples.mjs` 补 2 条回归用例
 
-## 阶段六十九：升级 Pro 结账弹窗（v0.34.1，2026-12-08）
+## 阶段六十九：升级 Pro 结账弹窗（v0.35.0，2026-12-08）
 
-- [x] T-112 升级 Pro 结账弹窗：新增 `dict-checkout` 子模块，覆盖升级说明、已含额度、国家/地区与街道地址、团队主要地址、税号与欧盟增值税号、费用表共 15 条词条；另加 5 条动态规则（扣款续费长句、CDN 请求档位行、席位计数、月费价签），`scripts/samples.mjs` 补 6 条回归用例；1696 词条 / 57 规则
+- [x] T-112 升级 Pro 结账弹窗：新增 `dict-checkout` 子模块，覆盖升级说明、已含额度、国家/地区与街道地址、团队主要地址、税号与欧盟增值税号、费用表共 11 条静态词条；另加 5 条动态规则（扣款续费长句、CDN 请求档位行、席位计数、月费价签），`scripts/samples.mjs` 补 11 条回归用例；1696 词条 / 57 规则
+
+## 阶段七十：部署详情页构建状态（v0.35.0，2026-12-08）
+
+- [x] T-113 部署详情页构建状态：新增 `dict-build` 子模块，覆盖「构建中」状态、生产构建日志行「Creating an optimized production build ...」、升级 Pro 更快构建卡片（说明文案 / Read Docs / Get Faster Builds with Pro）共 5 条；`scripts/samples.mjs` 补 5 条回归用例；1701 词条 / 57 规则
