@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（安全）
  * path: src/dict-security.js
- * version: 0.24.0
+ * version: 0.30.0
  *
  * 安全与隐私设置页的看板、令牌吊销、Git 范围、提交验证、密钥、审计日志、
  * 身份配置、双重验证强制、IP 可见性与封禁规则等整句文案。
@@ -60,6 +60,10 @@
     'Configure policies that exchange OIDC tokens from external identity providers for Vercel CLI, VCR, or Turborepo CLI access tokens.': {
       'zh-CN': '配置策略，将外部身份提供商的 OIDC 令牌交换为 Vercel CLI、VCR 或 Turborepo CLI 访问令牌。',
       'zh-TW': '設定原則，將外部身分供應商的 OIDC 權杖交換為 Vercel CLI、VCR 或 Turborepo CLI 存取權杖。',
+    },
+    'Configure policies that exchange OIDC tokens from external identity providers for Vercel CLI or VCR access tokens. Turborepo CLI policies are configured at the team level.': {
+      'zh-CN': '配置策略，将外部身份提供商的 OIDC 令牌交换为 Vercel CLI 或 VCR 访问令牌。Turborepo CLI 策略在团队层级配置。',
+      'zh-TW': '設定原則，將外部身分供應商的 OIDC 權杖交換為 Vercel CLI 或 VCR 存取權杖。Turborepo CLI 原則在團隊層級設定。',
     },
     'Vercel CLI Policies': { 'zh-CN': 'Vercel CLI 策略', 'zh-TW': 'Vercel CLI 原則' },
     'VCR Policies': { 'zh-CN': 'VCR 策略', 'zh-TW': 'VCR 原則' },

@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.29.1
+ * version: 0.30.0
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -86,6 +86,51 @@
     'Free .app or .dev Domain with Pro': {
       'zh-CN': 'Pro 赠送免费 .app 或 .dev 域名',
       'zh-TW': 'Pro 免費贈送 .app 或 .dev 網域',
+    },
+
+    // ── 构建与部署：框架 / 根目录 / 忽略步骤 / Node / 发布与保留 ──
+    'Framework Settings': { 'zh-CN': '框架设置', 'zh-TW': '框架設定' },
+    'When using a framework for a new project, it will be automatically detected. As a result, several project settings are automatically configured to achieve the best result. You can override them below.': {
+      'zh-CN': '使用框架创建新项目时将自动检测框架。因此，多项项目设置会自动配置以获得最佳结果。你可以在下方覆盖这些设置。',
+      'zh-TW': '使用框架建立新專案時將自動偵測框架。因此，多項專案設定會自動設定以獲得最佳結果。你可以在下方覆寫這些設定。',
+    },
+    'Development Command': { 'zh-CN': '开发命令', 'zh-TW': '開發命令' },
+    'Override': { 'zh-CN': '覆盖', 'zh-TW': '覆寫' },
+    'Build and Development Settings': { 'zh-CN': '构建与开发设置', 'zh-TW': '建置與開發設定' },
+    'The directory within your project, where your code is located. Leave this field empty if your code is not located in a subdirectory.': {
+      'zh-CN': '项目中存放代码的目录。如果代码不在子目录中，请将此字段留空。',
+      'zh-TW': '專案中存放程式碼的目錄。如果程式碼不在子目錄中，請將此欄位留空。',
+    },
+    'Include files outside the root directory in the': {
+      'zh-CN': '将根目录之外的文件包含到',
+      'zh-TW': '將根目錄之外的檔案納入',
+    },
+    'Skip deployments': { 'zh-CN': '跳过部署', 'zh-TW': '略過部署' },
+    'when there are no changes to the root directory or its dependencies.': {
+      'zh-CN': '当根目录或其依赖未发生变更时。',
+      'zh-TW': '當根目錄或其依賴未發生變更時。',
+    },
+    'Vercel skips builds for commits with a previously deployed SHA. Override with a shell command that exits 1 (build) or 0 (skip).': {
+      'zh-CN': '对于已部署过相同 SHA 的提交，Vercel 将跳过构建。可用退出码为 1（构建）或 0（跳过）的 shell 命令覆盖此规则。',
+      'zh-TW': '對於已部署過相同 SHA 的提交，Vercel 將略過建置。可用結束碼為 1（建置）或 0（略過）的 shell 命令覆寫此規則。',
+    },
+    'Behavior': { 'zh-CN': '行为', 'zh-TW': '行為' },
+    'Automatic': { 'zh-CN': '自动', 'zh-TW': '自動' },
+    'The Node.js version used during builds and for Serverless Functions. Redeploy to apply changes.': {
+      'zh-CN': '构建期间与无服务器函数使用的 Node.js 版本。重新部署后更改生效。',
+      'zh-TW': '建置期間與無伺服器函式使用的 Node.js 版本。重新部署後變更生效。',
+    },
+    'Roll out changes gradually by defining a traffic percentage for each stage.': {
+      'zh-CN': '通过为每个阶段定义流量百分比来逐步发布变更。',
+      'zh-TW': '透過為每個階段定義流量百分比來逐步發布變更。',
+    },
+    'Run Production builds before Pre-Production builds.': {
+      'zh-CN': '先运行生产构建，再运行预生产构建。',
+      'zh-TW': '先執行正式建置，再執行預生產建置。',
+    },
+    'Define a retention period for all Deployments for this Project. Deployments will be deleted after the defined time.': {
+      'zh-CN': '为此项目的所有部署定义保留期限。超过设定时间后部署将被删除。',
+      'zh-TW': '為此專案的所有部署定義保留期限。超過設定時間後部署將被刪除。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

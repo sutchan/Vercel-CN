@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.29.6
+ * version: 0.30.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -188,4 +188,12 @@ export const SAMPLES = [
     'zh-CN',
     '热门路径已移至各项目内的可观测性。',
   ],
+
+  // 构建与部署设置页
+  ['Framework Settings', 'zh-CN', '框架设置'],
+  ['Development Command', 'zh-TW', '開發命令'],
+  ['Override', 'zh-CN', '覆盖'],
+  ['Custom Machine', 'zh-TW', '自訂機器'],
+  ['Builds are queued, maximum of one at a time', 'zh-CN', '构建排队，每次最多一个'],
+  ['Run Production builds before Pre-Production builds.', 'zh-TW', '先執行正式建置，再執行預生產建置。'],
 ];

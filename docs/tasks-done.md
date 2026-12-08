@@ -291,3 +291,7 @@
 ## 阶段六十：部署成功结果页（v0.29.6，2026-12-08）
 
 - [x] T-103 `dict-deploy` 补部署成功结果页 9 条：生产部署标题、团队名前后片段（You deployed a new project to / in 1 minute.）、继续前往按钮片段、添加自定义域名说明、启用速度分析卡片标题与访客体验说明、智能体成为 Vercel 专家标题与提示词粘贴句；团队名 Tanox 与 Claude Code / Codex / Cursor 按边界保留原文；`scripts/samples.mjs` 补 4 条回归用例；1554 词条 / 52 规则
+
+## 阶段六十一：构建与部署设置页（v0.30.0，2026-12-08）
+
+- [x] T-104 项目设置「构建与部署」页 27 条：`dict-project-settings` 补框架设置标题与说明、开发命令、覆盖开关、根目录说明与前后片段、忽略构建步骤说明与行为 / 自动下拉、Node 版本说明、滚动发布说明、优先生产构建说明、保留策略说明；`dict-functions` 补构建机器说明与 Pro 提示、自定义机器、Basic 机器提示、机器类型链接、按需并发说明与三选项副标；`dict-deploy` 补部署检查说明；`dict-security` 补 OIDC 策略拆分两句版长句；命令示例占位与 Basic / Elastic / Turbo 档名按边界保留原文；`scripts/samples.mjs` 补 6 条回归用例；1581 词条 / 52 规则

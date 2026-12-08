@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.29.6
+ * version: 0.30.0
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片，以及新建项目多服务导入页表单与操作。带计数的资源徽标由 dict-patterns 规则处理。
@@ -25,6 +25,10 @@
       'zh-TW': '使用檢查服務商的事件或狀態，判斷部署何時升級至正式環境。',
     },
     'Add Checks': { 'zh-CN': '添加检查', 'zh-TW': '新增檢查' },
+    'Define checks needed to promote a deployment to production.': {
+      'zh-CN': '定义将部署提升到生产环境所需的检查。',
+      'zh-TW': '定義將部署提升至正式環境所需的檢查。',
+    },
     'Not Enabled': { 'zh-CN': '未启用', 'zh-TW': '未啟用' },
 
     // ── 自定义域名 ──

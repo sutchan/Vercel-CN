@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.29.6
+// @version      0.30.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -509,7 +509,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.29.1
+ * version: 0.30.0
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -595,13 +595,58 @@
       'zh-CN': 'Pro 赠送免费 .app 或 .dev 域名',
       'zh-TW': 'Pro 免費贈送 .app 或 .dev 網域',
     },
+
+    // ── 构建与部署：框架 / 根目录 / 忽略步骤 / Node / 发布与保留 ──
+    'Framework Settings': { 'zh-CN': '框架设置', 'zh-TW': '框架設定' },
+    'When using a framework for a new project, it will be automatically detected. As a result, several project settings are automatically configured to achieve the best result. You can override them below.': {
+      'zh-CN': '使用框架创建新项目时将自动检测框架。因此，多项项目设置会自动配置以获得最佳结果。你可以在下方覆盖这些设置。',
+      'zh-TW': '使用框架建立新專案時將自動偵測框架。因此，多項專案設定會自動設定以獲得最佳結果。你可以在下方覆寫這些設定。',
+    },
+    'Development Command': { 'zh-CN': '开发命令', 'zh-TW': '開發命令' },
+    'Override': { 'zh-CN': '覆盖', 'zh-TW': '覆寫' },
+    'Build and Development Settings': { 'zh-CN': '构建与开发设置', 'zh-TW': '建置與開發設定' },
+    'The directory within your project, where your code is located. Leave this field empty if your code is not located in a subdirectory.': {
+      'zh-CN': '项目中存放代码的目录。如果代码不在子目录中，请将此字段留空。',
+      'zh-TW': '專案中存放程式碼的目錄。如果程式碼不在子目錄中，請將此欄位留空。',
+    },
+    'Include files outside the root directory in the': {
+      'zh-CN': '将根目录之外的文件包含到',
+      'zh-TW': '將根目錄之外的檔案納入',
+    },
+    'Skip deployments': { 'zh-CN': '跳过部署', 'zh-TW': '略過部署' },
+    'when there are no changes to the root directory or its dependencies.': {
+      'zh-CN': '当根目录或其依赖未发生变更时。',
+      'zh-TW': '當根目錄或其依賴未發生變更時。',
+    },
+    'Vercel skips builds for commits with a previously deployed SHA. Override with a shell command that exits 1 (build) or 0 (skip).': {
+      'zh-CN': '对于已部署过相同 SHA 的提交，Vercel 将跳过构建。可用退出码为 1（构建）或 0（跳过）的 shell 命令覆盖此规则。',
+      'zh-TW': '對於已部署過相同 SHA 的提交，Vercel 將略過建置。可用結束碼為 1（建置）或 0（略過）的 shell 命令覆寫此規則。',
+    },
+    'Behavior': { 'zh-CN': '行为', 'zh-TW': '行為' },
+    'Automatic': { 'zh-CN': '自动', 'zh-TW': '自動' },
+    'The Node.js version used during builds and for Serverless Functions. Redeploy to apply changes.': {
+      'zh-CN': '构建期间与无服务器函数使用的 Node.js 版本。重新部署后更改生效。',
+      'zh-TW': '建置期間與無伺服器函式使用的 Node.js 版本。重新部署後變更生效。',
+    },
+    'Roll out changes gradually by defining a traffic percentage for each stage.': {
+      'zh-CN': '通过为每个阶段定义流量百分比来逐步发布变更。',
+      'zh-TW': '透過為每個階段定義流量百分比來逐步發布變更。',
+    },
+    'Run Production builds before Pre-Production builds.': {
+      'zh-CN': '先运行生产构建，再运行预生产构建。',
+      'zh-TW': '先執行正式建置，再執行預生產建置。',
+    },
+    'Define a retention period for all Deployments for this Project. Deployments will be deleted after the defined time.': {
+      'zh-CN': '为此项目的所有部署定义保留期限。超过设定时间后部署将被删除。',
+      'zh-TW': '為此專案的所有部署定義保留期限。超過設定時間後部署將被刪除。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.29.6
+ * version: 0.30.0
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
  * 自定义域名提示与底部能力卡片，以及新建项目多服务导入页表单与操作。带计数的资源徽标由 dict-patterns 规则处理。
@@ -625,6 +670,10 @@
       'zh-TW': '使用檢查服務商的事件或狀態，判斷部署何時升級至正式環境。',
     },
     'Add Checks': { 'zh-CN': '添加检查', 'zh-TW': '新增檢查' },
+    'Define checks needed to promote a deployment to production.': {
+      'zh-CN': '定义将部署提升到生产环境所需的检查。',
+      'zh-TW': '定義將部署提升至正式環境所需的檢查。',
+    },
     'Not Enabled': { 'zh-CN': '未启用', 'zh-TW': '未啟用' },
 
     // ── 自定义域名 ──
@@ -1151,7 +1200,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.29.3
+ * version: 0.30.0
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
@@ -1225,6 +1274,17 @@
     'Build Machines': { 'zh-CN': '构建机器', 'zh-TW': '構建機器' },
     "Choose your team's default build machine for new projects.": { 'zh-CN': '为新项目选择团队默认构建机器。', 'zh-TW': '為新專案選擇團隊預設構建機器。' },
     'Upgrade to the Pro Plan to set Elastic or Turbo as the default machine for your team.': { 'zh-CN': '升级到 Pro 方案后，可为团队将 Elastic 或 Turbo 设为默认机器。', 'zh-TW': '升級至 Pro 方案後，可為團隊將 Elastic 或 Turbo 設為預設機器。' },
+    'Choose your build settings and resources.': { 'zh-CN': '选择你的构建设置与资源。', 'zh-TW': '選擇你的建置設定與資源。' },
+    'Upgrade to the Pro Plan to set Elastic or Turbo as the build machine for this project.': {
+      'zh-CN': '升级到 Pro 方案后，可为项目将 Elastic 或 Turbo 设为构建机器。',
+      'zh-TW': '升級至 Pro 方案後，可為專案將 Elastic 或 Turbo 設為建置機器。',
+    },
+    'Custom Machine': { 'zh-CN': '自定义机器', 'zh-TW': '自訂機器' },
+    'Your next deployment will build with a Basic machine.': {
+      'zh-CN': '你的下一次部署将使用 Basic 机器构建。',
+      'zh-TW': '你的下一次部署將使用 Basic 機器建置。',
+    },
+    'build machine types': { 'zh-CN': '构建机器类型', 'zh-TW': '建置機器類型' },
     'Basic': { 'zh-CN': 'Basic', 'zh-TW': 'Basic' },
     '2 vCPUs and 8 GB memory, cost-effective builds for smaller projects': { 'zh-CN': '2 vCPU 与 8 GB 内存，适合较小项目的高性价比构建。', 'zh-TW': '2 vCPU 與 8 GB 記憶體，適合較小專案的高性價比構建。' },
     'or learn more about': { 'zh-CN': '或了解更多关于', 'zh-TW': '或進一步瞭解' },
@@ -1236,6 +1296,13 @@
     'One build per branch at a time. Branches run in parallel.': { 'zh-CN': '每个分支一次运行一个构建。分支之间并行运行。', 'zh-TW': '每個分支一次執行一個構建。分支之間平行執行。' },
     'Disable On-Demand Concurrent Builds': { 'zh-CN': '禁用按需并发构建', 'zh-TW': '停用按需並行構建' },
     'Run one build at a time. Others queue.': { 'zh-CN': '一次运行一个构建，其余排队。', 'zh-TW': '一次執行一個構建，其餘排入佇列。' },
+    'Skip the build queue and build deployments immediately. Usage costs apply per build minute.': {
+      'zh-CN': '跳过构建队列并立即构建部署。用量按构建分钟计费。',
+      'zh-TW': '略過建置佇列並立即建置部署。用量按建置分鐘計費。',
+    },
+    'Skip the queue for all builds': { 'zh-CN': '所有构建均跳过队列', 'zh-TW': '所有建置皆略過佇列' },
+    'New deployments within a branch are queued': { 'zh-CN': '分支内的新部署排队等待', 'zh-TW': '分支內的新部署排入佇列' },
+    'Builds are queued, maximum of one at a time': { 'zh-CN': '构建排队，每次最多一个', 'zh-TW': '建置排入佇列，每次最多一個' },
     'Immediate': { 'zh-CN': '立即', 'zh-TW': '立即' },
     'Per Branch': { 'zh-CN': '按分支', 'zh-TW': '按分支' },
     'Learn more about On-Demand Concurrent Builds': { 'zh-CN': '了解按需并发构建详情', 'zh-TW': '進一步瞭解按需並行構建' },
@@ -2488,7 +2555,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（安全）
  * path: src/dict-security.js
- * version: 0.24.0
+ * version: 0.30.0
  *
  * 安全与隐私设置页的看板、令牌吊销、Git 范围、提交验证、密钥、审计日志、
  * 身份配置、双重验证强制、IP 可见性与封禁规则等整句文案。
@@ -2547,6 +2614,10 @@
     'Configure policies that exchange OIDC tokens from external identity providers for Vercel CLI, VCR, or Turborepo CLI access tokens.': {
       'zh-CN': '配置策略，将外部身份提供商的 OIDC 令牌交换为 Vercel CLI、VCR 或 Turborepo CLI 访问令牌。',
       'zh-TW': '設定原則，將外部身分供應商的 OIDC 權杖交換為 Vercel CLI、VCR 或 Turborepo CLI 存取權杖。',
+    },
+    'Configure policies that exchange OIDC tokens from external identity providers for Vercel CLI or VCR access tokens. Turborepo CLI policies are configured at the team level.': {
+      'zh-CN': '配置策略，将外部身份提供商的 OIDC 令牌交换为 Vercel CLI 或 VCR 访问令牌。Turborepo CLI 策略在团队层级配置。',
+      'zh-TW': '設定原則，將外部身分供應商的 OIDC 權杖交換為 Vercel CLI 或 VCR 存取權杖。Turborepo CLI 原則在團隊層級設定。',
     },
     'Vercel CLI Policies': { 'zh-CN': 'Vercel CLI 策略', 'zh-TW': 'Vercel CLI 原則' },
     'VCR Policies': { 'zh-CN': 'VCR 策略', 'zh-TW': 'VCR 原則' },

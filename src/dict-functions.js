@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.29.3
+ * version: 0.30.0
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
@@ -75,6 +75,17 @@
     'Build Machines': { 'zh-CN': '构建机器', 'zh-TW': '構建機器' },
     "Choose your team's default build machine for new projects.": { 'zh-CN': '为新项目选择团队默认构建机器。', 'zh-TW': '為新專案選擇團隊預設構建機器。' },
     'Upgrade to the Pro Plan to set Elastic or Turbo as the default machine for your team.': { 'zh-CN': '升级到 Pro 方案后，可为团队将 Elastic 或 Turbo 设为默认机器。', 'zh-TW': '升級至 Pro 方案後，可為團隊將 Elastic 或 Turbo 設為預設機器。' },
+    'Choose your build settings and resources.': { 'zh-CN': '选择你的构建设置与资源。', 'zh-TW': '選擇你的建置設定與資源。' },
+    'Upgrade to the Pro Plan to set Elastic or Turbo as the build machine for this project.': {
+      'zh-CN': '升级到 Pro 方案后，可为项目将 Elastic 或 Turbo 设为构建机器。',
+      'zh-TW': '升級至 Pro 方案後，可為專案將 Elastic 或 Turbo 設為建置機器。',
+    },
+    'Custom Machine': { 'zh-CN': '自定义机器', 'zh-TW': '自訂機器' },
+    'Your next deployment will build with a Basic machine.': {
+      'zh-CN': '你的下一次部署将使用 Basic 机器构建。',
+      'zh-TW': '你的下一次部署將使用 Basic 機器建置。',
+    },
+    'build machine types': { 'zh-CN': '构建机器类型', 'zh-TW': '建置機器類型' },
     'Basic': { 'zh-CN': 'Basic', 'zh-TW': 'Basic' },
     '2 vCPUs and 8 GB memory, cost-effective builds for smaller projects': { 'zh-CN': '2 vCPU 与 8 GB 内存，适合较小项目的高性价比构建。', 'zh-TW': '2 vCPU 與 8 GB 記憶體，適合較小專案的高性價比構建。' },
     'or learn more about': { 'zh-CN': '或了解更多关于', 'zh-TW': '或進一步瞭解' },
@@ -86,6 +97,13 @@
     'One build per branch at a time. Branches run in parallel.': { 'zh-CN': '每个分支一次运行一个构建。分支之间并行运行。', 'zh-TW': '每個分支一次執行一個構建。分支之間平行執行。' },
     'Disable On-Demand Concurrent Builds': { 'zh-CN': '禁用按需并发构建', 'zh-TW': '停用按需並行構建' },
     'Run one build at a time. Others queue.': { 'zh-CN': '一次运行一个构建，其余排队。', 'zh-TW': '一次執行一個構建，其餘排入佇列。' },
+    'Skip the build queue and build deployments immediately. Usage costs apply per build minute.': {
+      'zh-CN': '跳过构建队列并立即构建部署。用量按构建分钟计费。',
+      'zh-TW': '略過建置佇列並立即建置部署。用量按建置分鐘計費。',
+    },
+    'Skip the queue for all builds': { 'zh-CN': '所有构建均跳过队列', 'zh-TW': '所有建置皆略過佇列' },
+    'New deployments within a branch are queued': { 'zh-CN': '分支内的新部署排队等待', 'zh-TW': '分支內的新部署排入佇列' },
+    'Builds are queued, maximum of one at a time': { 'zh-CN': '构建排队，每次最多一个', 'zh-TW': '建置排入佇列，每次最多一個' },
     'Immediate': { 'zh-CN': '立即', 'zh-TW': '立即' },
     'Per Branch': { 'zh-CN': '按分支', 'zh-TW': '按分支' },
     'Learn more about On-Demand Concurrent Builds': { 'zh-CN': '了解按需并发构建详情', 'zh-TW': '進一步瞭解按需並行構建' },
