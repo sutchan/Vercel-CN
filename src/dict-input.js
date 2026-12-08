@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：输入框与属性文案
  * path: src/dict-input.js
- * version: 0.29.2
+ * version: 0.31.1
  *
  * 覆盖 placeholder / title / aria-label / alt 等展示属性文案。
  * 这些字符串不是文本节点，由 scanner.translateAttrs 单独处理。
@@ -26,5 +26,8 @@
 
     // ── 构建日志搜索 ──
     'Find in logs': { 'zh-CN': '在日志中查找', 'zh-TW': '在日誌中尋找' },
+
+    // ── Passport 连接下拉 ──
+    'Select connection': { 'zh-CN': '选择连接', 'zh-TW': '選擇連線' },
   });
 })((window.VercelCN = window.VercelCN || {}));

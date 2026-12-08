@@ -299,3 +299,7 @@
 ## 阶段六十二：部署保护设置页（v0.31.0，2026-12-08）
 
 - [x] T-105 项目设置「部署保护」页 32 条：`dict-deploy` 补 Vercel 身份验证与登录开关、密码说明与开关、付费片段、受信任来源说明与条目、受信任 IP 说明与开关、IP/CIDR 标签、自动化绕过保护标题 / 说明 / 占位与添加密钥按钮；`dict-project-settings` 补可分享链接标题与两段说明、空态文案、团队设置查看全部、保护例外标题与说明、OPTIONS 允许列表标题 / 说明 / 开关、Sourcemaps 标题与说明；请求头 x-vercel-protection-bypass、环境变量 VERCEL_AUTOMATION_BYPASS_SECRET、CIDR、CORS 等标识按边界保留原文；`scripts/samples.mjs` 补 6 条回归用例；1613 词条 / 52 规则
+
+## 阶段六十三：Passport 连接设置页（v0.31.1，2026-12-08）
+
+- [x] T-106 `dict-project-settings` 补 Passport 页 5 条：创建连接按钮、身份提供商登录说明、Passport 详情链接、连接选择说明、Enterprise 套餐提示；`dict-input` 补连接下拉占位 Select connection；Passport 产品名按边界保留原文；`scripts/samples.mjs` 补 2 条回归用例；1619 词条 / 52 规则

@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.31.0
+ * version: 0.31.1
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -204,4 +204,8 @@ export const SAMPLES = [
   ['Shareable Links', 'zh-TW', '可分享連結'],
   ['Deployment Protection Exceptions', 'zh-CN', '部署保护例外'],
   ['Protected Sourcemaps', 'zh-TW', '受保護 Sourcemaps'],
+
+  // Passport 连接设置页
+  ['Create Connection', 'zh-CN', '创建连接'],
+  ['Passport is only available on Enterprise plans.', 'zh-TW', 'Passport 僅在 Enterprise 方案中可用。'],
 ];

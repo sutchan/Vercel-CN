@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.31.0
+ * version: 0.31.1
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -164,6 +164,22 @@
     'Ensures sourcemaps are only accessible to authenticated team members.': {
       'zh-CN': '确保 Sourcemap 仅可供已认证的团队成员访问。',
       'zh-TW': '確保 Sourcemap 僅可供已驗證的團隊成員存取。',
+    },
+
+    // ── Passport 身份提供商连接 ──
+    'Create Connection': { 'zh-CN': '创建连接', 'zh-TW': '建立連線' },
+    'Require visitors to sign in with your identity provider before accessing your deployments. Each project uses one connection.': {
+      'zh-CN': '要求访客在访问部署前使用身份提供商登录。每个项目使用一个连接。',
+      'zh-TW': '要求訪客在存取部署前使用身分提供商登入。每個專案使用一個連線。',
+    },
+    'Learn more about Passport': { 'zh-CN': '了解 Passport 详情', 'zh-TW': '瞭解 Passport 詳情' },
+    'Choose the connection this project uses for Passport. A connection links Passport to your identity provider.': {
+      'zh-CN': '选择本项目用于 Passport 的连接。连接会将 Passport 关联到你的身份提供商。',
+      'zh-TW': '選擇本專案用於 Passport 的連線。連線會將 Passport 關聯到你的身分提供商。',
+    },
+    'Passport is only available on Enterprise plans.': {
+      'zh-CN': 'Passport 仅在 Enterprise 套餐中可用。',
+      'zh-TW': 'Passport 僅在 Enterprise 方案中可用。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
