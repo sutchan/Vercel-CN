@@ -115,6 +115,7 @@
 
 - [ ] 外部翻译 API 兜底（未命中词典时）
 - [ ] 词典在线更新 / 用户自定义词典
+- [ ] T-129 展示页迁移 Next.js：方案与 Blob 选型见 `docs/nextjs-migration.md`；待确认渲染形态（静态导出 / SSR-ISR / 混合）、路由范式（App / Pages Router）、迁移范围（仅 `site/` / 含 `docs/` 落地页）、Blob 交付深度后立项；现网 `site/index.html` 在 Next 工程 CI 构建与主题/统计验证通过前保持可用
 
 ## 任务流转
 

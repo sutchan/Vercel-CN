@@ -27,6 +27,7 @@
 - [安全策略](https://github.com/sutchan/Vercel-cn/blob/main/.github/SECURITY.md)
 - [项目主页](https://sutchan.github.io/Vercel-cn/)：GitHub Pages 落地页，含 title / canonical / OG 与 JSON-LD 结构化数据
 - [SEO/GEO 方案](https://github.com/sutchan/Vercel-cn/blob/main/docs/seo-geo.md)：关键词矩阵、各位置方案与评估口径
+- [Next.js 迁移方案与 Blob 选型](https://github.com/sutchan/Vercel-cn/blob/main/docs/nextjs-migration.md)：展示页迁移目标结构、选型理由、数据 Blob 适配判定与建议
 
 ## Wiki
 
