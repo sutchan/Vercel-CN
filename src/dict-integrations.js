@@ -92,5 +92,18 @@
     },
     'Create App': { 'zh-CN': '创建应用', 'zh-TW': '建立應用程式' },
     'No Apps found.': { 'zh-CN': '未找到应用。', 'zh-TW': '找不到應用程式。' },
+
+    // ── 部署推荐集成 ──
+    'Optional Integrations': { 'zh-CN': '可选集成', 'zh-TW': '可選整合' },
+    'Recommended Integrations': { 'zh-CN': '推荐集成', 'zh-TW': '推薦整合' },
+    'Set up the products or services used in this project directly from your Vercel dashboard': {
+      'zh-CN': '直接在 Vercel 控制台中为本项目配置所需的产品或服务',
+      'zh-TW': '直接在 Vercel 控制台中為本專案設定所需的產品或服務',
+    },
+    'Free autoscaling Postgres': { 'zh-CN': '免费自动扩缩容 Postgres', 'zh-TW': '免費自動擴充 Postgres' },
+    'created. Review the recommended integrations below, then deploy.': {
+      'zh-CN': '已创建。请查看下方推荐的集成，然后部署。',
+      'zh-TW': '已建立。請查看下方推薦的整合，然後部署。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

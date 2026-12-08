@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.32.0
+// @version      0.33.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1713,6 +1713,19 @@
     },
     'Create App': { 'zh-CN': '创建应用', 'zh-TW': '建立應用程式' },
     'No Apps found.': { 'zh-CN': '未找到应用。', 'zh-TW': '找不到應用程式。' },
+
+    // ── 部署推荐集成 ──
+    'Optional Integrations': { 'zh-CN': '可选集成', 'zh-TW': '可選整合' },
+    'Recommended Integrations': { 'zh-CN': '推荐集成', 'zh-TW': '推薦整合' },
+    'Set up the products or services used in this project directly from your Vercel dashboard': {
+      'zh-CN': '直接在 Vercel 控制台中为本项目配置所需的产品或服务',
+      'zh-TW': '直接在 Vercel 控制台中為本專案設定所需的產品或服務',
+    },
+    'Free autoscaling Postgres': { 'zh-CN': '免费自动扩缩容 Postgres', 'zh-TW': '免費自動擴充 Postgres' },
+    'created. Review the recommended integrations below, then deploy.': {
+      'zh-CN': '已创建。请查看下方推荐的集成，然后部署。',
+      'zh-TW': '已建立。請查看下方推薦的整合，然後部署。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -1892,7 +1905,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.29.1
+ * version: 0.33.0
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -1957,6 +1970,27 @@
     'Request an Integration': { 'zh-CN': '申请集成', 'zh-TW': '申請整合' },
     'Searching': { 'zh-CN': '搜索中', 'zh-TW': '搜尋中' },
     'Loading status…': { 'zh-CN': '正在加载状态…', 'zh-TW': '正在載入狀態…' },
+
+    // ── 沙箱区域设置 ──
+    'Sandbox Regions': { 'zh-CN': '沙箱区域', 'zh-TW': '沙箱區域' },
+    "This is the region on Vercel's network that sandboxes created by this project will run in by default. It should be close to any data source that your sandboxes query.": {
+      'zh-CN': '这是 Vercel 网络上本项目创建的沙箱默认运行所在的区域。应尽量靠近沙箱查询的数据源。',
+      'zh-TW': '這是 Vercel 網路上本專案建立的沙箱預設執行所在的區域。應盡量靠近沙箱查詢的資料來源。',
+    },
+    'Sandboxes can use snapshots and Drives from the same region. After changing the main region, snapshots and drives that are not available in it cannot be used to create or resume sandboxes.': {
+      'zh-CN': '沙箱只能使用同一区域内的快照与 Drives。更改主区域后，该区域内不可用的快照与 Drives 将无法用于创建或恢复沙箱。',
+      'zh-TW': '沙箱只能使用同一區域內的快照與 Drives。變更主要區域後，該區域內不可用的快照與 Drives 將無法用於建立或還原沙箱。',
+    },
+    'Main region': { 'zh-CN': '主区域', 'zh-TW': '主要區域' },
+    'Fallback regions': { 'zh-CN': '备用区域', 'zh-TW': '備用區域' },
+    'Sandboxes fall back to these regions when the main region is unavailable.': {
+      'zh-CN': '主区域不可用时，沙箱将回退到这些区域。',
+      'zh-TW': '主要區域無法使用時，沙箱將退回這些區域。',
+    },
+    'Fallback regions are available on the Pro and Enterprise plans. Upgrade to Pro.': {
+      'zh-CN': '备用区域在 Pro 与 Enterprise 套餐中可用。升级到 Pro。',
+      'zh-TW': '備用區域在 Pro 與 Enterprise 方案中可用。升級至 Pro。',
+    },
 
     // ── Tips 推荐卡片 ──
     'Quick Navigation': { 'zh-CN': '快速导航', 'zh-TW': '快速導覽' },

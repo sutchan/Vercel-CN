@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.32.0
+ * version: 0.33.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -215,4 +215,19 @@ export const SAMPLES = [
   ['Advanced Settings', 'zh-CN', '高级设置'],
   ['A new Deployment is required for your changes to take effect.', 'zh-TW', '需重新部署一次，變更才會生效。'],
   ['Predictable performance for production workloads', 'zh-CN', '为生产负载提供可预测的性能'],
+
+  // 沙箱区域设置页
+  ['Sandbox Regions', 'zh-CN', '沙箱区域'],
+  ['Main region', 'zh-TW', '主要區域'],
+  ['Fallback regions', 'zh-CN', '备用区域'],
+  ['Sandboxes fall back to these regions when the main region is unavailable.', 'zh-TW', '主要區域無法使用時，沙箱將退回這些區域。'],
+  ['Optional Integrations', 'zh-CN', '可选集成'],
+  ['Recommended Integrations', 'zh-TW', '推薦整合'],
+  [
+    'Set up the products or services used in this project directly from your Vercel dashboard',
+    'zh-TW',
+    '直接在 Vercel 控制台中為本專案設定所需的產品或服務',
+  ],
+  ['Free autoscaling Postgres', 'zh-CN', '免费自动扩缩容 Postgres'],
+  ['created. Review the recommended integrations below, then deploy.', 'zh-TW', '已建立。請查看下方推薦的整合，然後部署。'],
 ];

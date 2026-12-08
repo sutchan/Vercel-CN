@@ -307,3 +307,7 @@
 ## 阶段六十四：函数设置页（v0.32.0，2026-12-08）
 
 - [x] T-107 项目设置「函数」页 17 条：`dict-functions` 补六大函数区域名（欧洲 / 北美 / 南美 / 亚太 / 非洲 / 中东）与 Function Regions 链接；`dict-project-settings` 补高级设置标题与说明、更改生效提示、函数区域选择说明；`dict-observe` 补 Fluid Compute 说明与指标链接、CPU 利用率说明、当前规格提示、标准 / 性能两档副标；vCPU / Memory / SSR 等规格与缩写按边界保留原文；`scripts/samples.mjs` 补 5 条回归用例；1636 词条 / 52 规则
+
+## 阶段六十五：沙箱区域设置页（v0.33.0，2026-12-08）
+
+- [x] T-108 项目设置「沙箱区域」页 7 条：`dict-product` 补沙箱区域标题、默认运行区域说明、快照与 Drives 同区域提示、主区域 / 备用区域标签、回退说明、Pro 与 Enterprise 套餐提示；城市节点码与 Drives 产品名按边界保留原文；顺带把遗留的 5 条部署推荐集成词条从 `dict-deploy` 分流至 `dict-integrations`，解除 deploy 200 行上限；`scripts/samples.mjs` 补 4 条回归用例；1648 词条 / 52 规则
