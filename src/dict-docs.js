@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（文档中心）
  * path: src/dict-docs.js
- * version: 0.34.0
+ * version: 0.34.1
  *
  * 文档中心卡片的功能描述（部署 / 缓存 / 安全 / AI 等）。
  * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
@@ -137,6 +137,21 @@
     'These deployments have been deleted based on your defined retention policy. Most deployments can be restored for as long as they existed before they were deleted, from a minimum of 1 day to a maximum of 30 days.': {
       'zh-CN': '这些部署依据你设定的保留策略删除。多数部署在被删除前存在多久，就可恢复多久，最短 1 天、最长 30 天。',
       'zh-TW': '這些部署依你設定的保留原則刪除。多數部署在被刪除前存在多久，就可還原多久，最短 1 天、最長 30 天。',
+    },
+
+    // ── 项目设置网络页 ──
+    'Connect your Vercel projects to backend services securely.': {
+      'zh-CN': '安全地将你的 Vercel 项目连接到后端服务。',
+      'zh-TW': '安全地將你的 Vercel 專案連線至後端服務。',
+    },
+    'Advanced Networking': { 'zh-CN': '高级网络', 'zh-TW': '進階網路' },
+    'Static IPs and AWS PrivateLink for fixed outbound traffic and secure, private service access.': {
+      'zh-CN': '静态 IP 与 AWS PrivateLink，用于固定出站流量及安全的私有服务访问。',
+      'zh-TW': '靜態 IP 與 AWS PrivateLink，用於固定出站流量及安全的私有服務存取。',
+    },
+    'Manage your project environment configuration for your Secure Compute network. Contact Support to request creating a network.': {
+      'zh-CN': '管理安全计算网络的项目环境配置。如需创建网络，请联系支持。',
+      'zh-TW': '管理安全運算網路的專案環境設定。如需建立網路，請聯絡支援。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

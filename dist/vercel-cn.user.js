@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.34.0
+// @version      0.34.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1958,6 +1958,81 @@
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：升级 Pro 结账弹窗
+ * path: src/dict-checkout.js
+ * version: 0.35.0
+ *
+ * 覆盖「升级 Tanox to Pro」结账弹窗：升级说明、已含额度、账单地址表单、
+ * 税号选择、费用表与扣款说明；金额与档位数字走动态规则。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add(
+    {
+      // ── 弹窗标题与说明 ──
+      'Unlock collaboration and improved performance.': {
+        'zh-CN': '解锁协作与更佳性能。',
+        'zh-TW': '解鎖協作與更佳效能。',
+      },
+      'Included credit': { 'zh-CN': '已含额度', 'zh-TW': '已含額度' },
+
+      // ── 账单地址表单 ──
+      Country: { 'zh-CN': '国家/地区', 'zh-TW': '國家/地區' },
+      'Search countries': { 'zh-CN': '搜索国家/地区', 'zh-TW': '搜尋國家/地區' },
+      'Street Address': { 'zh-CN': '街道地址', 'zh-TW': '街道地址' },
+      "Use the billing address as my team's primary address": {
+        'zh-CN': '将账单地址用作团队的主要地址',
+        'zh-TW': '將帳單地址作為團隊的主要地址',
+      },
+      'Tax ID (Optional)': { 'zh-CN': '税号（可选）', 'zh-TW': '統一編號（選填）' },
+      'EU VAT number': { 'zh-CN': '欧盟增值税号', 'zh-TW': '歐盟增值稅號' },
+
+      // ── 费用表 ──
+      Cost: { 'zh-CN': '费用', 'zh-TW': '費用' },
+      Total: { 'zh-CN': '总计', 'zh-TW': '總計' },
+      'for more information.': { 'zh-CN': '了解更多。', 'zh-TW': '進一步瞭解。' },
+    },
+    [
+      // 扣款与续费长句（金额、CDN 请求档位为变量）
+      {
+        test:
+          /^You will be charged \$(\d+(?:\.\d+)?) immediately\. Renews monthly in advance at \$(\d+(?:\.\d+)?) plus your Flat Rate CDN tier and applicable taxes\. Flat Rate CDN includes protection from unexpected spikes in traffic\. If your usage exceeds (\d+(?:\.\d+)?[MK]) CDN Requests, you will move to the matching Flat Rate CDN tier at your next billing cycle\. Other metered features bill in arrears per$/,
+        'zh-CN':
+          '将立即扣款 $$$1，之后每月预付续费 $$$2，另加固定费率 CDN 档位费用与适用税费。固定费率 CDN 含意外流量峰值防护；用量超过 $3 次 CDN 请求时，将在下一账单周期转入对应的固定费率 CDN 档位。其他按量计费功能按 ',
+        'zh-TW':
+          '將立即扣款 $$$1，之後每月預付續費 $$$2，另加固定費率 CDN 等級費用與適用稅費。固定費率 CDN 含意外流量尖峰防護；用量超過 $3 次 CDN 請求時，將於下一帳單週期轉入對應的固定費率 CDN 等級。其他計量功能按 ',
+      },
+      // 该长句被链接拆开的尾部片段
+      {
+        test: /^\. Downgrade or cancel any time in Settings\. See$/,
+        'zh-CN': '。可随时在设置中降级或取消。参见 ',
+        'zh-TW': '。可隨時在設定中降級或取消。參見 ',
+      },
+      // CDN 请求档位行（如 "1M CDN requests included - Tiers from 10M (+$20/mo) up to 150M (+$300/mo)"）
+      {
+        test:
+          /^(\d+(?:\.\d+)?[MK]) CDN requests included - Tiers from (\d+(?:\.\d+)?[MK]) \(\+\$(\d+)\/mo\) up to (\d+(?:\.\d+)?[MK]) \(\+\$(\d+)\/mo\)$/,
+        'zh-CN': '已含 $1 次 CDN 请求 - 各档从 $2（+$$$3/月）至 $4（+$$$5/月）',
+        'zh-TW': '已含 $1 次 CDN 請求 - 各級從 $2（+$$$3/月）至 $4（+$$$5/月）',
+      },
+      // 席位行（如 "1 member"）
+      {
+        test: /^(\d+) members?$/i,
+        'zh-CN': '$1 名成员',
+        'zh-TW': '$1 位成員',
+      },
+      // 月费价签（如 "$20 / month"）
+      {
+        test: /^\$(\d+(?:\.\d+)?) \/ month$/,
+        'zh-CN': '$$$1 / 月',
+        'zh-TW': '$$$1 / 月',
+      },
+    ]
+  );
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
  * version: 0.34.0
@@ -3009,7 +3084,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（文档中心）
  * path: src/dict-docs.js
- * version: 0.34.0
+ * version: 0.34.1
  *
  * 文档中心卡片的功能描述（部署 / 缓存 / 安全 / AI 等）。
  * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
@@ -3145,6 +3220,21 @@
     'These deployments have been deleted based on your defined retention policy. Most deployments can be restored for as long as they existed before they were deleted, from a minimum of 1 day to a maximum of 30 days.': {
       'zh-CN': '这些部署依据你设定的保留策略删除。多数部署在被删除前存在多久，就可恢复多久，最短 1 天、最长 30 天。',
       'zh-TW': '這些部署依你設定的保留原則刪除。多數部署在被刪除前存在多久，就可還原多久，最短 1 天、最長 30 天。',
+    },
+
+    // ── 项目设置网络页 ──
+    'Connect your Vercel projects to backend services securely.': {
+      'zh-CN': '安全地将你的 Vercel 项目连接到后端服务。',
+      'zh-TW': '安全地將你的 Vercel 專案連線至後端服務。',
+    },
+    'Advanced Networking': { 'zh-CN': '高级网络', 'zh-TW': '進階網路' },
+    'Static IPs and AWS PrivateLink for fixed outbound traffic and secure, private service access.': {
+      'zh-CN': '静态 IP 与 AWS PrivateLink，用于固定出站流量及安全的私有服务访问。',
+      'zh-TW': '靜態 IP 與 AWS PrivateLink，用於固定出站流量及安全的私有服務存取。',
+    },
+    'Manage your project environment configuration for your Secure Compute network. Contact Support to request creating a network.': {
+      'zh-CN': '管理安全计算网络的项目环境配置。如需创建网络，请联系支持。',
+      'zh-TW': '管理安全運算網路的專案環境設定。如需建立網路，請聯絡支援。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

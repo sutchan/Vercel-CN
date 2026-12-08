@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.34.0
+ * version: 0.34.1
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -252,4 +252,14 @@ export const SAMPLES = [
   ['Secure Backend Access with OIDC Federation', 'zh-TW', '透過 OIDC 聯邦安全存取後端'],
   ['Recently Deleted Deployments', 'zh-CN', '最近删除的部署'],
   ['No recently deleted deployments were found.', 'zh-TW', '找不到最近刪除的部署。'],
+
+  // 网络设置页
+  ['Advanced Networking', 'zh-CN', '高级网络'],
+  ['Connect your Vercel projects to backend services securely.', 'zh-TW', '安全地將你的 Vercel 專案連線至後端服務。'],
+  ['Unlock collaboration and improved performance.', 'zh-CN', '解锁协作与更佳性能。'],
+  ['Search countries', 'zh-TW', '搜尋國家/地區'],
+  ['Tax ID (Optional)', 'zh-CN', '税号（可选）'],
+  ['EU VAT number', 'zh-TW', '歐盟增值稅號'],
+  ['Cost', 'zh-CN', '费用'],
+  ['for more information.', 'zh-TW', '進一步瞭解。'],
 ];

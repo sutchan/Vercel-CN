@@ -20,6 +20,11 @@
 - 文档全面同步（2026-12-08）：`docs/项目规范.md` 升 V1.27（文档体系补模板与 `docs/assets/`、新增对外元信息同步条款、版本槽位补 `CITATION.cff`、可见性表述与现状对齐、验收清单增加文档一致性项）；`llms.txt` 补 Pages / Wiki / Release 与方案文档入口；`CITATION.cff` 补 `date-released` 并把主页指向 Pages；README 相关链接补项目主页与 `llms.txt`；任务 T-98 / T-99 / T-100 归档
 - 文档批次本身不含功能与词条变化；同批功能发布见 [0.29.3]
 
+## [0.34.1] - 2026-12-08
+
+- 项目设置「网络」页 4 条：页面连接说明、Advanced Networking 标题、静态 IP 与 PrivateLink 出站说明、安全计算网络环境配置说明；AWS / PrivateLink 等品牌与缩写按边界保留原文；1685 词条 / 52 规则
+- 升级 Pro 结账弹窗新增 `dict-checkout` 子模块：升级说明、已含额度、国家/地区与街道地址、团队主要地址、税号与欧盟增值税号、费用表共 15 条词条，另有 5 条动态规则覆盖扣款续费长句（含三个金额变量）、CDN 请求档位行、席位计数与月费价签；`dict-pricing` 与本期合并计 21 个子模块（20 业务域 + 1 动态规则），1696 词条 / 57 规则
+
 ## [0.34.0] - 2026-12-08
 
 - 项目设置「安全」页整批覆盖 18 条：构建日志与源码保护标题与说明、Git Fork 保护标题与说明、OIDC 联邦后端访问标题与说明、颁发者模式与令牌字段（Claim / Kind / Issuer / Subject / Issued At / Not Before / Global）、最近删除的部署标题与空态；OpenID Connect / JSON Web Token / OIDC / SAML 等缩写按边界保留原文
