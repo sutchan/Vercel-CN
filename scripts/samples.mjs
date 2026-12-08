@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.33.1
+ * version: 0.34.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -234,4 +234,22 @@ export const SAMPLES = [
   // 微前端空态页
   ['This project is not a microfrontend', 'zh-CN', '本项目不是微前端'],
   ['Create Group', 'zh-TW', '建立群組'],
+  ["What's included", 'zh-CN', '包含内容'],
+  ['Protection from unexpected traffic spikes', 'zh-TW', '防禦意外的流量尖峰'],
+  ['Claim one domain from select TLDs', 'zh-CN', '可从指定后缀中免费领取一个域名'],
+  ['Advanced monitoring and longer retention', 'zh-TW', '進階監控與更長的資料保留期'],
+  ['No build queuing by default', 'zh-CN', '默认无需排队构建'],
+  ['Collaborate with your team', 'zh-TW', '與團隊協作'],
+  ['Investigate issues and manage your infrastructure', 'zh-CN', '排查问题并管理你的基础设施'],
+  ['Cold start prevention and skew protection', 'zh-TW', '冷啟動預防與版本偏差保護'],
+  ['Custom rules and rate limiting', 'zh-CN', '自定义规则与速率限制'],
+  ['Faster builds that dynamically scale to your needs', 'zh-TW', '依需求動態擴充的更快速建置'],
+  ['SAML SSO, HIPAA BAA, and more', 'zh-CN', 'SAML 单点登录、HIPAA BAA 等'],
+  ['Learn more about pricing', 'zh-TW', '進一步瞭解定價'],
+
+  // 安全设置页
+  ['Git Fork Protection', 'zh-CN', 'Git Fork 保护'],
+  ['Secure Backend Access with OIDC Federation', 'zh-TW', '透過 OIDC 聯邦安全存取後端'],
+  ['Recently Deleted Deployments', 'zh-CN', '最近删除的部署'],
+  ['No recently deleted deployments were found.', 'zh-TW', '找不到最近刪除的部署。'],
 ];

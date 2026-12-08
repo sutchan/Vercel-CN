@@ -17,6 +17,7 @@ export const MODULES = [
   'dict-observe',
   'dict-integrations',
   'dict-site',
+  'dict-pricing',
   'dict-product',
   'dict-console',
   'dict-input',

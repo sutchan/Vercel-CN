@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（文档中心）
  * path: src/dict-docs.js
- * version: 0.8.0
+ * version: 0.34.0
  *
  * 文档中心卡片的功能描述（部署 / 缓存 / 安全 / AI 等）。
  * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
@@ -113,6 +113,30 @@
     "Build durable, observable applications and AI agents with the Workflow SDK on a fully managed platform.": {
       'zh-CN': '在完全托管的平台上，使用 Workflow SDK 构建持久、可观测的应用与 AI 智能体。',
       'zh-TW': '在完全託管的平台上，使用 Workflow SDK 建置持久、可觀測的應用程式與 AI 智慧代理。',
+    },
+
+    // ── 项目设置安全页：标题与说明 ──
+    'Build Logs and Source Protection': { 'zh-CN': '构建日志与源码保护', 'zh-TW': '建置日誌與原始碼保護' },
+    "Ensures visitors of the /_logs and /_src paths of your Production and Pre-Production Deployments must log in with Vercel (requires being a member of your team) to see the Source, Logs and Deployment Status.": {
+      'zh-CN': '确保生产与预生产部署的 /_logs 和 /_src 路径访客必须登录 Vercel（需为团队成员），才能查看源码、日志与部署状态。',
+      'zh-TW': '確保正式與預生產部署的 /_logs 和 /_src 路徑訪客必須登入 Vercel（需為團隊成員），才能檢視原始碼、日誌與部署狀態。',
+    },
+    'Git Fork Protection': { 'zh-CN': 'Git Fork 保护', 'zh-TW': 'Git Fork 保護' },
+    'Ensures that pull requests targeting your Git repository are authorized by a member of your team before deploying your project.': {
+      'zh-CN': '确保指向 Git 仓库的拉取请求在部署项目前，已获得团队成员授权。',
+      'zh-TW': '確保指向 Git 儲存庫的 Pull Request 在部署專案前，已獲得團隊成員授權。',
+    },
+    'Secure Backend Access with OIDC Federation': {
+      'zh-CN': '通过 OIDC 联邦安全访问后端',
+      'zh-TW': '透過 OIDC 聯邦安全存取後端',
+    },
+    'Authenticate with your cloud providers using OpenID Connect JSON Web Tokens.': {
+      'zh-CN': '使用 OpenID Connect JSON Web 令牌向云提供商进行身份验证。',
+      'zh-TW': '使用 OpenID Connect JSON Web 權杖向雲端提供者進行身分驗證。',
+    },
+    'These deployments have been deleted based on your defined retention policy. Most deployments can be restored for as long as they existed before they were deleted, from a minimum of 1 day to a maximum of 30 days.': {
+      'zh-CN': '这些部署依据你设定的保留策略删除。多数部署在被删除前存在多久，就可恢复多久，最短 1 天、最长 30 天。',
+      'zh-TW': '這些部署依你設定的保留原則刪除。多數部署在被刪除前存在多久，就可還原多久，最短 1 天、最長 30 天。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

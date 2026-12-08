@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.33.1
+ * version: 0.34.0
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -99,6 +99,23 @@
       'zh-TW': '建立一個新的微前端群組以開始使用。',
     },
     'Create Group': { 'zh-CN': '创建组', 'zh-TW': '建立群組' },
+
+    // ── OIDC 联邦令牌字段 ──
+    'Issuer Mode': { 'zh-CN': '颁发者模式', 'zh-TW': '簽發者模式' },
+    'Global': { 'zh-CN': '全局', 'zh-TW': '全域' },
+    'Claim': { 'zh-CN': '声明', 'zh-TW': '宣告' },
+    'Kind': { 'zh-CN': '类型', 'zh-TW': '類型' },
+    'Issuer': { 'zh-CN': '颁发者', 'zh-TW': '簽發者' },
+    'Subject': { 'zh-CN': '主体', 'zh-TW': '主體' },
+    'Issued At': { 'zh-CN': '颁发时间', 'zh-TW': '簽發時間' },
+    'Not Before': { 'zh-CN': '生效前', 'zh-TW': '生效前' },
+
+    // ── 最近删除的部署 ──
+    'Recently Deleted Deployments': { 'zh-CN': '最近删除的部署', 'zh-TW': '最近刪除的部署' },
+    'No recently deleted deployments were found.': {
+      'zh-CN': '未找到最近删除的部署。',
+      'zh-TW': '找不到最近刪除的部署。',
+    },
 
     // ── Tips 推荐卡片 ──
     'Quick Navigation': { 'zh-CN': '快速导航', 'zh-TW': '快速導覽' },

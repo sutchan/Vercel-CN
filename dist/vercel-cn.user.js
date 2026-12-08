@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.33.1
+// @version      0.34.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1903,9 +1903,64 @@
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：定价页权益清单
+ * path: src/dict-pricing.js
+ * version: 0.34.0
+ *
+ * 覆盖 vercel.com 定价卡的「What's included」标题、各功能副标与页脚链接；
+ * 功能标题（固定费率 CDN / 免费域名 等）已在 dict-billing 覆盖，此处只补副标。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 权益清单标题与副标 ──
+    "What's included": { 'zh-CN': '包含内容', 'zh-TW': '包含內容' },
+    'Protection from unexpected traffic spikes': {
+      'zh-CN': '防御意外的流量峰值',
+      'zh-TW': '防禦意外的流量尖峰',
+    },
+    'Claim one domain from select TLDs': {
+      'zh-CN': '可从指定后缀中免费领取一个域名',
+      'zh-TW': '可從指定後綴中免費領取一個網域',
+    },
+    'Investigate issues and manage your infrastructure': {
+      'zh-CN': '排查问题并管理你的基础设施',
+      'zh-TW': '排查問題並管理你的基礎設施',
+    },
+    'Cold start prevention and skew protection': {
+      'zh-CN': '冷启动预防与版本偏差保护',
+      'zh-TW': '冷啟動預防與版本偏差保護',
+    },
+    'Advanced monitoring and longer retention': {
+      'zh-CN': '高级监控与更长的数据保留期',
+      'zh-TW': '進階監控與更長的資料保留期',
+    },
+    'Custom rules and rate limiting': {
+      'zh-CN': '自定义规则与速率限制',
+      'zh-TW': '自訂規則與速率限制',
+    },
+    'No build queuing by default': {
+      'zh-CN': '默认无需排队构建',
+      'zh-TW': '預設無需排隊建置',
+    },
+    'Faster builds that dynamically scale to your needs': {
+      'zh-CN': '按需动态扩容的更快构建',
+      'zh-TW': '依需求動態擴充的更快速建置',
+    },
+    'Collaborate with your team': { 'zh-CN': '与团队协作', 'zh-TW': '與團隊協作' },
+    'SAML SSO, HIPAA BAA, and more': {
+      'zh-CN': 'SAML 单点登录、HIPAA BAA 等',
+      'zh-TW': 'SAML 單一登入、HIPAA BAA 等',
+    },
+    'Learn more about pricing': { 'zh-CN': '了解定价详情', 'zh-TW': '進一步瞭解定價' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.33.1
+ * version: 0.34.0
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -2003,6 +2058,23 @@
       'zh-TW': '建立一個新的微前端群組以開始使用。',
     },
     'Create Group': { 'zh-CN': '创建组', 'zh-TW': '建立群組' },
+
+    // ── OIDC 联邦令牌字段 ──
+    'Issuer Mode': { 'zh-CN': '颁发者模式', 'zh-TW': '簽發者模式' },
+    'Global': { 'zh-CN': '全局', 'zh-TW': '全域' },
+    'Claim': { 'zh-CN': '声明', 'zh-TW': '宣告' },
+    'Kind': { 'zh-CN': '类型', 'zh-TW': '類型' },
+    'Issuer': { 'zh-CN': '颁发者', 'zh-TW': '簽發者' },
+    'Subject': { 'zh-CN': '主体', 'zh-TW': '主體' },
+    'Issued At': { 'zh-CN': '颁发时间', 'zh-TW': '簽發時間' },
+    'Not Before': { 'zh-CN': '生效前', 'zh-TW': '生效前' },
+
+    // ── 最近删除的部署 ──
+    'Recently Deleted Deployments': { 'zh-CN': '最近删除的部署', 'zh-TW': '最近刪除的部署' },
+    'No recently deleted deployments were found.': {
+      'zh-CN': '未找到最近删除的部署。',
+      'zh-TW': '找不到最近刪除的部署。',
+    },
 
     // ── Tips 推荐卡片 ──
     'Quick Navigation': { 'zh-CN': '快速导航', 'zh-TW': '快速導覽' },
@@ -2937,7 +3009,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（文档中心）
  * path: src/dict-docs.js
- * version: 0.8.0
+ * version: 0.34.0
  *
  * 文档中心卡片的功能描述（部署 / 缓存 / 安全 / AI 等）。
  * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
@@ -3049,6 +3121,30 @@
     "Build durable, observable applications and AI agents with the Workflow SDK on a fully managed platform.": {
       'zh-CN': '在完全托管的平台上，使用 Workflow SDK 构建持久、可观测的应用与 AI 智能体。',
       'zh-TW': '在完全託管的平台上，使用 Workflow SDK 建置持久、可觀測的應用程式與 AI 智慧代理。',
+    },
+
+    // ── 项目设置安全页：标题与说明 ──
+    'Build Logs and Source Protection': { 'zh-CN': '构建日志与源码保护', 'zh-TW': '建置日誌與原始碼保護' },
+    "Ensures visitors of the /_logs and /_src paths of your Production and Pre-Production Deployments must log in with Vercel (requires being a member of your team) to see the Source, Logs and Deployment Status.": {
+      'zh-CN': '确保生产与预生产部署的 /_logs 和 /_src 路径访客必须登录 Vercel（需为团队成员），才能查看源码、日志与部署状态。',
+      'zh-TW': '確保正式與預生產部署的 /_logs 和 /_src 路徑訪客必須登入 Vercel（需為團隊成員），才能檢視原始碼、日誌與部署狀態。',
+    },
+    'Git Fork Protection': { 'zh-CN': 'Git Fork 保护', 'zh-TW': 'Git Fork 保護' },
+    'Ensures that pull requests targeting your Git repository are authorized by a member of your team before deploying your project.': {
+      'zh-CN': '确保指向 Git 仓库的拉取请求在部署项目前，已获得团队成员授权。',
+      'zh-TW': '確保指向 Git 儲存庫的 Pull Request 在部署專案前，已獲得團隊成員授權。',
+    },
+    'Secure Backend Access with OIDC Federation': {
+      'zh-CN': '通过 OIDC 联邦安全访问后端',
+      'zh-TW': '透過 OIDC 聯邦安全存取後端',
+    },
+    'Authenticate with your cloud providers using OpenID Connect JSON Web Tokens.': {
+      'zh-CN': '使用 OpenID Connect JSON Web 令牌向云提供商进行身份验证。',
+      'zh-TW': '使用 OpenID Connect JSON Web 權杖向雲端提供者進行身分驗證。',
+    },
+    'These deployments have been deleted based on your defined retention policy. Most deployments can be restored for as long as they existed before they were deleted, from a minimum of 1 day to a maximum of 30 days.': {
+      'zh-CN': '这些部署依据你设定的保留策略删除。多数部署在被删除前存在多久，就可恢复多久，最短 1 天、最长 30 天。',
+      'zh-TW': '這些部署依你設定的保留原則刪除。多數部署在被刪除前存在多久，就可還原多久，最短 1 天、最長 30 天。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

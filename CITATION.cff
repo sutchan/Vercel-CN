@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "如需在论文、报告或文章中使用或引用本项目，请使用以下引用信息。"
 title: "Vercel 中文翻译（Vercel-cn）"
-abstract: "把 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文的 Tampermonkey 油猴脚本，内置 1652 条离线词典与 52 条动态规则，零网络请求、可一键完整还原。"
+abstract: "把 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文的 Tampermonkey 油猴脚本，内置 1681 条离线词典与 52 条动态规则，零网络请求、可一键完整还原。"
 type: software
 authors:
   - alias: "sutchan"
@@ -10,7 +10,7 @@ authors:
 license: MIT
 repository-code: "https://github.com/sutchan/Vercel-cn"
 url: "https://sutchan.github.io/Vercel-cn/"
-version: "0.33.1"
+version: "0.34.0"
 date-released: "2026-12-08"
 keywords:
   - vercel

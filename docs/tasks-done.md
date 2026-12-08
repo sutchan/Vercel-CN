@@ -315,3 +315,7 @@
 ## 阶段六十六：微前端空态页（v0.33.1，2026-12-08）
 
 - [x] T-109 项目设置「微前端」空态页 4 条：`dict-product` 补配置说明、非微前端提示、新建分组引导、创建组按钮；`scripts/samples.mjs` 补 2 条回归用例；1652 词条 / 52 规则
+
+## 阶段六十七：项目设置安全页（v0.34.0，2026-12-08）
+
+- [x] T-110 项目设置「安全」页 18 条：`dict-docs` 补构建日志与源码保护、Git Fork 保护、OIDC 联邦后端访问、最近删除部署保留策略四段说明与对应标题；`dict-product` 补颁发者模式、Global 与令牌字段（Claim / Kind / Issuer / Subject / Issued At / Not Before）及最近删除部署空态；OIDC / JWT / SAML 等缩写按边界保留原文；`scripts/samples.mjs` 补 4 条回归用例；顺带落地已登记未提交的 `dict-pricing` 模块（定价权益副标 12 条）并补齐其余 6 条抽样；1681 词条 / 52 规则
