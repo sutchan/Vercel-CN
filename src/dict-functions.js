@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.30.0
+ * version: 0.32.0
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
@@ -58,6 +58,15 @@
     'Skew Protection': { 'zh-CN': '版本偏移保护', 'zh-TW': '版本偏移保護' },
     '8 GB Memory': { 'zh-CN': '8 GB 内存', 'zh-TW': '8 GB 記憶體' },
     '2 GB Memory': { 'zh-CN': '2 GB 内存', 'zh-TW': '2 GB 記憶體' },
+
+    // ── 函数设置页：区域 ──
+    'Europe': { 'zh-CN': '欧洲', 'zh-TW': '歐洲' },
+    'North America': { 'zh-CN': '北美', 'zh-TW': '北美' },
+    'South America': { 'zh-CN': '南美', 'zh-TW': '南美' },
+    'Asia Pacific': { 'zh-CN': '亚太', 'zh-TW': '亞太' },
+    'Africa': { 'zh-CN': '非洲', 'zh-TW': '非洲' },
+    'Middle East': { 'zh-CN': '中东', 'zh-TW': '中東' },
+    'Function Regions': { 'zh-CN': '函数区域', 'zh-TW': '函式區域' },
 
     // ── 构建与缓存 ──
     'Build': { 'zh-CN': '构建', 'zh-TW': '構建' },

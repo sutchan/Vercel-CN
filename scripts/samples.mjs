@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.31.1
+ * version: 0.32.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -208,4 +208,11 @@ export const SAMPLES = [
   // Passport 连接设置页
   ['Create Connection', 'zh-CN', '创建连接'],
   ['Passport is only available on Enterprise plans.', 'zh-TW', 'Passport 僅在 Enterprise 方案中可用。'],
+
+  // 函数设置页
+  ['Europe', 'zh-CN', '欧洲'],
+  ['Asia Pacific', 'zh-TW', '亞太'],
+  ['Advanced Settings', 'zh-CN', '高级设置'],
+  ['A new Deployment is required for your changes to take effect.', 'zh-TW', '需重新部署一次，變更才會生效。'],
+  ['Predictable performance for production workloads', 'zh-CN', '为生产负载提供可预测的性能'],
 ];

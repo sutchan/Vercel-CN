@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.31.1
+// @version      0.32.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -509,7 +509,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.31.1
+ * version: 0.32.0
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -688,6 +688,21 @@
     'Passport is only available on Enterprise plans.': {
       'zh-CN': 'Passport 仅在 Enterprise 套餐中可用。',
       'zh-TW': 'Passport 僅在 Enterprise 方案中可用。',
+    },
+
+    // ── 函数设置页：高级设置 / 区域 ──
+    'Advanced Settings': { 'zh-CN': '高级设置', 'zh-TW': '進階設定' },
+    'Configure detailed function settings manually.': {
+      'zh-CN': '手动配置详细函数设置。',
+      'zh-TW': '手動設定詳細函式設定。',
+    },
+    'A new Deployment is required for your changes to take effect.': {
+      'zh-CN': '需重新部署一次，更改方可生效。',
+      'zh-TW': '需重新部署一次，變更才會生效。',
+    },
+    "These are the regions on Vercel's network that your Vercel Functions will execute in. You are limited to 1 region on your current Hobby plan.": {
+      'zh-CN': '这些是 Vercel 网络上你的函数将执行所在的区域。当前 Hobby 套餐仅限 1 个区域。',
+      'zh-TW': '這些是 Vercel 網路上你的函式將執行所在的區域。目前 Hobby 方案僅限 1 個區域。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
@@ -1291,7 +1306,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.30.0
+ * version: 0.32.0
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
@@ -1348,6 +1363,15 @@
     'Skew Protection': { 'zh-CN': '版本偏移保护', 'zh-TW': '版本偏移保護' },
     '8 GB Memory': { 'zh-CN': '8 GB 内存', 'zh-TW': '8 GB 記憶體' },
     '2 GB Memory': { 'zh-CN': '2 GB 内存', 'zh-TW': '2 GB 記憶體' },
+
+    // ── 函数设置页：区域 ──
+    'Europe': { 'zh-CN': '欧洲', 'zh-TW': '歐洲' },
+    'North America': { 'zh-CN': '北美', 'zh-TW': '北美' },
+    'South America': { 'zh-CN': '南美', 'zh-TW': '南美' },
+    'Asia Pacific': { 'zh-CN': '亚太', 'zh-TW': '亞太' },
+    'Africa': { 'zh-CN': '非洲', 'zh-TW': '非洲' },
+    'Middle East': { 'zh-CN': '中东', 'zh-TW': '中東' },
+    'Function Regions': { 'zh-CN': '函数区域', 'zh-TW': '函式區域' },
 
     // ── 构建与缓存 ──
     'Build': { 'zh-CN': '构建', 'zh-TW': '構建' },
@@ -1481,7 +1505,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
  * path: src/dict-observe.js
- * version: 0.29.1
+ * version: 0.32.0
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
  */
@@ -1569,6 +1593,29 @@
     'Get started with Drains': { 'zh-CN': '开始使用日志导出', 'zh-TW': '開始使用日誌匯出' },
     'Upgrade to Pro to create your first Drain.': { 'zh-CN': '升级到 Pro 以创建第一个日志导出。', 'zh-TW': '升級至 Pro 以建立第一個日誌匯出。' },
     'Sampling': { 'zh-CN': '采样', 'zh-TW': '取樣' },
+
+    // ── 函数性能与规格 ──
+    "Enable fluid compute for your Vercel Functions to automatically manage concurrency and optimize performance. Vercel will handle the defaults to ensure the best experience for your workload.": {
+      'zh-CN': '为 Vercel 函数启用 Fluid Compute，可自动管理并发并优化性能。Vercel 将处理默认配置，确保为你的负载提供最佳体验。',
+      'zh-TW': '為 Vercel 函式啟用 Fluid Compute，可自動管理並行並最佳化效能。Vercel 將處理預設設定，確保為你的負載提供最佳體驗。',
+    },
+    'View Fluid compute metrics': { 'zh-CN': '查看 Fluid 计算指标', 'zh-TW': '檢視 Fluid 運算指標' },
+    'This controls the maximum amount of CPU utilization your Vercel Functions can use while executing. Standard is optimal for most frontend workloads.': {
+      'zh-CN': '控制函数执行时可使用的最大 CPU 利用率。标准档最适合大多数前端负载。',
+      'zh-TW': '控制函式執行時可使用的最大 CPU 利用率。標準檔最適合大多數前端負載。',
+    },
+    'You currently have 1 vCPU and 2 GB Memory on the Hobby plan. Upgrade to get faster CPU and more memory.': {
+      'zh-CN': '当前 Hobby 套餐为 1 vCPU 与 2 GB 内存。升级可获得更快的 CPU 与更多内存。',
+      'zh-TW': '目前 Hobby 方案為 1 vCPU 與 2 GB 記憶體。升級可獲得更快的 CPU 與更多記憶體。',
+    },
+    'Predictable performance for production workloads': {
+      'zh-CN': '为生产负载提供可预测的性能',
+      'zh-TW': '為生產負載提供可預測的效能',
+    },
+    'Increased performance for latency-sensitive applications and SSR workloads': {
+      'zh-CN': '为延迟敏感型应用与 SSR 负载提升性能',
+      'zh-TW': '為延遲敏感型應用與 SSR 負載提升效能',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

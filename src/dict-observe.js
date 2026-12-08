@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
  * path: src/dict-observe.js
- * version: 0.29.1
+ * version: 0.32.0
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
  */
@@ -89,5 +89,28 @@
     'Get started with Drains': { 'zh-CN': '开始使用日志导出', 'zh-TW': '開始使用日誌匯出' },
     'Upgrade to Pro to create your first Drain.': { 'zh-CN': '升级到 Pro 以创建第一个日志导出。', 'zh-TW': '升級至 Pro 以建立第一個日誌匯出。' },
     'Sampling': { 'zh-CN': '采样', 'zh-TW': '取樣' },
+
+    // ── 函数性能与规格 ──
+    "Enable fluid compute for your Vercel Functions to automatically manage concurrency and optimize performance. Vercel will handle the defaults to ensure the best experience for your workload.": {
+      'zh-CN': '为 Vercel 函数启用 Fluid Compute，可自动管理并发并优化性能。Vercel 将处理默认配置，确保为你的负载提供最佳体验。',
+      'zh-TW': '為 Vercel 函式啟用 Fluid Compute，可自動管理並行並最佳化效能。Vercel 將處理預設設定，確保為你的負載提供最佳體驗。',
+    },
+    'View Fluid compute metrics': { 'zh-CN': '查看 Fluid 计算指标', 'zh-TW': '檢視 Fluid 運算指標' },
+    'This controls the maximum amount of CPU utilization your Vercel Functions can use while executing. Standard is optimal for most frontend workloads.': {
+      'zh-CN': '控制函数执行时可使用的最大 CPU 利用率。标准档最适合大多数前端负载。',
+      'zh-TW': '控制函式執行時可使用的最大 CPU 利用率。標準檔最適合大多數前端負載。',
+    },
+    'You currently have 1 vCPU and 2 GB Memory on the Hobby plan. Upgrade to get faster CPU and more memory.': {
+      'zh-CN': '当前 Hobby 套餐为 1 vCPU 与 2 GB 内存。升级可获得更快的 CPU 与更多内存。',
+      'zh-TW': '目前 Hobby 方案為 1 vCPU 與 2 GB 記憶體。升級可獲得更快的 CPU 與更多記憶體。',
+    },
+    'Predictable performance for production workloads': {
+      'zh-CN': '为生产负载提供可预测的性能',
+      'zh-TW': '為生產負載提供可預測的效能',
+    },
+    'Increased performance for latency-sensitive applications and SSR workloads': {
+      'zh-CN': '为延迟敏感型应用与 SSR 负载提升性能',
+      'zh-TW': '為延遲敏感型應用與 SSR 負載提升效能',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

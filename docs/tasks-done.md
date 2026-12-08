@@ -1,7 +1,7 @@
 # Vercel 中文翻译油猴脚本 — 已完成任务归档
 
 > 本文档归档 `docs/tasks.md` 中已完成的任务，按阶段保留原始编号与验收说明。
-> `docs/tasks.md` 不再重复维护这些条目；最近的同步日期：2026-12-06。
+> `docs/tasks.md` 不再重复维护这些条目；最近的同步日期：2026-12-08。
 
 ## 阶段一：项目骨架
 
@@ -303,3 +303,7 @@
 ## 阶段六十三：Passport 连接设置页（v0.31.1，2026-12-08）
 
 - [x] T-106 `dict-project-settings` 补 Passport 页 5 条：创建连接按钮、身份提供商登录说明、Passport 详情链接、连接选择说明、Enterprise 套餐提示；`dict-input` 补连接下拉占位 Select connection；Passport 产品名按边界保留原文；`scripts/samples.mjs` 补 2 条回归用例；1619 词条 / 52 规则
+
+## 阶段六十四：函数设置页（v0.32.0，2026-12-08）
+
+- [x] T-107 项目设置「函数」页 17 条：`dict-functions` 补六大函数区域名（欧洲 / 北美 / 南美 / 亚太 / 非洲 / 中东）与 Function Regions 链接；`dict-project-settings` 补高级设置标题与说明、更改生效提示、函数区域选择说明；`dict-observe` 补 Fluid Compute 说明与指标链接、CPU 利用率说明、当前规格提示、标准 / 性能两档副标；vCPU / Memory / SSR 等规格与缩写按边界保留原文；`scripts/samples.mjs` 补 5 条回归用例；1636 词条 / 52 规则

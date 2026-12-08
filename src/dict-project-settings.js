@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
  * path: src/dict-project-settings.js
- * version: 0.31.1
+ * version: 0.32.0
  *
  * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
  */
@@ -180,6 +180,21 @@
     'Passport is only available on Enterprise plans.': {
       'zh-CN': 'Passport 仅在 Enterprise 套餐中可用。',
       'zh-TW': 'Passport 僅在 Enterprise 方案中可用。',
+    },
+
+    // ── 函数设置页：高级设置 / 区域 ──
+    'Advanced Settings': { 'zh-CN': '高级设置', 'zh-TW': '進階設定' },
+    'Configure detailed function settings manually.': {
+      'zh-CN': '手动配置详细函数设置。',
+      'zh-TW': '手動設定詳細函式設定。',
+    },
+    'A new Deployment is required for your changes to take effect.': {
+      'zh-CN': '需重新部署一次，更改方可生效。',
+      'zh-TW': '需重新部署一次，變更才會生效。',
+    },
+    "These are the regions on Vercel's network that your Vercel Functions will execute in. You are limited to 1 region on your current Hobby plan.": {
+      'zh-CN': '这些是 Vercel 网络上你的函数将执行所在的区域。当前 Hobby 套餐仅限 1 个区域。',
+      'zh-TW': '這些是 Vercel 網路上你的函式將執行所在的區域。目前 Hobby 方案僅限 1 個區域。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

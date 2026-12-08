@@ -1,6 +1,6 @@
 # Vercel 中文翻译（Vercel-cn）
 
-> 把 vercel.com 与 Vercel 控制台界面实时替换为简体 / 繁体中文的 Tampermonkey 油猴脚本。内置 1619 条离线词典与 52 条动态规则，零网络请求，可一键完整还原。MIT 许可。
+> 把 vercel.com 与 Vercel 控制台界面实时替换为简体 / 繁体中文的 Tampermonkey 油猴脚本。内置 1636 条离线词典与 52 条动态规则，零网络请求，可一键完整还原。MIT 许可。
 >
 > Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese with a built-in offline dictionary — no network requests, fully reversible.
 
@@ -9,10 +9,10 @@
 - 项目类型：Tampermonkey 用户脚本（`.user.js`），`@grant none`，无外部依赖
 - 作用域：`https://vercel.com/*`、`https://*.vercel.com/*`
 - 支持语言：简体中文（默认）、繁體中文、English
-- 词典：19 个子模块，1619 条词条 + 52 条规则
+- 词典：19 个子模块，1636 条词条 + 52 条规则
 - 可逆性：关闭开关即逐字还原原文与展示属性
 - 许可证：MIT
-- 当前版本：0.31.1（唯一权威为仓库根目录 `VERSION`）
+- 当前版本：0.32.0（唯一权威为仓库根目录 `VERSION`）
 
 ## Docs
 
