@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
  * path: src/dict-functions.js
- * version: 0.29.1
+ * version: 0.29.3
  *
  * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
  */
@@ -129,6 +129,15 @@
     'Create a New Key': { 'zh-CN': '创建新密钥', 'zh-TW': '建立新金鑰' },
     'Buy Paid AI Gateway Credit': { 'zh-CN': '购买付费 AI Gateway 额度', 'zh-TW': '購買付費 AI Gateway 額度' },
     'Use Free AI Gateway Credit': { 'zh-CN': '使用免费 AI Gateway 额度', 'zh-TW': '使用免費 AI Gateway 額度' },
+    '$0.00 Credit': { 'zh-CN': '$0.00 额度', 'zh-TW': '$0.00 額度' },
+    'Free AI Gateway Credit includes $5 each month for a limited set of models, with rate limits.': {
+      'zh-CN': '免费 AI Gateway 额度每月含 $5，仅限部分模型且受速率限制。',
+      'zh-TW': '免費 AI Gateway 額度每月含 $5，僅限部分模型且受速率限制。',
+    },
+    'to access all available models. Card verification is required, but your card won\'t be charged.': {
+      'zh-CN': '即可访问所有可用模型。需验证卡片，但不会向你的卡片扣费。',
+      'zh-TW': '即可存取所有可用模型。需驗證卡片，但不會向你的卡片收費。',
+    },
     'Export Your API Key': { 'zh-CN': '导出你的 API 密钥', 'zh-TW': '匯出你的 API 金鑰' },
     'Terminal': { 'zh-CN': '终端', 'zh-TW': '終端機' },
     'Make Your First Request': { 'zh-CN': '发起你的第一个请求', 'zh-TW': '發出你的第一個請求' },
