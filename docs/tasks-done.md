@@ -351,3 +351,7 @@
 ## 阶段七十五：Analytics 额度与定价文档页（v0.40.0，2026-12-08）
 
 - [x] T-118 文档站 Analytics 额度与定价页：`dict-pricing` 补额度表表头 / 套餐标签与计费、试用说明句共 41 条，`dict-observe` 补事件定义、用量共享、报告窗口等 FAQ 共 7 条；长句按定价域与分析域分流以解除 `dict-docs` 200 行上限；`scripts/urls.mjs` 登记该公开文档路径，`scripts/samples.mjs` 补 9 条回归用例；1794 词条 / 57 规则
+
+## 阶段七十六：启用网站分析弹窗（v0.41.0，2026-12-08）
+
+- [x] T-119 启用网站分析（Enable Web Analytics）弹窗：`dict-checkout` 补选项、套餐内含说明、可查看历史记录、无自定义事件、数据采集上限、Hobby / Pro 套餐卡片标题与片段共 10 条静态词条，并新增事件额度动态规则（`N events/month included`）；月费价签沿用既有规则；`scripts/samples.mjs` 补 6 条回归用例；1804 词条 / 58 规则

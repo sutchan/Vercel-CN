@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.40.0
+ * version: 0.41.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -320,4 +320,12 @@ export const SAMPLES = [
   ['Experience Vercel Pro for free', 'zh-CN', '免费体验 Vercel Pro'],
   ['What is the reporting window?', 'zh-TW', '什麼是報告窗口？'],
   ['Pro and Enterprise teams will be billed per collected event.', 'zh-CN', 'Pro 与企业版团队按已采集事件逐条计费。'],
+
+  // 启用网站分析弹窗
+  ['Options', 'zh-CN', '选项'],
+  ['Included in your plan', 'zh-TW', '已包含在你的方案中'],
+  ['No Custom Events', 'zh-CN', '无自定义事件'],
+  ['Capped data ingestion', 'zh-TW', '資料擷取設有上限'],
+  ['Web Analytics on Pro', 'zh-CN', 'Pro 版网站分析'],
+  ['50,000 events/month included', 'zh-CN', '已含 50,000 个事件/月'],
 ];

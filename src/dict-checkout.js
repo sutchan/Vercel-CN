@@ -33,6 +33,18 @@
       Cost: { 'zh-CN': '费用', 'zh-TW': '費用' },
       Total: { 'zh-CN': '总计', 'zh-TW': '總計' },
       'for more information.': { 'zh-CN': '了解更多。', 'zh-TW': '進一步瞭解。' },
+
+      // ── 启用网站分析弹窗 ──
+      'Options': { 'zh-CN': '选项', 'zh-TW': '選項' },
+      'Included in your plan': { 'zh-CN': '已包含在你的套餐中', 'zh-TW': '已包含在你的方案中' },
+      'viewable history': { 'zh-CN': '可查看历史记录', 'zh-TW': '可檢視歷史記錄' },
+      'No Custom Events': { 'zh-CN': '无自定义事件', 'zh-TW': '無自訂事件' },
+      'Capped data ingestion': { 'zh-CN': '数据采集设有上限', 'zh-TW': '資料擷取設有上限' },
+      'Web Analytics on Pro': { 'zh-CN': 'Pro 版网站分析', 'zh-TW': 'Pro 版網站分析' },
+      'Web Analytics on Hobby': { 'zh-CN': 'Hobby 版网站分析', 'zh-TW': 'Hobby 版網站分析' },
+      'on Hobby': { 'zh-CN': 'Hobby 版', 'zh-TW': 'Hobby 版' },
+      'on Pro': { 'zh-CN': 'Pro 版', 'zh-TW': 'Pro 版' },
+      'events/month included': { 'zh-CN': '事件/月，已含', 'zh-TW': '事件/月，已含' },
     },
     [
       // 扣款与续费长句（金额、CDN 请求档位为变量）
@@ -68,6 +80,12 @@
         test: /^\$(\d+(?:\.\d+)?) \/ month$/,
         'zh-CN': '$$$1 / 月',
         'zh-TW': '$$$1 / 月',
+      },
+      // 已含事件额度行（如 "50,000 events/month included"）
+      {
+        test: /^([\d,]+) events\/month included$/i,
+        'zh-CN': '已含 $1 个事件/月',
+        'zh-TW': '已含 $1 個事件/月',
       },
     ]
   );
