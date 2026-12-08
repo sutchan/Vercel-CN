@@ -25,6 +25,16 @@
     'Custom Events': { 'zh-CN': '自定义事件', 'zh-TW': '自訂事件' },
     'Conversion': { 'zh-CN': '转化', 'zh-TW': '轉換' },
     'Retention': { 'zh-CN': '留存', 'zh-TW': '留存' },
+    'Bounce Rate': { 'zh-CN': '跳出率', 'zh-TW': '跳出率' },
+    'Pages': { 'zh-CN': '页面', 'zh-TW': '頁面' },
+    'Routes': { 'zh-CN': '路由', 'zh-TW': '路由' },
+    'Hostnames': { 'zh-CN': '主机名', 'zh-TW': '主機名' },
+    'Referrers': { 'zh-CN': '来源', 'zh-TW': '來源' },
+    'Demo Data': { 'zh-CN': '示例数据', 'zh-TW': '範例資料' },
+    'Limits & Pricing': { 'zh-CN': '额度与定价', 'zh-TW': '額度與定價' },
+    'Real-time insights into your traffic': { 'zh-CN': '实时洞察流量', 'zh-TW': '即時掌握流量' },
+    'Deeper insights with custom events': { 'zh-CN': '借助自定义事件获得更深洞察', 'zh-TW': '藉由自訂事件取得更深洞察' },
+    'Respects visitor privacy': { 'zh-CN': '尊重访客隐私', 'zh-TW': '尊重訪客隱私' },
 
     // ── 时间范围 ──
     'Real-time': { 'zh-CN': '实时', 'zh-TW': '即時' },

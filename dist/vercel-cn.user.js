@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.38.0
+// @version      0.39.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1545,6 +1545,16 @@
     'Custom Events': { 'zh-CN': '自定义事件', 'zh-TW': '自訂事件' },
     'Conversion': { 'zh-CN': '转化', 'zh-TW': '轉換' },
     'Retention': { 'zh-CN': '留存', 'zh-TW': '留存' },
+    'Bounce Rate': { 'zh-CN': '跳出率', 'zh-TW': '跳出率' },
+    'Pages': { 'zh-CN': '页面', 'zh-TW': '頁面' },
+    'Routes': { 'zh-CN': '路由', 'zh-TW': '路由' },
+    'Hostnames': { 'zh-CN': '主机名', 'zh-TW': '主機名' },
+    'Referrers': { 'zh-CN': '来源', 'zh-TW': '來源' },
+    'Demo Data': { 'zh-CN': '示例数据', 'zh-TW': '範例資料' },
+    'Limits & Pricing': { 'zh-CN': '额度与定价', 'zh-TW': '額度與定價' },
+    'Real-time insights into your traffic': { 'zh-CN': '实时洞察流量', 'zh-TW': '即時掌握流量' },
+    'Deeper insights with custom events': { 'zh-CN': '借助自定义事件获得更深洞察', 'zh-TW': '藉由自訂事件取得更深洞察' },
+    'Respects visitor privacy': { 'zh-CN': '尊重访客隐私', 'zh-TW': '尊重訪客隱私' },
 
     // ── 时间范围 ──
     'Real-time': { 'zh-CN': '实时', 'zh-TW': '即時' },
@@ -3358,6 +3368,24 @@
     'You must upgrade to a Pro plan to manage Bulk Redirects.': {
       'zh-CN': '须升级到 Pro 套餐才能管理批量重定向。',
       'zh-TW': '須升級至 Pro 方案才能管理批次重新導向。',
+    },
+
+    // ── 网站分析（Web Analytics）页说明 ──
+    'Understand which pages people visit and where visitors come from.': {
+      'zh-CN': '了解访客浏览了哪些页面，以及他们来自哪里。',
+      'zh-TW': '瞭解訪客瀏覽了哪些頁面，以及他們來自何處。',
+    },
+    'See your top pages, referrers, and visitor countries.': {
+      'zh-CN': '查看热门页面、来源与访客所在国家/地区。',
+      'zh-TW': '查看熱門頁面、來源與訪客所在國家/地區。',
+    },
+    'Track actions that matter to your site.': {
+      'zh-CN': '追踪对你的站点重要的行为。',
+      'zh-TW': '追蹤對你的站點重要的行為。',
+    },
+    "Web Analytics doesn't rely on cookies and doesn't store personal information.": {
+      'zh-CN': 'Web Analytics 不依赖 Cookie，也不存储个人信息。',
+      'zh-TW': 'Web Analytics 不依賴 Cookie，也不儲存個人資訊。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

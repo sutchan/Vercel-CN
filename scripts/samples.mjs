@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.38.0
+ * version: 0.39.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -299,4 +299,14 @@ export const SAMPLES = [
   ['Additional Redirects', 'zh-CN', '额外重定向'],
   ['If no index file is present within a directory, the directory contents will be displayed.', 'zh-CN', '若目录中不存在索引文件，将列出该目录的内容。'],
   ['You must upgrade to a Pro plan to manage Bulk Redirects.', 'zh-TW', '須升級至 Pro 方案才能管理批次重新導向。'],
+
+  // 网站分析（Web Analytics）页
+  ['Bounce Rate', 'zh-CN', '跳出率'],
+  ['Pages', 'zh-TW', '頁面'],
+  ['Referrers', 'zh-CN', '来源'],
+  ['Demo Data', 'zh-TW', '範例資料'],
+  ['Limits & Pricing', 'zh-CN', '额度与定价'],
+  ['Respects visitor privacy', 'zh-TW', '尊重訪客隱私'],
+  ['Understand which pages people visit and where visitors come from.', 'zh-CN', '了解访客浏览了哪些页面，以及他们来自哪里。'],
+  ["Web Analytics doesn't rely on cookies and doesn't store personal information.", 'zh-TW', 'Web Analytics 不依賴 Cookie，也不儲存個人資訊。'],
 ];
