@@ -22,7 +22,7 @@
 
 ## [0.42.1] - 2026-12-08
 
-- 域名列表筛选弹窗新增 `dict-domain` 子模块：任意域名搜索占位、Add Existing / Buy 按钮、Git Branch / Redirect To 标签、All Branches / All Domains 下拉共 7 条；环境与验证为既有词条，Git 与域名按术语口径处理；1832 词条 / 58 规则
+- 域名列表筛选弹窗新增 `dict-domain` 子模块：任意域名搜索占位、Add Existing / Buy 按钮、Git Branch / Redirect To 标签、All Branches / All Domains 下拉共 7 条；另补仓库导入检测提示 `New repository detected` 1 条；环境与验证为既有词条，Git 与域名按术语口径处理；1832 词条 / 58 规则
 
 ## [0.42.0] - 2026-12-08
 

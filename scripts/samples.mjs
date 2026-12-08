@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.42.0
+ * version: 0.42.1
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -345,4 +345,7 @@ export const SAMPLES = [
   ['All Branches', 'zh-CN', '所有分支'],
   ['Redirect To', 'zh-TW', '重新導向至'],
   ['All Domains', 'zh-CN', '所有域名'],
+
+  // 仓库导入检测提示
+  ['New repository detected', 'zh-CN', '检测到新仓库'],
 ];

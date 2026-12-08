@@ -362,4 +362,4 @@
 
 ## 阶段七十八：域名筛选弹窗（v0.42.1，2026-12-08）
 
-- [x] T-121 域名列表筛选弹窗：新增 `dict-domain` 子模块，覆盖任意域名搜索占位、Add Existing 与 Buy 按钮、Git Branch / Redirect To 标签、All Branches / All Domains 下拉共 7 条；环境 / 所有环境 / 不重定向 / 验证复用既有词条；`scripts/samples.mjs` 补 7 条回归用例；1832 词条 / 58 规则
+- [x] T-121 域名列表筛选弹窗：新增 `dict-domain` 子模块，覆盖任意域名搜索占位、Add Existing 与 Buy 按钮、Git Branch / Redirect To 标签、All Branches / All Domains 下拉共 7 条；另在 `dict-deploy` 补仓库导入检测提示 `New repository detected` 1 条；环境 / 所有环境 / 不重定向 / 验证复用既有词条；`scripts/samples.mjs` 补 8 条回归用例；1832 词条 / 58 规则
