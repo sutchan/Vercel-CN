@@ -364,15 +364,10 @@
 
 - [x] T-121 域名列表筛选弹窗：新增 `dict-domain` 子模块，覆盖任意域名搜索占位、Add Existing 与 Buy 按钮、Git Branch / Redirect To 标签、All Branches / All Domains 下拉共 7 条；另在 `dict-deploy` 补仓库导入检测提示 `New repository detected` 1 条；环境 / 所有环境 / 不重定向 / 验证复用既有词条；`scripts/samples.mjs` 补 8 条回归用例；1832 词条 / 58 规则
 
-## 阶段七十九：删除项目确认弹窗与内部加固重构（v0.43.0，2026-12-08）
+## 阶段七十九：删除项目确认弹窗与代码质量安全审计（v0.43.0，2026-12-08）
 
-- [x] T-122 删除项目确认弹窗：`dict-product` 补永久删除说明与 `delete my project` 确认提示共 2 条静态词条；`dict-checkout` 新增输入项目名确认（`To confirm, type "<name>"`）与不可撤销警告（`Deleting <name> cannot be undone.`）2 条动态规则；同步内部加固重构——面板 DOM 改为 `createElement` 工厂、禁止 `innerHTML`、统一 `vercel-cn-panel-*` 语义化 ID、词典注册走 `defineProperty` 防原型污染、翻译缓存设 5000 上限、`samples` 拆分为 `samples-core` / `samples-pages`、抽出 `panel-style.js`；`scripts/samples-pages.mjs` 补 4 条回归用例；1834 词条 / 60 规则
-
-## 阶段七十九：代码质量、安全与可维护性审计（v0.43.0，2026-12-08）
-
-- [x] T-122 面板重构为 `createElement` 构建，移除 `innerHTML`；根节点补 `data-vc-skip` / `data-vc-role`；元素 ID 统一 `vercel-cn-panel-*`（语言按钮 `vercel-cn-panel-lang-<code>`），ID 与样式拆到 `panel-style.js`
-- [x] 修复面板自身文本被扫描器误译（`config.SKIP_SELECTORS` 增 `#vercel-cn-panel` + `data-vc-skip` 双重隔离）
+- [x] T-122 删除项目确认弹窗：`dict-product` 补永久删除说明与 `delete my project` 确认提示共 2 条静态词条；`dict-checkout` 新增输入项目名确认（`To confirm, type "<name>"`）与不可撤销警告（`Deleting <name> cannot be undone.`）2 条动态规则；`scripts/samples-pages.mjs` 补 4 条回归用例
+- [x] 面板重构：`panel.js` 改为 `createElement` 构建并移除 `innerHTML`；根节点补 `data-vc-skip` / `data-vc-role`；元素 ID 统一 `vercel-cn-panel-*`（语言按钮 `vercel-cn-panel-lang-<code>`），ID 与样式拆到 `panel-style.js`；修复面板自身文本被扫描器误译（`SKIP_SELECTORS` 增 `#vercel-cn-panel` + `data-vc-skip` 双重隔离）
 - [x] 安全加固：词典注册逐键 `defineProperty` 屏蔽原型污染键；`check.mjs` 增加 `innerHTML` / `insertAdjacentHTML` / `document.write` / `eval` / `new Function` 禁用写法扫描与元素 ID 前缀校验
-- [x] 性能：翻译缓存 5000 条上限、`clearCache()` 失效小写索引；scanner 跳过选择器惰性缓存、状态切换清空待处理队列；resize 落盘防抖
-- [x] 稳健性：`main` body 未就绪重试、scanner 三处 body 守卫、`pointercancel` 收尾；`dom-test` 覆盖面板 ID、翻译隔离、收起与开关
+- [x] 性能与稳健性：翻译缓存 5000 条上限、`clearCache()` 失效小写索引；scanner 跳过选择器惰性缓存、状态切换清空待处理队列；`main` body 未就绪重试、scanner 三处 body 守卫、`pointercancel` 收尾、resize 落盘防抖；`dom-test` 覆盖面板 ID、翻译隔离、收起与开关
 - [x] 拆分：`samples.mjs` → `samples-core.mjs` + `samples-pages.mjs` 聚合（275 条用例不变）；`docs/index.html` 补 `site-*` / `sec-*` / `faq-*` 语义化 ID；规范升 V1.29；1834 词条 / 60 规则
