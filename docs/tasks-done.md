@@ -395,3 +395,11 @@
 ## 阶段八十四：展示页深色 / 浅色主题切换（v0.45.1，2026-12-08）
 
 - [x] T-127 `site/index.html` 新增双主题：CSS 变量抽离深色 / 浅色两套配色，默认跟随系统 `prefers-color-scheme`，手动切换持久化到 localStorage；导航新增日月按钮（`site-theme-toggle`，含 aria-label 与图标显隐），head 内联防闪烁脚本在首屏前写入 `data-theme`；浅色下导航底、主按钮、幽灵按钮、卡片、代码块、辉光等全量适配；监听系统主题变化且未手动选择时跟随；词典 / 规则数不变，1861 词条 / 64 规则
+
+## 阶段八十四：域名详情抽屉与 select 选项翻译（v0.45.2，2026-12-08）
+
+- [x] 根因修复：`SKIP_SELECTORS` 含 `select` 导致所有 `option` 文案（`Production`、`307 Temporary Redirect`）不参与翻译；scanner 增加 option 例外通道，仍跳过 select 本体、不改 `value`
+- [x] 词条与规则：`dict-domain` 补 DNS 传播提示句与 `Learn about DNS propagation` 2 条；`dict-patterns-domain` 新增 `View DNS Records & More for <domain>` 规则（保留箭头）
+- [x] 拆分：`dict-patterns.js`（192 行）拆出 `dict-patterns-domain.js`（24 行）；抽样用例新增 `samples-domain.mjs`，`samples-pages.mjs` 回落至 195 行
+- [x] 回归：`dom-test` 补 select / option 三态断言（生产 → Production → 正式），与文本、属性通道同批验证
+- [x] 文档：规范升 V1.32；CHANGELOG / README / llms.txt / CITATION / 两个落地页同步 1863 条 / 65 规则与 v0.45.2

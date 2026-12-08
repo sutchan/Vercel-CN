@@ -30,6 +30,7 @@ export const MODULES = [
   'dict-security',
   'dict-docs',
   'dict-patterns',
+  'dict-patterns-domain',
   'translator',
   'scanner',
   'scanner-attrs',

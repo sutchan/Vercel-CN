@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例（第 2 部分：设置页 / 活动页 / 定价与结账 / 域名筛选）
  * path: scripts/samples-pages.mjs
- * version: 0.45.0
+ * version: 0.45.2
  *
  * 由 scripts/samples.mjs 聚合导出；新增设置类词条用例请追加到此文件。
  */

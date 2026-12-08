@@ -1,11 +1,12 @@
 /**
  * 翻译抽样用例聚合器：对 check.mjs 保持 SAMPLES 契约不变
  * path: scripts/samples.mjs
- * version: 0.45.0
+ * version: 0.45.2
  *
- * 用例按业务域拆分到 samples-core.mjs 与 samples-pages.mjs，各自 ≤200 行。
+ * 用例按业务域拆分到 samples-core / samples-pages / samples-domain，各自 ≤200 行。
  */
 import { SAMPLES_CORE } from './samples-core.mjs';
 import { SAMPLES_PAGES } from './samples-pages.mjs';
+import { SAMPLES_DOMAIN } from './samples-domain.mjs';
 
-export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES];
+export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN];

@@ -1,7 +1,7 @@
 /**
  * 词典加载工具：在隔离沙箱中加载 src/ 词典，供采集工具比对已收录词条
  * path: scripts/dict-store.mjs
- * version: 0.45.0
+ * version: 0.45.2
  *
  * 与 check.mjs 同一套加载方式：不触 DOM，main 入口不加载。
  */

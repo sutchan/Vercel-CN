@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：输入框与属性文案
  * path: src/dict-input.js
- * version: 0.45.0
+ * version: 0.45.2
  *
  * 覆盖 placeholder / title / aria-label / alt 等展示属性文案。
  * 这些字符串不是文本节点，由 scanner.translateAttrs 单独处理。

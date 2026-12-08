@@ -1,7 +1,7 @@
 /**
  * 字符串采集 CLI：按内置 URL 清单抓取公开页文案，与现有词典比对，输出待补候选
  * path: scripts/collect.mjs
- * version: 0.45.0
+ * version: 0.45.2
  *
  * 用法：
  *   npm run collect -- --list                 仅列出内置 URL 清单，不联网

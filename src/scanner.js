@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
  * path: src/scanner.js
- * version: 0.45.0
+ * version: 0.45.2
  *
  * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。
  * 属性通道位于 scanner-attrs.js；仅改写 Text.nodeValue，不改 DOM 结构。
@@ -10,6 +10,7 @@
   'use strict';
   const SKIP = ns.config.SKIP_SELECTORS;
   let skipSelector = ''; // 惰性拼接并缓存，避免每个文本节点重复 join
+  let skipSelectorNoSelect = ''; // 同上，但排除 select（供 option 文案例外使用）
   const ATTR_FILTER = ['placeholder', 'title', 'aria-label', 'alt'];
 
   ns.scanner = {
@@ -25,6 +26,13 @@
       const el = node.parentElement;
       if (!el) return true;
       if (!skipSelector) skipSelector = SKIP.join(',');
+      // 原生 select 的下拉项：select 本体跳过以免破坏表单，option 文案可安全替换
+      if (el.tagName === 'OPTION') {
+        if (!skipSelectorNoSelect) {
+          skipSelectorNoSelect = SKIP.filter((s) => s !== 'select').join(',');
+        }
+        return !!el.closest(skipSelectorNoSelect);
+      }
       return !!el.closest(skipSelector);
     },
 

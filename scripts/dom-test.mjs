@@ -1,7 +1,7 @@
 /**
  * DOM 回归测试：动态文本 / 属性二次更新、还原与语言切换
  * path: scripts/dom-test.mjs
- * version: 0.45.0
+ * version: 0.45.2
  *
  * 用 jsdom 加载最小模块集，验证 scanner 对同一节点被页面改写后仍能重译，
  * 以及属性变更监听、关闭开关后的原文还原；并覆盖面板语义化 ID、面板自身不被翻译。
@@ -14,12 +14,12 @@ import { JSDOM } from 'jsdom';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MODULES = [
-  'config', 'dictionary', 'dict-patterns', 'dict-input', 'translator',
+  'config', 'dictionary', 'dict-patterns', 'dict-patterns-domain', 'dict-input', 'dict-project', 'translator',
   'scanner', 'scanner-attrs', 'panel-store', 'panel-style', 'panel-move', 'panel',
 ];
 
 const dom = new JSDOM(
-  '<!doctype html><body><p id="t">2 days ago</p><input id="i" placeholder="Search Projects"></body>',
+  '<!doctype html><body><p id="t">2 days ago</p><select id="s"><option>Production</option></select><input id="i" placeholder="Search Projects"></body>',
   { url: 'https://vercel.com/', pretendToBeVisual: true, runScripts: 'outside-only' }
 );
 const { window } = dom;
@@ -39,6 +39,10 @@ const input = window.document.querySelector('#i');
 assert.equal(text.textContent, '2 天前');
 assert.equal(input.getAttribute('placeholder'), '搜索项目');
 
+// 原生 select：select 本体跳过，option 文案参与翻译
+const opt = window.document.querySelector('#s').options[0];
+assert.equal(opt.textContent, '生产');
+
 // 同一文本节点被页面改写：应重新翻译
 text.firstChild.nodeValue = '3 days ago';
 await wait(350);
@@ -52,11 +56,13 @@ assert.equal(input.getAttribute('placeholder'), '搜索连接器');
 // 关闭开关：还原为页面当前原文，而不是首次翻译时的旧值
 ns.scanner.applyState({ enabled: false, lang: 'zh-CN' });
 assert.equal(text.textContent, '3 days ago');
+assert.equal(opt.textContent, 'Production');
 assert.equal(input.getAttribute('placeholder'), 'Search connectors');
 
 // 切换繁体：重新翻译为繁体用词
 ns.scanner.applyState({ enabled: true, lang: 'zh-TW' });
 assert.equal(text.textContent, '3 天前');
+assert.equal(opt.textContent, '正式');
 assert.equal(input.getAttribute('placeholder'), '搜尋連接器');
 
 ns.scanner.stop();
@@ -105,4 +111,4 @@ assert.equal(window.document.getElementById('vercel-cn-panel-title').textContent
 
 ns.scanner.stop();
 window.close();
-console.log('✓ DOM 回归通过：动态文本 / 属性重译、还原、语言切换、面板语义化 ID 与翻译隔离');
+console.log('✓ DOM 回归通过：动态文本 / 属性重译、还原、语言切换、select 选项翻译、面板语义化 ID 与翻译隔离');

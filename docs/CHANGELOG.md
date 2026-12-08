@@ -43,6 +43,16 @@ Caches 缓存管理页：
 - `dict-observe` 补 ISR 缓存、缓存命中率 2 条指标短词；`dict-pricing` 补缓存顺序按钮、清除缓存 / 历史记录页签、缓存标签 / 原始图片 / 全部内容选项、清除按钮，以及层级说明、运行时空态、编程清除说明、清除提问与三类选项副标长句共 16 条静态词条
 - 合并 `Purge Cache` / `Purge cache` 大小写重复键（引擎大小写不敏感查询，保留单键覆盖两种渲染）；`scripts/samples-pages.mjs` 补 18 条回归用例；最终规模 1861 条 / 64 规则
 
+## [0.45.2] - 2026-12-08
+
+域名详情抽屉与 `select` 选项翻译：
+
+- 修复原生 `select` 下 `option` 文案不翻译：`SKIP_SELECTORS` 仍跳过 select 本体以免破坏表单，scanner 新增 option 例外通道（只改文本节点，不改 `value`、不写 DOM），`Production` / `307 Temporary Redirect` 等既有词条与规则随之生效
+- 词条：`dict-domain` 补「DNS changes can take time to propagate globally.」与「Learn about DNS propagation」2 条；新增 `View DNS Records & More for <domain>` 动态规则（保留末尾箭头）
+- 拆分：`dict-patterns.js` 超过 200 行，域名相关规则拆入新子模块 `dict-patterns-domain.js`（模块顺序在 `dict-patterns` 之后）；抽样用例新增 `scripts/samples-domain.mjs`（samples-pages 回归 200 行以内）
+- 回归：`dom-test` 增加 select / option 断言（简体「生产」、还原「Production」、繁体「正式」），并在日志中标注 select 选项翻译
+- 文档：`docs/项目规范.md` 升 V1.32（补充 select/option 口径与新模块目录）；README、`llms.txt`、`CITATION.cff`、`site/index.html`、`docs/index.html` 同步 1863 条 / 65 规则与 v0.45.2
+
 ## [0.45.1] - 2026-12-08
 
 展示页深色 / 浅色主题切换：

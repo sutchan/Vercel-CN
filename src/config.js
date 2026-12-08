@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 配置与常量模块
  * path: src/config.js
- * version: 0.45.0
+ * version: 0.45.2
  */
 ((ns) => {
   'use strict';
@@ -24,6 +24,7 @@
     OBSERVE_DEBOUNCE_MS: 200,
 
     // 不翻译的宿主元素（其内部文本保持原文，避免破坏代码/输入/富文本）
+    // select 整体跳过；其下 option 的下拉项文案由 scanner 例外放行（仅改文本、不改表单值）
     SKIP_SELECTORS: [
       'script',
       'style',
