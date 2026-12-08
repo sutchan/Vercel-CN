@@ -67,7 +67,7 @@ Vercel 控制台只有英文界面。这个脚本在页面加载后把界面文�
 - **中文面板**：深色紧凑卡片，分段语言控件，可拖动、可收起
 - **可定位可验证**：面板与注入节点统一 `vercel-cn-*` 语义化 ID（如 `vercel-cn-panel-toggle`、`vercel-cn-panel-lang-zh-cn`），面板以 `data-vc-skip` 标记自身、不参与翻译，便于控制台调试与自动化测试
 
-当前版本 **0.43.0**：23 个词典子模块（22 个业务域 + 1 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
+当前版本 **0.43.1**：23 个词典子模块（22 个业务域 + 1 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
 
 ## 安装
 
@@ -155,7 +155,7 @@ npm run build
 | 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
 | 安装方式 | Tampermonkey 打开 `dist/vercel-cn.user.js` 安装链接，或本地 `npm run build` 后导入 |
 | 许可证 | MIT |
-| 版本 | 0.43.0（见 `VERSION`） |
+| 版本 | 0.43.1（见 `VERSION`） |
 | 维护者 | sutchan |
 | 与 Vercel 关系 | 非官方，无隶属关系，仅做界面中文化 |
 

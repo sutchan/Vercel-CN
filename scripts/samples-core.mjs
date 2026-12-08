@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例（第 1 部分：基础词条 / 时间与耗时 / 部署与项目页面）
  * path: scripts/samples-core.mjs
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 由 scripts/samples.mjs 聚合导出；拆分只为满足单文件 ≤200 行约定。
  */

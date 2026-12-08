@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/translator.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
@@ -94,7 +94,9 @@
      */
     translate(text, lang) {
       if (!text || lang === 'en') return null;
-      const src = text.trim();
+      // trim 首尾空白，并把内部换行 / 制表 / 连续缩进空格折叠为单空格，
+      // 兼容 React JSX 多行渲染时带进文本节点的缩进空白（词典键为单行规整文本）。
+      const src = text.trim().replace(/\s+/g, ' ');
       if (!src) return null;
 
       const key = src.toLowerCase();

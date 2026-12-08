@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.43.0
+// @version      0.43.1
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -21,7 +21,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 配置与常量模块
  * path: src/config.js
- * version: 0.43.0
+ * version: 0.43.1
  */
 ((ns) => {
   'use strict';
@@ -71,7 +71,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典聚合器
  * path: src/dictionary.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 各业务域词条由 dict-*.js 子模块通过 add() 注册，保持单文件 ≤200 行。
  * 公开契约不变：ns.dictionary.entries / ns.dictionary.patterns。
@@ -2159,7 +2159,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：升级 Pro 结账弹窗
  * path: src/dict-checkout.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 覆盖「升级 Tanox to Pro」结账弹窗：升级说明、已含额度、账单地址表单、
  * 税号选择、费用表与扣款说明；金额与档位数字走动态规则。
@@ -2313,7 +2313,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
  * path: src/dict-product.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
  */
@@ -3836,7 +3836,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/translator.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
@@ -3929,7 +3929,9 @@
      */
     translate(text, lang) {
       if (!text || lang === 'en') return null;
-      const src = text.trim();
+      // trim 首尾空白，并把内部换行 / 制表 / 连续缩进空格折叠为单空格，
+      // 兼容 React JSX 多行渲染时带进文本节点的缩进空白（词典键为单行规整文本）。
+      const src = text.trim().replace(/\s+/g, ' ');
       if (!src) return null;
 
       const key = src.toLowerCase();
@@ -3993,7 +3995,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
  * path: src/scanner.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。
  * 属性通道位于 scanner-attrs.js；仅改写 Text.nodeValue，不改 DOM 结构。
@@ -4160,7 +4162,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 展示属性翻译通道
  * path: src/scanner-attrs.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 职责：placeholder / title / aria-label / alt 的翻译与还原。
  * 与文本通道分离，避免 scanner.js 超过 200 行；只处理展示属性，不改表单值。
@@ -4283,7 +4285,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 控制面板样式常量
  * path: src/panel-style.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 从 panel.js 拆出的纯样式表，避免面板模块超过 200 行；全部内联，避免与宿主样式冲突。
  */
@@ -4316,7 +4318,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 面板拖动与边界约束
  * path: src/panel-move.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 职责：按住标题栏拖动面板、把面板限制在视口内、位置持久化。
  * 位置改为 left/top 定位；拖动结束后只保存偏好，不触发整页重译。
@@ -4412,7 +4414,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 控制面板 UI 与持久化模块
  * path: src/panel.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 职责：浮动控制面板（开关 + 语言切换 + 收起/拖动）+ localStorage 持久化。
  * 样式表与语义化 ID 拆到 panel-style.js；面板为 fixed 独立浮层，不进入页面布局流。
@@ -4607,7 +4609,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 主入口编排模块
  * path: src/main.js
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 职责：初始化控制面板 + 启动动态监听。
  */

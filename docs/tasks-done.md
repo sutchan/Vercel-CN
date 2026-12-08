@@ -371,3 +371,7 @@
 - [x] 安全加固：词典注册逐键 `defineProperty` 屏蔽原型污染键；`check.mjs` 增加 `innerHTML` / `insertAdjacentHTML` / `document.write` / `eval` / `new Function` 禁用写法扫描与元素 ID 前缀校验
 - [x] 性能与稳健性：翻译缓存 5000 条上限、`clearCache()` 失效小写索引；scanner 跳过选择器惰性缓存、状态切换清空待处理队列；`main` body 未就绪重试、scanner 三处 body 守卫、`pointercancel` 收尾、resize 落盘防抖；`dom-test` 覆盖面板 ID、翻译隔离、收起与开关
 - [x] 拆分：`samples.mjs` → `samples-core.mjs` + `samples-pages.mjs` 聚合（275 条用例不变）；`docs/index.html` 补 `site-*` / `sec-*` / `faq-*` 语义化 ID；规范升 V1.29；1834 词条 / 60 规则
+
+## 阶段八十：引擎内部空白归一化缺陷修复（v0.43.1，2026-12-08）
+
+- [x] T-123 排查引导页已收录标题 / 长句未命中根因：jsdom 探针确认词典层全部 HIT，问题为 React JSX 多行渲染把换行与缩进空格带进文本节点，整串与单行规整词典键不匹配；`translator.translate()` 查询前将内部连续空白（换行 / 制表 / 多空格）折叠为单空格，不改 DOM 结构、不影响原文还原；`scripts/samples-pages.mjs` 补 1 条内部空白折叠回归用例；词条 / 规则数不变，1834 词条 / 60 规则

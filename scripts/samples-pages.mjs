@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例（第 2 部分：设置页 / 活动页 / 定价与结账 / 域名筛选）
  * path: scripts/samples-pages.mjs
- * version: 0.43.0
+ * version: 0.43.1
  *
  * 由 scripts/samples.mjs 聚合导出；新增设置类词条用例请追加到此文件。
  */
@@ -134,6 +134,7 @@ export const SAMPLES_PAGES = [
   ['Install our package', 'zh-CN', '安装我们的包'],
   ['Add the React component', 'zh-TW', '新增 React 元件'],
   ['Deploy & Visit your Site', 'zh-CN', '部署并访问你的站点'],
+  ['Deploy your changes and visit the deployment\n        to collect your page views.', 'zh-CN', '部署你的更改并访问部署，以采集页面浏览量。'],
   ['Implement with Vercel Agent', 'zh-TW', '透過 Vercel 智慧代理實作'],
   ['Countries', 'zh-CN', '国家/地区'],
   ['No data found for selected period.', 'zh-TW', '所選時段內尚無資料。'],
