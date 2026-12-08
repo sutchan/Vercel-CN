@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.35.0
+// @version      0.36.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -2185,6 +2185,34 @@
     'to find anything in the dashboard.': {
       'zh-CN': '即可在仪表盘中查找任何内容。',
       'zh-TW': '即可在儀表板中尋找任何內容。',
+    },
+
+    // ── Drives 产品页 ──
+    'Persistent storage you mount into Sandboxes.': {
+      'zh-CN': '可挂载到 Sandbox 的持久存储。',
+      'zh-TW': '可掛載到 Sandbox 的持久儲存。',
+    },
+    'Learn more about drives.': {
+      'zh-CN': '了解更多关于 Drives 的信息。',
+      'zh-TW': '進一步瞭解 Drives 的相關資訊。',
+    },
+    'Get Started with Drives': { 'zh-CN': '开始使用 Drives', 'zh-TW': '開始使用 Drives' },
+    'Persist files and context across sessions without performance impact': {
+      'zh-CN': '跨会话持久保存文件与上下文，不影响性能。',
+      'zh-TW': '跨工作階段持久保存檔案與上下文，不影響效能。',
+    },
+    'Store multiple TBs of cache dependencies, build artifacts, and other data per drive': {
+      'zh-CN': '每个 Drives 可存储数 TB 的缓存依赖、构建产物及其他数据。',
+      'zh-TW': '每個 Drives 可儲存數 TB 的快取相依套件、建置產物及其他資料。',
+    },
+    'Mount drive snapshots in multiple sandboxes for point-in-time, read-only access': {
+      'zh-CN': '在多个 Sandbox 中挂载 Drives 快照，实现按时间点的只读访问。',
+      'zh-TW': '在多個 Sandbox 中掛載 Drives 快照，實現按時間點的唯讀存取。',
+    },
+    'Start with one command': { 'zh-CN': '一条命令即可开始', 'zh-TW': '一條命令即可開始' },
+    'Create a drive and mount it in a new sandbox': {
+      'zh-CN': '创建一个 Drives 并在新的 Sandbox 中挂载。',
+      'zh-TW': '建立一個 Drives 並在新的 Sandbox 中掛載。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

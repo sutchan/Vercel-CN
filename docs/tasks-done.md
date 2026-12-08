@@ -331,3 +331,7 @@
 ## 阶段七十：部署详情页构建状态（v0.35.0，2026-12-08）
 
 - [x] T-113 部署详情页构建状态：新增 `dict-build` 子模块，覆盖「构建中」状态、生产构建日志行「Creating an optimized production build ...」、升级 Pro 更快构建卡片（说明文案 / Read Docs / Get Faster Builds with Pro）共 5 条；`scripts/samples.mjs` 补 5 条回归用例；1701 词条 / 57 规则
+
+## 阶段七十一：Drives 产品页（v0.36.0，2026-12-08）
+
+- [x] T-114 Drives 产品页：`dict-product` 补页面说明与「Learn more about drives」链接、Get Started 标题、三条要点（跨会话持久化 / 每盘数 TB 存储 / 多沙箱挂载快照只读）、命令区标题与说明共 8 条；Drives / Sandbox 品牌名与 TypeScript 代码块按边界保留原文；`scripts/samples.mjs` 补 6 条回归用例；1709 词条 / 57 规则

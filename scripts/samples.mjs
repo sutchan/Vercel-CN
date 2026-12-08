@@ -272,4 +272,10 @@ export const SAMPLES = [
   ['Upgrade to Pro for faster builds with more CPU and memory.', 'zh-CN', '升级到 Pro，获得更多 CPU 与内存的更快构建。'],
   ['Read Docs', 'zh-TW', '檢視文件'],
   ['Get Faster Builds with Pro', 'zh-CN', '升级 Pro 获取更快构建'],
+  ['Persistent storage you mount into Sandboxes.', 'zh-CN', '可挂载到 Sandbox 的持久存储。'],
+  ['Learn more about drives.', 'zh-TW', '進一步瞭解 Drives 的相關資訊。'],
+  ['Get Started with Drives', 'zh-CN', '开始使用 Drives'],
+  ['Store multiple TBs of cache dependencies, build artifacts, and other data per drive', 'zh-TW', '每個 Drives 可儲存數 TB 的快取相依套件、建置產物及其他資料。'],
+  ['Mount drive snapshots in multiple sandboxes for point-in-time, read-only access', 'zh-CN', '在多个 Sandbox 中挂载 Drives 快照，实现按时间点的只读访问。'],
+  ['Start with one command', 'zh-TW', '一條命令即可開始'],
 ];
