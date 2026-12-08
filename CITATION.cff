@@ -10,7 +10,7 @@ authors:
 license: MIT
 repository-code: "https://github.com/sutchan/Vercel-cn"
 url: "https://sutchan.github.io/Vercel-cn/"
-version: "0.45.0"
+version: "0.45.1"
 date-released: "2026-12-08"
 keywords:
   - vercel
