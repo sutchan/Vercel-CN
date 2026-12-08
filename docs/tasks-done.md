@@ -279,3 +279,7 @@
 ## 阶段五十七：AI Gateway 额度文案（v0.29.3，2026-12-08）
 
 - [x] T-100 `dict-functions` 补 AI Gateway 入门页 3 条：额度徽标 `$0.00 Credit`、免费额度说明链接前后片段 2 条（每月含 $5、仅限部分模型且受速率限制）、卡片验证说明（验证卡片但不扣费）；示例 prompt 与请求代码块按边界保留原文；`scripts/samples.mjs` 补 3 条回归用例；同步 README 词条数与事实表、`docs/index.html`、`llms.txt`、`CITATION.cff` 与 CHANGELOG；1529 词条 / 52 规则
+
+## 阶段五十八：新建项目多服务导入页（v0.29.4，2026-12-08）
+
+- [x] T-101 `dict-deploy` 补新建项目多服务导入页 12 条：导入来源、Vercel 团队 / 应用预设标签、单项目与多服务导入按钮、复制提示词、项目命名与多服务检测说明、卡片外层说明、底部空态提示与「导入其他 Git 仓库 / 浏览模板」链接；可复制 prompt 正文（How services work / What I need you to do / 步骤与项目符号）与 vercel.json、bindings 代码块按边界保留原文；`scripts/samples.mjs` 补 4 条回归用例；1541 词条 / 52 规则

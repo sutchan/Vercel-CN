@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.29.3
+ * version: 0.29.4
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -91,6 +91,10 @@ export const SAMPLES = [
   ['$0.00 Credit', 'zh-CN', '$0.00 额度'],
   ['Free AI Gateway Credit includes $5 each month for a limited set of models, with rate limits.', 'zh-CN', '免费 AI Gateway 额度每月含 $5，仅限部分模型且受速率限制。'],
   ['to access all available models. Card verification is required, but your card won\'t be charged.', 'zh-TW', '即可存取所有可用模型。需驗證卡片，但不會向你的卡片收費。'],
+  ['Import single project', 'zh-CN', '导入单个项目'],
+  ['Application Preset', 'zh-TW', '應用程式預設'],
+  ['Choose where you want to create the project and give it a name.', 'zh-CN', '选择要创建项目的位置并为其命名。'],
+  ['Multiple applications detected in this directory. They can be imported as standalone projects or grouped into a single project using', 'zh-TW', '在此目錄中偵測到多個應用程式。它們可作為獨立專案匯入，或透過'],
   ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
   ['Last 7 days', 'zh-TW', '最近 7 天'],
   ['Last 30 Days', 'zh-CN', '最近 30 天'],

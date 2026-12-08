@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.29.3
+// @version      0.29.4
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -601,10 +601,10 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
  * path: src/dict-deploy.js
- * version: 0.29.1
+ * version: 0.29.4
  *
  * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
- * 自定义域名提示与底部能力卡片。带计数的资源徽标由 dict-patterns 规则处理。
+ * 自定义域名提示与底部能力卡片，以及新建项目多服务导入页表单与操作。带计数的资源徽标由 dict-patterns 规则处理。
  */
 ((ns) => {
   'use strict';
@@ -682,6 +682,32 @@
     'Install the Chrome extension to get Vercel Toolbar on your production site.': {
       'zh-CN': '安装 Chrome 扩展，在生产站点上使用 Vercel 工具栏。',
       'zh-TW': '安裝 Chrome 擴充功能，在生產網站上使用 Vercel 工具列。',
+    },
+
+    // ── 新建项目多服务导入 ──
+    'Importing from GitHub': { 'zh-CN': '正在从 GitHub 导入', 'zh-TW': '正從 GitHub 匯入' },
+    'Vercel Team': { 'zh-CN': 'Vercel 团队', 'zh-TW': 'Vercel 團隊' },
+    'Application Preset': { 'zh-CN': '应用预设', 'zh-TW': '應用程式預設' },
+    'Import single project': { 'zh-CN': '导入单个项目', 'zh-TW': '匯入單一專案' },
+    'Import multi-service project': { 'zh-CN': '导入多服务项目', 'zh-TW': '匯入多服務專案' },
+    'Copy prompt': { 'zh-CN': '复制提示词', 'zh-TW': '複製提示詞' },
+    'Import a different Git Repository': { 'zh-CN': '导入其他 Git 仓库', 'zh-TW': '匯入其他 Git 儲存庫' },
+    'Browse Templates': { 'zh-CN': '浏览模板', 'zh-TW': '瀏覽範本' },
+    'Choose where you want to create the project and give it a name.': {
+      'zh-CN': '选择要创建项目的位置并为其命名。',
+      'zh-TW': '選擇要建立專案的位置並為其命名。',
+    },
+    'Multiple applications detected in this directory. They can be imported as standalone projects or grouped into a single project using': {
+      'zh-CN': '在此目录中检测到多个应用。它们可以作为独立项目导入，或通过',
+      'zh-TW': '在此目錄中偵測到多個應用程式。它們可作為獨立專案匯入，或透過',
+    },
+    'This repository needs a vercel.json to configure its services before it can be deployed. Use the agent prompt below to get started.': {
+      'zh-CN': '此仓库在部署前需要一个 vercel.json 来配置其服务。可使用下方的智能体提示词开始。',
+      'zh-TW': '此儲存庫在部署前需要一個 vercel.json 來設定其服務。可使用下方的智慧代理提示詞開始。',
+    },
+    "Once you're ready, start deploying to see the progress here...": {
+      'zh-CN': '准备好后即可开始部署，在此查看进度…',
+      'zh-TW': '準備好後即可開始部署，在此檢視進度…',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
