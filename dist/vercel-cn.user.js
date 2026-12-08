@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.42.1
+// @version      0.43.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -21,7 +21,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 配置与常量模块
  * path: src/config.js
- * version: 0.1.0
+ * version: 0.43.0
  */
 ((ns) => {
   'use strict';
@@ -59,6 +59,7 @@
       'var',
       '[contenteditable="true"]',
       '[data-vc-skip]',
+      '#vercel-cn-panel',
     ],
 
     // 控制面板配置
@@ -70,7 +71,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典聚合器
  * path: src/dictionary.js
- * version: 0.6.0
+ * version: 0.43.0
  *
  * 各业务域词条由 dict-*.js 子模块通过 add() 注册，保持单文件 ≤200 行。
  * 公开契约不变：ns.dictionary.entries / ns.dictionary.patterns。
@@ -115,8 +116,17 @@
     },
 
     // 合并词条与规则（供各词典子模块调用）
+    // 用 defineProperty 写入，屏蔽 __proto__ / constructor 等原型污染键
     add(entries, patterns) {
-      Object.assign(ns.dictionary.entries, entries);
+      const target = ns.dictionary.entries;
+      for (const key of Object.keys(entries || {})) {
+        Object.defineProperty(target, key, {
+          value: entries[key],
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
+      }
       if (patterns && patterns.length) {
         ns.dictionary.patterns.push(...patterns);
       }
@@ -2235,6 +2245,18 @@
         'zh-CN': '已含 $1 个事件/月',
         'zh-TW': '已含 $1 個事件/月',
       },
+      // 删除项目确认：输入项目名（如 To confirm, type "topo-haus"）
+      {
+        test: /^To confirm, type "([^"]+)"$/i,
+        'zh-CN': '请输入 "$1" 以确认',
+        'zh-TW': '請輸入 "$1" 以確認',
+      },
+      // 删除项目不可撤销警告（如 Deleting topo-haus cannot be undone.）
+      {
+        test: /^Deleting ([^.]+) cannot be undone\.$/i,
+        'zh-CN': '删除 $1 后无法撤销。',
+        'zh-TW': '刪除 $1 後無法撤銷。',
+      },
     ]
   );
 })((window.VercelCN = window.VercelCN || {}));
@@ -2466,6 +2488,16 @@
     'Additional Redirects': { 'zh-CN': '额外重定向', 'zh-TW': '額外重新導向' },
     'Included': { 'zh-CN': '已含', 'zh-TW': '已含' },
     'additional': { 'zh-CN': '额外', 'zh-TW': '額外' },
+
+    // ── 删除项目确认弹窗 ──
+    'This will permanently delete the project and related resources like Deployments, Domains and Environment Variables.': {
+      'zh-CN': '这将永久删除该项目及其相关资源，如部署、域名和环境变量。',
+      'zh-TW': '這將永久刪除該專案及其相關資源，如部署、網域和環境變數。',
+    },
+    'To confirm, type "delete my project"': {
+      'zh-CN': '请输入 "delete my project" 以确认',
+      'zh-TW': '請輸入 "delete my project" 以確認',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -3804,7 +3836,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/translator.js
- * version: 0.6.0
+ * version: 0.43.0
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
@@ -3813,6 +3845,7 @@
   'use strict';
 
   const cache = new Map(); // "源文本\0lang" -> 译文（仅缓存命中项）
+  const CACHE_MAX = 5000; // 缓存上限，防止长时间浏览后无限增长
   let lowerEntries = null; // 小写 -> 词条对象（大小写不敏感查找）
 
   // 构建小写索引（懒加载，仅一次）
@@ -3925,7 +3958,10 @@
         }
       }
 
-      if (result !== null) cache.set(cacheKey, result);
+      if (result !== null) {
+        if (cache.size >= CACHE_MAX) cache.clear(); // 简单阈值回收，避免内存无界增长
+        cache.set(cacheKey, result);
+      }
       return result;
     },
 
@@ -3946,9 +3982,10 @@
       return null;
     },
 
-    // 清空缓存（词典热更新时使用）
+    // 清空缓存（词典热更新时使用；同时失效小写索引，避免继续命中旧词条）
     clearCache() {
       cache.clear();
+      lowerEntries = null;
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
@@ -3956,7 +3993,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
  * path: src/scanner.js
- * version: 0.15.1
+ * version: 0.43.0
  *
  * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。
  * 属性通道位于 scanner-attrs.js；仅改写 Text.nodeValue，不改 DOM 结构。
@@ -3964,6 +4001,7 @@
 ((ns) => {
   'use strict';
   const SKIP = ns.config.SKIP_SELECTORS;
+  let skipSelector = ''; // 惰性拼接并缓存，避免每个文本节点重复 join
   const ATTR_FILTER = ['placeholder', 'title', 'aria-label', 'alt'];
 
   ns.scanner = {
@@ -3978,7 +4016,8 @@
     _isSkipped(node) {
       const el = node.parentElement;
       if (!el) return true;
-      return !!el.closest(SKIP.join(','));
+      if (!skipSelector) skipSelector = SKIP.join(',');
+      return !!el.closest(skipSelector);
     },
 
     // 是否为可翻译的文本节点（未翻译、非空、非跳过）
@@ -4040,10 +4079,12 @@
 
     // 全量翻译 / 还原（属性通道由 scanner-attrs.js 挂载）
     translateAll() {
+      if (!document.body) return;
       ns.scanner.translateSubtree(document.body);
       ns.scanner.translateAttrs(document.body);
     },
     restoreAll() {
+      if (!document.body) return;
       ns.scanner.restoreSubtree(document.body);
       ns.scanner.restoreAttrs(document.body);
     },
@@ -4052,6 +4093,7 @@
       const enabled = !!state.enabled;
       const lang = state.lang || ns.config.DEFAULT_LANG;
       ns.scanner.restoreAll();
+      ns.scanner._pending.clear(); // 旧语言下的待处理节点已失效
       ns.scanner.enabled = enabled;
       ns.scanner.lang = lang;
       if (enabled) ns.scanner.translateAll();
@@ -4118,7 +4160,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 展示属性翻译通道
  * path: src/scanner-attrs.js
- * version: 0.15.1
+ * version: 0.43.0
  *
  * 职责：placeholder / title / aria-label / alt 的翻译与还原。
  * 与文本通道分离，避免 scanner.js 超过 200 行；只处理展示属性，不改表单值。
@@ -4239,9 +4281,42 @@
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
+ * Vercel 中文翻译油猴脚本 — 控制面板样式常量
+ * path: src/panel-style.js
+ * version: 0.43.0
+ *
+ * 从 panel.js 拆出的纯样式表，避免面板模块超过 200 行；全部内联，避免与宿主样式冲突。
+ */
+((ns) => {
+  'use strict';
+
+  ns.panelStyle = {
+    host: 'position:fixed;right:16px;bottom:16px;box-sizing:border-box;width:244px;max-width:calc(100vw - 16px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#ededed;background:#0a0a0a;border:1px solid #2b2b2b;border-radius:12px;box-shadow:0 10px 32px rgba(0,0,0,.42);padding:10px 10px 11px;display:flex;flex-direction:column;gap:9px',
+    head: 'display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:grab;user-select:none;touch-action:none',
+    title: 'font-weight:600;font-size:12px;letter-spacing:.2px;white-space:nowrap',
+    controls: 'display:flex;align-items:center;gap:7px',
+    collapse: 'width:20px;height:18px;padding:0;border:0;border-radius:4px;background:transparent;color:#8f8f8f;font-size:14px;line-height:18px;cursor:pointer',
+    status: 'font-size:11px;color:#8f8f8f',
+    switch: 'position:relative;display:inline-flex;align-items:center;cursor:pointer',
+    track: 'position:relative;display:inline-block;width:30px;height:16px;border-radius:8px;background:#0070f3;transition:background .16s ease',
+    knob: 'position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .16s ease',
+    toggle: 'position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer',
+    langGroup: 'display:flex;gap:2px;padding:2px;background:#151515;border:1px solid #262626;border-radius:8px',
+    langBtn: 'flex:1 1 0;min-width:0;padding:6px 4px;border:0;border-radius:6px;background:transparent;color:#a3a3a3;font-family:inherit;font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .16s ease,color .16s ease',
+  };
+
+  // 面板语义化 ID：所有节点统一 vercel-cn-panel-* 前缀，便于调试与自动化定位
+  ns.panelIds = {
+    head: 'vercel-cn-panel-head', title: 'vercel-cn-panel-title', controls: 'vercel-cn-panel-controls',
+    collapse: 'vercel-cn-panel-collapse', status: 'vercel-cn-panel-status', switch: 'vercel-cn-panel-switch',
+    toggle: 'vercel-cn-panel-toggle', track: 'vercel-cn-panel-track', knob: 'vercel-cn-panel-knob',
+    langGroup: 'vercel-cn-panel-lang-group', langOption: 'vercel-cn-panel-lang-',
+  };
+})((window.VercelCN = window.VercelCN || {}));
+/**
  * Vercel 中文翻译油猴脚本 — 面板拖动与边界约束
  * path: src/panel-move.js
- * version: 0.12.0
+ * version: 0.43.0
  *
  * 职责：按住标题栏拖动面板、把面板限制在视口内、位置持久化。
  * 位置改为 left/top 定位；拖动结束后只保存偏好，不触发整页重译。
@@ -4323,9 +4398,12 @@
       handle.addEventListener('pointerdown', down);
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+      let resizeTimer = null;
       window.addEventListener('resize', () => {
         clamp(host);
-        savePos(host);
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => savePos(host), 200); // 连续改变窗口时只落盘一次
       });
     },
   };
@@ -4334,78 +4412,98 @@
 /**
  * Vercel 中文翻译油猴脚本 — 控制面板 UI 与持久化模块
  * path: src/panel.js
- * version: 0.15.1
+ * version: 0.43.0
  *
  * 职责：浮动控制面板（开关 + 语言切换 + 收起/拖动）+ localStorage 持久化。
- * 面板为 position:fixed 独立浮层，不进入页面布局流；全部内联样式，避免与宿主样式冲突。
- * 视觉：深色紧凑卡片 + 分段控件，语言标签单行不换行，贴合 Vercel 控制台风格。
+ * 样式表与语义化 ID 拆到 panel-style.js；面板为 fixed 独立浮层，不进入页面布局流。
+ * 约束：面板自身带 data-vc-skip，绝不参与翻译；DOM 全程 createElement，不写 innerHTML。
  */
 ((ns) => {
   'use strict';
 
-  // 构建面板 DOM
+  const ID = ns.panelIds;
+  const CSS = ns.panelStyle;
+
+  // 元素工厂：样式与属性一次创建，避免 innerHTML 注入面
+  function el(tag, css, attrs) {
+    const node = document.createElement(tag);
+    if (css) node.style.cssText = css;
+    if (attrs) {
+      for (const key of Object.keys(attrs)) {
+        if (key === 'text') node.textContent = attrs[key];
+        else node.setAttribute(key, attrs[key]);
+      }
+    }
+    return node;
+  }
+
+  // 构建面板 DOM（返回 host，并把关键节点存进 ns.panel._ui）
   function buildPanel(state) {
-    const host = document.createElement('div');
-    host.id = ns.config.PANEL_ID;
-    host.style.cssText = [
-      'position:fixed',
-      'right:16px',
-      'bottom:16px',
-      'z-index:' + ns.config.PANEL_Z_INDEX,
-      'box-sizing:border-box',
-      'width:244px',
-      'max-width:calc(100vw - 16px)',
-      'font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif',
-      'font-size:12px',
-      'color:#ededed',
-      'background:#0a0a0a',
-      'border:1px solid #2b2b2b',
-      'border-radius:12px',
-      'box-shadow:0 10px 32px rgba(0,0,0,.42)',
-      'padding:10px 10px 11px',
-      'display:flex',
-      'flex-direction:column',
-      'gap:9px',
-    ].join(';');
+    const host = el('div', CSS.host, {
+      id: ns.config.PANEL_ID,
+      role: 'region',
+      'aria-label': 'Vercel 中文翻译控制面板',
+      'data-vc-skip': '',
+      'data-vc-role': 'control-panel',
+    });
+    host.style.zIndex = String(ns.config.PANEL_Z_INDEX);
 
-    host.innerHTML = [
-      '<div id="vc-head" style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:grab;user-select:none;touch-action:none;">',
-      '  <span id="vc-title" style="font-weight:600;font-size:12px;letter-spacing:.2px;white-space:nowrap;">Vercel 中文翻译</span>',
-      '  <span style="display:flex;align-items:center;gap:7px;">',
-      '    <button type="button" id="vc-collapse" aria-label="收起面板" title="收起面板" style="width:20px;height:18px;padding:0;border:0;border-radius:4px;background:transparent;color:#8f8f8f;font-size:14px;line-height:18px;cursor:pointer;">−</button>',
-      '    <span id="vc-status" style="font-size:11px;color:#8f8f8f;">开启</span>',
-      '    <label style="position:relative;display:inline-flex;align-items:center;cursor:pointer;">',
-      '      <span id="vc-track" style="position:relative;display:inline-block;width:30px;height:16px;border-radius:8px;background:#0070f3;transition:background .16s ease;">',
-      '        <span id="vc-knob" style="position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .16s ease;"></span>',
-      '      </span>',
-      '      <input type="checkbox" id="vc-toggle" aria-label="翻译开关" style="position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;">',
-      '    </label>',
-      '  </span>',
-      '</div>',
-      '<div id="vc-lang-group" role="group" aria-label="目标语言" style="display:flex;gap:2px;padding:2px;background:#151515;border:1px solid #262626;border-radius:8px;"></div>',
-    ].join('');
+    const title = el('span', CSS.title, { id: ID.title, text: 'Vercel 中文翻译' });
+    const collapse = el('button', CSS.collapse, {
+      id: ID.collapse,
+      type: 'button',
+      title: '收起面板',
+      'aria-label': '收起面板',
+      text: '−',
+    });
+    const status = el('span', CSS.status, { id: ID.status, text: '开启' });
+    const track = el('span', CSS.track, { id: ID.track });
+    const knob = el('span', CSS.knob, { id: ID.knob });
+    const toggle = el('input', CSS.toggle, {
+      id: ID.toggle,
+      type: 'checkbox',
+      'aria-label': '翻译开关',
+      'data-vc-role': 'toggle',
+    });
+    const label = el('label', CSS.switch, { id: ID.switch });
+    track.appendChild(knob);
+    label.append(track, toggle);
 
+    const controls = el('span', CSS.controls, { id: ID.controls });
+    controls.append(collapse, status, label);
+    const head = el('div', CSS.head, { id: ID.head });
+    head.append(title, controls);
+
+    const langGroup = el('div', CSS.langGroup, {
+      id: ID.langGroup,
+      role: 'group',
+      'aria-label': '目标语言',
+    });
+    host.append(head, langGroup);
+
+    ns.panel._ui = { host, head, title, controls, collapse, status, toggle, track, knob, langGroup };
     document.body.appendChild(host);
 
-    host.querySelector('#vc-toggle').addEventListener('change', () => {
+    toggle.addEventListener('change', () => {
       const s = ns.panel.getState();
-      s.enabled = host.querySelector('#vc-toggle').checked;
+      s.enabled = toggle.checked;
       ns.panel.setState(s);
     });
-    host.querySelector('#vc-collapse').addEventListener('click', (e) => {
+    collapse.addEventListener('click', (e) => {
       e.stopPropagation();
       ns.panel.setPrefs({ collapsed: !ns.panel.getState().collapsed });
     });
 
-    ns.panel._buildLangButtons(host.querySelector('#vc-lang-group'));
+    ns.panel._buildLangButtons(langGroup);
     ns.panelMove.applyPos(host, state.pos);
-    ns.panelMove.attach(host, host.querySelector('#vc-head'));
+    ns.panelMove.attach(host, head);
     return host;
   }
 
   ns.panel = {
     _state: null,
     _host: null,
+    _ui: null,
 
     getState() {
       return ns.panel._state;
@@ -4413,7 +4511,7 @@
 
     // 初始化面板并应用初始状态
     init() {
-      if (ns.panel._host) return;
+      if (ns.panel._host || !document.body) return;
       ns.panel._state = ns.panelStore.load();
       ns.panel._host = buildPanel(ns.panel._state);
       ns.panel.apply(ns.panel._state);
@@ -4441,65 +4539,40 @@
     },
 
     _applyUi(s) {
-      const host = ns.panel._host;
-      if (!host) return;
-      const toggle = host.querySelector('#vc-toggle');
-      if (toggle) toggle.checked = s.enabled;
-
-      const track = host.querySelector('#vc-track');
-      const knob = host.querySelector('#vc-knob');
-      const status = host.querySelector('#vc-status');
-      if (track) track.style.background = s.enabled ? '#0070f3' : '#3f3f3f';
-      if (knob) knob.style.transform = s.enabled ? 'translateX(14px)' : 'translateX(0)';
-      if (status) {
-        status.textContent = s.enabled ? '开启' : '关闭';
-        status.style.color = s.enabled ? '#ededed' : '#8f8f8f';
-      }
+      const ui = ns.panel._ui;
+      if (!ui) return;
+      ui.toggle.checked = s.enabled;
+      ui.track.style.background = s.enabled ? '#0070f3' : '#3f3f3f';
+      ui.knob.style.transform = s.enabled ? 'translateX(14px)' : 'translateX(0)';
+      ui.status.textContent = s.enabled ? '开启' : '关闭';
+      ui.status.style.color = s.enabled ? '#ededed' : '#8f8f8f';
 
       // 收起：隐藏语言组与状态文字，标题缩为「Vercel 中译」，宽度自适应
       const collapsed = !!s.collapsed;
-      const group = host.querySelector('#vc-lang-group');
-      const title = host.querySelector('#vc-title');
-      const btn = host.querySelector('#vc-collapse');
-      if (group) group.style.display = collapsed ? 'none' : 'flex';
-      if (status) status.style.display = collapsed ? 'none' : 'inline';
-      if (title) title.textContent = collapsed ? 'Vercel 中译' : 'Vercel 中文翻译';
-      if (btn) {
-        btn.textContent = collapsed ? '+' : '−';
-        const label = collapsed ? '展开面板' : '收起面板';
-        btn.title = label;
-        btn.setAttribute('aria-label', label);
-      }
-      host.style.width = collapsed ? 'auto' : '244px';
-      ns.panelMove.clamp(host);
+      ui.langGroup.style.display = collapsed ? 'none' : 'flex';
+      ui.status.style.display = collapsed ? 'none' : 'inline';
+      ui.title.textContent = collapsed ? 'Vercel 中译' : 'Vercel 中文翻译';
+      ui.collapse.textContent = collapsed ? '+' : '−';
+      const label = collapsed ? '展开面板' : '收起面板';
+      ui.collapse.title = label;
+      ui.collapse.setAttribute('aria-label', label);
+      ui.host.style.width = collapsed ? 'auto' : '244px';
+      ns.panelMove.clamp(ui.host);
 
       ns.panel._renderLangButtons(s.lang);
     },
 
-    // 生成语言按钮
+    // 生成语言按钮（ID 按语言代码派生，便于断言与自动化点击）
     _buildLangButtons(group) {
       group.textContent = '';
       for (const l of ns.config.LANGUAGES) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = l.label;
-        b.dataset.lang = l.code;
-        b.style.cssText = [
-          'flex:1 1 0',
-          'min-width:0',
-          'padding:6px 4px',
-          'border:0',
-          'border-radius:6px',
-          'background:transparent',
-          'color:#a3a3a3',
-          'font-family:inherit',
-          'font-size:12px',
-          'font-weight:500',
-          'line-height:1.2',
-          'white-space:nowrap',
-          'cursor:pointer',
-          'transition:background .16s ease,color .16s ease',
-        ].join(';');
+        const b = el('button', CSS.langBtn, {
+          id: ID.langOption + l.code.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          type: 'button',
+          'data-lang': l.code,
+          'data-vc-role': 'lang-option',
+          text: l.label,
+        });
         b.addEventListener('mouseenter', () => {
           if (b.dataset.active === '0') b.style.background = 'rgba(255,255,255,.07)';
         });
@@ -4517,9 +4590,9 @@
 
     // 按当前语言高亮按钮（选中为白色胶囊，未选中透明）
     _renderLangButtons(activeLang) {
-      const group = ns.panel._host && ns.panel._host.querySelector('#vc-lang-group');
-      if (!group) return;
-      for (const b of group.querySelectorAll('button')) {
+      const ui = ns.panel._ui;
+      if (!ui || !ui.langGroup) return;
+      for (const b of ui.langGroup.querySelectorAll('button')) {
         const active = b.dataset.lang === activeLang;
         b.dataset.active = active ? '1' : '0';
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
@@ -4534,7 +4607,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 主入口编排模块
  * path: src/main.js
- * version: 0.1.0
+ * version: 0.43.0
  *
  * 职责：初始化控制面板 + 启动动态监听。
  */
@@ -4542,6 +4615,11 @@
   'use strict';
 
   function boot() {
+    if (!document.body) {
+      // 极端情况下 body 尚未生成：等一拍再初始化
+      setTimeout(boot, 100);
+      return;
+    }
     ns.panel.init();
     ns.scanner.start();
   }

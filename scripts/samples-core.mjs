@@ -1,0 +1,208 @@
+/**
+ * 翻译抽样用例（第 1 部分：基础词条 / 时间与耗时 / 部署与项目页面）
+ * path: scripts/samples-core.mjs
+ * version: 0.43.0
+ *
+ * 由 scripts/samples.mjs 聚合导出；拆分只为满足单文件 ≤200 行约定。
+ */
+export const SAMPLES_CORE = [
+  // 基础词条
+  ['Dashboard', 'zh-CN', '仪表盘'],
+  ['Settings', 'zh-TW', '設定'],
+  ['Two-Factor Authentication', 'zh-CN', '双重身份验证'],
+  ['Rollback', 'zh-TW', '復原'],
+  ['Payment Method', 'zh-CN', '付款方式'],
+  ['Serverless Functions', 'zh-CN', '无服务器函数'],
+  ['Cache Miss', 'zh-TW', '快取未命中'],
+  ['Invoice History', 'zh-CN', '发票历史'],
+  ['Skip to content', 'zh-TW', '跳至主要內容'],
+  ['Web Application Firewall', 'zh-CN', 'Web 应用防火墙'],
+  ['Fluid Active CPU', 'zh-CN', 'Fluid 活动 CPU'],
+
+  // 相对时间
+  ['just now', 'zh-CN', '刚刚'],
+  ['yesterday', 'zh-CN', '昨天'],
+  ['3 minutes ago', 'zh-TW', '3 分鐘前'],
+  ['2 weeks ago', 'zh-TW', '2 週前'],
+  ['5 months ago', 'zh-CN', '5 个月前'],
+  ['less than a minute ago', 'zh-TW', '不到一分鐘前'],
+  ['Updated 2m ago', 'zh-CN', '更新于 2 分钟前'],
+
+  // 纯时长（不应带“前”）
+  ['0s', 'zh-TW', '0 秒'],
+  ['12s', 'zh-CN', '12 秒'],
+  ['Built in 45s', 'zh-TW', '構建耗時 45 秒'],
+  ['Built in 1m', 'zh-TW', '構建耗時 1 分鐘'],
+
+  // 部署耗时 / 倒计时
+  ['Deployed in 1m 30s', 'zh-CN', '部署耗时 1 分 30 秒'],
+  ['Deployed in 45s', 'zh-CN', '部署耗时 45 秒'],
+  ['2 days remaining', 'zh-TW', '剩餘 2 天'],
+
+  // 日期
+  ['Dec 3, 2026', 'zh-CN', '2026年12月3日'],
+  ['Nov 6', 'zh-TW', '11月6日'],
+  ['Nov 3, 19:00 - Dec 3, 19:00', 'zh-CN', '11月3日 19:00 - 12月3日 19:00'],
+
+  // 占位 / 句子
+  ['Loading status...', 'zh-TW', '正在載入狀態…'],
+  ['Get notified when usage or errors spike across your projects.', 'zh-CN', '当项目用量或错误激增时收到通知。'],
+  ['Drains', 'zh-TW', '日誌匯出'],
+  ['Upgrade to Pro to create your first Drain.', 'zh-CN', '升级到 Pro 以创建第一个日志导出。'],
+  ['Security Dashboard', 'zh-TW', '安全儀表板'],
+  ['Two-Factor Authentication Enforcement', 'zh-CN', '双重验证强制策略'],
+  ['1 high priority issue remaining', 'zh-TW', '剩餘 1 個高優先級問題'],
+  ['Create App', 'zh-CN', '创建应用'],
+  ['No Apps found.', 'zh-TW', '找不到應用程式。'],
+  ['Set Up Repository', 'zh-CN', '设置仓库'],
+  ['Set Up Manually', 'zh-TW', '手動設定'],
+  ['Get Started with AI Gateway', 'zh-CN', '开始使用 AI Gateway'],
+  ['Create an API Key', 'zh-TW', '建立 API 金鑰'],
+  ['Buy Paid AI Gateway Credit', 'zh-CN', '购买付费 AI Gateway 额度'],
+  ['Your key is shown once. Export it in the terminal running the example.', 'zh-TW', '金鑰只會顯示一次。請在執行範例的終端機中匯出。'],
+  ['Upgrade and Get Token Pass', 'zh-CN', '升级并获取 Token Pass'],
+  ['More Tokens with Token Pass', 'zh-TW', '用 Token Pass 獲得更多 Token'],
+  ['Est. 5x more tokens', 'zh-CN', '预计多 5 倍 Token'],
+  ['Project Tier', 'zh-TW', '專案層級'],
+  ['for $100 per month.', 'zh-CN', '，每月 $100。'],
+  ['Pause Project', 'zh-CN', '暂停项目'],
+  ['No Active Branches', 'zh-TW', '尚無活躍分支'],
+  ['Skew Protection', 'zh-CN', '版本偏移保护'],
+  ['0 online', 'zh-TW', '0 個線上'],
+  ['Visit with Toolbar', 'zh-CN', '用工具栏访问'],
+  ['Install Extension', 'zh-TW', '安裝擴充功能'],
+  ['Manage Domains', 'zh-CN', '管理域名'],
+  ['View Git Repository', 'zh-TW', '檢視 Git 儲存庫'],
+  ['With an Agent', 'zh-CN', '通过智能体'],
+  ['Start Setup', 'zh-TW', '開始設定'],
+  ['To update your Production Deployment, push to the main branch.', 'zh-CN', '要更新生产部署，请推送到 main 分支。'],
+  ['branch.', 'zh-TW', '分支。'],
+  ['Set Up Bot Management', 'zh-CN', '设置机器人管理'],
+  ['No Runtime Logs in the Last 30 Minutes', 'zh-CN', '最近 30 分钟内无运行日志'],
+  ['Request Logs', 'zh-TW', '請求日誌'],
+  ['Teams you create and join appear here for quick context switching.', 'zh-CN', '你创建和加入的团队会显示在这里，便于快速切换上下文。'],
+  ['Collaborate with others in a shared workspace.', 'zh-TW', '與他人在共享工作區中協作。'],
+  ['Code reviews that catch bugs before they reach production.', 'zh-CN', '在缺陷进入生产环境前完成代码审查。'],
+  ['Slack Integration', 'zh-TW', 'Slack 整合'],
+  ['Quick Navigation', 'zh-CN', '快速导航'],
+  ['Roll out features gradually, run A/B tests, and toggle changes instantly, all without a redeploy.', 'zh-TW', '逐步發布功能、進行 A/B 測試並即時切換變更，全程無需重新部署。'],
+  ['Find in logs', 'zh-CN', '在日志中查找'],
+  ['6 warning lines', 'zh-TW', '6 條警告日誌'],
+  ['$0.00 Credit', 'zh-CN', '$0.00 额度'],
+  ['Free AI Gateway Credit includes $5 each month for a limited set of models, with rate limits.', 'zh-CN', '免费 AI Gateway 额度每月含 $5，仅限部分模型且受速率限制。'],
+  ['to access all available models. Card verification is required, but your card won\'t be charged.', 'zh-TW', '即可存取所有可用模型。需驗證卡片，但不會向你的卡片收費。'],
+  ['Import single project', 'zh-CN', '导入单个项目'],
+  ['Application Preset', 'zh-TW', '應用程式預設'],
+  ['Choose where you want to create the project and give it a name.', 'zh-CN', '选择要创建项目的位置并为其命名。'],
+  ['Multiple applications detected in this directory. They can be imported as standalone projects or grouped into a single project using', 'zh-TW', '在此目錄中偵測到多個應用程式。它們可作為獨立專案匯入，或透過'],
+  ['Build and Output Settings', 'zh-CN', '构建与输出设置'],
+  ['Deploying', 'zh-TW', '部署中'],
+  ['Deployment queued...', 'zh-CN', '部署排队中…'],
+  ['Tip: Share previews with clients behind a password with', 'zh-TW', '提示：與客戶分享預覽，可透過'],
+  ['Deployed to Production', 'zh-CN', '已部署到生产环境'],
+  ['You deployed a new project to', 'zh-TW', '你已將新專案部署到'],
+  ['Enable Speed Insights', 'zh-CN', '启用速度分析'],
+  ['Paste this prompt into Claude Code, Codex, or Cursor to set up Vercel.', 'zh-TW', '將此提示詞貼上到 Claude Code、Codex 或 Cursor，以完成 Vercel 設定。'],
+  ['Permanently delete this project and all deployments, domains, environment variables, serverless functions, and settings.', 'zh-TW', '永久刪除此專案及其所有部署、網域、環境變數、無伺服器函式和設定。'],
+  ['Last 7 days', 'zh-TW', '最近 7 天'],
+  ['Last 30 Days', 'zh-CN', '最近 30 天'],
+
+  // 账户设置
+  ['Display Name', 'zh-CN', '显示名称'],
+  ['Please enter your full name, or a display name you are comfortable with.', 'zh-TW', '請輸入你的全名，或你慣用的顯示名稱。'],
+  ['Choose which team or organization opens when you visit the dashboard.', 'zh-CN', '选择访问仪表盘时打开的团队或组织。'],
+  ['No Expiration', 'zh-TW', '永不過期'],
+  ['Copy your token now', 'zh-CN', '立即复制你的令牌'],
+  ['Deployment Ready', 'zh-CN', '部署就绪'],
+  ['Feature Requests', 'zh-TW', '功能要求'],
+  ['Comment notifications are managed per deployment, change your preference via the toolbar menu.', 'zh-CN', '评论通知按部署管理，可通过工具栏菜单修改偏好。'],
+  ['Team URL', 'zh-CN', '团队 URL'],
+  ['Pre-Production Deployments', 'zh-TW', '預生產部署'],
+  ['Data Preferences', 'zh-CN', '数据偏好'],
+  ['Hobby Plan', 'zh-CN', 'Hobby 套餐'],
+  ['No payment methods added', 'zh-TW', '尚未新增付款方式'],
+  ['All Invoices', 'zh-CN', '全部发票'],
+  ['No Invoices', 'zh-TW', '尚無發票'],
+  ['Invite Members', 'zh-CN', '邀请成员'],
+  ['All Team Roles', 'zh-TW', '所有團隊角色'],
+  ['2FA Status', 'zh-CN', '双重验证状态'],
+  ['Auto-reload', 'zh-CN', '自动充值'],
+  ['Upgrade to Pro to set budgets and configure notifications, webhooks, and automatic pausing at spend thresholds.', 'zh-CN', '升级到 Pro 后即可设置预算，并配置通知、Webhook，以及在支出阈值处自动暂停。'],
+  ['On-Demand Concurrent Builds', 'zh-CN', '按需并发构建'],
+  ['Remote Caching', 'zh-TW', '遠端快取'],
+  ['OIDC Policies', 'zh-CN', 'OIDC 策略'],
+  ['Deployment Retention Policy', 'zh-TW', '部署保留原則'],
+  ['Apply this policy to all existing projects', 'zh-CN', '将此策略应用到所有现有项目'],
+  ['Learn more about', 'zh-TW', '進一步瞭解'],
+
+  // 部署详情页
+  ['Deployment Details', 'zh-TW', '部署詳情'],
+  ['Deployment Summary', 'zh-CN', '部署摘要'],
+  ['No checks configured', 'zh-TW', '尚未設定檢查'],
+  ['Use events or statuses from your checks provider to determine when a deployment is promoted to Production.', 'zh-CN', '使用检查服务商的事件或状态，判断部署何时升级到正式环境。'],
+  ['All (37)', 'zh-CN', '全部（37）'],
+  ['Image (5)', 'zh-TW', '圖片（5）'],
+  ['2 Recommendations', 'zh-CN', '2 条建议'],
+
+  // 智能体创建页
+  ['Create an Agent', 'zh-TW', '建立智慧代理'],
+  ['Start from scratch and choose your own agent settings.', 'zh-CN', '从零开始，自定义智能体设置。'],
+  ['Code Reviews', 'zh-TW', '程式碼審查'],
+  ['Investigate Anomalies Automatically', 'zh-CN', '自动调查异常'],
+  ['Choose the channels your agent can access.', 'zh-TW', '選擇智慧代理可存取的頻道。'],
+  ['Search connections...', 'zh-CN', '搜索连接…'],
+
+  // Webhook 添加页
+  ['Add Webhooks', 'zh-CN', '添加 Webhook'],
+  ['Select the events the webhook will listen to. At least one must be selected.', 'zh-TW', '選擇此 Webhook 要監聽的事件。至少須選擇一項。'],
+  ['Connector Permissions', 'zh-CN', '连接器权限'],
+  ['Create and manage connectors', 'zh-TW', '建立並管理連接器'],
+  ['This feature is available on the Pro plan.', 'zh-CN', '此功能在 Pro 方案中可用。'],
+
+  // 长句
+  ['Only pay for actual execution time, not idle resources.', 'zh-CN', '只为实际执行时间付费，不为闲置资源付费。'],
+  ['Vercel will automatically route traffic to the nearest available edge.', 'zh-TW', 'Vercel 會自動將流量路由至最近的可用邊緣節點。'],
+  ["Set a limit, get alerts, and we'll stop usage before you go over budget.", 'zh-CN', '设置上限、接收提醒，我们会在超支前停止用量。'],
+
+  // 创建菜单
+  ['Create New', 'zh-TW', '新增'],
+  ['Domain', 'zh-CN', '域名'],
+  ['AI Gateway Key', 'zh-TW', 'AI Gateway 金鑰'],
+
+  // 模板卡片
+  ['Next.js Boilerplate', 'zh-CN', 'Next.js 样板'],
+  ['Astro Boilerplate', 'zh-TW', 'Astro 樣板'],
+  ['Get started with Astro in seconds.', 'zh-CN', '数秒内上手 Astro。'],
+  ['Only need Web Analytics or Speed Insights? Create an empty project.', 'zh-CN', '只需要 Web Analytics 或 Speed Insights？创建一个空项目。'],
+
+  // 新建项目页
+  ['Collaborate on a Pro Trial', 'zh-CN', '在 Pro 试用版中协作'],
+  ['You can also drag and drop your project, or choose a', 'zh-TW', '你也可以拖曳專案，或選擇'],
+  ['folder', 'zh-CN', '文件夹'],
+
+  // 属性文案（placeholder / 标题）
+  ['Search Projects', 'zh-TW', '搜尋專案'],
+  ['Ask v0 to build or enter a Git repository URL…', 'zh-CN', '让 v0 构建，或输入 Git 仓库 URL…'],
+  [
+    'Top paths have moved to Observability inside each project.',
+    'zh-CN',
+    '热门路径已移至各项目内的可观测性。',
+  ],
+
+  // 构建与部署设置页
+  ['Framework Settings', 'zh-CN', '框架设置'],
+  ['Development Command', 'zh-TW', '開發命令'],
+  ['Override', 'zh-CN', '覆盖'],
+  ['Custom Machine', 'zh-TW', '自訂機器'],
+  ['Builds are queued, maximum of one at a time', 'zh-CN', '构建排队，每次最多一个'],
+  ['Run Production builds before Pre-Production builds.', 'zh-TW', '先執行正式建置，再執行預生產建置。'],
+
+  // 部署保护设置页
+  ['Vercel Authentication', 'zh-CN', 'Vercel 身份验证'],
+  ['Require Log In', 'zh-TW', '要求登入'],
+  ['Trusted IPs', 'zh-CN', '受信任 IP'],
+  ['Shareable Links', 'zh-TW', '可分享連結'],
+  ['Deployment Protection Exceptions', 'zh-CN', '部署保护例外'],
+  ['Protected Sourcemaps', 'zh-TW', '受保護 Sourcemaps'],
+
+];

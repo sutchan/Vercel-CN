@@ -34,6 +34,7 @@ export const MODULES = [
   'scanner',
   'scanner-attrs',
   'panel-store',
+  'panel-style',
   'panel-move',
   'panel',
   'main',

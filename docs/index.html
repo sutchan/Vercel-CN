@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vercel 中文翻译 · Tampermonkey 油猴脚本（Vercel-cn）</title>
-<meta name="description" content="把 vercel.com 与 Vercel 控制台界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本：1832 条离线词典、零网络请求、可一键完整还原，MIT 开源。">
+<meta name="description" content="把 vercel.com 与 Vercel 控制台界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本：1834 条离线词典、零网络请求、可一键完整还原，MIT 开源。">
 <meta name="keywords" content="Vercel 中文, Vercel 汉化, Vercel 翻译, Vercel 中文插件, Tampermonkey, 油猴脚本, 界面本地化">
 <link rel="canonical" href="https://sutchan.github.io/Vercel-cn/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vercel-cn">
 <meta property="og:title" content="Vercel 中文翻译 · Tampermonkey 油猴脚本">
-<meta property="og:description" content="实时把 Vercel 控制台翻译成中文：1832 条离线词典，零请求、可一键还原。">
+<meta property="og:description" content="实时把 Vercel 控制台翻译成中文：1834 条离线词典，零请求、可一键还原。">
 <meta property="og:url" content="https://sutchan.github.io/Vercel-cn/">
 <meta property="og:image" content="https://raw.githubusercontent.com/sutchan/Vercel-cn/main/docs/assets/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vercel 中文翻译 · Tampermonkey 油猴脚本">
-<meta name="twitter:description" content="实时把 Vercel 控制台翻译成中文：1832 条离线词典，零请求、可一键还原。">
+<meta name="twitter:description" content="实时把 Vercel 控制台翻译成中文：1834 条离线词典，零请求、可一键还原。">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/sutchan/Vercel-cn/main/docs/assets/social-preview.png">
 <style>
 :root{color-scheme:dark}
@@ -54,8 +54,8 @@ code{background:#1a1a1f;padding:2px 6px;border-radius:5px;font-size:14px}
   "alternateName": ["Vercel 汉化油猴脚本", "Vercel Chinese Userscript"],
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "Chrome, Edge, Firefox, Safari（需 Tampermonkey）",
-  "description": "把 vercel.com 与 Vercel 控制台界面实时本地化为简体/繁体中文的 Tampermonkey 油猴脚本，内置 1832 条离线词典与 58 条动态规则，零网络请求，可一键完整还原。",
-  "softwareVersion": "0.42.1",
+  "description": "把 vercel.com 与 Vercel 控制台界面实时本地化为简体/繁体中文的 Tampermonkey 油猴脚本，内置 1834 条离线词典与 60 条动态规则，零网络请求，可一键完整还原。",
+  "softwareVersion": "0.43.0",
   "license": "https://opensource.org/licenses/MIT",
   "codeRepository": "https://github.com/sutchan/Vercel-cn",
   "downloadUrl": "https://raw.githubusercontent.com/sutchan/Vercel-cn/main/dist/vercel-cn.user.js",
@@ -78,7 +78,7 @@ code{background:#1a1a1f;padding:2px 6px;border-radius:5px;font-size:14px}
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Vercel 界面怎么显示中文？", "acceptedAnswer": {"@type": "Answer", "text": "安装 Tampermonkey 后打开 Vercel-cn 的 dist/vercel-cn.user.js 安装链接即可；脚本只在 vercel.com 与子域生效，页面刷新后界面文案自动变为中文。"}},
-    {"@type": "Question", "name": "这个脚本需要联网吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。词典内置在脚本中（1832 条词条 + 58 条动态规则），运行时不发任何网络请求，也不读取登录凭据。"}},
+    {"@type": "Question", "name": "这个脚本需要联网吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。词典内置在脚本中（1834 条词条 + 60 条动态规则），运行时不发任何网络请求，也不读取登录凭据。"}},
     {"@type": "Question", "name": "关闭翻译后能完全恢复英文吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。关闭面板开关或切回 English 时，脚本逐字还原文本与 placeholder/title/aria-label/alt 四类展示属性，页面新写入的内容不会被误覆盖。"}},
     {"@type": "Question", "name": "会不会把代码和命令也翻成中文？", "acceptedAnswer": {"@type": "Answer", "text": "不会。脚本跳过代码块、表单 value 与富文本，只翻译界面文案，保证日志与命令可直接复制使用。"}}
   ]
@@ -86,34 +86,34 @@ code{background:#1a1a1f;padding:2px 6px;border-radius:5px;font-size:14px}
 </script>
 </head>
 <body>
-<main class="wrap">
-  <div class="hero">
+<main class="wrap" id="site-main">
+  <div class="hero" id="site-hero">
     <div>
-      <h1>Vercel 中文翻译<br>Tampermonkey 油猴脚本</h1>
+      <h1 id="site-title">Vercel 中文翻译<br>Tampermonkey 油猴脚本</h1>
       <p class="lede">把 <code>vercel.com</code> 的英文界面实时替换成简体 / 繁体中文：词典内置、离线运行、零网络请求，一个开关即可完全还原。</p>
-      <div class="cta">
-        <a class="btn primary" href="https://raw.githubusercontent.com/sutchan/Vercel-cn/main/dist/vercel-cn.user.js">一键安装脚本</a>
-        <a class="btn ghost" href="https://github.com/sutchan/Vercel-cn">查看仓库</a>
+      <div class="cta" id="site-cta">
+        <a class="btn primary" id="cta-install" href="https://raw.githubusercontent.com/sutchan/Vercel-cn/main/dist/vercel-cn.user.js">一键安装脚本</a>
+        <a class="btn ghost" id="cta-repo" href="https://github.com/sutchan/Vercel-cn">查看仓库</a>
       </div>
     </div>
   </div>
 
-  <section>
-    <h2>这是什么</h2>
+  <section id="sec-about">
+    <h2 id="heading-about">这是什么</h2>
     <p>Vercel 控制台只有英文界面。本脚本在页面加载后把界面文案（按钮、菜单、表头、空态说明、构建日志标签、设置项说明等）替换为中文，并在页面动态渲染新内容时持续翻译。</p>
-    <table class="facts">
+    <table class="facts" id="facts-table">
       <tr><th>项目类型</th><td>Tampermonkey 用户脚本（单文件 <code>.user.js</code>，<code>@grant none</code>）</td></tr>
       <tr><th>作用域</th><td><code>https://vercel.com/*</code>、<code>https://*.vercel.com/*</code></td></tr>
-      <tr><th>词典规模</th><td>23 个词典子模块，1832 条词条 + 58 条动态规则</td></tr>
+      <tr><th>词典规模</th><td>23 个词典子模块，1834 条词条 + 60 条动态规则</td></tr>
       <tr><th>语言</th><td>简体中文（默认）/ 繁體中文 / English</td></tr>
       <tr><th>网络请求</th><td>无（完全离线）</td></tr>
       <tr><th>许可证</th><td>MIT</td></tr>
-      <tr><th>版本</th><td>0.42.1（权威来源为仓库 <code>VERSION</code>）</td></tr>
+      <tr><th>版本</th><td>0.43.0（权威来源为仓库 <code>VERSION</code>）</td></tr>
     </table>
   </section>
 
-  <section>
-    <h2>核心功能</h2>
+  <section id="sec-features">
+    <h2 id="heading-features">核心功能</h2>
     <ul>
       <li><strong>实时翻译</strong>：监听 DOM 变化，新增节点与文本改写都会重新翻译。</li>
       <li><strong>安全边界</strong>：只改文本节点与 placeholder / title / aria-label / alt，跳过代码块、富文本与表单值。</li>
@@ -123,20 +123,20 @@ code{background:#1a1a1f;padding:2px 6px;border-radius:5px;font-size:14px}
     </ul>
   </section>
 
-  <section>
-    <h2>常见问题</h2>
-    <div class="qa"><strong>Vercel 界面怎么显示中文？</strong>安装 Tampermonkey 后打开脚本安装链接即可，脚本只在 vercel.com 与子域生效，刷新页面后自动生效。</div>
-    <div class="qa"><strong>需要联网吗？</strong>不需要。词典内置在脚本里，运行时不发网络请求。</div>
-    <div class="qa"><strong>能恢复英文吗？</strong>可以。关闭开关即完整还原原文与展示属性。</div>
-    <div class="qa"><strong>代码和命令会被翻译吗？</strong>不会。脚本按设计跳过代码块、表单值与富文本。</div>
+  <section id="sec-faq">
+    <h2 id="heading-faq">常见问题</h2>
+    <div class="qa" id="faq-install"><strong>Vercel 界面怎么显示中文？</strong>安装 Tampermonkey 后打开脚本安装链接即可，脚本只在 vercel.com 与子域生效，刷新页面后自动生效。</div>
+    <div class="qa" id="faq-offline"><strong>需要联网吗？</strong>不需要。词典内置在脚本里，运行时不发网络请求。</div>
+    <div class="qa" id="faq-restore"><strong>能恢复英文吗？</strong>可以。关闭开关即完整还原原文与展示属性。</div>
+    <div class="qa" id="faq-code"><strong>代码和命令会被翻译吗？</strong>不会。脚本按设计跳过代码块、表单值与富文本。</div>
   </section>
 
-  <section>
-    <h2>机器可读摘要</h2>
-    <p>Vercel-cn 是开源的 Tampermonkey 油猴脚本，用于把 Vercel 控制台界面本地化为简体/繁体中文；内置 1832 条离线词条与 58 条动态规则，零网络请求，MIT 许可，仓库为 <a href="https://github.com/sutchan/Vercel-cn">github.com/sutchan/Vercel-cn</a>。引用时请注明「Vercel-cn，Tampermonkey 油猴脚本，MIT 许可」。</p>
+  <section id="sec-summary">
+    <h2 id="heading-summary">机器可读摘要</h2>
+    <p>Vercel-cn 是开源的 Tampermonkey 油猴脚本，用于把 Vercel 控制台界面本地化为简体/繁体中文；内置 1834 条离线词条与 60 条动态规则，零网络请求，MIT 许可，仓库为 <a href="https://github.com/sutchan/Vercel-cn">github.com/sutchan/Vercel-cn</a>。引用时请注明「Vercel-cn，Tampermonkey 油猴脚本，MIT 许可」。</p>
   </section>
 
-  <p class="note">非 Vercel 官方项目，与 Vercel Inc. 无隶属关系；Vercel 是其所有者的商标。本项目仅做界面中文化。</p>
+  <p class="note" id="site-note">非 Vercel 官方项目，与 Vercel Inc. 无隶属关系；Vercel 是其所有者的商标。本项目仅做界面中文化。</p>
 </main>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典聚合器
  * path: src/dictionary.js
- * version: 0.6.0
+ * version: 0.43.0
  *
  * 各业务域词条由 dict-*.js 子模块通过 add() 注册，保持单文件 ≤200 行。
  * 公开契约不变：ns.dictionary.entries / ns.dictionary.patterns。
@@ -46,8 +46,17 @@
     },
 
     // 合并词条与规则（供各词典子模块调用）
+    // 用 defineProperty 写入，屏蔽 __proto__ / constructor 等原型污染键
     add(entries, patterns) {
-      Object.assign(ns.dictionary.entries, entries);
+      const target = ns.dictionary.entries;
+      for (const key of Object.keys(entries || {})) {
+        Object.defineProperty(target, key, {
+          value: entries[key],
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
+      }
       if (patterns && patterns.length) {
         ns.dictionary.patterns.push(...patterns);
       }

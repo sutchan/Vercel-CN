@@ -1,10 +1,10 @@
 /**
  * DOM 回归测试：动态文本 / 属性二次更新、还原与语言切换
  * path: scripts/dom-test.mjs
- * version: 0.15.1
+ * version: 0.43.0
  *
  * 用 jsdom 加载最小模块集，验证 scanner 对同一节点被页面改写后仍能重译，
- * 以及属性变更监听、关闭开关后的原文还原。
+ * 以及属性变更监听、关闭开关后的原文还原；并覆盖面板语义化 ID、面板自身不被翻译。
  */
 import { strict as assert } from 'node:assert';
 import { readFile } from 'node:fs/promises';
@@ -13,7 +13,10 @@ import { dirname, join } from 'node:path';
 import { JSDOM } from 'jsdom';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MODULES = ['config', 'dictionary', 'dict-patterns', 'dict-input', 'translator', 'scanner', 'scanner-attrs'];
+const MODULES = [
+  'config', 'dictionary', 'dict-patterns', 'dict-input', 'translator',
+  'scanner', 'scanner-attrs', 'panel-store', 'panel-style', 'panel-move', 'panel',
+];
 
 const dom = new JSDOM(
   '<!doctype html><body><p id="t">2 days ago</p><input id="i" placeholder="Search Projects"></body>',
@@ -57,4 +60,49 @@ assert.equal(text.textContent, '3 天前');
 assert.equal(input.getAttribute('placeholder'), '搜尋連接器');
 
 ns.scanner.stop();
-console.log('✓ DOM 回归通过：动态文本 / 属性重译、还原与语言切换');
+
+// 面板：语义化 ID、面板自身不参与翻译、收起与开关状态
+ns.panel.init();
+const host = window.document.getElementById('vercel-cn-panel');
+assert.ok(host, '面板宿主应存在');
+for (const id of [
+  'vercel-cn-panel-head',
+  'vercel-cn-panel-title',
+  'vercel-cn-panel-collapse',
+  'vercel-cn-panel-toggle',
+  'vercel-cn-panel-track',
+  'vercel-cn-panel-lang-group',
+  'vercel-cn-panel-lang-zh-cn',
+  'vercel-cn-panel-lang-en',
+]) {
+  assert.ok(window.document.getElementById(id), '缺少语义化 ID: ' + id);
+}
+
+// 注入临时词条「English」：页面文本应被翻译，面板按钮文字必须保持原文
+ns.dictionary.add({ English: { 'zh-CN': '英语', 'zh-TW': '英語' } });
+ns.translator.clearCache();
+const probe = window.document.createElement('p');
+probe.id = 'probe-english';
+probe.textContent = 'English';
+window.document.body.appendChild(probe);
+ns.scanner.start();
+ns.scanner.applyState({ enabled: true, lang: 'zh-CN' });
+assert.equal(probe.textContent, '英语');
+assert.equal(window.document.getElementById('vercel-cn-panel-title').textContent, 'Vercel 中文翻译');
+assert.equal(window.document.getElementById('vercel-cn-panel-lang-en').textContent, 'English');
+
+// 收起面板：标题缩写、语言组隐藏
+window.document.getElementById('vercel-cn-panel-collapse').click();
+assert.equal(window.document.getElementById('vercel-cn-panel-title').textContent, 'Vercel 中译');
+assert.equal(window.document.getElementById('vercel-cn-panel-lang-group').style.display, 'none');
+
+// 关闭开关：页面文本还原为英文，面板文案不受影响
+const toggle = window.document.getElementById('vercel-cn-panel-toggle');
+toggle.checked = false;
+toggle.dispatchEvent(new window.Event('change'));
+assert.equal(probe.textContent, 'English');
+assert.equal(window.document.getElementById('vercel-cn-panel-title').textContent, 'Vercel 中译');
+
+ns.scanner.stop();
+window.close();
+console.log('✓ DOM 回归通过：动态文本 / 属性重译、还原、语言切换、面板语义化 ID 与翻译隔离');

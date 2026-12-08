@@ -176,5 +176,15 @@
     'Additional Redirects': { 'zh-CN': '额外重定向', 'zh-TW': '額外重新導向' },
     'Included': { 'zh-CN': '已含', 'zh-TW': '已含' },
     'additional': { 'zh-CN': '额外', 'zh-TW': '額外' },
+
+    // ── 删除项目确认弹窗 ──
+    'This will permanently delete the project and related resources like Deployments, Domains and Environment Variables.': {
+      'zh-CN': '这将永久删除该项目及其相关资源，如部署、域名和环境变量。',
+      'zh-TW': '這將永久刪除該專案及其相關資源，如部署、網域和環境變數。',
+    },
+    'To confirm, type "delete my project"': {
+      'zh-CN': '请输入 "delete my project" 以确认',
+      'zh-TW': '請輸入 "delete my project" 以確認',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

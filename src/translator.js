@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/translator.js
- * version: 0.6.0
+ * version: 0.43.0
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
@@ -10,6 +10,7 @@
   'use strict';
 
   const cache = new Map(); // "源文本\0lang" -> 译文（仅缓存命中项）
+  const CACHE_MAX = 5000; // 缓存上限，防止长时间浏览后无限增长
   let lowerEntries = null; // 小写 -> 词条对象（大小写不敏感查找）
 
   // 构建小写索引（懒加载，仅一次）
@@ -122,7 +123,10 @@
         }
       }
 
-      if (result !== null) cache.set(cacheKey, result);
+      if (result !== null) {
+        if (cache.size >= CACHE_MAX) cache.clear(); // 简单阈值回收，避免内存无界增长
+        cache.set(cacheKey, result);
+      }
       return result;
     },
 
@@ -143,9 +147,10 @@
       return null;
     },
 
-    // 清空缓存（词典热更新时使用）
+    // 清空缓存（词典热更新时使用；同时失效小写索引，避免继续命中旧词条）
     clearCache() {
       cache.clear();
+      lowerEntries = null;
     },
   };
 })((window.VercelCN = window.VercelCN || {}));

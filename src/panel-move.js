@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 面板拖动与边界约束
  * path: src/panel-move.js
- * version: 0.12.0
+ * version: 0.43.0
  *
  * 职责：按住标题栏拖动面板、把面板限制在视口内、位置持久化。
  * 位置改为 left/top 定位；拖动结束后只保存偏好，不触发整页重译。
@@ -83,9 +83,12 @@
       handle.addEventListener('pointerdown', down);
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+      let resizeTimer = null;
       window.addEventListener('resize', () => {
         clamp(host);
-        savePos(host);
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => savePos(host), 200); // 连续改变窗口时只落盘一次
       });
     },
   };

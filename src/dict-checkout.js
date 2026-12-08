@@ -87,6 +87,18 @@
         'zh-CN': '已含 $1 个事件/月',
         'zh-TW': '已含 $1 個事件/月',
       },
+      // 删除项目确认：输入项目名（如 To confirm, type "topo-haus"）
+      {
+        test: /^To confirm, type "([^"]+)"$/i,
+        'zh-CN': '请输入 "$1" 以确认',
+        'zh-TW': '請輸入 "$1" 以確認',
+      },
+      // 删除项目不可撤销警告（如 Deleting topo-haus cannot be undone.）
+      {
+        test: /^Deleting ([^.]+) cannot be undone\.$/i,
+        'zh-CN': '删除 $1 后无法撤销。',
+        'zh-TW': '刪除 $1 後無法撤銷。',
+      },
     ]
   );
 })((window.VercelCN = window.VercelCN || {}));

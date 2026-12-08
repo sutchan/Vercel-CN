@@ -20,6 +20,24 @@
 - 文档全面同步（2026-12-08）：`docs/项目规范.md` 升 V1.27（文档体系补模板与 `docs/assets/`、新增对外元信息同步条款、版本槽位补 `CITATION.cff`、可见性表述与现状对齐、验收清单增加文档一致性项）；`llms.txt` 补 Pages / Wiki / Release 与方案文档入口；`CITATION.cff` 补 `date-released` 并把主页指向 Pages；README 相关链接补项目主页与 `llms.txt`；任务 T-98 / T-99 / T-100 归档
 - 文档批次本身不含功能与词条变化；同批功能发布见 [0.29.3]
 
+## [0.43.0] - 2026-12-08
+
+代码质量、安全与可维护性审计（不新增词条，规模维持 1834 条 / 60 规则）：
+
+- 面板重构：`panel.js` 改为全程 `createElement` 构建（移除 `innerHTML` 注入面），根节点加 `data-vc-skip` 与 `data-vc-role`，语义化 ID 统一 `vercel-cn-panel-*` 前缀（语言按钮 `vercel-cn-panel-lang-<code>`），ID 与样式常量拆到新模块 `panel-style.js`
+- 修复：面板自身文本此前会被扫描器翻译（页面上出现 `English` 等词条时会误改面板按钮），现由 `config.SKIP_SELECTORS` + `data-vc-skip` 双重隔离
+- 安全：词典注册改用逐键 `defineProperty`，屏蔽 `__proto__` / `constructor` 原型污染；`check.mjs` 新增禁用写法门禁（`innerHTML` / `insertAdjacentHTML` / `document.write` / `eval` / `new Function`）与元素 ID 前缀校验
+- 性能：翻译缓存设 5000 条上限；`clearCache()` 同步失效大小写索引；scanner 跳过选择器串惰性缓存、状态切换时清空待处理队列；`panel-move` 窗口 resize 落盘防抖 200ms
+- 稳健性：`main` 在 `body` 未就绪时延后重试；`scanner.start()/translateAll()/restoreAll()` 增加 `document.body` 守卫；拖动补 `pointercancel` 收尾
+- 拆分：抽样用例拆为 `samples-core.mjs` / `samples-pages.mjs`，`samples.mjs` 改为聚合器（275 条用例不变）
+- 测试：`dom-test` 覆盖面板语义化 ID、面板翻译隔离、收起与开关还原
+- 文档：`docs/项目规范.md` 升 V1.29（代码质量与安全基线、目录与门禁条目）；`docs/index.html` 补 `site-*` / `sec-*` / `faq-*` 语义化 ID
+
+## [0.43.0] - 2026-12-08
+
+- 删除项目确认弹窗覆盖：永久删除说明、`delete my project` 确认提示共 2 条静态词条；新增输入项目名确认与不可撤销警告 2 条动态规则；1834 词条 / 60 规则
+- 内部加固重构：面板 DOM 改为 `createElement` 工厂并禁止 `innerHTML`、统一 `vercel-cn-panel-*` 语义化 ID、词典注册走 `defineProperty` 防原型污染、翻译缓存设 5000 上限、抽取 `panel-style.js`、抽样用例拆分为 `samples-core` / `samples-pages`；质量门禁新增禁用写法与 ID 前缀扫描
+
 ## [0.42.1] - 2026-12-08
 
 - 域名列表筛选弹窗新增 `dict-domain` 子模块：任意域名搜索占位、Add Existing / Buy 按钮、Git Branch / Redirect To 标签、All Branches / All Domains 下拉共 7 条；另补仓库导入检测提示 `New repository detected` 1 条；环境与验证为既有词条，Git 与域名按术语口径处理；1832 词条 / 58 规则

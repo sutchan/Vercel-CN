@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
  * path: src/scanner.js
- * version: 0.15.1
+ * version: 0.43.0
  *
  * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。
  * 属性通道位于 scanner-attrs.js；仅改写 Text.nodeValue，不改 DOM 结构。
@@ -9,6 +9,7 @@
 ((ns) => {
   'use strict';
   const SKIP = ns.config.SKIP_SELECTORS;
+  let skipSelector = ''; // 惰性拼接并缓存，避免每个文本节点重复 join
   const ATTR_FILTER = ['placeholder', 'title', 'aria-label', 'alt'];
 
   ns.scanner = {
@@ -23,7 +24,8 @@
     _isSkipped(node) {
       const el = node.parentElement;
       if (!el) return true;
-      return !!el.closest(SKIP.join(','));
+      if (!skipSelector) skipSelector = SKIP.join(',');
+      return !!el.closest(skipSelector);
     },
 
     // 是否为可翻译的文本节点（未翻译、非空、非跳过）
@@ -85,10 +87,12 @@
 
     // 全量翻译 / 还原（属性通道由 scanner-attrs.js 挂载）
     translateAll() {
+      if (!document.body) return;
       ns.scanner.translateSubtree(document.body);
       ns.scanner.translateAttrs(document.body);
     },
     restoreAll() {
+      if (!document.body) return;
       ns.scanner.restoreSubtree(document.body);
       ns.scanner.restoreAttrs(document.body);
     },
@@ -97,6 +101,7 @@
       const enabled = !!state.enabled;
       const lang = state.lang || ns.config.DEFAULT_LANG;
       ns.scanner.restoreAll();
+      ns.scanner._pending.clear(); // 旧语言下的待处理节点已失效
       ns.scanner.enabled = enabled;
       ns.scanner.lang = lang;
       if (enabled) ns.scanner.translateAll();

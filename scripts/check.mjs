@@ -1,7 +1,7 @@
 /**
  * 校验脚本：语法检查 + 词典完整性 + 翻译引擎抽样
  * path: scripts/check.mjs
- * version: 0.27.0
+ * version: 0.43.0
  */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -63,6 +63,31 @@ async function main() {
     syntaxCheck(bundle, 'dist/vercel-cn.user.js');
   } catch {
     /* 尚未构建，跳过 */
+  }
+
+  // 1.1) 安全与 ID 基线：源码禁用内联执行面；元素 id 统一 vercel-cn- 前缀
+  const FORBIDDEN = [
+    { re: /\.innerHTML\s*=/, hint: 'innerHTML 赋值（改用 createElement / textContent）' },
+    { re: /insertAdjacentHTML\(/, hint: 'insertAdjacentHTML' },
+    { re: /document\.write\(/, hint: 'document.write' },
+    { re: /\beval\(/, hint: 'eval' },
+    { re: /new Function\(/, hint: 'new Function' },
+  ];
+  const ID_PATTERN = /id:\s*'([^']+)'/g;
+  for (const name of SRC) {
+    const code = await readFile(join(root, 'src', name + '.js'), 'utf8');
+    for (const rule of FORBIDDEN) {
+      if (rule.re.test(code)) {
+        console.error(`✗ src/${name}.js 命中禁用写法：${rule.hint}`);
+        errors++;
+      }
+    }
+    for (const m of code.matchAll(ID_PATTERN)) {
+      if (!m[1].startsWith('vercel-cn-')) {
+        console.error(`✗ src/${name}.js 元素 id "${m[1]}" 未使用 vercel-cn- 前缀`);
+        errors++;
+      }
+    }
   }
 
   // 2) 加载 config + 词典子模块 + translator（main 会触 DOM，不执行）
