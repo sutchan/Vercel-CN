@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例：每条为 [原文, 语言, 期望译文]
  * path: scripts/samples.mjs
- * version: 0.41.0
+ * version: 0.42.0
  *
  * 独立成文件，避免校验脚本超过 200 行；新增词条时在此补一条回归用例。
  */
@@ -328,4 +328,14 @@ export const SAMPLES = [
   ['Capped data ingestion', 'zh-TW', '資料擷取設有上限'],
   ['Web Analytics on Pro', 'zh-CN', 'Pro 版网站分析'],
   ['50,000 events/month included', 'zh-CN', '已含 50,000 个事件/月'],
+
+  // 网站分析开始使用引导
+  ['Install our package', 'zh-CN', '安装我们的包'],
+  ['Add the React component', 'zh-TW', '新增 React 元件'],
+  ['Deploy & Visit your Site', 'zh-CN', '部署并访问你的站点'],
+  ['Implement with Vercel Agent', 'zh-TW', '透過 Vercel 智慧代理實作'],
+  ['Countries', 'zh-CN', '国家/地区'],
+  ['No data found for selected period.', 'zh-TW', '所選時段內尚無資料。'],
+  ['No flags', 'zh-CN', '暂无功能开关'],
+  ['Get started by setting up flag tracking.', 'zh-TW', '從設定功能開關追蹤開始。'],
 ];

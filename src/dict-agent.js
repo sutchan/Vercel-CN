@@ -95,5 +95,16 @@
       'zh-CN': '在缺陷进入生产环境前完成代码审查。',
       'zh-TW': '在缺陷進入正式環境前完成程式碼審查。',
     },
+
+    // ── Web Analytics 智能体自动接入 ──
+    'Or, install automatically with Vercel Agent (free).': {
+      'zh-CN': '或者，通过 Vercel 智能体自动安装（免费）。',
+      'zh-TW': '或者，透過 Vercel 智慧代理自動安裝（免費）。',
+    },
+    'Implement with Vercel Agent': { 'zh-CN': '通过 Vercel 智能体实现', 'zh-TW': '透過 Vercel 智慧代理實作' },
+    'Automatically generate a pull request with Web Analytics configured for your project — at no charge.': {
+      'zh-CN': '自动生成一个为你的项目配置好 Web Analytics 的拉取请求 —— 完全免费。',
+      'zh-TW': '自動生成一個為你的專案設定好 Web Analytics 的拉取請求 —— 完全免費。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

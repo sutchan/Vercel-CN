@@ -2,7 +2,7 @@
 // @name         Vercel 中文翻译
 // @namespace    https://github.com/vercel-cn/vercel-cn
 // @homepageURL  https://github.com/sutchan/Vercel-cn
-// @version      0.41.0
+// @version      0.42.0
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1669,6 +1669,31 @@
       'zh-CN': 'Vercel Web Analytics 的报告窗口是保证分析数据被存储并可供查看分析的时长。虽然仅保证在报告窗口内存储，Vercel 可能会更久地保存你的数据，以便你升级到更高套餐时不丢失任何数据。',
       'zh-TW': 'Vercel Web Analytics 的報告窗口是保證分析資料被儲存並可供檢視分析的時長。雖然僅保證在報告窗口內儲存，Vercel 可能會更久地保存你的資料，以便你升級到更高方案時不遺失任何資料。',
     },
+
+    // ── Web Analytics 空态与维度页签 ──
+    'Countries': { 'zh-CN': '国家/地区', 'zh-TW': '國家/地區' },
+    'Operating System': { 'zh-CN': '操作系统', 'zh-TW': '作業系統' },
+    'No data found for selected period.': {
+      'zh-CN': '所选时段内暂无数据。',
+      'zh-TW': '所選時段內尚無資料。',
+    },
+    'No flags': { 'zh-CN': '暂无功能开关', 'zh-TW': '尚無功能開關' },
+    'Set up custom events to gain a deeper understanding of user behavior on your site.': {
+      'zh-CN': '设置自定义事件，以更深入地了解站点上的用户行为。',
+      'zh-TW': '設定自訂事件，以更深入地了解網站上的使用者行為。',
+    },
+    'Upgrade to a Pro team to access this feature.': {
+      'zh-CN': '升级到专业版团队即可使用此功能。',
+      'zh-TW': '升級至專業版團隊即可使用此功能。',
+    },
+    'Gain insights into how active feature flags impact user behavior.': {
+      'zh-CN': '洞察启用的功能开关如何影响用户行为。',
+      'zh-TW': '洞察啟用的功能開關如何影響使用者行為。',
+    },
+    'Get started by setting up flag tracking.': {
+      'zh-CN': '从设置功能开关追踪开始。',
+      'zh-TW': '從設定功能開關追蹤開始。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -2087,6 +2112,35 @@
     'Pro and Enterprise teams will be billed per collected event.': {
       'zh-CN': 'Pro 与企业版团队按已采集事件逐条计费。',
       'zh-TW': 'Pro 與企業版團隊按已採集事件逐條計費。',
+    },
+
+    // ── Web Analytics 开始使用三步引导 ──
+    'To start counting visitors and page views, follow these steps.': {
+      'zh-CN': '要开始统计访客与页面浏览量，请按以下步骤操作。',
+      'zh-TW': '要開始統計訪客與頁面瀏覽量，請依照以下步驟操作。',
+    },
+    'Install our package': { 'zh-CN': '安装我们的包', 'zh-TW': '安裝我們的套件' },
+    'Start by installing @vercel/analytics in your existing project.': {
+      'zh-CN': '先在现有项目中安装 @vercel/analytics。',
+      'zh-TW': '先在現有專案中安裝 @vercel/analytics。',
+    },
+    'Add the React component': { 'zh-CN': '添加 React 组件', 'zh-TW': '新增 React 元件' },
+    "Import and use the <Analytics> React component into your app's layout.": {
+      'zh-CN': '在应用布局中导入并使用 <Analytics> React 组件。',
+      'zh-TW': '在應用程式版面配置中匯入並使用 <Analytics> React 元件。',
+    },
+    'For full examples and further reference, please refer to our Documentation.': {
+      'zh-CN': '完整示例与更多参考，请参阅我们的文档。',
+      'zh-TW': '完整範例與更多參考，請參閱我們的文件。',
+    },
+    'Deploy & Visit your Site': { 'zh-CN': '部署并访问你的站点', 'zh-TW': '部署並造訪你的網站' },
+    'Deploy your changes and visit the deployment to collect your page views.': {
+      'zh-CN': '部署你的更改并访问部署，以采集页面浏览量。',
+      'zh-TW': '部署你的變更並造訪部署，以採集頁面瀏覽量。',
+    },
+    "If you don't see data after 30 seconds, please check for content blockers and try to navigate between pages on your site.": {
+      'zh-CN': '若 30 秒后仍看不到数据，请检查内容拦截器，并尝试在站点内切换页面。',
+      'zh-TW': '若 30 秒後仍看不到資料，請檢查內容封鎖器，並嘗試在網站內切換頁面。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
@@ -2721,6 +2775,17 @@
     'Code reviews that catch bugs before they reach production.': {
       'zh-CN': '在缺陷进入生产环境前完成代码审查。',
       'zh-TW': '在缺陷進入正式環境前完成程式碼審查。',
+    },
+
+    // ── Web Analytics 智能体自动接入 ──
+    'Or, install automatically with Vercel Agent (free).': {
+      'zh-CN': '或者，通过 Vercel 智能体自动安装（免费）。',
+      'zh-TW': '或者，透過 Vercel 智慧代理自動安裝（免費）。',
+    },
+    'Implement with Vercel Agent': { 'zh-CN': '通过 Vercel 智能体实现', 'zh-TW': '透過 Vercel 智慧代理實作' },
+    'Automatically generate a pull request with Web Analytics configured for your project — at no charge.': {
+      'zh-CN': '自动生成一个为你的项目配置好 Web Analytics 的拉取请求 —— 完全免费。',
+      'zh-TW': '自動生成一個為你的專案設定好 Web Analytics 的拉取請求 —— 完全免費。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

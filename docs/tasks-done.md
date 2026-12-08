@@ -355,3 +355,7 @@
 ## 阶段七十六：启用网站分析弹窗（v0.41.0，2026-12-08）
 
 - [x] T-119 启用网站分析（Enable Web Analytics）弹窗：`dict-checkout` 补选项、套餐内含说明、可查看历史记录、无自定义事件、数据采集上限、Hobby / Pro 套餐卡片标题与片段共 10 条静态词条，并新增事件额度动态规则（`N events/month included`）；月费价签沿用既有规则；`scripts/samples.mjs` 补 6 条回归用例；1804 词条 / 58 规则
+
+## 阶段七十七：网站分析开始使用引导页（v0.42.0，2026-12-08）
+
+- [x] T-120 网站分析（Web Analytics）开始使用引导页：`dict-observe` 补国家/地区、操作系统维度页签、所选时段空态、功能开关空态及自定义事件 / 功能开关卡片说明共 8 条；`dict-pricing` 补三步接入引导（装包 / React 组件 / 部署访问）标题与说明共 9 条；`dict-agent` 补 Vercel 智能体自动接入条共 3 条；`Get Started`、`Total`、`No Custom Events` 复用既有词条；`scripts/samples.mjs` 补 8 条回归用例；1824 词条 / 58 规则

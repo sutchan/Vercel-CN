@@ -149,5 +149,30 @@
       'zh-CN': 'Vercel Web Analytics 的报告窗口是保证分析数据被存储并可供查看分析的时长。虽然仅保证在报告窗口内存储，Vercel 可能会更久地保存你的数据，以便你升级到更高套餐时不丢失任何数据。',
       'zh-TW': 'Vercel Web Analytics 的報告窗口是保證分析資料被儲存並可供檢視分析的時長。雖然僅保證在報告窗口內儲存，Vercel 可能會更久地保存你的資料，以便你升級到更高方案時不遺失任何資料。',
     },
+
+    // ── Web Analytics 空态与维度页签 ──
+    'Countries': { 'zh-CN': '国家/地区', 'zh-TW': '國家/地區' },
+    'Operating System': { 'zh-CN': '操作系统', 'zh-TW': '作業系統' },
+    'No data found for selected period.': {
+      'zh-CN': '所选时段内暂无数据。',
+      'zh-TW': '所選時段內尚無資料。',
+    },
+    'No flags': { 'zh-CN': '暂无功能开关', 'zh-TW': '尚無功能開關' },
+    'Set up custom events to gain a deeper understanding of user behavior on your site.': {
+      'zh-CN': '设置自定义事件，以更深入地了解站点上的用户行为。',
+      'zh-TW': '設定自訂事件，以更深入地了解網站上的使用者行為。',
+    },
+    'Upgrade to a Pro team to access this feature.': {
+      'zh-CN': '升级到专业版团队即可使用此功能。',
+      'zh-TW': '升級至專業版團隊即可使用此功能。',
+    },
+    'Gain insights into how active feature flags impact user behavior.': {
+      'zh-CN': '洞察启用的功能开关如何影响用户行为。',
+      'zh-TW': '洞察啟用的功能開關如何影響使用者行為。',
+    },
+    'Get started by setting up flag tracking.': {
+      'zh-CN': '从设置功能开关追踪开始。',
+      'zh-TW': '從設定功能開關追蹤開始。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
