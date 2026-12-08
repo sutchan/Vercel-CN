@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
  * path: src/dict-observe.js
- * version: 0.44.0
+ * version: 0.45.0
  *
  * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
  */
@@ -183,6 +183,8 @@
     'Bypasses': { 'zh-CN': '绕过缓存', 'zh-TW': '略過快取' },
     'Error Rate (5xx)': { 'zh-CN': '错误率 (5xx)', 'zh-TW': '錯誤率 (5xx)' },
     'TTFB (p90)': { 'zh-CN': 'TTFB (p90)', 'zh-TW': 'TTFB (p90)' },
+    'ISR Caching': { 'zh-CN': 'ISR 缓存', 'zh-TW': 'ISR 快取' },
+    'Cache Hit Rate': { 'zh-CN': '缓存命中率', 'zh-TW': '快取命中率' },
   },
   [
     // 时间范围下拉（如 Last 5 min / Last hour / Last 6 hours / Last 3 days）

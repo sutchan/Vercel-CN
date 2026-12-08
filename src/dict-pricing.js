@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：定价页权益清单
  * path: src/dict-pricing.js
- * version: 0.44.0
+ * version: 0.45.0
  *
  * 覆盖 vercel.com 定价卡的「What's included」标题、各功能副标与页脚链接；
  * 功能标题（固定费率 CDN / 免费域名 等）已在 dict-billing 覆盖，此处只补副标。
@@ -170,5 +170,23 @@
       'zh-CN': '升级到 Pro 以提高请求额度。',
       'zh-TW': '升級至 Pro 以提高請求額度。',
     },
+
+    // ── Caches 缓存管理页 ──
+    'Caches': { 'zh-CN': '缓存', 'zh-TW': '快取' },
+    'Review Cache Order': { 'zh-CN': '查看缓存顺序', 'zh-TW': '檢視快取順序' },
+    'Purge Cache': { 'zh-CN': '清除缓存', 'zh-TW': '清除快取' },
+    'History': { 'zh-CN': '历史记录', 'zh-TW': '歷史記錄' },
+    'Cache Tag': { 'zh-CN': '缓存标签', 'zh-TW': '快取標籤' },
+    'Source Image': { 'zh-CN': '原始图片', 'zh-TW': '原始圖片' },
+    'All content': { 'zh-CN': '全部内容', 'zh-TW': '全部內容' },
+    'Purge': { 'zh-CN': '清除', 'zh-TW': '清除' },
+    'Vercel caches pages, API responses, and static assets in Vercel Regions close to users to improve performance.': { 'zh-CN': 'Vercel 将页面、API 响应和静态资源缓存在靠近用户的 Vercel 区域，以提升性能。', 'zh-TW': 'Vercel 會將頁面、API 回應和靜態資源快取在靠近使用者的 Vercel 區域，以提升效能。' },
+    "Review the cache diagram to learn how Vercel's cache layers work together.": { 'zh-CN': '查看缓存示意图，了解 Vercel 的各缓存层如何协同工作。', 'zh-TW': '檢視快取圖示，了解 Vercel 的各快取層如何協同運作。' },
+    'No runtime cache activity in the selected time period': { 'zh-CN': '所选时段内暂无运行时缓存活动。', 'zh-TW': '所選時段內尚無執行階段快取活動。' },
+    "Programmatically purge Vercel's caches to force fresh data on the next request.": { 'zh-CN': '通过编程方式清除 Vercel 缓存，以在下次请求时强制获取最新数据。', 'zh-TW': '以程式設計方式清除 Vercel 快取，以便下次請求時強制取得最新資料。' },
+    'Which content do you want to purge?': { 'zh-CN': '你想清除哪些内容？', 'zh-TW': '你想清除哪些內容？' },
+    'Cached responses associated with a specific user-defined tag.': { 'zh-CN': '与特定用户自定义标签关联的缓存响应。', 'zh-TW': '與特定使用者自訂標籤關聯的快取回應。' },
+    'Image optimization transformed images based on original source image URL.': { 'zh-CN': '基于原始图片 URL 经图像优化转换后的图片。', 'zh-TW': '依原始圖片 URL 經圖像最佳化轉換後的圖片。' },
+    'Purge all cached data and force revalidation across this entire project.': { 'zh-CN': '清除所有缓存数据，并强制对整个项目重新验证。', 'zh-TW': '清除所有快取資料，並強制對整個專案重新驗證。' },
   });
 })((window.VercelCN = window.VercelCN || {}));

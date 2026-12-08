@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例（第 2 部分：设置页 / 活动页 / 定价与结账 / 域名筛选）
  * path: scripts/samples-pages.mjs
- * version: 0.44.0
+ * version: 0.45.0
  *
  * 由 scripts/samples.mjs 聚合导出；新增设置类词条用例请追加到此文件。
  */
@@ -172,4 +172,24 @@ export const SAMPLES_PAGES = [
   ['Last 6 hours', 'zh-CN', '最近 6 小时'],
   ['Last 3 days', 'zh-CN', '最近 3 天'],
   ['Last 14 days', 'zh-TW', '最近 14 天'],
+
+  // Caches 缓存管理页
+  ['Caches', 'zh-CN', '缓存'],
+  ['Review Cache Order', 'zh-TW', '檢視快取順序'],
+  ['ISR Caching', 'zh-CN', 'ISR 缓存'],
+  ['Cache Hit Rate', 'zh-TW', '快取命中率'],
+  ['Purge Cache', 'zh-CN', '清除缓存'],
+  ['History', 'zh-TW', '歷史記錄'],
+  ['Cache Tag', 'zh-CN', '缓存标签'],
+  ['Source Image', 'zh-TW', '原始圖片'],
+  ['All content', 'zh-CN', '全部内容'],
+  ['Purge', 'zh-TW', '清除'],
+  ['Vercel caches pages, API responses, and static assets in Vercel Regions close to users to improve performance.', 'zh-CN', 'Vercel 将页面、API 响应和静态资源缓存在靠近用户的 Vercel 区域，以提升性能。'],
+  ["Review the cache diagram to learn how Vercel's cache layers work together.", 'zh-TW', '檢視快取圖示，了解 Vercel 的各快取層如何協同運作。'],
+  ['No runtime cache activity in the selected time period', 'zh-CN', '所选时段内暂无运行时缓存活动。'],
+  ["Programmatically purge Vercel's caches to force fresh data on the next request.", 'zh-TW', '以程式設計方式清除 Vercel 快取，以便下次請求時強制取得最新資料。'],
+  ['Which content do you want to purge?', 'zh-CN', '你想清除哪些内容？'],
+  ['Cached responses associated with a specific user-defined tag.', 'zh-TW', '與特定使用者自訂標籤關聯的快取回應。'],
+  ['Image optimization transformed images based on original source image URL.', 'zh-CN', '基于原始图片 URL 经图像优化转换后的图片。'],
+  ['Purge all cached data and force revalidation across this entire project.', 'zh-TW', '清除所有快取資料，並強制對整個專案重新驗證。'],
 ];

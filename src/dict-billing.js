@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
  * path: src/dict-billing.js
- * version: 0.44.0
+ * version: 0.45.0
  *
  * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
  */

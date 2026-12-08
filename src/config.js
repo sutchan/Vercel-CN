@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 配置与常量模块
  * path: src/config.js
- * version: 0.44.0
+ * version: 0.45.0
  */
 ((ns) => {
   'use strict';
