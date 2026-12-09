@@ -1,9 +1,10 @@
 /**
  * 打包脚本：按依赖顺序合并 src/ 模块，生成单文件油猴脚本 dist/vercel-cn.user.js
  * path: scripts/build.mjs
- * version: 0.45.2
+ * version: 0.45.9
  *
  * 版本号从根目录 VERSION 读取（唯一权威来源），注入脚本头 @version。
+ * 体积优化：按行剥离源码注释与空行（保留用户脚本头），不改变任何运行时代码。
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -42,12 +43,23 @@ function header(version) {
 `;
 }
 
+// 按行剥离注释与空行：整行 //、/*、*、*/ 均为注释；运行时代码不含行首注释。
+function compact(source) {
+  return source
+    .split('\n')
+    .filter((line) => {
+      const s = line.trim();
+      return s && !s.startsWith('//') && !s.startsWith('/*') && !s.startsWith('*');
+    })
+    .join('\n');
+}
+
 async function main() {
   const version = await readVersionFile();
 
   let bundle = header(version);
   for (const mod of MODULES) {
-    bundle += await readFile(join(root, 'src', mod + '.js'), 'utf8');
+    bundle += compact(await readFile(join(root, 'src', mod + '.js'), 'utf8'));
     bundle += '\n';
   }
 

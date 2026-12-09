@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.8
+// @version      0.45.9
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -20,33 +20,17 @@
  * 源码位于 src/ 目录，修改后运行 npm run build 重新生成。
  * ============================================================ */
 
-/**
- * Vercel 中文翻译油猴脚本 — 配置与常量模块
- * path: src/core/config.js
- * version: 0.45.2
- */
 ((ns) => {
   'use strict';
-
   ns.config = {
-    // 目标语言（顺序即语言优先级：简中 → 繁中 → 英文）
     LANGUAGES: [
       { code: 'zh-CN', label: '简体中文' },
       { code: 'zh-TW', label: '繁體中文' },
       { code: 'en', label: 'English' },
     ],
-
-    // 默认目标语言
     DEFAULT_LANG: 'zh-CN',
-
-    // localStorage 键
     STORAGE_KEY: 'vercel-cn:settings',
-
-    // 动态监听防抖（毫秒）
     OBSERVE_DEBOUNCE_MS: 200,
-
-    // 不翻译的宿主元素（其内部文本保持原文，避免破坏代码/输入/富文本）
-    // select 整体跳过；其下 option 的下拉项文案由 scanner 例外放行（仅改文本、不改表单值）
     SKIP_SELECTORS: [
       'script',
       'style',
@@ -64,29 +48,15 @@
       '[data-vc-skip]',
       '#vercel-cn-panel',
     ],
-
-    // 控制面板配置
     PANEL_ID: 'vercel-cn-panel',
     PANEL_Z_INDEX: 2147483000,
   };
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典聚合器
- * path: src/core/dictionary.js
- * version: 0.45.2
- *
- * 各业务域词条由 dict-*.js 子模块通过 add() 注册，保持单文件 ≤200 行。
- * 公开契约不变：ns.dictionary.entries / ns.dictionary.patterns。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary = {
     entries: {},
     patterns: [],
-
-    // 英文月份缩写（供翻译引擎做日期本地化，如 "Nov 3, 19:00 - Dec 3, 19:00"）
     months: {
       Jan: 1,
       Feb: 2,
@@ -101,8 +71,6 @@
       Nov: 11,
       Dec: 12,
     },
-
-    // 英文月份全称（供活动流等月份分组标题，如 "December 2026"）
     monthsFull: {
       January: 1,
       February: 2,
@@ -117,9 +85,6 @@
       November: 11,
       December: 12,
     },
-
-    // 合并词条与规则（供各词典子模块调用）
-    // 用 defineProperty 写入，屏蔽 __proto__ / constructor 等原型污染键
     add(entries, patterns) {
       const target = ns.dictionary.entries;
       for (const key of Object.keys(entries || {})) {
@@ -136,17 +101,9 @@
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：导航 / 账号 / 团队角色
- * path: src/dict/nav.js
- * version: 0.45.2
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 导航 / 账号（原有） ──
     'Dashboard': { 'zh-CN': '仪表盘', 'zh-TW': '儀表板' },
     'Projects': { 'zh-CN': '项目', 'zh-TW': '專案' },
     'Settings': { 'zh-CN': '设置', 'zh-TW': '設定' },
@@ -162,8 +119,6 @@
     'Login': { 'zh-CN': '登录', 'zh-TW': '登入' },
     'Create Team': { 'zh-CN': '创建团队', 'zh-TW': '建立團隊' },
     'Join': { 'zh-CN': '加入', 'zh-TW': '加入' },
-
-    // ── 导航 / 账号（新增） ──
     'Home': { 'zh-CN': '首页', 'zh-TW': '首頁' },
     'Profile': { 'zh-CN': '个人资料', 'zh-TW': '個人資料' },
     'Notifications': { 'zh-CN': '通知', 'zh-TW': '通知' },
@@ -188,8 +143,6 @@
     'Owner': { 'zh-CN': '所有者', 'zh-TW': '擁有者' },
     'Add Member': { 'zh-CN': '添加成员', 'zh-TW': '新增成員' },
     'Members List': { 'zh-CN': '成员列表', 'zh-TW': '成員清單' },
-
-    // ── 登录 / 安全 ──
     'Authentication': { 'zh-CN': '身份验证', 'zh-TW': '身份驗證' },
     'Two-Factor Authentication': { 'zh-CN': '双重身份验证', 'zh-TW': '雙重身份驗證' },
     'Single Sign-On': { 'zh-CN': '单点登录', 'zh-TW': '單一登入' },
@@ -200,8 +153,6 @@
     'Security': { 'zh-CN': '安全', 'zh-TW': '安全性' },
     'Connect GitHub': { 'zh-CN': '连接 GitHub', 'zh-TW': '連線 GitHub' },
     'Disconnect': { 'zh-CN': '断开连接', 'zh-TW': '中斷連線' },
-
-    // ── 团队 / 成员（补充） ──
     'Team Dashboard': { 'zh-CN': '团队仪表盘', 'zh-TW': '團隊儀表板' },
     'Team Logo': { 'zh-CN': '团队标志', 'zh-TW': '團隊標誌' },
     'Team Slug': { 'zh-CN': '团队标识', 'zh-TW': '團隊代稱' },
@@ -219,8 +170,6 @@
     'Access': { 'zh-CN': '访问权限', 'zh-TW': '存取權' },
     'Permissions': { 'zh-CN': '权限', 'zh-TW': '權限' },
     'Audit Log': { 'zh-CN': '审计日志', 'zh-TW': '稽核日誌' },
-
-    // ── 团队设置 ──
     'Team URL': { 'zh-CN': '团队 URL', 'zh-TW': '團隊 URL' },
     'Team Avatar': { 'zh-CN': '团队头像', 'zh-TW': '團隊頭像' },
     'This is your team\'s visible name within Vercel. For example, the name of your company or department.': {
@@ -277,8 +226,6 @@
       'zh-CN': 'Vercel 可能仅为训练目的，将代码和聊天数据提供给 AI 模型提供商用于训练。开启后，我们将分享该团队所属项目后续的数据。',
       'zh-TW': 'Vercel 可能僅為訓練目的，將程式碼和聊天資料提供給 AI 模型供應商進行訓練。開啟後，我們將分享此團隊所擁有專案往後的資料。',
     },
-
-    // ── 账户资料（补充） ──
     'Account Security': { 'zh-CN': '账户安全', 'zh-TW': '帳戶安全' },
     'Connected Accounts': { 'zh-CN': '已关联账户', 'zh-TW': '已連結帳戶' },
     'Change Password': { 'zh-CN': '修改密码', 'zh-TW': '變更密碼' },
@@ -298,8 +245,6 @@
     'Timezone': { 'zh-CN': '时区', 'zh-TW': '時區' },
     'Passkeys': { 'zh-CN': '通行密钥', 'zh-TW': '通行金鑰' },
     'Recovery Codes': { 'zh-CN': '恢复代码', 'zh-TW': '復原碼' },
-
-    // ── 登录方式 / 邀请流程 ──
     'Continue with GitHub': { 'zh-CN': '使用 GitHub 继续', 'zh-TW': '使用 GitHub 繼續' },
     'Continue with Google': { 'zh-CN': '使用 Google 继续', 'zh-TW': '使用 Google 繼續' },
     'Continue with GitLab': { 'zh-CN': '使用 GitLab 继续', 'zh-TW': '使用 GitLab 繼續' },
@@ -315,8 +260,6 @@
     'Resend code': { 'zh-CN': '重新发送验证码', 'zh-TW': '重新傳送驗證碼' },
     'Accept Invitation': { 'zh-CN': '接受邀请', 'zh-TW': '接受邀請' },
     'Decline': { 'zh-CN': '拒绝', 'zh-TW': '拒絕' },
-
-    // ── 官网导航（vercel.com 营销页） ──
     'Products': { 'zh-CN': '产品', 'zh-TW': '產品' },
     'Solutions': { 'zh-CN': '解决方案', 'zh-TW': '解決方案' },
     'Resources': { 'zh-CN': '资源', 'zh-TW': '資源' },
@@ -335,17 +278,9 @@
     'Deploy Now': { 'zh-CN': '立即部署', 'zh-TW': '立即部署' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：项目 / 部署 / 域名 / 存储
- * path: src/dict/project.js
- * version: 0.45.2
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 项目概览（原有） ──
     'Overview': { 'zh-CN': '概览', 'zh-TW': '概覽' },
     'Deployments': { 'zh-CN': '部署', 'zh-TW': '部署' },
     'Domains': { 'zh-CN': '域名', 'zh-TW': '網域' },
@@ -362,8 +297,6 @@
     'Observability': { 'zh-CN': '可观测性', 'zh-TW': '可觀測性' },
     'Usage': { 'zh-CN': '用量', 'zh-TW': '用量' },
     'Activity': { 'zh-CN': '活动', 'zh-TW': '活動' },
-
-    // ── 项目概览（新增） ──
     'Project Settings': { 'zh-CN': '项目设置', 'zh-TW': '專案設定' },
     'Project Name': { 'zh-CN': '项目名称', 'zh-TW': '專案名稱' },
     'New Project': { 'zh-CN': '新建项目', 'zh-TW': '新建專案' },
@@ -375,8 +308,6 @@
     'Install Command': { 'zh-CN': '安装命令', 'zh-TW': '安裝命令' },
     'Node.js Version': { 'zh-CN': 'Node.js 版本', 'zh-TW': 'Node.js 版本' },
     'Framework Preset': { 'zh-CN': '框架预设', 'zh-TW': '框架預設' },
-
-    // ── 部署状态（原有） ──
     'Production': { 'zh-CN': '生产', 'zh-TW': '正式' },
     'Preview': { 'zh-CN': '预览', 'zh-TW': '預覽' },
     'Development': { 'zh-CN': '开发', 'zh-TW': '開發' },
@@ -396,8 +327,6 @@
     'Branch': { 'zh-CN': '分支', 'zh-TW': '分支' },
     'Commit': { 'zh-CN': '提交', 'zh-TW': '提交' },
     'Framework': { 'zh-CN': '框架', 'zh-TW': '框架' },
-
-    // ── 部署（新增） ──
     'Deployment': { 'zh-CN': '部署', 'zh-TW': '部署' },
     'Deployment Settings': { 'zh-CN': '部署设置', 'zh-TW': '部署設定' },
     'Build Logs': { 'zh-CN': '构建日志', 'zh-TW': '構建日誌' },
@@ -407,8 +336,6 @@
     'Promote to Production': { 'zh-CN': '提升到生产环境', 'zh-TW': '提升至正式環境' },
     'Assign Domain': { 'zh-CN': '分配域名', 'zh-TW': '指派網域' },
     'Deployment URL': { 'zh-CN': '部署地址', 'zh-TW': '部署網址' },
-
-    // ── 域名 ──
     'Add Domain': { 'zh-CN': '添加域名', 'zh-TW': '新增網域' },
     'Domain Name': { 'zh-CN': '域名', 'zh-TW': '網域名稱' },
     'DNS': { 'zh-CN': 'DNS', 'zh-TW': 'DNS' },
@@ -423,8 +350,6 @@
     'Verified': { 'zh-CN': '已验证', 'zh-TW': '已驗證' },
     'Invalid': { 'zh-CN': '无效', 'zh-TW': '無效' },
     'Valid': { 'zh-CN': '有效', 'zh-TW': '有效' },
-
-    // ── 存储 / 环境变量 ──
     'Database': { 'zh-CN': '数据库', 'zh-TW': '資料庫' },
     'Connection String': { 'zh-CN': '连接字符串', 'zh-TW': '連線字串' },
     'Key': { 'zh-CN': '键', 'zh-TW': '索引鍵' },
@@ -435,8 +360,6 @@
     'Sensitive': { 'zh-CN': '敏感', 'zh-TW': '敏感' },
     'Show Value': { 'zh-CN': '显示值', 'zh-TW': '顯示值' },
     'Hide Value': { 'zh-CN': '隐藏值', 'zh-TW': '隱藏值' },
-
-    // ── 项目列表 / 详情（补充） ──
     'All Projects': { 'zh-CN': '所有项目', 'zh-TW': '所有專案' },
     'Recent Projects': { 'zh-CN': '最近项目', 'zh-TW': '最近專案' },
     'Project ID': { 'zh-CN': '项目 ID', 'zh-TW': '專案 ID' },
@@ -454,8 +377,6 @@
     'Preview Branch': { 'zh-CN': '预览分支', 'zh-TW': '預覽分支' },
     'Automatic Deployments': { 'zh-CN': '自动部署', 'zh-TW': '自動部署' },
     'Ignored Build Step': { 'zh-CN': '忽略构建步骤', 'zh-TW': '略過構建步驟' },
-
-    // ── 构建与部署（补充） ──
     'Build Cache': { 'zh-CN': '构建缓存', 'zh-TW': '構建快取' },
     'Build Machine': { 'zh-CN': '构建机器', 'zh-TW': '構建機器' },
     'Build Time': { 'zh-CN': '构建时间', 'zh-TW': '構建時間' },
@@ -488,8 +409,6 @@
     'Errored Deployments': { 'zh-CN': '错误部署', 'zh-TW': '錯誤部署' },
     'Apply this policy to all existing projects': { 'zh-CN': '将此策略应用到所有现有项目', 'zh-TW': '將此原則套用至所有現有專案' },
     'Learn more about Deployment Retention Policy': { 'zh-CN': '了解部署保留策略详情', 'zh-TW': '進一步瞭解部署保留原則' },
-
-    // ── 域名（补充） ──
     'Custom Domain': { 'zh-CN': '自定义域名', 'zh-TW': '自訂網域' },
     'Apex Domain': { 'zh-CN': '顶级域名', 'zh-TW': '頂級網域' },
     'Primary Domain': { 'zh-CN': '主域名', 'zh-TW': '主網域' },
@@ -505,8 +424,6 @@
     'CNAME Record': { 'zh-CN': 'CNAME 记录', 'zh-TW': 'CNAME 記錄' },
     'TXT Record': { 'zh-CN': 'TXT 记录', 'zh-TW': 'TXT 記錄' },
     'MX Record': { 'zh-CN': 'MX 记录', 'zh-TW': 'MX 記錄' },
-
-    // ── 添加域名弹窗（Add Domains） ──
     'Add Domains': { 'zh-CN': '添加域名', 'zh-TW': '新增網域' },
     'Add one or more domains to this project and choose one destination for all of them. Domains connected to an environment are aliased to the most recent deployment in that environment.': {
       'zh-CN': '为本项目添加一个或多个域名，并为它们统一选择去向。连接到环境的域名会指向该环境最近的部署。',
@@ -516,8 +433,6 @@
     'Connect to an environment': { 'zh-CN': '连接到环境', 'zh-TW': '連線到環境' },
     'Redirect to Another Domain': { 'zh-CN': '重定向到其他域名', 'zh-TW': '重新導向到其他網域' },
     'No Redirect': { 'zh-CN': '不重定向', 'zh-TW': '不重新導向' },
-
-    // ── 存储 / 环境变量（补充） ──
     'Create Store': { 'zh-CN': '创建存储库', 'zh-TW': '建立儲存庫' },
     'Store Name': { 'zh-CN': '存储库名称', 'zh-TW': '儲存庫名稱' },
     'Connect Store': { 'zh-CN': '连接存储库', 'zh-TW': '連線儲存庫' },
@@ -534,19 +449,9 @@
     'Read/Write': { 'zh-CN': '读写', 'zh-TW': '讀寫' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：项目设置
- * path: src/dict/project-settings.js
- * version: 0.45.2
- *
- * 覆盖项目名称、头像、项目 ID、层级、工具栏、预览后缀、数据偏好、转移、暂停与删除等设置文案。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 名称 / 头像 / ID ──
     'Used to identify your Project on the Dashboard, Vercel CLI, and in the URL of your Deployments.': {
       'zh-CN': '用于在仪表盘、Vercel CLI 以及部署 URL 中标识你的项目。',
       'zh-TW': '用於在儀表板、Vercel CLI 以及部署網址中識別你的專案。',
@@ -559,16 +464,12 @@
       'zh-CN': '头像为可选项，但建议设置。',
       'zh-TW': '頭像為選用項目，但建議設定。',
     },
-
-    // ── 项目层级 ──
     'Project Tier': { 'zh-CN': '项目层级', 'zh-TW': '專案層級' },
     'Upgrade this project for deeper bot signals, anomaly alerts, and enhanced log context. Requires a Pro team plan.': {
       'zh-CN': '升级此项目可获得更深入的机器人信号、异常告警与增强日志上下文。需要 Pro 团队方案。',
       'zh-TW': '升級此專案可獲得更深入的機器人訊號、異常警示與增強日誌脈絡。需要 Pro 團隊方案。',
     },
     'Learn about Priority Projects': { 'zh-CN': '了解优先项目', 'zh-TW': '瞭解優先專案' },
-
-    // ── 工具栏与预览后缀 ──
     'Default (controlled at the team level)': { 'zh-CN': '默认（在团队层级控制）', 'zh-TW': '預設（在團隊層級控制）' },
     'This setting allows you to choose your own custom domain in place of this suffix.': {
       'zh-CN': '可在此选择自定义域名替代此后缀。',
@@ -582,10 +483,7 @@
       'zh-CN': '此功能在 Pro 方案中可用，每月 $100。',
       'zh-TW': '此功能在 Pro 方案中可用，每月 $100。',
     },
-    // 段落被 Pro plan 链接拆开时的尾部片段兜底
     'for $100 per month.': { 'zh-CN': '，每月 $100。', 'zh-TW': '，每月 $100。' },
-
-    // ── 数据偏好 ──
     'Vercel may train on and share code and chat data with AI model providers for training purposes only. If you turn this off, we will not share data going forward for this project.': {
       'zh-CN': 'Vercel 可能仅为训练目的，将代码和聊天数据提供给 AI 模型提供商用于训练。关闭后，我们将不再分享该项目后续的数据。',
       'zh-TW': 'Vercel 可能僅為訓練目的，將程式碼和聊天資料提供給 AI 模型供應商進行訓練。關閉後，我們將不再分享此專案往後的資料。',
@@ -598,8 +496,6 @@
       'zh-CN': '已在团队层级全局禁用。如需管理，请打开团队设置。',
       'zh-TW': '已在團隊層級全域停用。如需管理，請開啟團隊設定。',
     },
-
-    // ── 转移 / 暂停 / 删除 ──
     'Transfer your project to another team without downtime or workflow interruptions.': {
       'zh-CN': '将项目转移到另一个团队，无需停机或中断工作流。',
       'zh-TW': '將專案轉移到另一個團隊，無需停機或中斷工作流程。',
@@ -624,8 +520,6 @@
       'zh-CN': 'Pro 赠送免费 .app 或 .dev 域名',
       'zh-TW': 'Pro 免費贈送 .app 或 .dev 網域',
     },
-
-    // ── 构建与部署：框架 / 根目录 / 忽略步骤 / Node / 发布与保留 ──
     'Framework Settings': { 'zh-CN': '框架设置', 'zh-TW': '框架設定' },
     'When using a framework for a new project, it will be automatically detected. As a result, several project settings are automatically configured to achieve the best result. You can override them below.': {
       'zh-CN': '使用框架创建新项目时将自动检测框架。因此，多项项目设置会自动配置以获得最佳结果。你可以在下方覆盖这些设置。',
@@ -669,8 +563,6 @@
       'zh-CN': '为此项目的所有部署定义保留期限。超过设定时间后部署将被删除。',
       'zh-TW': '為此專案的所有部署定義保留期限。超過設定時間後部署將被刪除。',
     },
-
-    // ── 部署保护：分享链接 / 例外 / 允许列表 / Sourcemaps ──
     'Shareable Links': { 'zh-CN': '可分享链接', 'zh-TW': '可分享連結' },
     "Give collaborators outside your Vercel team access to protected deployments.": {
       'zh-CN': '让 Vercel 团队之外的协作者也能访问受保护部署。',
@@ -702,8 +594,6 @@
       'zh-CN': '确保 Sourcemap 仅可供已认证的团队成员访问。',
       'zh-TW': '確保 Sourcemap 僅可供已驗證的團隊成員存取。',
     },
-
-    // ── Passport 身份提供商连接 ──
     'Create Connection': { 'zh-CN': '创建连接', 'zh-TW': '建立連線' },
     'Require visitors to sign in with your identity provider before accessing your deployments. Each project uses one connection.': {
       'zh-CN': '要求访客在访问部署前使用身份提供商登录。每个项目使用一个连接。',
@@ -718,8 +608,6 @@
       'zh-CN': 'Passport 仅在 Enterprise 套餐中可用。',
       'zh-TW': 'Passport 僅在 Enterprise 方案中可用。',
     },
-
-    // ── 函数设置页：高级设置 / 区域 ──
     'Advanced Settings': { 'zh-CN': '高级设置', 'zh-TW': '進階設定' },
     'Configure detailed function settings manually.': {
       'zh-CN': '手动配置详细函数设置。',
@@ -735,27 +623,14 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：部署详情页
- * path: src/dict/deploy.js
- * version: 0.45.2
- *
- * 覆盖部署详情页（Deployment Details）、部署设置推荐项、活跃分支空态与工具栏二维码弹窗的摘要、静态资源、部署检查、
- * 自定义域名提示与底部能力卡片，以及新建项目多服务导入页表单与操作。带计数的资源徽标由 dict-patterns 规则处理。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 页头与摘要 ──
     'Deployment Details': { 'zh-CN': '部署详情', 'zh-TW': '部署詳情' },
     'Latest': { 'zh-CN': '最新', 'zh-TW': '最新' },
     'Current': { 'zh-CN': '当前', 'zh-TW': '目前' },
     'Deployment Summary': { 'zh-CN': '部署摘要', 'zh-TW': '部署摘要' },
     'Static Assets': { 'zh-CN': '静态资源', 'zh-TW': '靜態資源' },
-
-    // ── 部署检查 ──
     'Deployment Checks': { 'zh-CN': '部署检查', 'zh-TW': '部署檢查' },
     'No checks configured': { 'zh-CN': '未配置检查', 'zh-TW': '尚未設定檢查' },
     'Use events or statuses from your checks provider to determine when a deployment is promoted to Production.': {
@@ -768,17 +643,11 @@
       'zh-TW': '定義將部署提升至正式環境所需的檢查。',
     },
     'Not Enabled': { 'zh-CN': '未启用', 'zh-TW': '未啟用' },
-
-    // ── 自定义域名 ──
     'Assigning Custom Domains': { 'zh-CN': '分配自定义域名', 'zh-TW': '指派自訂網域' },
-
-    // ── 底部能力卡片 ──
     'View and debug runtime logs & errors': { 'zh-CN': '查看并调试运行时日志与错误', 'zh-TW': '檢視並偵錯執行階段日誌與錯誤' },
     'Monitor app health & performance': { 'zh-CN': '监控应用健康与性能', 'zh-TW': '監控應用程式健康與效能' },
     'Performance metrics from real users': { 'zh-CN': '来自真实用户的性能指标', 'zh-TW': '來自真實使用者的效能指標' },
     'Analyze visitors & traffic in real-time': { 'zh-CN': '实时分析访客与流量', 'zh-TW': '即時分析訪客與流量' },
-
-    // ── 部署设置推荐项 ──
     'Recommendations': { 'zh-CN': '建议', 'zh-TW': '建議' },
     'Build Multiple Deployments Simultaneously': { 'zh-CN': '同时构建多个部署', 'zh-TW': '同時建置多個部署' },
     'Never wait for a queued build.': { 'zh-CN': '无需等待排队中的构建。', 'zh-TW': '無需等待佇列中的建置。' },
@@ -801,13 +670,9 @@
     'Enable Web Analytics': { 'zh-CN': '启用网站分析', 'zh-TW': '啟用網站分析' },
     'Upgrade to Speed Insights Plus': { 'zh-CN': '升级到 Speed Insights Plus', 'zh-TW': '升級至 Speed Insights Plus' },
     'Set Up Bot Management': { 'zh-CN': '设置机器人管理', 'zh-TW': '設定機器人管理' },
-
-    // ── 活跃分支空态 ──
     'Active Branches': { 'zh-CN': '活跃分支', 'zh-TW': '活躍分支' },
     'No Active Branches': { 'zh-CN': '暂无活跃分支', 'zh-TW': '尚無活躍分支' },
     'Commit using our Git connections.': { 'zh-CN': '通过 Git 连接提交。', 'zh-TW': '透過 Git 連線提交。' },
-
-    // ── 工具栏二维码弹窗 ──
     'Visit with Toolbar': { 'zh-CN': '用工具栏访问', 'zh-TW': '透過工具列造訪' },
     'Scan this QR code to open with the toolbar on a different device.': {
       'zh-CN': '扫描此二维码，在其他设备上打开工具栏。',
@@ -818,15 +683,11 @@
       'zh-TW': '輕鬆存取正式部署上的工具列：',
     },
     'Install Extension': { 'zh-CN': '安装扩展程序', 'zh-TW': '安裝擴充功能' },
-
-    // ── Tips 推荐卡片：Chrome 扩展 ──
     'Vercel Chrome Extension': { 'zh-CN': 'Vercel Chrome 扩展', 'zh-TW': 'Vercel Chrome 擴充功能' },
     'Install the Chrome extension to get Vercel Toolbar on your production site.': {
       'zh-CN': '安装 Chrome 扩展，在生产站点上使用 Vercel 工具栏。',
       'zh-TW': '安裝 Chrome 擴充功能，在生產網站上使用 Vercel 工具列。',
     },
-
-    // ── 新建项目多服务导入 ──
     'Importing from GitHub': { 'zh-CN': '正在从 GitHub 导入', 'zh-TW': '正從 GitHub 匯入' },
     'Vercel Team': { 'zh-CN': 'Vercel 团队', 'zh-TW': 'Vercel 團隊' },
     'Application Preset': { 'zh-CN': '应用预设', 'zh-TW': '應用程式預設' },
@@ -852,8 +713,6 @@
       'zh-CN': '准备好后即可开始部署，在此查看进度…',
       'zh-TW': '準備好後即可開始部署，在此檢視進度…',
     },
-
-    // ── 部署中状态 ──
     'Build and Output Settings': { 'zh-CN': '构建与输出设置', 'zh-TW': '建置與輸出設定' },
     'Deploying': { 'zh-CN': '部署中', 'zh-TW': '部署中' },
     'Deployment queued...': { 'zh-CN': '部署排队中…', 'zh-TW': '部署佇列中…' },
@@ -861,8 +720,6 @@
       'zh-CN': '提示：与客户分享预览，可通过',
       'zh-TW': '提示：與客戶分享預覽，可透過',
     },
-
-    // ── 部署成功结果页 ──
     'Deployed to Production': { 'zh-CN': '已部署到生产环境', 'zh-TW': '已部署至正式環境' },
     'You deployed a new project to': {
       'zh-CN': '你已将新项目部署到',
@@ -887,8 +744,6 @@
       'zh-CN': '将此提示词粘贴到 Claude Code、Codex 或 Cursor，以完成 Vercel 设置。',
       'zh-TW': '將此提示詞貼上到 Claude Code、Codex 或 Cursor，以完成 Vercel 設定。',
     },
-
-    // ── 部署保护 ──
     'Vercel Authentication': { 'zh-CN': 'Vercel 身份验证', 'zh-TW': 'Vercel 身分驗證' },
     'Visitors must be logged in to Vercel and a member of your team to view your deployments.': {
       'zh-CN': '访客必须登录 Vercel 并加入你的团队，才能查看你的部署。',
@@ -931,17 +786,9 @@
     'Add Secret': { 'zh-CN': '添加密钥', 'zh-TW': '新增金鑰' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：通用操作 / 状态 / 账单 / 提示
- * path: src/dict/common.js
- * version: 0.45.2
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 通用操作（原有） ──
     'Create': { 'zh-CN': '创建', 'zh-TW': '建立' },
     'Delete': { 'zh-CN': '删除', 'zh-TW': '刪除' },
     'Edit': { 'zh-CN': '编辑', 'zh-TW': '編輯' },
@@ -962,8 +809,6 @@
     'Close': { 'zh-CN': '关闭', 'zh-TW': '關閉' },
     'Refresh': { 'zh-CN': '刷新', 'zh-TW': '重新整理' },
     'More': { 'zh-CN': '更多', 'zh-TW': '更多' },
-
-    // ── 通用操作（新增） ──
     'Open': { 'zh-CN': '打开', 'zh-TW': '開啟' },
     'Upload': { 'zh-CN': '上传', 'zh-TW': '上傳' },
     'Download': { 'zh-CN': '下载', 'zh-TW': '下載' },
@@ -986,8 +831,6 @@
     'Hide': { 'zh-CN': '隐藏', 'zh-TW': '隱藏' },
     'Retry': { 'zh-CN': '重试', 'zh-TW': '重試' },
     'Done': { 'zh-CN': '完成', 'zh-TW': '完成' },
-
-    // ── 状态 / 其他（原有） ──
     'Loading': { 'zh-CN': '加载中', 'zh-TW': '載入中' },
     'No results': { 'zh-CN': '无结果', 'zh-TW': '無結果' },
     'No results found': { 'zh-CN': '未找到结果', 'zh-TW': '未找到結果' },
@@ -1022,8 +865,6 @@
       'zh-TW': '此操作無法復原。',
     },
     'All': { 'zh-CN': '全部', 'zh-TW': '全部' },
-
-    // ── 状态 / 账单（新增） ──
     'Success': { 'zh-CN': '成功', 'zh-TW': '成功' },
     'Warning': { 'zh-CN': '警告', 'zh-TW': '警告' },
     'Info': { 'zh-CN': '信息', 'zh-TW': '資訊' },
@@ -1041,8 +882,6 @@
     'Subscription': { 'zh-CN': '订阅', 'zh-TW': '訂閱' },
     'Receipt': { 'zh-CN': '收据', 'zh-TW': '收據' },
     'Cancel Subscription': { 'zh-CN': '取消订阅', 'zh-TW': '取消訂閱' },
-
-    // ── 操作与确认（补充） ──
     'Save Changes': { 'zh-CN': '保存更改', 'zh-TW': '儲存變更' },
     'Discard Changes': { 'zh-CN': '放弃更改', 'zh-TW': '捨棄變更' },
     'Unsaved changes': { 'zh-CN': '未保存的更改', 'zh-TW': '未儲存的變更' },
@@ -1078,14 +917,10 @@
     'Refresh page': { 'zh-CN': '刷新页面', 'zh-TW': '重新整理頁面' },
     'Try again': { 'zh-CN': '重试', 'zh-TW': '重試' },
     'Go back': { 'zh-CN': '返回', 'zh-TW': '返回' },
-
-    // ── 项目更多操作菜单 ──
     'Add Favorite': { 'zh-CN': '添加收藏', 'zh-TW': '加入收藏' },
     'Manage Domains': { 'zh-CN': '管理域名', 'zh-TW': '管理網域' },
     'Import Directory': { 'zh-CN': '导入目录', 'zh-TW': '匯入目錄' },
     'View Git Repository': { 'zh-CN': '查看 Git 仓库', 'zh-TW': '檢視 Git 儲存庫' },
-
-    // ── 团队切换弹窗 ──
     'Teams...': { 'zh-CN': '团队...', 'zh-TW': '團隊...' },
     'Teams you create and join appear here for quick context switching.': {
       'zh-CN': '你创建和加入的团队会显示在这里，便于快速切换上下文。',
@@ -1095,8 +930,6 @@
       'zh-CN': '与他人在共享工作区中协作。',
       'zh-TW': '與他人在共享工作區中協作。',
     },
-
-    // ── 状态 / 空态（补充） ──
     'In progress': { 'zh-CN': '进行中', 'zh-TW': '進行中' },
     'Completed': { 'zh-CN': '已完成', 'zh-TW': '已完成' },
     'Scheduled': { 'zh-CN': '已计划', 'zh-TW': '已排程' },
@@ -1115,14 +948,10 @@
     'Get started': { 'zh-CN': '开始使用', 'zh-TW': '開始使用' },
     'View documentation': { 'zh-CN': '查看文档', 'zh-TW': '檢視文件' },
     'Give feedback': { 'zh-CN': '提供反馈', 'zh-TW': '提供意見' },
-
-    // ── Tips 推荐卡片：标题与按钮 ──
     'Enable Push Notifications': { 'zh-CN': '启用推送通知', 'zh-TW': '啟用推送通知' },
     'Setup': { 'zh-CN': '设置', 'zh-TW': '設定' },
     'Try it': { 'zh-CN': '试用', 'zh-TW': '試用' },
     'Add a Credit Card': { 'zh-CN': '添加信用卡', 'zh-TW': '新增信用卡' },
-
-    // ── 法律与站点信息 ──
     'Legal': { 'zh-CN': '法律条款', 'zh-TW': '法律條款' },
     'Terms of Service': { 'zh-CN': '服务条款', 'zh-TW': '服務條款' },
     'Privacy Policy': { 'zh-CN': '隐私政策', 'zh-TW': '隱私權政策' },
@@ -1132,19 +961,9 @@
     'All systems operational': { 'zh-CN': '所有系统运行正常', 'zh-TW': '所有系統運作正常' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：套餐 / 账单 / 发票
- * path: src/dict/billing.js
- * version: 0.45.2
- *
- * 仅补充通用账单模块（dict-common.js）之外的套餐、结算与付款字段。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 套餐 ──
     'Current Plan': { 'zh-CN': '当前套餐', 'zh-TW': '目前方案' },
     'Manage Plan': { 'zh-CN': '管理套餐', 'zh-TW': '管理方案' },
     'Monthly': { 'zh-CN': '按月', 'zh-TW': '按月' },
@@ -1153,8 +972,6 @@
     'Seats': { 'zh-CN': '席位', 'zh-TW': '席次' },
     'Credits': { 'zh-CN': '额度', 'zh-TW': '額度' },
     'Coupon Code': { 'zh-CN': '优惠码', 'zh-TW': '優惠碼' },
-
-    // ── 账单周期与金额 ──
     'Billing Cycle': { 'zh-CN': '账单周期', 'zh-TW': '帳單週期' },
     'Estimated Total': { 'zh-CN': '预估总额', 'zh-TW': '預估總額' },
     'Amount Due': { 'zh-CN': '应付金额', 'zh-TW': '應付金額' },
@@ -1163,21 +980,16 @@
     'Past Due': { 'zh-CN': '已逾期', 'zh-TW': '已逾期' },
     'Spend Management': { 'zh-CN': '支出管理', 'zh-TW': '支出管理' },
     'Usage Alerts': { 'zh-CN': '用量提醒', 'zh-TW': '用量警示' },
-
-    // ── 付款信息 ──
     'Add Payment Method': { 'zh-CN': '添加付款方式', 'zh-TW': '新增付款方式' },
     'Billing Email': { 'zh-CN': '账单邮箱', 'zh-TW': '帳單電子郵件' },
     'Billing Address': { 'zh-CN': '账单地址', 'zh-TW': '帳單地址' },
     'Company Name': { 'zh-CN': '公司名称', 'zh-TW': '公司名稱' },
     'Tax ID': { 'zh-CN': '税号', 'zh-TW': '統一編號' },
-
-    // ── 发票 ──
     'Invoice History': { 'zh-CN': '发票历史', 'zh-TW': '發票紀錄' },
     'Download Invoice': { 'zh-CN': '下载发票', 'zh-TW': '下載發票' },
     'All Invoices': { 'zh-CN': '全部发票', 'zh-TW': '全部發票' },
     'No Invoices': { 'zh-CN': '暂无发票', 'zh-TW': '尚無發票' },
     "You currently don't have any invoices.": { 'zh-CN': '你当前还没有任何发票。', 'zh-TW': '你目前還沒有任何發票。' },
-    // ── 定价与席位 ──
     'Popular': { 'zh-CN': '最受欢迎', 'zh-TW': '最受歡迎' },
     'Custom': { 'zh-CN': '定制', 'zh-TW': '自訂' },
     'Add-on': { 'zh-CN': '附加项', 'zh-TW': '附加項' },
@@ -1232,8 +1044,6 @@
     'Access Security': { 'zh-CN': '访问安全', 'zh-TW': '存取安全' },
     'Query engine': { 'zh-CN': '查询引擎', 'zh-TW': '查詢引擎' },
     'Advanced metrics': { 'zh-CN': '高级指标', 'zh-TW': '進階指標' },
-
-    // ── 套餐升级与权益 ──
     'Hobby Plan': { 'zh-CN': 'Hobby 套餐', 'zh-TW': 'Hobby 方案' },
     'Invoices': { 'zh-CN': '发票', 'zh-TW': '發票' },
     'Unlock on-demand usage, collaboration, and faster builds.': {
@@ -1267,8 +1077,6 @@
       'zh-CN': '了解定价与套餐详情',
       'zh-TW': '進一步瞭解定價與方案',
     },
-
-    // ── 付款方式 ──
     'Payments for domains, add-ons, and other usage are made using the default card.': {
       'zh-CN': '域名、附加项及其他用量将使用默认卡片支付。',
       'zh-TW': '網域、附加項及其他用量將使用預設卡片支付。',
@@ -1279,8 +1087,6 @@
       'zh-TW': '最多可新增三張信用卡。',
     },
     'Add Card': { 'zh-CN': '添加卡片', 'zh-TW': '新增卡片' },
-
-    // ── AI Gateway 额度 ──
     'AI Gateway Credit': { 'zh-CN': 'AI Gateway 额度', 'zh-TW': 'AI Gateway 額度' },
     'AI Gateway Credits': { 'zh-CN': 'AI Gateway 额度', 'zh-TW': 'AI Gateway 額度' },
     'Purchase credit for AI Gateway. These are separate from any credit included in your Pro plan.': {
@@ -1299,8 +1105,6 @@
       'zh-CN': '了解 AI Gateway 额度详情',
       'zh-TW': '進一步瞭解 AI Gateway 額度',
     },
-
-    // ── 固定费率 CDN ──
     'Fixed CDN pricing with built-in protection for single day spikes in usage. Exceeding capacity may move you to the next tier at the start of your next billing cycle.': {
       'zh-CN': '固定费率 CDN 定价内置单日用量峰值保护。超出容量后，可能在下一账单周期开始时升级到下一等级。',
       'zh-TW': '固定費率 CDN 定價內建單日用量峰值保護。超出容量後，可能在下一帳單週期開始時升級到下一級別。',
@@ -1318,33 +1122,57 @@
       'zh-CN': '了解固定费率 CDN 详情',
       'zh-TW': '進一步瞭解固定費率 CDN',
     },
-
-    // ── 附加项 ──
     'Add features to your plan and manage the ones your team uses.': {
       'zh-CN': '向套餐添加功能，并管理团队正在使用的功能。',
       'zh-TW': '為方案新增功能，並管理團隊正在使用的功能。',
     },
-
-    // ── 支出管理 / 预算 ──
     'Set budgets across your team. Usage can count toward multiple budgets.': { 'zh-CN': '为整个团队设置预算。用量可计入多个预算。', 'zh-TW': '為整個團隊設定預算。用量可計入多個預算。' },
     'AI Gateway budgets': { 'zh-CN': 'AI Gateway 预算', 'zh-TW': 'AI Gateway 預算' },
     'are managed separately.': { 'zh-CN': '单独管理。', 'zh-TW': '單獨管理。' },
     'Upgrade to Pro to set budgets and configure notifications, webhooks, and automatic pausing at spend thresholds.': { 'zh-CN': '升级到 Pro 后即可设置预算，并配置通知、Webhook，以及在支出阈值处自动暂停。', 'zh-TW': '升級至 Pro 後即可設定預算，並設定通知、Webhook，以及在支出門檻自動暫停。' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：函数 / 运行时 / 构建限制
- * path: src/dict/functions.js
- * version: 0.45.2
- *
- * 覆盖 Serverless / Edge Functions、执行与请求指标、构建配置、并发、缓存、CI 设置、AI Gateway 入门与 Token Pass 等。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 函数类型 ──
+    'Invoice Email Recipient': { 'zh-CN': '发票邮箱接收人', 'zh-TW': '發票收件人' },
+    'By default, all your invoices will be sent to the email address of the creator of your team. If you want to use a custom email address specifically for receiving invoices, enter it here.': {
+      'zh-CN': '默认情况下，所有发票将发送到团队创建者的邮箱地址。若要使用专门接收发票的自定义邮箱地址，请在此输入。',
+      'zh-TW': '預設情況下，所有發票將傳送至團隊建立者的電子郵件地址。若要使用專門接收發票的自訂電子郵件地址，請在此輸入。',
+    },
+    'By default, your team name is shown on your invoice. If you want to show a custom name instead, please enter it here.': {
+      'zh-CN': '默认情况下，发票上显示你的团队名称。若要改用自定义名称显示，请在此输入。',
+      'zh-TW': '預設情況下，發票上顯示你的團隊名稱。若要改用自訂名稱顯示，請在此輸入。',
+    },
+    'Please use 254 characters at maximum.': { 'zh-CN': '最多使用 254 个字符。', 'zh-TW': '最多使用 254 個字元。' },
+    'Please use 64 characters at maximum.': { 'zh-CN': '最多使用 64 个字符。', 'zh-TW': '最多使用 64 個字元。' },
+    'Invoice Language': { 'zh-CN': '发票语言', 'zh-TW': '發票語言' },
+    'If your billing department is using a different language, enter it here.': {
+      'zh-CN': '如果你的账单部门使用其他语言，请在此输入。',
+      'zh-TW': '如果你的帳單部門使用其他語言，請在此輸入。',
+    },
+    'This field determines the language of your invoice.': {
+      'zh-CN': '此字段决定发票使用的语言。',
+      'zh-TW': '此欄位決定發票使用的語言。',
+    },
+    'Invoice Purchase Order': { 'zh-CN': '发票采购订单', 'zh-TW': '發票採購訂單' },
+    "By default, no purchase order line is shown on your team's billing invoices. If you want to show a purchase order line, please enter it here.": {
+      'zh-CN': '默认情况下，团队账单发票不显示采购订单行。若要显示采购订单行，请在此输入。',
+      'zh-TW': '預設情況下，團隊帳單發票不顯示採購訂單行。若要顯示採購訂單行，請在此輸入。',
+    },
+    'If you would like your invoice to render a specific tax ID, enter it here.': {
+      'zh-CN': '若要在发票上显示特定税号，请在此输入。',
+      'zh-TW': '若要在發票上顯示特定統一編號，請在此輸入。',
+    },
+    'Countries that do not use Tax IDs are not listed.': {
+      'zh-CN': '不使用税号的国家/地区不在列表中。',
+      'zh-TW': '不使用統一編號的國家/地區不在列表中。',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
     'Functions': { 'zh-CN': '函数', 'zh-TW': '函式' },
     'Function': { 'zh-CN': '函数', 'zh-TW': '函式' },
     'Serverless': { 'zh-CN': '无服务器', 'zh-TW': '無伺服器' },
@@ -1354,8 +1182,6 @@
     'Edge Function': { 'zh-CN': '边缘函数', 'zh-TW': '邊緣函式' },
     'Middleware': { 'zh-CN': '中间件', 'zh-TW': '中介層' },
     'Streaming': { 'zh-CN': '流式传输', 'zh-TW': '串流' },
-
-    // ── 执行与指标 ──
     'Runtime': { 'zh-CN': '运行时', 'zh-TW': '執行階段' },
     'Execution': { 'zh-CN': '执行', 'zh-TW': '執行' },
     'Timeout': { 'zh-CN': '超时', 'zh-TW': '逾時' },
@@ -1368,23 +1194,17 @@
     'Function Invocations': { 'zh-CN': '函数调用', 'zh-TW': '函式呼叫' },
     'Function Duration': { 'zh-CN': '函数耗时', 'zh-TW': '函式耗時' },
     'Limits': { 'zh-CN': '限制', 'zh-TW': '限制' },
-
-    // ── 请求 / 响应 ──
     'Request': { 'zh-CN': '请求', 'zh-TW': '請求' },
     'Response': { 'zh-CN': '响应', 'zh-TW': '回應' },
     'Headers': { 'zh-CN': '标头', 'zh-TW': '標頭' },
     'Status Code': { 'zh-CN': '状态码', 'zh-TW': '狀態碼' },
     'Payload': { 'zh-CN': '载荷', 'zh-TW': '承載資料' },
-
-    // ── 区域与网络 ──
     'Edge': { 'zh-CN': '边缘', 'zh-TW': '邊緣' },
     'Edge Network': { 'zh-CN': '边缘网络', 'zh-TW': '邊緣網路' },
     'Region': { 'zh-CN': '区域', 'zh-TW': '區域' },
     'Regions': { 'zh-CN': '区域', 'zh-TW': '區域' },
     'Primary Region': { 'zh-CN': '主区域', 'zh-TW': '主要區域' },
     'Function Region': { 'zh-CN': '函数区域', 'zh-TW': '函式區域' },
-
-    // ── 运行时设置 ──
     'Runtime Settings': { 'zh-CN': '运行时设置', 'zh-TW': '執行階段設定' },
     'Fluid Compute': { 'zh-CN': 'Fluid Compute', 'zh-TW': 'Fluid Compute' },
     'Function CPU': { 'zh-CN': '函数 CPU', 'zh-TW': '函式 CPU' },
@@ -1393,8 +1213,6 @@
     'Skew Protection': { 'zh-CN': '版本偏移保护', 'zh-TW': '版本偏移保護' },
     '8 GB Memory': { 'zh-CN': '8 GB 内存', 'zh-TW': '8 GB 記憶體' },
     '2 GB Memory': { 'zh-CN': '2 GB 内存', 'zh-TW': '2 GB 記憶體' },
-
-    // ── 函数设置页：区域 ──
     'Europe': { 'zh-CN': '欧洲', 'zh-TW': '歐洲' },
     'North America': { 'zh-CN': '北美', 'zh-TW': '北美' },
     'South America': { 'zh-CN': '南美', 'zh-TW': '南美' },
@@ -1402,8 +1220,6 @@
     'Africa': { 'zh-CN': '非洲', 'zh-TW': '非洲' },
     'Middle East': { 'zh-CN': '中东', 'zh-TW': '中東' },
     'Function Regions': { 'zh-CN': '函数区域', 'zh-TW': '函式區域' },
-
-    // ── 构建与缓存 ──
     'Build': { 'zh-CN': '构建', 'zh-TW': '構建' },
     'Build & Deployment': { 'zh-CN': '构建与部署', 'zh-TW': '構建與部署' },
     'Monorepo': { 'zh-CN': '单一仓库', 'zh-TW': '單一儲存庫' },
@@ -1414,8 +1230,6 @@
     'Cache Hit': { 'zh-CN': '缓存命中', 'zh-TW': '快取命中' },
     'Cache Miss': { 'zh-CN': '缓存未命中', 'zh-TW': '快取未命中' },
     'Data Cache': { 'zh-CN': '数据缓存', 'zh-TW': '資料快取' },
-
-    // ── 构建机器与并发 ──
     'Build Machines': { 'zh-CN': '构建机器', 'zh-TW': '構建機器' },
     "Choose your team's default build machine for new projects.": { 'zh-CN': '为新项目选择团队默认构建机器。', 'zh-TW': '為新專案選擇團隊預設構建機器。' },
     'Upgrade to the Pro Plan to set Elastic or Turbo as the default machine for your team.': { 'zh-CN': '升级到 Pro 方案后，可为团队将 Elastic 或 Turbo 设为默认机器。', 'zh-TW': '升級至 Pro 方案後，可為團隊將 Elastic 或 Turbo 設為預設機器。' },
@@ -1451,16 +1265,12 @@
     'Immediate': { 'zh-CN': '立即', 'zh-TW': '立即' },
     'Per Branch': { 'zh-CN': '按分支', 'zh-TW': '按分支' },
     'Learn more about On-Demand Concurrent Builds': { 'zh-CN': '了解按需并发构建详情', 'zh-TW': '進一步瞭解按需並行構建' },
-
-    // ── 远程缓存 ──
     'Remote Caching': { 'zh-CN': '远程缓存', 'zh-TW': '遠端快取' },
     'Speed up builds by sharing a cache across your team.': { 'zh-CN': '在团队内共享缓存以加快构建。', 'zh-TW': '在團隊內共享快取以加快構建。' },
     'Builds, tests, and lints reuse cached results from your team and CI.': { 'zh-CN': '构建、测试与 lint 可复用团队和 CI 的缓存结果。', 'zh-TW': '構建、測試與 lint 可重複使用團隊和 CI 的快取結果。' },
     'Clear Remote Cache': { 'zh-CN': '清除远程缓存', 'zh-TW': '清除遠端快取' },
     "Delete all cached artifacts in your team's": { 'zh-CN': '删除团队的所有缓存产物', 'zh-TW': '刪除團隊的所有快取產物' },
     'Learn more about Remote Caching': { 'zh-CN': '了解远程缓存详情', 'zh-TW': '進一步瞭解遠端快取' },
-
-    // ── CI 设置 ──
     'Set Up Vercel CI': { 'zh-CN': '设置 Vercel CI', 'zh-TW': '設定 Vercel CI' },
     'Add Filter': { 'zh-CN': '添加筛选器', 'zh-TW': '新增篩選器' },
     'Choose a repository, analyze its Turbo tasks, and create a setup pull request.': {
@@ -1484,8 +1294,6 @@
       'zh-TW': '逐步選擇任務與共用環境變數。',
     },
     'Start Setup': { 'zh-CN': '开始设置', 'zh-TW': '開始設定' },
-
-    // ── AI Gateway 入门 ──
     'Get Started with AI Gateway': { 'zh-CN': '开始使用 AI Gateway', 'zh-TW': '開始使用 AI Gateway' },
     'Create an API Key': { 'zh-CN': '创建 API 密钥', 'zh-TW': '建立 API 金鑰' },
     'Create a New Key': { 'zh-CN': '创建新密钥', 'zh-TW': '建立新金鑰' },
@@ -1515,8 +1323,6 @@
       'zh-CN': '将 AI Gateway 用作 Claude Code 服务商，实现自动故障转移与零停机。',
       'zh-TW': '將 AI Gateway 作為 Claude Code 服務商，實現自動容錯移轉與零停機。',
     },
-
-    // ── Token Pass ──
     'Pay $30/mo. Get $150/mo.': { 'zh-CN': '支付 $30/月，获得 $150/月。', 'zh-TW': '支付 $30/月，獲得 $150/月。' },
     'Zero data retention on every request': { 'zh-CN': '每次请求均不保留数据', 'zh-TW': '每次請求皆不保留資料' },
     'Works in fx, Claude Code, Codex, Cline, and OpenCode': {
@@ -1531,19 +1337,9 @@
     'Est. 5x more tokens': { 'zh-CN': '预计多 5 倍 Token', 'zh-TW': '預估多 5 倍 Token' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：分析 / 性能 / 可观测性
- * path: src/dict/observe.js
- * version: 0.45.2
- *
- * 覆盖 Analytics、Speed Insights、Observability 与告警、日志导出。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 流量分析 ──
     'Visitors': { 'zh-CN': '访客', 'zh-TW': '訪客' },
     'Unique Visitors': { 'zh-CN': '独立访客', 'zh-TW': '不重複訪客' },
     'Page Views': { 'zh-CN': '页面浏览量', 'zh-TW': '頁面瀏覽量' },
@@ -1569,8 +1365,6 @@
     'Real-time insights into your traffic': { 'zh-CN': '实时洞察流量', 'zh-TW': '即時掌握流量' },
     'Deeper insights with custom events': { 'zh-CN': '借助自定义事件获得更深洞察', 'zh-TW': '藉由自訂事件取得更深洞察' },
     'Respects visitor privacy': { 'zh-CN': '尊重访客隐私', 'zh-TW': '尊重訪客隱私' },
-
-    // ── 时间范围 ──
     'Real-time': { 'zh-CN': '实时', 'zh-TW': '即時' },
     'Last 24 hours': { 'zh-CN': '最近 24 小时', 'zh-TW': '最近 24 小時' },
     'Last 7 days': { 'zh-CN': '最近 7 天', 'zh-TW': '最近 7 天' },
@@ -1578,8 +1372,6 @@
     'Time Range': { 'zh-CN': '时间范围', 'zh-TW': '時間範圍' },
     'Compare': { 'zh-CN': '对比', 'zh-TW': '比較' },
     'Filter by': { 'zh-CN': '筛选条件', 'zh-TW': '篩選條件' },
-
-    // ── 性能指标 ──
     'Performance': { 'zh-CN': '性能', 'zh-TW': '效能' },
     'Real Experience Score': { 'zh-CN': '真实体验评分', 'zh-TW': '真實體驗分數' },
     'Core Web Vitals': { 'zh-CN': '核心网页指标', 'zh-TW': '核心網頁指標' },
@@ -1596,8 +1388,6 @@
       'zh-CN': '在桌面端或移动端接收即时更新提醒。',
       'zh-TW': '在桌面或行動裝置接收即時更新通知。',
     },
-
-    // ── 可观测性 ──
     'Tracing': { 'zh-CN': '追踪', 'zh-TW': '追蹤' },
     'Traces': { 'zh-CN': '追踪记录', 'zh-TW': '追蹤紀錄' },
     'Spans': { 'zh-CN': '跨度', 'zh-TW': '跨度' },
@@ -1606,8 +1396,6 @@
     'Error Rate': { 'zh-CN': '错误率', 'zh-TW': '錯誤率' },
     'Requests': { 'zh-CN': '请求数', 'zh-TW': '請求數' },
     'Queries': { 'zh-CN': '查询', 'zh-TW': '查詢' },
-
-    // ── 运行时日志空态 ──
     'No Runtime Logs in the Last 30 Minutes': {
       'zh-CN': '最近 30 分钟内无运行日志',
       'zh-TW': '最近 30 分鐘內無運行日誌',
@@ -1621,8 +1409,6 @@
     'HTTP traffic served by Vercel': { 'zh-CN': '由 Vercel 提供的 HTTP 流量', 'zh-TW': '由 Vercel 服務的 HTTP 流量' },
     'Request Logs': { 'zh-CN': '请求日志', 'zh-TW': '請求日誌' },
     'Logs grouped by request': { 'zh-CN': '按请求分组的日志', 'zh-TW': '依請求分組的日誌' },
-
-    // ── 告警 / 日志导出 ──
     'Alerts': { 'zh-CN': '告警', 'zh-TW': '警示' },
     'Alert Rules': { 'zh-CN': '告警规则', 'zh-TW': '警示規則' },
     'Create Alert': { 'zh-CN': '创建告警', 'zh-TW': '建立警示' },
@@ -1633,8 +1419,6 @@
     'Get started with Drains': { 'zh-CN': '开始使用日志导出', 'zh-TW': '開始使用日誌匯出' },
     'Upgrade to Pro to create your first Drain.': { 'zh-CN': '升级到 Pro 以创建第一个日志导出。', 'zh-TW': '升級至 Pro 以建立第一個日誌匯出。' },
     'Sampling': { 'zh-CN': '采样', 'zh-TW': '取樣' },
-
-    // ── 函数性能与规格 ──
     "Enable fluid compute for your Vercel Functions to automatically manage concurrency and optimize performance. Vercel will handle the defaults to ensure the best experience for your workload.": {
       'zh-CN': '为 Vercel 函数启用 Fluid Compute，可自动管理并发并优化性能。Vercel 将处理默认配置，确保为你的负载提供最佳体验。',
       'zh-TW': '為 Vercel 函式啟用 Fluid Compute，可自動管理並行並最佳化效能。Vercel 將處理預設設定，確保為你的負載提供最佳體驗。',
@@ -1656,8 +1440,6 @@
       'zh-CN': '为延迟敏感型应用与 SSR 负载提升性能',
       'zh-TW': '為延遲敏感型應用與 SSR 負載提升效能',
     },
-
-    // ── Web Analytics FAQ 概念说明 ──
     'What is an event in Vercel Web Analytics?': {
       'zh-CN': '什么是 Vercel Web Analytics 中的事件？',
       'zh-TW': '什麼是 Vercel Web Analytics 中的事件？',
@@ -1683,8 +1465,6 @@
       'zh-CN': 'Vercel Web Analytics 的报告窗口是保证分析数据被存储并可供查看分析的时长。虽然仅保证在报告窗口内存储，Vercel 可能会更久地保存你的数据，以便你升级到更高套餐时不丢失任何数据。',
       'zh-TW': 'Vercel Web Analytics 的報告窗口是保證分析資料被儲存並可供檢視分析的時長。雖然僅保證在報告窗口內儲存，Vercel 可能會更久地保存你的資料，以便你升級到更高方案時不遺失任何資料。',
     },
-
-    // ── Web Analytics 空态与维度页签 ──
     'Countries': { 'zh-CN': '国家/地区', 'zh-TW': '國家/地區' },
     'Operating System': { 'zh-CN': '操作系统', 'zh-TW': '作業系統' },
     'No data found for selected period.': {
@@ -1708,8 +1488,6 @@
       'zh-CN': '从设置功能开关追踪开始。',
       'zh-TW': '從設定功能開關追蹤開始。',
     },
-
-    // ── CDN 观测指标 ──
     'View Routing Order': { 'zh-CN': '查看路由顺序', 'zh-TW': '檢視路由順序' },
     'CDN Caching': { 'zh-CN': 'CDN 缓存', 'zh-TW': 'CDN 快取' },
     'Hit Rate': { 'zh-CN': '命中率', 'zh-TW': '命中率' },
@@ -1721,25 +1499,14 @@
     'Cache Hit Rate': { 'zh-CN': '缓存命中率', 'zh-TW': '快取命中率' },
   },
   [
-    // 时间范围下拉（如 Last 5 min / Last hour / Last 6 hours / Last 3 days）
     { test: /^Last (\d+) min$/i, 'zh-CN': '最近 $1 分钟', 'zh-TW': '最近 $1 分鐘' },
     { test: /^Last hour$/i, 'zh-CN': '最近 1 小时', 'zh-TW': '最近 1 小時' },
     { test: /^Last (\d+) hours$/i, 'zh-CN': '最近 $1 小时', 'zh-TW': '最近 $1 小時' },
     { test: /^Last (\d+) days$/i, 'zh-CN': '最近 $1 天', 'zh-TW': '最近 $1 天' },
   ]);
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：Speed Insights 接入引导
- * path: src/dict/speed-insights.js
- * version: 0.45.6
- *
- * Speed Insights「开始使用」页：设备页签、三步接入卡片、文档链接前缀、智能体自动接入长句。
- * 与 Web Analytics 引导页文案相近但关键词（speed-insights / <SpeedInsights/>）不同，独立成模块。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
     Desktop: { 'zh-CN': '桌面端', 'zh-TW': '桌面' },
     Mobile: { 'zh-CN': '移动端', 'zh-TW': '行動裝置' },
@@ -1778,17 +1545,8 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：路由规则（Routing Rules）
- * path: src/dict/routing.js
- * version: 0.45.4
- *
- * CDN 边缘路由规则页：页面说明、路由顺序提示条、路由用量、搜索占位、新建按钮与空态长句。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add(
     {
       'Manage CDN routing rules that execute at the edge. These rules override any rules defined in the deployment.': {
@@ -1819,20 +1577,9 @@
     ]
   );
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
- * path: src/dict/integrations.js
- * version: 0.45.7
- *
- * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段、连接器权限设置与应用管理。
- * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 集成市场 ──
     'Integration': { 'zh-CN': '集成', 'zh-TW': '整合' },
     'Marketplace': { 'zh-CN': '应用市场', 'zh-TW': '應用市場' },
     'Browse Marketplace': { 'zh-CN': '浏览应用市场', 'zh-TW': '瀏覽應用市場' },
@@ -1848,8 +1595,6 @@
       'zh-CN': '直接在 Slack 频道中接收部署状态、评论与项目更新。',
       'zh-TW': '直接在 Slack 頻道中接收部署狀態、留言與專案更新。',
     },
-
-    // ── 存储接入 ──
     'Store': { 'zh-CN': '存储库', 'zh-TW': '儲存庫' },
     'Object Storage': { 'zh-CN': '对象存储', 'zh-TW': '物件儲存' },
     'Bucket': { 'zh-CN': '存储桶', 'zh-TW': '儲存桶' },
@@ -1862,8 +1607,6 @@
     'Credentials': { 'zh-CN': '凭据', 'zh-TW': '認證資訊' },
     'Access Key': { 'zh-CN': '访问密钥', 'zh-TW': '存取金鑰' },
     'Secret Key': { 'zh-CN': '密钥', 'zh-TW': '金鑰' },
-
-    // ── API / Webhook ──
     'API Key': { 'zh-CN': 'API 密钥', 'zh-TW': 'API 金鑰' },
     'API Keys': { 'zh-CN': 'API 密钥', 'zh-TW': 'API 金鑰' },
     'Token': { 'zh-CN': '令牌', 'zh-TW': '權杖' },
@@ -1879,15 +1622,11 @@
       'zh-CN': '选择该 Webhook 要监听的事件。至少选择一项。',
       'zh-TW': '選擇此 Webhook 要監聽的事件。至少須選擇一項。',
     },
-    // 句中 POST 在 <code> 内不翻译，按前后片段分别收录
     'Webhooks events will be sent as': { 'zh-CN': 'Webhook 事件将作为', 'zh-TW': 'Webhook 事件將作為' },
     'request to this URL.': { 'zh-CN': '请求发送到此 URL。', 'zh-TW': '請求傳送至此 URL。' },
     'This feature is available on the Pro plan.': { 'zh-CN': '此功能在 Pro 方案中可用。', 'zh-TW': '此功能在 Pro 方案中可用。' },
-    // 段落被 Pro plan 链接拆开时的片段兜底
     'This feature is available on the': { 'zh-CN': '此功能在', 'zh-TW': '此功能在' },
     'Pro plan': { 'zh-CN': 'Pro 方案', 'zh-TW': 'Pro 方案' },
-
-    // ── 连接器（Connect / Connectors） ──
     'Connector': { 'zh-CN': '连接器', 'zh-TW': '連接器' },
     'Connectors': { 'zh-CN': '连接器', 'zh-TW': '連接器' },
     'Link Connector': { 'zh-CN': '关联连接器', 'zh-TW': '關聯連接器' },
@@ -1905,8 +1644,6 @@
     'Connector Manager': { 'zh-CN': '连接器管理员', 'zh-TW': '連接器管理員' },
     'permission to:': { 'zh-CN': '权限以：', 'zh-TW': '權限以：' },
     'Create and manage connectors': { 'zh-CN': '创建并管理连接器', 'zh-TW': '建立並管理連接器' },
-
-    // ── 应用管理 ──
     'Apps': { 'zh-CN': '应用', 'zh-TW': '應用程式' },
     'Grant apps access to your team or create and manage your own apps.': {
       'zh-CN': '向应用授予团队访问权限，或创建并管理你自己的应用。',
@@ -1914,8 +1651,6 @@
     },
     'Create App': { 'zh-CN': '创建应用', 'zh-TW': '建立應用程式' },
     'No Apps found.': { 'zh-CN': '未找到应用。', 'zh-TW': '找不到應用程式。' },
-
-    // ── Sign in with Vercel 授权应用 ──
     'Sign in with Vercel': { 'zh-CN': '使用 Vercel 登录', 'zh-TW': '使用 Vercel 登入' },
     'Use your Vercel account to log in to third-party applications.': {
       'zh-CN': '使用你的 Vercel 账户登录第三方应用。',
@@ -1925,8 +1660,6 @@
     'Owned by Vercel': { 'zh-CN': '归属 Vercel', 'zh-TW': '歸屬 Vercel' },
     'An MCP client': { 'zh-CN': '一个 MCP 客户端', 'zh-TW': '一個 MCP 用戶端' },
     'Owned by Vercel MCP': { 'zh-CN': '归属 Vercel MCP', 'zh-TW': '歸屬 Vercel MCP' },
-
-    // ── 部署推荐集成 ──
     'Optional Integrations': { 'zh-CN': '可选集成', 'zh-TW': '可選整合' },
     'Recommended Integrations': { 'zh-CN': '推荐集成', 'zh-TW': '推薦整合' },
     'Set up the products or services used in this project directly from your Vercel dashboard': {
@@ -1940,19 +1673,9 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：站点通用 / 页脚法律 / 登录注册 / 文档导航
- * path: src/dict/site.js
- * version: 0.45.2
- *
- * 覆盖全站页头页脚、法律文档标题、登录注册与文档导航文案。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 站点通用 ──
     'Skip to content': { 'zh-CN': '跳到主要内容', 'zh-TW': '跳至主要內容' },
     'Select a display theme:': { 'zh-CN': '选择显示主题：', 'zh-TW': '選擇顯示主題：' },
     'light': { 'zh-CN': '浅色', 'zh-TW': '淺色' },
@@ -1980,8 +1703,6 @@
     'Was this helpful?': { 'zh-CN': '这对你有帮助吗？', 'zh-TW': '這對你有幫助嗎？' },
     'Send': { 'zh-CN': '发送', 'zh-TW': '傳送' },
     'Connect': { 'zh-CN': '连接', 'zh-TW': '連結' },
-
-    // ── 页脚 / 法律 ──
     'Company': { 'zh-CN': '公司', 'zh-TW': '公司' },
     'Social': { 'zh-CN': '社交', 'zh-TW': '社群' },
     'Press': { 'zh-CN': '媒体报道', 'zh-TW': '媒體報導' },
@@ -2022,8 +1743,6 @@
     'Enterprise Terms and Conditions': { 'zh-CN': '企业条款与条件', 'zh-TW': '企業條款與條件' },
     'API Terms': { 'zh-CN': 'API 条款', 'zh-TW': 'API 條款' },
     'Fair Use Policy': { 'zh-CN': '合理使用政策', 'zh-TW': '合理使用政策' },
-
-    // ── 登录 / 注册 ──
     'Log in to Vercel': { 'zh-CN': '登录 Vercel', 'zh-TW': '登入 Vercel' },
     'Continue with SAML SSO': { 'zh-CN': '使用 SAML 单点登录继续', 'zh-TW': '使用 SAML 單一登入繼續' },
     'Continue with Passkey': { 'zh-CN': '使用通行密钥继续', 'zh-TW': '使用通行金鑰繼續' },
@@ -2032,8 +1751,6 @@
     'View open positions': { 'zh-CN': '查看开放职位', 'zh-TW': '查看開放職缺' },
     'Individual investors': { 'zh-CN': '个人投资者', 'zh-TW': '個人投資者' },
     'For coding agents': { 'zh-CN': '面向编码智能体', 'zh-TW': '面向編碼智慧代理' },
-
-    // ── 文档导航 ──
     'Getting Started': { 'zh-CN': '快速开始', 'zh-TW': '快速開始' },
     'Quick Start': { 'zh-CN': '快速开始', 'zh-TW': '快速開始' },
     'Project Basics': { 'zh-CN': '项目基础', 'zh-TW': '專案基礎' },
@@ -2087,8 +1804,6 @@
     'Incremental Static Regeneration': { 'zh-CN': '增量静态再生', 'zh-TW': '增量靜態再生' },
     'Engineering': { 'zh-CN': '工程', 'zh-TW': '工程' },
     'Company News': { 'zh-CN': '公司新闻', 'zh-TW': '公司新聞' },
-
-    // ── 模板卡片（Clone Template / 模板库） ──
     'Next.js Boilerplate': { 'zh-CN': 'Next.js 样板', 'zh-TW': 'Next.js 樣板' },
     'Flask Python Boilerplate': { 'zh-CN': 'Flask Python 样板', 'zh-TW': 'Flask Python 樣板' },
     'Get started with Vite and React with zero configuration.': {
@@ -2113,20 +1828,9 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：定价页权益清单
- * path: src/dict/pricing.js
- * version: 0.45.2
- *
- * 覆盖 vercel.com 定价卡的「What's included」标题、各功能副标与页脚链接；
- * 功能标题（固定费率 CDN / 免费域名 等）已在 dict-billing 覆盖，此处只补副标。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 权益清单标题与副标 ──
     "What's included": { 'zh-CN': '包含内容', 'zh-TW': '包含內容' },
     'Protection from unexpected traffic spikes': {
       'zh-CN': '防御意外的流量峰值',
@@ -2166,8 +1870,6 @@
       'zh-TW': 'SAML 單一登入、HIPAA BAA 等',
     },
     'Learn more about pricing': { 'zh-CN': '了解定价详情', 'zh-TW': '進一步瞭解定價' },
-
-    // ── Web Analytics 额度与定价文档表 ──
     'Included Events': { 'zh-CN': '已含事件', 'zh-TW': '已含事件' },
     'Additional Events': { 'zh-CN': '额外事件', 'zh-TW': '額外事件' },
     'Included Projects': { 'zh-CN': '已含项目', 'zh-TW': '已含專案' },
@@ -2194,8 +1896,6 @@
     'using a webhook': { 'zh-CN': '使用 Webhook', 'zh-TW': '使用 Webhook' },
     'will not pay for any additional usage': { 'zh-CN': '不会为任何额外用量付费', 'zh-TW': '不會為任何額外用量付費' },
     'Troubleshooting': { 'zh-CN': '故障排查', 'zh-TW': '疑難排解' },
-
-    // ── Web Analytics 计费 / 试用说明句 ──
     'On every billing cycle, Hobby teams receive the included event allowance listed above.': {
       'zh-CN': '每个账单周期，爱好者团队均可获得上文所列的已含事件额度。',
       'zh-TW': '每個帳單週期，愛好者團隊均可獲得上文所列的已含事件額度。',
@@ -2247,8 +1947,6 @@
       'zh-CN': 'Pro 与企业版团队按已采集事件逐条计费。',
       'zh-TW': 'Pro 與企業版團隊按已採集事件逐條計費。',
     },
-
-    // ── Web Analytics 开始使用三步引导 ──
     'To start counting visitors and page views, follow these steps.': {
       'zh-CN': '要开始统计访客与页面浏览量，请按以下步骤操作。',
       'zh-TW': '要開始統計訪客與頁面瀏覽量，請依照以下步驟操作。',
@@ -2276,8 +1974,6 @@
       'zh-CN': '若 30 秒后仍看不到数据，请检查内容拦截器，并尝试在站点内切换页面。',
       'zh-TW': '若 30 秒後仍看不到資料，請檢查內容封鎖器，並嘗試在網站內切換頁面。',
     },
-
-    // ── CDN 页说明与升级引导 ──
     "Manage Vercel's global Content Delivery Network.": {
       'zh-CN': '管理 Vercel 全球内容分发网络。',
       'zh-TW': '管理 Vercel 全球內容傳遞網路。',
@@ -2286,8 +1982,6 @@
       'zh-CN': '升级到 Pro 以提高请求额度。',
       'zh-TW': '升級至 Pro 以提高請求額度。',
     },
-
-    // ── Caches 缓存管理页 ──
     'Caches': { 'zh-CN': '缓存', 'zh-TW': '快取' },
     'Review Cache Order': { 'zh-CN': '查看缓存顺序', 'zh-TW': '檢視快取順序' },
     'Purge Cache': { 'zh-CN': '清除缓存', 'zh-TW': '清除快取' },
@@ -2306,28 +2000,15 @@
     'Purge all cached data and force revalidation across this entire project.': { 'zh-CN': '清除所有缓存数据，并强制对整个项目重新验证。', 'zh-TW': '清除所有快取資料，並強制對整個專案重新驗證。' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：升级 Pro 结账弹窗
- * path: src/dict/checkout.js
- * version: 0.45.2
- *
- * 覆盖「升级 Tanox to Pro」结账弹窗：升级说明、已含额度、账单地址表单、
- * 税号选择、费用表与扣款说明；金额与档位数字走动态规则。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add(
     {
-      // ── 弹窗标题与说明 ──
       'Unlock collaboration and improved performance.': {
         'zh-CN': '解锁协作与更佳性能。',
         'zh-TW': '解鎖協作與更佳效能。',
       },
       'Included credit': { 'zh-CN': '已含额度', 'zh-TW': '已含額度' },
-
-      // ── 账单地址表单 ──
       Country: { 'zh-CN': '国家/地区', 'zh-TW': '國家/地區' },
       'Search countries': { 'zh-CN': '搜索国家/地区', 'zh-TW': '搜尋國家/地區' },
       'Street Address': { 'zh-CN': '街道地址', 'zh-TW': '街道地址' },
@@ -2337,13 +2018,9 @@
       },
       'Tax ID (Optional)': { 'zh-CN': '税号（可选）', 'zh-TW': '統一編號（選填）' },
       'EU VAT number': { 'zh-CN': '欧盟增值税号', 'zh-TW': '歐盟增值稅號' },
-
-      // ── 费用表 ──
       Cost: { 'zh-CN': '费用', 'zh-TW': '費用' },
       Total: { 'zh-CN': '总计', 'zh-TW': '總計' },
       'for more information.': { 'zh-CN': '了解更多。', 'zh-TW': '進一步瞭解。' },
-
-      // ── 启用网站分析弹窗 ──
       'Options': { 'zh-CN': '选项', 'zh-TW': '選項' },
       'Included in your plan': { 'zh-CN': '已包含在你的套餐中', 'zh-TW': '已包含在你的方案中' },
       'viewable history': { 'zh-CN': '可查看历史记录', 'zh-TW': '可檢視歷史記錄' },
@@ -2356,7 +2033,6 @@
       'events/month included': { 'zh-CN': '事件/月，已含', 'zh-TW': '事件/月，已含' },
     },
     [
-      // 扣款与续费长句（金额、CDN 请求档位为变量）
       {
         test:
           /^You will be charged \$(\d+(?:\.\d+)?) immediately\. Renews monthly in advance at \$(\d+(?:\.\d+)?) plus your Flat Rate CDN tier and applicable taxes\. Flat Rate CDN includes protection from unexpected spikes in traffic\. If your usage exceeds (\d+(?:\.\d+)?[MK]) CDN Requests, you will move to the matching Flat Rate CDN tier at your next billing cycle\. Other metered features bill in arrears per$/,
@@ -2365,44 +2041,37 @@
         'zh-TW':
           '將立即扣款 $$$1，之後每月預付續費 $$$2，另加固定費率 CDN 等級費用與適用稅費。固定費率 CDN 含意外流量尖峰防護；用量超過 $3 次 CDN 請求時，將於下一帳單週期轉入對應的固定費率 CDN 等級。其他計量功能按 ',
       },
-      // 该长句被链接拆开的尾部片段
       {
         test: /^\. Downgrade or cancel any time in Settings\. See$/,
         'zh-CN': '。可随时在设置中降级或取消。参见 ',
         'zh-TW': '。可隨時在設定中降級或取消。參見 ',
       },
-      // CDN 请求档位行（如 "1M CDN requests included - Tiers from 10M (+$20/mo) up to 150M (+$300/mo)"）
       {
         test:
           /^(\d+(?:\.\d+)?[MK]) CDN requests included - Tiers from (\d+(?:\.\d+)?[MK]) \(\+\$(\d+)\/mo\) up to (\d+(?:\.\d+)?[MK]) \(\+\$(\d+)\/mo\)$/,
         'zh-CN': '已含 $1 次 CDN 请求 - 各档从 $2（+$$$3/月）至 $4（+$$$5/月）',
         'zh-TW': '已含 $1 次 CDN 請求 - 各級從 $2（+$$$3/月）至 $4（+$$$5/月）',
       },
-      // 席位行（如 "1 member"）
       {
         test: /^(\d+) members?$/i,
         'zh-CN': '$1 名成员',
         'zh-TW': '$1 位成員',
       },
-      // 月费价签（如 "$20 / month"）
       {
         test: /^\$(\d+(?:\.\d+)?) \/ month$/,
         'zh-CN': '$$$1 / 月',
         'zh-TW': '$$$1 / 月',
       },
-      // 已含事件额度行（如 "50,000 events/month included"）
       {
         test: /^([\d,]+) events\/month included$/i,
         'zh-CN': '已含 $1 个事件/月',
         'zh-TW': '已含 $1 個事件/月',
       },
-      // 删除项目确认：输入项目名（如 To confirm, type "topo-haus"）
       {
         test: /^To confirm, type "([^"]+)"$/i,
         'zh-CN': '请输入 "$1" 以确认',
         'zh-TW': '請輸入 "$1" 以確認',
       },
-      // 删除项目不可撤销警告（如 Deleting topo-haus cannot be undone.）
       {
         test: /^Deleting ([^.]+) cannot be undone\.$/i,
         'zh-CN': '删除 $1 后无法撤销。',
@@ -2411,17 +2080,8 @@
     ]
   );
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：构建状态与升级引导
- * path: src/dict/build.js
- * version: 0.45.2
- *
- * 覆盖部署详情页的构建状态、生产构建日志行与「升级 Pro 换取更快构建」卡片。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
     'Building...': { 'zh-CN': '构建中…', 'zh-TW': '建置中…' },
     'Creating an optimized production build ...': {
@@ -2439,17 +2099,8 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：域名筛选与操作
- * path: src/dict/domain.js
- * version: 0.45.2
- *
- * 覆盖域名列表的筛选弹窗（环境 / Git 分支 / 重定向 / 验证）与顶部搜索、添加、购买按钮。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
     'Search any domain': { 'zh-CN': '搜索任意域名', 'zh-TW': '搜尋任一網域' },
     'Add Existing': { 'zh-CN': '添加已有域名', 'zh-TW': '新增現有網域' },
@@ -2465,19 +2116,9 @@
     'Learn about DNS propagation': { 'zh-CN': '了解 DNS 传播', 'zh-TW': '了解 DNS 傳播' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：平台与产品术语
- * path: src/dict/product.js
- * version: 0.45.2
- *
- * 覆盖 Microfrontends、Sandbox、Workflows、Flags 等产品与市场文案。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 平台与产品 ──
     'Microfrontends': { 'zh-CN': '微前端', 'zh-TW': '微前端' },
     'Sandbox': { 'zh-CN': '沙箱', 'zh-TW': '沙箱' },
     'Sandboxes': { 'zh-CN': '沙箱', 'zh-TW': '沙箱' },
@@ -2534,8 +2175,6 @@
     'Request an Integration': { 'zh-CN': '申请集成', 'zh-TW': '申請整合' },
     'Searching': { 'zh-CN': '搜索中', 'zh-TW': '搜尋中' },
     'Loading status…': { 'zh-CN': '正在加载状态…', 'zh-TW': '正在載入狀態…' },
-
-    // ── 沙箱区域设置 ──
     'Sandbox Regions': { 'zh-CN': '沙箱区域', 'zh-TW': '沙箱區域' },
     "This is the region on Vercel's network that sandboxes created by this project will run in by default. It should be close to any data source that your sandboxes query.": {
       'zh-CN': '这是 Vercel 网络上本项目创建的沙箱默认运行所在的区域。应尽量靠近沙箱查询的数据源。',
@@ -2555,8 +2194,6 @@
       'zh-CN': '备用区域在 Pro 与 Enterprise 套餐中可用。升级到 Pro。',
       'zh-TW': '備用區域在 Pro 與 Enterprise 方案中可用。升級至 Pro。',
     },
-
-    // ── 微前端空态 ──
     'Configure microfrontends to split apart large applications, incrementally migrate sites, or improve your developer velocity.': {
       'zh-CN': '配置微前端，可拆分大型应用、逐步迁移站点，或提升开发效率。',
       'zh-TW': '設定微前端，可拆分大型應用、逐步遷移網站，或提升開發效率。',
@@ -2567,8 +2204,6 @@
       'zh-TW': '建立一個新的微前端群組以開始使用。',
     },
     'Create Group': { 'zh-CN': '创建组', 'zh-TW': '建立群組' },
-
-    // ── OIDC 联邦令牌字段 ──
     'Issuer Mode': { 'zh-CN': '颁发者模式', 'zh-TW': '簽發者模式' },
     'Global': { 'zh-CN': '全局', 'zh-TW': '全域' },
     'Claim': { 'zh-CN': '声明', 'zh-TW': '宣告' },
@@ -2577,23 +2212,17 @@
     'Subject': { 'zh-CN': '主体', 'zh-TW': '主體' },
     'Issued At': { 'zh-CN': '颁发时间', 'zh-TW': '簽發時間' },
     'Not Before': { 'zh-CN': '生效前', 'zh-TW': '生效前' },
-
-    // ── 最近删除的部署 ──
     'Recently Deleted Deployments': { 'zh-CN': '最近删除的部署', 'zh-TW': '最近刪除的部署' },
     'No recently deleted deployments were found.': {
       'zh-CN': '未找到最近删除的部署。',
       'zh-TW': '找不到最近刪除的部署。',
     },
-
-    // ── Tips 推荐卡片 ──
     'Quick Navigation': { 'zh-CN': '快速导航', 'zh-TW': '快速導覽' },
     'Try Vercel Flags': { 'zh-CN': '试用 Vercel Flags', 'zh-TW': '試用 Vercel Flags' },
     'to find anything in the dashboard.': {
       'zh-CN': '即可在仪表盘中查找任何内容。',
       'zh-TW': '即可在儀表板中尋找任何內容。',
     },
-
-    // ── Drives 产品页 ──
     'Persistent storage you mount into Sandboxes.': {
       'zh-CN': '可挂载到 Sandbox 的持久存储。',
       'zh-TW': '可掛載到 Sandbox 的持久儲存。',
@@ -2620,8 +2249,6 @@
       'zh-CN': '创建一个 Drives 并在新的 Sandbox 中挂载。',
       'zh-TW': '建立一個 Drives 並在新的 Sandbox 中掛載。',
     },
-
-    // ── 项目活动（Activity）页 ──
     'All Time': { 'zh-CN': '全部时间', 'zh-TW': '全部時間' },
     'Filter by Event': { 'zh-CN': '按事件筛选', 'zh-TW': '依事件篩選' },
     'You renamed project': { 'zh-CN': '你重命名了项目', 'zh-TW': '你重新命名了專案' },
@@ -2635,8 +2262,6 @@
     },
     'Created project': { 'zh-CN': '已创建项目', 'zh-TW': '已建立專案' },
     'You deployed': { 'zh-CN': '你部署了', 'zh-TW': '你部署了' },
-
-    // ── 项目设置·高级（Advanced）页 ──
     'Directory Listing': { 'zh-CN': '目录列表', 'zh-TW': '目錄列表' },
     'Version Drift Protection': { 'zh-CN': '版本偏移保护', 'zh-TW': '版本偏移保護' },
     'Bulk Redirects': { 'zh-CN': '批量重定向', 'zh-TW': '批次重新導向' },
@@ -2644,8 +2269,6 @@
     'Additional Redirects': { 'zh-CN': '额外重定向', 'zh-TW': '額外重新導向' },
     'Included': { 'zh-CN': '已含', 'zh-TW': '已含' },
     'additional': { 'zh-CN': '额外', 'zh-TW': '額外' },
-
-    // ── 删除项目确认弹窗 ──
     'This will permanently delete the project and related resources like Deployments, Domains and Environment Variables.': {
       'zh-CN': '这将永久删除该项目及其相关资源，如部署、域名和环境变量。',
       'zh-TW': '這將永久刪除該專案及其相關資源，如部署、網域和環境變數。',
@@ -2656,19 +2279,9 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：控制台导航 / 安全与网络
- * path: src/dict/console.js
- * version: 0.45.2
- *
- * 覆盖控制台分组导航、状态字段、WAF 与网络计费项。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 控制台状态与错误 ──
     'Errors': { 'zh-CN': '错误', 'zh-TW': '錯誤' },
     'Environments': { 'zh-CN': '环境', 'zh-TW': '環境' },
     'Advanced': { 'zh-CN': '高级', 'zh-TW': '進階' },
@@ -2726,8 +2339,6 @@
     'Workflow Runs': { 'zh-CN': '工作流运行', 'zh-TW': '工作流程執行' },
     'Installed Integrations': { 'zh-CN': '已安装集成', 'zh-TW': '已安裝整合' },
     'Automations': { 'zh-CN': '自动化', 'zh-TW': '自動化' },
-
-    // ── 安全 / 网络 ──
     'Web Application Firewall': { 'zh-CN': 'Web 应用防火墙', 'zh-TW': 'Web 應用程式防火牆' },
     'Bot Management': { 'zh-CN': '机器人管理', 'zh-TW': '機器人管理' },
     'Attack Challenge Mode': { 'zh-CN': '攻击挑战模式', 'zh-TW': '攻擊挑戰模式' },
@@ -2785,8 +2396,6 @@
     'Vercel Sandbox': { 'zh-CN': 'Vercel 沙箱', 'zh-TW': 'Vercel 沙箱' },
     'Vercel Queues': { 'zh-CN': 'Vercel 队列', 'zh-TW': 'Vercel 佇列' },
     'Vercel Workflows': { 'zh-CN': 'Vercel 工作流', 'zh-TW': 'Vercel 工作流程' },
-
-    // ── 用量页 / 项目控制台（补充） ──
     'Find': { 'zh-CN': '查找', 'zh-TW': '尋找' },
     'Networking': { 'zh-CN': '网络', 'zh-TW': '網路' },
     'Fast Origin Transfer': { 'zh-CN': '快速源站传输', 'zh-TW': '快速來源傳輸' },
@@ -2823,8 +2432,6 @@
       'zh-CN': 'Vercel CDN 与站点最终用户之间的数据传输。',
       'zh-TW': 'Vercel CDN 與網站終端使用者之間的資料傳輸。',
     },
-
-    // ── 控制台「Create New」下拉菜单 ──
     'Create New': { 'zh-CN': '新建', 'zh-TW': '新增' },
     'Domain': { 'zh-CN': '域名', 'zh-TW': '網域' },
     'Agent': { 'zh-CN': '智能体', 'zh-TW': '智慧代理' },
@@ -2834,14 +2441,11 @@
       'zh-CN': '当项目用量或错误激增时收到通知。',
       'zh-TW': '當專案用量或錯誤激增時收到通知。',
     },
-
-    // ── 新建项目页（/new） ──
     'Collaborate on a Pro Trial': { 'zh-CN': '在 Pro 试用版中协作', 'zh-TW': '在 Pro 試用版中協作' },
     'You can also drag and drop your project, or choose a file or a folder.': {
       'zh-CN': '你也可以拖拽项目，或选择文件或文件夹。',
       'zh-TW': '你也可以拖曳專案，或選擇檔案或資料夾。',
     },
-    // 该句在页面中被两个链接拆成多个文本节点，需分别命中
     'You can also drag and drop your project, or choose a': {
       'zh-CN': '你也可以拖拽项目，或选择',
       'zh-TW': '你也可以拖曳專案，或選擇',
@@ -2851,58 +2455,25 @@
     'folder': { 'zh-CN': '文件夹', 'zh-TW': '資料夾' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：输入框与属性文案
- * path: src/dict/input.js
- * version: 0.45.2
- *
- * 覆盖 placeholder / title / aria-label / alt 等展示属性文案。
- * 这些字符串不是文本节点，由 scanner.translateAttrs 单独处理。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 项目列表搜索 ──
     'Search Projects': { 'zh-CN': '搜索项目', 'zh-TW': '搜尋專案' },
     'Search Projects...': { 'zh-CN': '搜索项目…', 'zh-TW': '搜尋專案…' },
-
-    // ── 连接器搜索 ──
     'Search connectors': { 'zh-CN': '搜索连接器', 'zh-TW': '搜尋連接器' },
     'Search...': { 'zh-CN': '搜索...', 'zh-TW': '搜尋...' },
-
-    // ── 新建项目页输入框 ──
     'Ask v0 to build or enter a Git repository URL…': {
       'zh-CN': '让 v0 构建，或输入 Git 仓库 URL…',
       'zh-TW': '讓 v0 建置，或輸入 Git 儲存庫 URL…',
     },
-
-    // ── 构建日志搜索 ──
     'Find in logs': { 'zh-CN': '在日志中查找', 'zh-TW': '在日誌中尋找' },
-
-    // ── Passport 连接下拉 ──
     'Select connection': { 'zh-CN': '选择连接', 'zh-TW': '選擇連線' },
-
-    // ── 项目活动页用户搜索 ──
     'All users...': { 'zh-CN': '所有用户…', 'zh-TW': '所有使用者…' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：Agent 创建向导
- * path: src/dict/agent.js
- * version: 0.45.2
- *
- * 覆盖 vercel.com 智能体创建向导与设置页：模板、命名、
- * 指令、渠道、连接、审查与调查区块。品牌名（Slack / GitHub / Linq / Linear /
- * Notion / Resend / Stripe / Sanity）保留原文。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 页头与模板 ──
     'New Agent': { 'zh-CN': '新建智能体', 'zh-TW': '新增智慧代理' },
     'Create an Agent': { 'zh-CN': '创建智能体', 'zh-TW': '建立智慧代理' },
     'Choose a Template': { 'zh-CN': '选择模板', 'zh-TW': '選擇範本' },
@@ -2920,22 +2491,16 @@
       'zh-CN': '修复缺陷、审查代码，并从其沙箱发起拉取请求。',
       'zh-TW': '修復錯誤、審查程式碼，並從其沙箱發起拉取請求。',
     },
-
-    // ── 命名 ──
     'Name Your Agent': { 'zh-CN': '命名智能体', 'zh-TW': '為智慧代理命名' },
     'What should we name your agent?': { 'zh-CN': '给你的智能体起什么名字？', 'zh-TW': '要為你的智慧代理取什麼名字？' },
     'GitHub Scope': { 'zh-CN': 'GitHub 权限范围', 'zh-TW': 'GitHub 權限範圍' },
     'Private Repository Name': { 'zh-CN': '私有仓库名称', 'zh-TW': '私有儲存庫名稱' },
-
-    // ── 指令 ──
     'Give Your Agent Instructions': { 'zh-CN': '设置智能体指令', 'zh-TW': '設定智慧代理指令' },
     "Define this agent's role, workflow, tool use, and boundaries.": {
       'zh-CN': '定义该智能体的角色、工作流、工具使用与边界。',
       'zh-TW': '定義此智慧代理的角色、工作流程、工具使用與邊界。',
     },
     'Learn more about agent instructions': { 'zh-CN': '了解智能体指令', 'zh-TW': '進一步瞭解智慧代理指令' },
-
-    // ── 渠道 ──
     'Where will you talk to your agent?': { 'zh-CN': '在哪里与智能体对话？', 'zh-TW': '要在哪裡與智慧代理對話？' },
     'Choose the channels your agent can access.': { 'zh-CN': '选择智能体可访问的渠道。', 'zh-TW': '選擇智慧代理可存取的頻道。' },
     'Web Chat': { 'zh-CN': '网页聊天', 'zh-TW': '網頁聊天' },
@@ -2945,16 +2510,12 @@
     'Responds to mentions in issues and PR comments.': { 'zh-CN': '响应 Issue 提及和 PR 评论。', 'zh-TW': '回應 Issue 提及與 PR 評論。' },
     'Messaging with Linq': { 'zh-CN': '使用 Linq 收发消息', 'zh-TW': '使用 Linq 收發訊息' },
     'Chat with your agent on iMessage, SMS, and WhatsApp': { 'zh-CN': '在 iMessage、SMS 和 WhatsApp 上与智能体对话。', 'zh-TW': '在 iMessage、SMS 和 WhatsApp 上與智慧代理對話。' },
-
-    // ── 连接 ──
     'Choose Connections': { 'zh-CN': '选择连接', 'zh-TW': '選擇連結' },
     'Optionally give your agent access to tools and data from other services.': {
       'zh-CN': '可选：让智能体访问其他服务的工具与数据。',
       'zh-TW': '選用：讓智慧代理存取其他服務的工具與資料。',
     },
     'Search connections...': { 'zh-CN': '搜索连接…', 'zh-TW': '搜尋連結…' },
-
-    // ── 智能体设置 ──
     'Vercel Agent': { 'zh-CN': 'Vercel 智能体', 'zh-TW': 'Vercel 智慧代理' },
     'Ask questions and get help in the dashboard.': { 'zh-CN': '在仪表盘中提问并获取帮助。', 'zh-TW': '在儀表板中提問並取得協助。' },
     'Enable Chat': { 'zh-CN': '启用对话', 'zh-TW': '啟用對話' },
@@ -2971,8 +2532,6 @@
     },
     'Investigate Anomalies Automatically': { 'zh-CN': '自动调查异常', 'zh-TW': '自動調查異常' },
     '$0 Credit Available. Enable usage billing to continue paid Vercel Agent work.': { 'zh-CN': '可用额度 $0。请启用用量账单，以继续付费使用 Vercel 智能体。', 'zh-TW': '可用額度 $0。請啟用用量帳單，以繼續付費使用 Vercel 智慧代理。' },
-
-    // ── Tips 推荐卡片：编码智能体 ──
     'Install Coding Agent Plugin': { 'zh-CN': '安装编码智能体插件', 'zh-TW': '安裝編碼智慧代理外掛程式' },
     "Give your coding agent full context on Vercel's platform, APIs, and best practices.": {
       'zh-CN': '为编码智能体提供 Vercel 平台、API 与最佳实践的完整上下文。',
@@ -2986,8 +2545,6 @@
       'zh-CN': '在缺陷进入生产环境前完成代码审查。',
       'zh-TW': '在缺陷進入正式環境前完成程式碼審查。',
     },
-
-    // ── Web Analytics 智能体自动接入 ──
     'Or, install automatically with Vercel Agent (free).': {
       'zh-CN': '或者，通过 Vercel 智能体自动安装（免费）。',
       'zh-TW': '或者，透過 Vercel 智慧代理自動安裝（免費）。',
@@ -2999,21 +2556,9 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：账户设置 / 令牌 / 会话
- * path: src/dict/account.js
- * version: 0.45.2
- *
- * 覆盖 /account/settings 及其子页：个人资料、登录方式、邮箱、
- * 访问令牌、会话管理、双重验证、通知渠道、团队成员与邀请、危险操作。
- * 依据：vercel.com/docs/accounts 的界面截图与 Vercel 令牌创建流程文档。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 账户设置：个人资料 ──
     'Display Name': { 'zh-CN': '显示名称', 'zh-TW': '顯示名稱' },
     'Default Team': { 'zh-CN': '默认团队', 'zh-TW': '預設團隊' },
     'Set Avatar': { 'zh-CN': '设置头像', 'zh-TW': '設定頭像' },
@@ -3048,8 +2593,6 @@
       'zh-CN': '选择访问仪表盘时打开的团队或组织。',
       'zh-TW': '選擇造訪儀表板時開啟的團隊或組織。',
     },
-
-    // ── 登录与身份验证 ──
     'Login Connections': { 'zh-CN': '登录关联', 'zh-TW': '登入連結' },
     'Add Connection': { 'zh-CN': '添加关联', 'zh-TW': '新增連結' },
     'Add New': { 'zh-CN': '新增', 'zh-TW': '新增' },
@@ -3059,8 +2602,6 @@
     'Reconnect': { 'zh-CN': '重新连接', 'zh-TW': '重新連結' },
     'Unverified': { 'zh-CN': '未验证', 'zh-TW': '未驗證' },
     'Verification': { 'zh-CN': '验证', 'zh-TW': '驗證' },
-
-    // ── 邮箱 ──
     'Emails': { 'zh-CN': '邮箱', 'zh-TW': '電子郵件' },
     'Primary': { 'zh-CN': '主要', 'zh-TW': '主要' },
     'Primary Email': { 'zh-CN': '主要邮箱', 'zh-TW': '主要電子郵件' },
@@ -3078,8 +2619,6 @@
       'zh-CN': '邮箱必须验证后，才能用于登录或作为主邮箱。',
       'zh-TW': '電子郵件必須驗證後，才能用於登入或作為主要電子郵件。',
     },
-
-    // ── 手机号与用户 ID ──
     'Your Phone Number': { 'zh-CN': '你的手机号码', 'zh-TW': '你的手機號碼' },
     'Enter a phone number to receive important service updates by SMS.': {
       'zh-CN': '输入手机号码，以通过短信接收重要服务更新。',
@@ -3092,8 +2631,6 @@
       'zh-CN': '与 Vercel API 交互时使用它。',
       'zh-TW': '與 Vercel API 互動時使用它。',
     },
-
-    // ── 访问令牌 ──
     'Tokens': { 'zh-CN': '令牌', 'zh-TW': '權杖' },
     'Scope': { 'zh-CN': '范围', 'zh-TW': '範圍' },
     'Full Account': { 'zh-CN': '完整账户', 'zh-TW': '完整帳戶' },
@@ -3117,8 +2654,6 @@
       'zh-CN': '令牌用于通过 Vercel API 进行身份验证。',
       'zh-TW': '權杖用於透過 Vercel API 進行身分驗證。',
     },
-
-    // ── 会话管理 ──
     'Active Sessions': { 'zh-CN': '活动会话', 'zh-TW': '作用中工作階段' },
     'Current Session': { 'zh-CN': '当前会话', 'zh-TW': '目前工作階段' },
     'IP Address': { 'zh-CN': 'IP 地址', 'zh-TW': 'IP 位址' },
@@ -3127,20 +2662,14 @@
     'Browser': { 'zh-CN': '浏览器', 'zh-TW': '瀏覽器' },
     'Revoke Session': { 'zh-CN': '吊销会话', 'zh-TW': '撤銷工作階段' },
     'This device': { 'zh-CN': '此设备', 'zh-TW': '此裝置' },
-
-    // ── 双重验证与安全 ──
     'Enable Two-Factor Authentication': { 'zh-CN': '启用双重验证', 'zh-TW': '啟用雙重驗證' },
     'Disable Two-Factor Authentication': { 'zh-CN': '停用双重验证', 'zh-TW': '停用雙重驗證' },
     'Authenticator App': { 'zh-CN': '身份验证器应用', 'zh-TW': '驗證器應用程式' },
     'Download Recovery Codes': { 'zh-CN': '下载恢复代码', 'zh-TW': '下載復原碼' },
     'Account Recovery': { 'zh-CN': '账户恢复', 'zh-TW': '帳戶復原' },
-
-    // ── 危险操作 ──
     'Danger Zone': { 'zh-CN': '危险区域', 'zh-TW': '危險區域' },
     'Delete your account': { 'zh-CN': '删除你的账户', 'zh-TW': '刪除你的帳戶' },
     'Transfer Ownership': { 'zh-CN': '转移所有权', 'zh-TW': '轉移所有權' },
-
-    // ── 通知设置 ──
     'Web': { 'zh-CN': '网页', 'zh-TW': '網頁' },
     'Push': { 'zh-CN': '推送', 'zh-TW': '推送' },
     'SMS': { 'zh-CN': '短信', 'zh-TW': '簡訊' },
@@ -3187,8 +2716,6 @@
       'zh-CN': '评论通知按部署管理，可通过工具栏菜单修改偏好。',
       'zh-TW': '留言通知按部署管理，可透過工具列選單修改偏好。',
     },
-
-    // ── 团队成员 ──
     'Manage team members and invitations': { 'zh-CN': '管理团队成员与邀请', 'zh-TW': '管理團隊成員與邀請' },
     'Invite Members': { 'zh-CN': '邀请成员', 'zh-TW': '邀請成員' },
     'Add new members to your team by entering their email address and assigning a role': { 'zh-CN': '输入邮箱地址并分配角色，即可向团队添加新成员。', 'zh-TW': '輸入電子郵件地址並指派角色，即可新增團隊成員。' },
@@ -3200,20 +2727,9 @@
     'Date': { 'zh-CN': '日期', 'zh-TW': '日期' },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：账户安全与认证
- * path: src/dict/account-danger.js
- * version: 0.45.7
- *
- * 覆盖 /account/settings：登录方式、双重身份验证、团队认证、
- * 入门提示（onboarding tips）重置、个人账户删除。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
-    // ── 入门提示重置 ──
     'Reset Tips': { 'zh-CN': '重置提示', 'zh-TW': '重設提示' },
     'See onboarding tips you might have missed.': {
       'zh-CN': '查看你可能错过的入门提示。',
@@ -3223,23 +2739,17 @@
       'zh-CN': '重置后，所有入门提示将重新出现。',
       'zh-TW': '重設後，所有入門提示將重新出現。',
     },
-
-    // ── 删除个人账户 ──
     'Permanently remove your Personal Account and all of its contents from the Vercel platform. This action is not reversible, so please continue with caution.': {
       'zh-CN': '永久从 Vercel 平台移除你的个人账户及其全部内容。此操作不可撤销，请谨慎继续。',
       'zh-TW': '永久從 Vercel 平台移除你的個人帳戶及其全部內容。此操作不可撤銷，請謹慎繼續。',
     },
     'Delete Personal Account': { 'zh-CN': '删除个人账户', 'zh-TW': '刪除個人帳戶' },
-
-    // ── 登录方式 ──
     'Sign-in Methods': { 'zh-CN': '登录方式', 'zh-TW': '登入方式' },
     'Customize how you access your account. Link your Git profiles and set up passkeys for seamless, secure authentication.': {
       'zh-CN': '自定义你访问账户的方式。关联 Git 资料并设置通行密钥，实现流畅、安全的身份验证。',
       'zh-TW': '自訂你存取帳戶的方式。連結 Git 資料並設定通行金鑰，實現流暢、安全的身分驗證。',
     },
     'More options': { 'zh-CN': '更多选项', 'zh-TW': '更多選項' },
-
-    // ── 双重身份验证 ──
     'Protects your account by requiring a second factor at sign-in.': {
       'zh-CN': '在登录时要求提供第二重验证因素，以保护你的账户。',
       'zh-TW': '登入時要求提供第二重驗證因素，以保護你的帳戶。',
@@ -3247,8 +2757,6 @@
     'Authenticator App (TOTP)': { 'zh-CN': '身份验证器应用 (TOTP)', 'zh-TW': '驗證器應用程式 (TOTP)' },
     'Enrolled': { 'zh-CN': '已注册', 'zh-TW': '已註冊' },
     'Replace': { 'zh-CN': '更换', 'zh-TW': '更換' },
-
-    // ── 团队认证 ──
     'Team Authentication': { 'zh-CN': '团队认证', 'zh-TW': '團隊認證' },
     'Authentication methods for connecting to your organization\'s teams.': {
       'zh-CN': '用于连接你所属组织团队的身份验证方式。',
@@ -3260,18 +2768,8 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（定价 / 企业 / 安全设置）
- * path: src/dict/longtext.js
- * version: 0.45.2
- *
- * 定价特性、企业能力、安全设置页、AI Gateway 入门与 Token Pass 说明等整句文案。
- * 文案取自 vercel.com 公开页面或控制台截图的整行文本，逐条与原文完全一致。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
     "Everything you need to build and scale your app.": {
       'zh-CN': '构建与扩展应用所需的一切。',
@@ -3361,8 +2859,6 @@
       'zh-CN': '专属 TAM 负责升级处理、熟悉你的技术栈，并帮助团队与路线图保持正轨。',
       'zh-TW': '專屬 TAM 負責升級處理、熟悉你的技術架構，並協助團隊與藍圖保持正軌。',
     },
-
-    // ── 安全与隐私设置说明 ──
     "Revoke tokens created by team members. Tokens created before the revoke time can no longer access this team's resources.": {
       'zh-CN': '吊销团队成员创建的令牌。在吊销时间之前创建的令牌将无法再访问该团队资源。',
       'zh-TW': '撤銷團隊成員建立的權杖。在撤銷時間之前建立的權杖將無法再存取此團隊資源。',
@@ -3391,8 +2887,6 @@
       'zh-CN': '允许已安装应用通过受信任颁发者认证团队成员，同时保留其团队与项目权限。',
       'zh-TW': '允許已安裝應用程式透過受信任簽發者驗證團隊成員，同時保留其團隊與專案權限。',
     },
-
-    // ── AI Gateway 入门说明 ──
     'Use AI Gateway to power your coding agents, personal agents, or projects. One API key to access over 400 models with routing and spend tracking.': {
       'zh-CN': '使用 AI Gateway 为编码智能体、个人智能体或项目提供支持。一个 API 密钥即可访问 400 多个模型，并支持路由与支出跟踪。',
       'zh-TW': '使用 AI Gateway 為編碼智慧代理、個人智慧代理或專案提供支援。一個 API 金鑰即可存取 400 多個模型，並支援路由與支出追蹤。',
@@ -3421,8 +2915,6 @@
       'zh-CN': '一个基于 AI SDK 构建的聊天应用，通过 AI Gateway 支持流式传输与一行模型切换。',
       'zh-TW': '一個以 AI SDK 建置的聊天應用程式，透過 AI Gateway 支援串流與一行模型切換。',
     },
-
-    // ── Token Pass 说明 ──
     'Build your projects or run your agents with $150 of credit for $30 from our preferred provider.': {
       'zh-CN': '借助我们优选服务商提供的服务，花 $30 即可获得 $150 额度，用于构建项目或运行智能体。',
       'zh-TW': '藉由我們首選服務商提供的服務，花 $30 即可獲得 $150 額度，用於建置專案或執行智慧代理。',
@@ -3435,8 +2927,6 @@
       'zh-CN': '估算采用 2026 年 12 月的目录价，按每 1 个输出 Token 对应 3 个输入 Token 计算，并将各模型在 AI Gateway 上的 Token Pass 缓存命中率应用于输入。DeepSeek 直接定价采用峰值费率。',
       'zh-TW': '估算採用 2026 年 12 月的目錄價，按每 1 個輸出 Token 對應 3 個輸入 Token 計算，並將各模型在 AI Gateway 上的 Token Pass 快取命中率應用於輸入。DeepSeek 直接定價採用峰值費率。',
     },
-
-    // ── Tips 推荐卡片长句 ──
     'Get $5 in Free AI Gateway Credit each month. You can use this credit only with eligible models, which have lower rate limits. Your card won\'t be charged.': {
       'zh-CN': '每月获得 $5 免费 AI Gateway 额度。该额度仅可用于费率限制较低的符合条件模型，不会向你的卡片扣费。',
       'zh-TW': '每月獲得 $5 免費 AI Gateway 額度。此額度僅可用於費率限制較低的合資格模型，不會向你的卡片收費。',
@@ -3455,18 +2945,8 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（安全）
- * path: src/dict/security.js
- * version: 0.45.2
- *
- * 安全与隐私设置页的看板、令牌吊销、Git 范围、提交验证、密钥、审计日志、
- * 身份配置、双重验证强制、IP 可见性与封禁规则等整句文案。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
     "From code to runtime, security is built into every deployment": {
       'zh-CN': '从代码到运行时，安全内建于每次部署。',
@@ -3512,8 +2992,6 @@
       'zh-CN': 'Vercel 上的 Enterprise 团队拥有独立构建基础设施，与 Hobby/Pro 账户隔离。',
       'zh-TW': 'Vercel 上的 Enterprise 團隊擁有獨立建置基礎設施，與 Hobby/Pro 帳戶隔離。',
     },
-
-    // ── OIDC 策略 ──
     'OIDC Policies': { 'zh-CN': 'OIDC 策略', 'zh-TW': 'OIDC 原則' },
     'Configure policies that exchange OIDC tokens from external identity providers for Vercel CLI, VCR, or Turborepo CLI access tokens.': {
       'zh-CN': '配置策略，将外部身份提供商的 OIDC 令牌交换为 Vercel CLI、VCR 或 Turborepo CLI 访问令牌。',
@@ -3527,15 +3005,11 @@
     'VCR Policies': { 'zh-CN': 'VCR 策略', 'zh-TW': 'VCR 原則' },
     'Turborepo CLI Policies': { 'zh-CN': 'Turborepo CLI 策略', 'zh-TW': 'Turborepo CLI 原則' },
     'Learn more about OIDC Policies for': { 'zh-CN': '了解 OIDC 策略详情，适用于', 'zh-TW': '進一步瞭解適用於' },
-
-    // ── 安全看板 ──
     'Security Dashboard': { 'zh-CN': '安全仪表盘', 'zh-TW': '安全儀表板' },
     "Review and improve your team's security posture.": {
       'zh-CN': '审查并提升团队的安全态势。',
       'zh-TW': '審查並改善團隊的安全態勢。',
     },
-
-    // ── 令牌吊销 ──
     'Token Revocation': { 'zh-CN': '令牌吊销', 'zh-TW': '權杖撤銷' },
     'Personal Access Tokens': { 'zh-CN': '个人访问令牌', 'zh-TW': '個人存取權杖' },
     'Vercel App Tokens': { 'zh-CN': 'Vercel 应用令牌', 'zh-TW': 'Vercel 應用程式權杖' },
@@ -3543,8 +3017,6 @@
     'Never revoked': { 'zh-CN': '从未吊销', 'zh-TW': '從未撤銷' },
     'Select one or more token types to revoke.': { 'zh-CN': '选择一个或多个要吊销的令牌类型。', 'zh-TW': '選擇一個或多個要撤銷的權杖類型。' },
     'Revoke Tokens': { 'zh-CN': '吊销令牌', 'zh-TW': '撤銷權杖' },
-
-    // ── 受保护 Git 范围 ──
     'Protected Git Scopes': { 'zh-CN': '受保护 Git 范围', 'zh-TW': '受保護 Git 範圍' },
     'Add a Git scope to protect.': { 'zh-CN': '添加要保护的 Git 范围。', 'zh-TW': '新增要保護的 Git 範圍。' },
     'Enterprise Plan': { 'zh-CN': 'Enterprise 套餐', 'zh-TW': 'Enterprise 方案' },
@@ -3553,15 +3025,11 @@
       'zh-CN': '受保护 Git 范围仅 Enterprise 套餐可用。',
       'zh-TW': '受保護 Git 範圍僅 Enterprise 方案可用。',
     },
-
-    // ── 提交验证与密钥值 ──
     'Require Verified Commits': { 'zh-CN': '要求已验证提交', 'zh-TW': '要求已驗證提交' },
     'Verified Commits': { 'zh-CN': '已验证提交', 'zh-TW': '已驗證提交' },
     'Learn more about Verified Commits': { 'zh-CN': '了解已验证提交详情', 'zh-TW': '進一步瞭解已驗證提交' },
     'Separate Production Secret Values': { 'zh-CN': '分离生产环境密钥值', 'zh-TW': '分離正式環境金鑰值' },
     'Require Separate Values': { 'zh-CN': '要求分离值', 'zh-TW': '要求分離值' },
-
-    // ── 审计日志 ──
     'Audit Logs': { 'zh-CN': '审计日志', 'zh-TW': '稽核日誌' },
     'Export Audit Log': { 'zh-CN': '导出审计日志', 'zh-TW': '匯出稽核日誌' },
     "Export your team's activity up to the last 90 days.": {
@@ -3579,8 +3047,6 @@
       'zh-CN': '审计日志仅 Enterprise 套餐可用。',
       'zh-TW': '稽核日誌僅 Enterprise 方案可用。',
     },
-
-    // ── 身份配置 ──
     'Authentication and User Provisioning': { 'zh-CN': '身份验证与用户配置', 'zh-TW': '身分驗證與使用者佈建' },
     'Allow team members to log in with an identity provider.': {
       'zh-CN': '允许团队成员使用身份提供商登录。',
@@ -3600,8 +3066,6 @@
     'Enterprise Managed Authentication': { 'zh-CN': '企业版受管理身份验证', 'zh-TW': '企業版受管理身分驗證' },
     'Manage trusted issuers for your team.': { 'zh-CN': '为团队管理受信任颁发者。', 'zh-TW': '為團隊管理受信任簽發者。' },
     'Learn more about SAML Single Sign-On': { 'zh-CN': '了解 SAML 单点登录详情', 'zh-TW': '進一步瞭解 SAML 單一登入' },
-
-    // ── 双重验证强制 ──
     'Two-Factor Authentication Enforcement': { 'zh-CN': '双重验证强制策略', 'zh-TW': '雙重驗證強制原則' },
     "Require two-factor authentication (2FA) for members of this team. Members without 2FA keep their membership but can't access this team. Review each member's 2FA status on the": {
       'zh-CN': '要求该团队成员启用双重验证（2FA）。未启用 2FA 的成员保留成员资格，但无法访问该团队。请在',
@@ -3616,8 +3080,6 @@
       'zh-CN': '了解双重验证强制策略详情',
       'zh-TW': '進一步瞭解雙重驗證強制原則',
     },
-
-    // ── IP 可见性 ──
     'IP Address Visibility': { 'zh-CN': 'IP 地址可见性', 'zh-TW': 'IP 位址可見性' },
     'Show or hide IP addresses in the Vercel Dashboard and Log Drains. IP addresses may be considered personal information under certain data protection laws.': {
       'zh-CN': '在 Vercel 仪表盘和日志导出中显示或隐藏 IP 地址。在部分数据保护法律下，IP 地址可能被视为个人信息。',
@@ -3633,8 +3095,6 @@
     'Learn more in our': { 'zh-CN': '查看我们的', 'zh-TW': '查看我們的' },
     'Privacy Statement': { 'zh-CN': '隐私声明', 'zh-TW': '隱私權聲明' },
     'Learn more in our Privacy Statement': { 'zh-CN': '在隐私声明中了解更多', 'zh-TW': '前往隱私權聲明進一步瞭解' },
-
-    // ── IP 封禁 ──
     "Block requests from specific IP addresses and CIDRs. Blocked requests don't count toward your bill.": {
       'zh-CN': '拦截来自特定 IP 地址和 CIDR 的请求。被拦截的请求不计入账单。',
       'zh-TW': '封鎖來自特定 IP 位址和 CIDR 的要求。遭封鎖的要求不計入帳單。',
@@ -3650,18 +3110,8 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：长句与说明文案（文档中心）
- * path: src/dict/docs.js
- * version: 0.45.2
- *
- * 文档中心卡片的功能描述（部署 / 缓存 / 安全 / AI 等）。
- * 文案取自 vercel.com 公开页面的整行文本，逐条与原文完全一致。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add({
     "Build chat, agents, and structured output in TypeScript with streaming and tool calling across React, Next.js, Vue, Svelte, and Node.js.": {
       'zh-CN': '使用 TypeScript 构建聊天、智能体与结构化输出，在 React、Next.js、Vue、Svelte 与 Node.js 中支持流式与工具调用。',
@@ -3767,8 +3217,6 @@
       'zh-CN': '在完全托管的平台上，使用 Workflow SDK 构建持久、可观测的应用与 AI 智能体。',
       'zh-TW': '在完全託管的平台上，使用 Workflow SDK 建置持久、可觀測的應用程式與 AI 智慧代理。',
     },
-
-    // ── 项目设置安全页：标题与说明 ──
     'Build Logs and Source Protection': { 'zh-CN': '构建日志与源码保护', 'zh-TW': '建置日誌與原始碼保護' },
     "Ensures visitors of the /_logs and /_src paths of your Production and Pre-Production Deployments must log in with Vercel (requires being a member of your team) to see the Source, Logs and Deployment Status.": {
       'zh-CN': '确保生产与预生产部署的 /_logs 和 /_src 路径访客必须登录 Vercel（需为团队成员），才能查看源码、日志与部署状态。',
@@ -3791,8 +3239,6 @@
       'zh-CN': '这些部署依据你设定的保留策略删除。多数部署在被删除前存在多久，就可恢复多久，最短 1 天、最长 30 天。',
       'zh-TW': '這些部署依你設定的保留原則刪除。多數部署在被刪除前存在多久，就可還原多久，最短 1 天、最長 30 天。',
     },
-
-    // ── 项目设置网络页 ──
     'Connect your Vercel projects to backend services securely.': {
       'zh-CN': '安全地将你的 Vercel 项目连接到后端服务。',
       'zh-TW': '安全地將你的 Vercel 專案連線至後端服務。',
@@ -3806,14 +3252,10 @@
       'zh-CN': '管理安全计算网络的项目环境配置。如需创建网络，请联系支持。',
       'zh-TW': '管理安全運算網路的專案環境設定。如需建立網路，請聯絡支援。',
     },
-
-    // ── 项目活动（Activity）页副标 ──
     'A log of events and changes for this project.': {
       'zh-CN': '本项目的事件与变更记录。',
       'zh-TW': '本專案的事件與變更記錄。',
     },
-
-    // ── 项目设置·高级（Advanced）页说明 ──
     'If no index file is present within a directory, the directory contents will be displayed.': {
       'zh-CN': '若目录中不存在索引文件，将列出该目录的内容。',
       'zh-TW': '若目錄中沒有索引檔案，將列出該目錄的內容。',
@@ -3830,8 +3272,6 @@
       'zh-CN': '须升级到 Pro 套餐才能管理批量重定向。',
       'zh-TW': '須升級至 Pro 方案才能管理批次重新導向。',
     },
-
-    // ── 网站分析（Web Analytics）页说明 ──
     'Understand which pages people visit and where visitors come from.': {
       'zh-CN': '了解访客浏览了哪些页面，以及他们来自哪里。',
       'zh-TW': '瞭解訪客瀏覽了哪些頁面，以及他們來自何處。',
@@ -3850,21 +3290,9 @@
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：动态规则
- * path: src/dict/patterns.js
- * version: 0.45.2
- *
- * 规则模板用 $1/$2 占位；顺序：具体短语 → 相对时间 → 纯时长 → 倒计时。
- * 相对时间必须带 ago，避免把 "0s" 这类纯时长误译成 "0 秒前"。
- * 绝对日期（Nov 3, 19:00 / Dec 3, 2026）由 translator 的日期本地化处理。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add(null, [
-    // ── 固定短语 ──
     { test: /^just now$/i, 'zh-CN': '刚刚', 'zh-TW': '剛剛' },
     { test: /^less than a minute ago$/i, 'zh-CN': '不到一分钟前', 'zh-TW': '不到一分鐘前' },
     { test: /^a minute ago$/i, 'zh-CN': '一分钟前', 'zh-TW': '一分鐘前' },
@@ -3877,8 +3305,6 @@
       'zh-CN': '正在加载状态…',
       'zh-TW': '正在載入狀態…',
     },
-
-    // ── 构建 / 部署 / 刷新耗时（须先于纯时长规则） ──
     {
       test: /^Deployed in (\d+)m\s*(\d+)s$/i,
       'zh-CN': '部署耗时 $1 分 $2 秒',
@@ -3925,8 +3351,6 @@
       'zh-CN': '更新于 $1 天前',
       'zh-TW': '更新於 $1 天前',
     },
-
-    // ── 相对时间（必须带 ago） ──
     {
       test: /^(\d+)\s*(?:s|secs?|seconds?) ago$/i,
       'zh-CN': '$1 秒前',
@@ -3962,8 +3386,6 @@
       'zh-CN': '$1 年前',
       'zh-TW': '$1 年前',
     },
-
-    // ── 纯时长（无 ago，用于 CPU / 请求耗时） ──
     {
       test: /^(\d+)\s*(?:s|secs?|seconds?)$/i,
       'zh-CN': '$1 秒',
@@ -3984,8 +3406,6 @@
       'zh-CN': '$1 分 $2 秒',
       'zh-TW': '$1 分 $2 秒',
     },
-
-    // ── 模板卡片描述（如 "Get started with Astro in seconds."） ──
     {
       test: /^Get started with (.+) in seconds\.$/,
       'zh-CN': '数秒内上手 $1。',
@@ -4001,20 +3421,14 @@
       'zh-CN': '零配置部署 $1 应用。',
       'zh-TW': '零設定部署 $1 應用程式。',
     },
-
-    // ── 模板卡片标题（如 "Astro Boilerplate"） ──
     {
       test: /^(.+) Boilerplate$/,
       'zh-CN': '$1 样板',
       'zh-TW': '$1 樣板',
     },
-
-    // ── 时间范围选择器（如 "Last 12 hours" / "Last 7 days" / "Last day"） ──
     { test: /^Last (\d+) hours?$/i, 'zh-CN': '最近 $1 小时', 'zh-TW': '最近 $1 小時' },
     { test: /^Last (\d+) days?$/i, 'zh-CN': '最近 $1 天', 'zh-TW': '最近 $1 天' },
     { test: /^Last (\d+) minutes?$/i, 'zh-CN': '最近 $1 分钟', 'zh-TW': '最近 $1 分鐘' },
-
-    // ── 资源徽标计数（如 "All (37)" / "Image (5)" / "PAGE (9)"） ──
     { test: /^All \((\d+)\)$/i, 'zh-CN': '全部（$1）', 'zh-TW': '全部（$1）' },
     { test: /^HTML \((\d+)\)$/i, 'zh-CN': 'HTML（$1）', 'zh-TW': 'HTML（$1）' },
     { test: /^JS \((\d+)\)$/i, 'zh-CN': 'JS（$1）', 'zh-TW': 'JS（$1）' },
@@ -4028,10 +3442,7 @@
     { test: /^(\d+) online$/i, 'zh-CN': '$1 个在线', 'zh-TW': '$1 個線上' },
     { test: /^(\d+)\s+passkeys?\s+registered$/i, 'zh-CN': '$1 个通行密钥已注册', 'zh-TW': '$1 個通行金鑰已註冊' },
     { test: /^(\d+) warning lines?$/i, 'zh-CN': '$1 条警告日志', 'zh-TW': '$1 條警告日誌' },
-
     { test: /^(\d+)\s+high priority issues? remaining$/i, 'zh-CN': '剩余 $1 个高优先级问题', 'zh-TW': '剩餘 $1 個高優先級問題' },
-
-    // ── 倒计时 / 到期 ──
     {
       test: /^(\d+)\s*(?:days?|d)\s+remaining$/i,
       'zh-CN': '剩余 $1 天',
@@ -4049,20 +3460,9 @@
     },
   ]);
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 词典子模块：域名去向与 DNS 动态规则
- * path: src/dict/patterns-domain.js
- * version: 0.45.2
- *
- * 由 dict-patterns.js 拆出的域名相关规则（Add N Domains / 30x 重定向 / DNS 记录入口）。
- * 规则模板用 $1/$2 占位；与 dict-patterns.js 同为增量注册，顺序在后者之后。
- */
 ((ns) => {
   'use strict';
-
   ns.dictionary.add(null, [
-    // ── 域名去向（如 "Add 0 Domains" / "307 Temporary Redirect"） ──
     { test: /^Add (\d+) Domains?$/i, 'zh-CN': '添加 $1 个域名', 'zh-TW': '新增 $1 個網域' },
     { test: /^(\d{3}) Temporary Redirect$/i, 'zh-CN': '$1 临时重定向', 'zh-TW': '$1 暫時重新導向' },
     { test: /^(\d{3}) Permanent Redirect$/i, 'zh-CN': '$1 永久重定向', 'zh-TW': '$1 永久重新導向' },
@@ -4073,23 +3473,12 @@
     },
   ]);
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 翻译引擎模块
- * path: src/core/translator.js
- * version: 0.45.2
- *
- * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
- * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
- */
 ((ns) => {
   'use strict';
-
   const cache = new Map(); // "源文本\0lang" -> 译文（仅缓存命中项）
   const CACHE_MAX = 5000; // 缓存上限，防止长时间浏览后无限增长
   let lowerEntries = null; // 小写 -> 词条对象（大小写不敏感查找）
-
-  // 构建小写索引（懒加载，仅一次）
+  let ruleFirst = null; // 与 patterns 同序的首字符索引：字母 / '#' 数字 / '*' 通配
   function ensureLowerEntries() {
     if (lowerEntries) return;
     lowerEntries = new Map();
@@ -4098,27 +3487,33 @@
       lowerEntries.set(src.toLowerCase(), entries[src]);
     }
   }
-
-  // 月份缩写统一成 "Nov" 这种首字母大写形式后再查表
+  function firstCharOf(re) {
+    const s = re.source;
+    if (!s.startsWith('^')) return '*';
+    const rest = s.slice(1);
+    if (/^[a-zA-Z]/.test(rest)) return rest[0].toLowerCase();
+    const group = rest.match(/^\((?:\?:)?([a-zA-Z])/);
+    if (group) return group[1].toLowerCase();
+    if (/^\\d|^\(\\d/.test(rest)) return '#';
+    return '*';
+  }
+  function ensureRuleFirst() {
+    if (ruleFirst) return;
+    const patterns = ns.dictionary.patterns || [];
+    ruleFirst = patterns.map((p) => firstCharOf(p.test));
+  }
   function monthNo(name) {
     const map = ns.dictionary.months;
     if (!map) return null;
     const key = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
     return map[key] || null;
   }
-
-  // 月份全称统一成 "December" 这种首字母大写形式后再查表
   function fullMonthNo(name) {
     const map = ns.dictionary.monthsFull;
     if (!map) return null;
     const key = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
     return map[key] || null;
   }
-
-  /**
-   * 日期本地化（整串匹配，避免误伤正文）。
-   * 支持：Nov 6 / Nov 3, 19:00 / Dec 3, 2026 / Nov 3, 19:00 - Dec 3, 19:00
-   */
   function localizeDate(src, lang) {
     let m = src.match(
       /^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})\s*[-–]\s*([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})$/
@@ -4129,70 +3524,51 @@
       if (a && b) return `${a}月${m[2]}日 ${m[3]} - ${b}月${m[5]}日 ${m[6]}`;
       return null;
     }
-
     m = src.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{1,2}:\d{2})$/);
     if (m) {
       const mo = monthNo(m[1]);
       return mo ? `${mo}月${m[2]}日 ${m[3]}` : null;
     }
-
     m = src.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})$/);
     if (m) {
       const mo = monthNo(m[1]);
       return mo ? `${m[3]}年${mo}月${m[2]}日` : null;
     }
-
     m = src.match(/^([A-Za-z]{3})\s+(\d{1,2})$/);
     if (m) {
       const mo = monthNo(m[1]);
       return mo ? `${mo}月${m[2]}日` : null;
     }
-
-    // 月份分组标题，如 "December 2026"
     m = src.match(/^([A-Za-z]+) (\d{4})$/);
     if (m) {
       const mo = fullMonthNo(m[1]);
       return mo ? `${m[2]}年${mo}月` : null;
     }
-
     return null;
   }
-
   ns.translator = {
-    // 外部翻译 API 扩展点：签名 (text, lang) => Promise<string|null>，默认不启用
     apiProvider: null,
-
-    /**
-     * 同步查询词典/规则。
-     * @param {string} text 待翻译文本
-     * @param {string} lang 目标语言（en 表示原文，直接返回 null）
-     * @returns {string|null} 命中返回译文，未命中返回 null
-     */
     translate(text, lang) {
       if (!text || lang === 'en') return null;
-      // trim 首尾空白，并把内部换行 / 制表 / 连续缩进空格折叠为单空格，
-      // 兼容 React JSX 多行渲染时带进文本节点的缩进空白（词典键为单行规整文本）。
       const src = text.trim().replace(/\s+/g, ' ');
       if (!src) return null;
-
       const key = src.toLowerCase();
       const cacheKey = key + '\u0000' + lang;
       if (cache.has(cacheKey)) return cache.get(cacheKey);
-
       let result = null;
-
-      // 1) 精确 / 大小写不敏感词条
       ensureLowerEntries();
       const entry = lowerEntries.get(key);
       if (entry && entry[lang]) result = entry[lang];
-
-      // 2) 日期本地化（整串匹配）
       if (result === null) result = localizeDate(src, lang);
-
-      // 3) 动态规则（带变量，如时间/数量）
       if (result === null) {
+        ensureRuleFirst();
         const patterns = ns.dictionary.patterns || [];
-        for (const p of patterns) {
+        const raw = src.charAt(0);
+        const first = /[a-z]/i.test(raw) ? raw.toLowerCase() : /[0-9]/.test(raw) ? '#' : '*';
+        for (let i = 0; i < patterns.length; i++) {
+          const f = ruleFirst[i];
+          if (f !== '*' && f !== first) continue;
+          const p = patterns[i];
           if (p.test.test(src)) {
             const tpl = p[lang];
             if (tpl) result = src.replace(p.test, tpl);
@@ -4200,18 +3576,18 @@
           }
         }
       }
-
       if (result !== null) {
-        if (cache.size >= CACHE_MAX) cache.clear(); // 简单阈值回收，避免内存无界增长
+        if (cache.size >= CACHE_MAX) {
+          let drop = Math.floor(CACHE_MAX * 0.2);
+          for (const k of cache.keys()) {
+            cache.delete(k);
+            if (--drop <= 0) break;
+          }
+        }
         cache.set(cacheKey, result);
       }
       return result;
     },
-
-    /**
-     * 异步翻译（API 兜底扩展点）。
-     * 当前版本：词典未命中且未配置 apiProvider 时返回 null（保持原文）。
-     */
     async translateAsync(text, lang) {
       const sync = ns.translator.translate(text, lang);
       if (sync !== null) return sync;
@@ -4224,30 +3600,19 @@
       }
       return null;
     },
-
-    // 清空缓存（词典热更新时使用；同时失效小写索引，避免继续命中旧词条）
     clearCache() {
       cache.clear();
       lowerEntries = null;
+      ruleFirst = null;
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — DOM 扫描与动态监听模块
- * path: src/scan/scanner.js
- * version: 0.45.2
- *
- * 职责：文本节点的翻译/还原；MutationObserver 增量翻译文本、属性与新增节点。
- * 属性通道位于 scanner-attrs.js；仅改写 Text.nodeValue，不改 DOM 结构。
- */
 ((ns) => {
   'use strict';
   const SKIP = ns.config.SKIP_SELECTORS;
   let skipSelector = ''; // 惰性拼接并缓存，避免每个文本节点重复 join
   let skipSelectorNoSelect = ''; // 同上，但排除 select（供 option 文案例外使用）
   const ATTR_FILTER = ['placeholder', 'title', 'aria-label', 'alt'];
-
   ns.scanner = {
     enabled: false,
     lang: ns.config.DEFAULT_LANG,
@@ -4255,13 +3620,10 @@
     _observer: null,
     _timer: null,
     _pending: new Set(),
-
-    // 文本节点是否属于跳过区域
     _isSkipped(node) {
       const el = node.parentElement;
       if (!el) return true;
       if (!skipSelector) skipSelector = SKIP.join(',');
-      // 原生 select 的下拉项：select 本体跳过以免破坏表单，option 文案可安全替换
       if (el.tagName === 'OPTION') {
         if (!skipSelectorNoSelect) {
           skipSelectorNoSelect = SKIP.filter((s) => s !== 'select').join(',');
@@ -4270,8 +3632,6 @@
       }
       return !!el.closest(skipSelector);
     },
-
-    // 是否为可翻译的文本节点（未翻译、非空、非跳过）
     _isTranslatable(node) {
       if (node.nodeType !== Node.TEXT_NODE) return false;
       const v = node.nodeValue;
@@ -4279,15 +3639,12 @@
       if (ns.scanner._isSkipped(node)) return false;
       return true;
     },
-
-    // 翻译单个文本节点（保留首尾空白；页面改写同一节点时自动重译）
     translateNode(node) {
       if (!ns.scanner._isTranslatable(node)) return;
       const original = node.nodeValue;
       const prev = ns.scanner.originals.get(node);
       if (prev && original === prev.out) return; // 仍是本脚本写入的译文，避免回环
       if (prev) ns.scanner.originals.delete(node); // 页面已改写，丢弃旧映射
-
       const trimmed = original.trim();
       const idx = original.indexOf(trimmed);
       const leading = original.slice(0, idx);
@@ -4298,16 +3655,12 @@
       ns.scanner.originals.set(node, { src: original, out: output });
       node.nodeValue = output;
     },
-
-    // 还原单个文本节点（页面已改写时保留新值，交由下一次翻译处理）
     restoreNode(node) {
       const rec = ns.scanner.originals.get(node);
       if (!rec) return;
       if (node.nodeValue === rec.out) node.nodeValue = rec.src;
       ns.scanner.originals.delete(node);
     },
-
-    // 翻译整棵子树
     translateSubtree(root) {
       if (!root || !ns.scanner.enabled) return;
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -4319,16 +3672,12 @@
       let node;
       while ((node = walker.nextNode())) ns.scanner.translateNode(node);
     },
-
-    // 还原整棵子树
     restoreSubtree(root) {
       if (!root) return;
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) ns.scanner.restoreNode(node);
     },
-
-    // 全量翻译 / 还原（属性通道由 scanner-attrs.js 挂载）
     translateAll() {
       if (!document.body) return;
       ns.scanner.translateSubtree(document.body);
@@ -4339,7 +3688,6 @@
       ns.scanner.restoreSubtree(document.body);
       ns.scanner.restoreAttrs(document.body);
     },
-    // 应用状态（开关 / 语言切换）：先还原再按新状态重译
     applyState(state) {
       const enabled = !!state.enabled;
       const lang = state.lang || ns.config.DEFAULT_LANG;
@@ -4349,8 +3697,6 @@
       ns.scanner.lang = lang;
       if (enabled) ns.scanner.translateAll();
     },
-
-    // 启动动态监听
     start() {
       if (ns.scanner._observer) return;
       ns.scanner._observer = new MutationObserver((records) => {
@@ -4375,8 +3721,6 @@
         attributeFilter: ATTR_FILTER,
       });
     },
-
-    // 防抖回调：增量翻译待处理节点
     _flush() {
       ns.scanner._timer = null;
       if (!ns.scanner.enabled) {
@@ -4392,8 +3736,6 @@
       }
       ns.scanner._pending.clear();
     },
-
-    // 停止监听
     stop() {
       if (ns.scanner._observer) {
         ns.scanner._observer.disconnect();
@@ -4407,27 +3749,11 @@
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 展示属性翻译通道
- * path: src/scan/scanner-attrs.js
- * version: 0.45.2
- *
- * 职责：placeholder / title / aria-label / alt 的翻译与还原。
- * 与文本通道分离，避免 scanner.js 超过 200 行；只处理展示属性，不改表单值。
- */
 ((ns) => {
   'use strict';
-
-  // 可翻译的属性（仅展示型，不影响表单值）
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
-  // 属性翻译的跳过宿主（自身不判定，避免把 input 的 placeholder 一并跳过）
   const ATTR_SKIP = 'code,pre,script,style,[contenteditable="true"],[data-vc-skip]';
-
-  // 属性映射：元素 -> { 属性名: { src, out } }
   ns.scanner.attrOriginals = new WeakMap();
-
-  // 翻译单个元素的展示属性
   function translateEl(el) {
     let store = ns.scanner.attrOriginals.get(el);
     for (const attr of ATTRS) {
@@ -4450,8 +3776,6 @@
     if (store) ns.scanner.attrOriginals.set(el, store);
     else ns.scanner.attrOriginals.delete(el);
   }
-
-  // 翻译元素上的展示属性；页面改写同一属性时自动重译
   ns.scanner.translateAttrs = function (root) {
     if (!root || !ns.scanner.enabled) return;
     const panelHost = ns.panel && ns.panel._host;
@@ -4459,7 +3783,6 @@
       if (panelHost && panelHost.contains(el)) return false;
       return !el.closest(ATTR_SKIP);
     };
-    // TreeWalker 不返回根节点本身，属性变更目标必须单独处理
     if (root.nodeType === 1 && allowed(root)) translateEl(root);
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, {
       acceptNode: (el) => (allowed(el) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
@@ -4467,8 +3790,6 @@
     let el;
     while ((el = walker.nextNode())) translateEl(el);
   };
-
-  // 还原元素属性（页面已改写时保留新值，交由下一次翻译处理）
   ns.scanner.restoreAttrs = function (root) {
     if (!root) return;
     const restoreEl = (el) => {
@@ -4487,20 +3808,9 @@
     while ((el = walker.nextNode())) restoreEl(el);
   };
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 面板设置持久化
- * path: src/panel/panel-store.js
- * version: 0.45.2
- *
- * 职责：读写 localStorage 中的面板设置（开关 / 语言 / 收起状态 / 位置）。
- * 全部字段做类型与枚举校验，异常一律回退默认值，避免坏数据让面板消失。
- */
 ((ns) => {
   'use strict';
-
   const isNum = (v) => typeof v === 'number' && isFinite(v);
-
   ns.panelStore = {
     load() {
       const def = { enabled: true, lang: ns.config.DEFAULT_LANG, collapsed: false, pos: null };
@@ -4520,27 +3830,16 @@
         return def;
       }
     },
-
     save(s) {
       try {
         localStorage.setItem(ns.config.STORAGE_KEY, JSON.stringify(s));
       } catch (e) {
-        /* 隐私模式等场景下静默失败 */
       }
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 控制面板样式常量
- * path: src/panel/panel-style.js
- * version: 0.45.2
- *
- * 从 panel.js 拆出的纯样式表，避免面板模块超过 200 行；全部内联，避免与宿主样式冲突。
- */
 ((ns) => {
   'use strict';
-
   ns.panelStyle = {
     host: 'position:fixed;right:16px;bottom:16px;box-sizing:border-box;width:244px;max-width:calc(100vw - 16px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:12px;color:#ededed;background:#0a0a0a;border:1px solid #2b2b2b;border-radius:12px;box-shadow:0 10px 32px rgba(0,0,0,.42);padding:10px 10px 11px;display:flex;flex-direction:column;gap:9px',
     head: 'display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:grab;user-select:none;touch-action:none',
@@ -4555,8 +3854,6 @@
     langGroup: 'display:flex;gap:2px;padding:2px;background:#151515;border:1px solid #262626;border-radius:8px',
     langBtn: 'flex:1 1 0;min-width:0;padding:6px 4px;border:0;border-radius:6px;background:transparent;color:#a3a3a3;font-family:inherit;font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .16s ease,color .16s ease',
   };
-
-  // 面板语义化 ID：所有节点统一 vercel-cn-panel-* 前缀，便于调试与自动化定位
   ns.panelIds = {
     head: 'vercel-cn-panel-head', title: 'vercel-cn-panel-title', controls: 'vercel-cn-panel-controls',
     collapse: 'vercel-cn-panel-collapse', status: 'vercel-cn-panel-status', switch: 'vercel-cn-panel-switch',
@@ -4564,19 +3861,9 @@
     langGroup: 'vercel-cn-panel-lang-group', langOption: 'vercel-cn-panel-lang-',
   };
 })((window.VercelCN = window.VercelCN || {}));
-/**
- * Vercel 中文翻译油猴脚本 — 面板拖动与边界约束
- * path: src/panel/panel-move.js
- * version: 0.45.2
- *
- * 职责：按住标题栏拖动面板、把面板限制在视口内、位置持久化。
- * 位置改为 left/top 定位；拖动结束后只保存偏好，不触发整页重译。
- */
 ((ns) => {
   'use strict';
-
   const M = 8; // 距视口边缘的最小间距
-
   function clamp(host) {
     if (!host.style.left) return;
     const w = host.offsetWidth;
@@ -4586,19 +3873,15 @@
     host.style.left = Math.max(M, x) + 'px';
     host.style.top = Math.max(M, y) + 'px';
   }
-
   function savePos(host) {
     const r = host.getBoundingClientRect();
     const s = ns.panel.getState();
     s.pos = { x: Math.round(r.left), y: Math.round(r.top) };
     ns.panelStore.save(s);
   }
-
   ns.panelMove = {
     clamp,
     savePos,
-
-    // 初始化位置（无记录则保持右下角默认）
     applyPos(host, pos) {
       if (!pos) return;
       host.style.right = 'auto';
@@ -4607,15 +3890,12 @@
       host.style.top = pos.y + 'px';
       clamp(host);
     },
-
-    // 让标题栏可拖动；按钮 / 开关 / 输入不触发拖动
     attach(host, handle) {
       let sx = 0;
       let sy = 0;
       let ox = 0;
       let oy = 0;
       let on = false;
-
       const down = (e) => {
         if (e.button !== 0 || e.target.closest('button,input,label')) return;
         const r = host.getBoundingClientRect();
@@ -4631,21 +3911,18 @@
         handle.style.cursor = 'grabbing';
         e.preventDefault();
       };
-
       const move = (e) => {
         if (!on) return;
         host.style.left = ox + e.clientX - sx + 'px';
         host.style.top = oy + e.clientY - sy + 'px';
         clamp(host);
       };
-
       const up = () => {
         if (!on) return;
         on = false;
         handle.style.cursor = '';
         savePos(host);
       };
-
       handle.addEventListener('pointerdown', down);
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', up);
@@ -4659,23 +3936,10 @@
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 控制面板 UI 与持久化模块
- * path: src/panel/panel.js
- * version: 0.45.2
- *
- * 职责：浮动控制面板（开关 + 语言切换 + 收起/拖动）+ localStorage 持久化。
- * 样式表与语义化 ID 拆到 panel-style.js；面板为 fixed 独立浮层，不进入页面布局流。
- * 约束：面板自身带 data-vc-skip，绝不参与翻译；DOM 全程 createElement，不写 innerHTML。
- */
 ((ns) => {
   'use strict';
-
   const ID = ns.panelIds;
   const CSS = ns.panelStyle;
-
-  // 元素工厂：样式与属性一次创建，避免 innerHTML 注入面
   function el(tag, css, attrs) {
     const node = document.createElement(tag);
     if (css) node.style.cssText = css;
@@ -4687,8 +3951,6 @@
     }
     return node;
   }
-
-  // 构建面板 DOM（返回 host，并把关键节点存进 ns.panel._ui）
   function buildPanel(state) {
     const host = el('div', CSS.host, {
       id: ns.config.PANEL_ID,
@@ -4698,7 +3960,6 @@
       'data-vc-role': 'control-panel',
     });
     host.style.zIndex = String(ns.config.PANEL_Z_INDEX);
-
     const title = el('span', CSS.title, { id: ID.title, text: 'Vercel 中文翻译' });
     const collapse = el('button', CSS.collapse, {
       id: ID.collapse,
@@ -4719,22 +3980,18 @@
     const label = el('label', CSS.switch, { id: ID.switch });
     track.appendChild(knob);
     label.append(track, toggle);
-
     const controls = el('span', CSS.controls, { id: ID.controls });
     controls.append(collapse, status, label);
     const head = el('div', CSS.head, { id: ID.head });
     head.append(title, controls);
-
     const langGroup = el('div', CSS.langGroup, {
       id: ID.langGroup,
       role: 'group',
       'aria-label': '目标语言',
     });
     host.append(head, langGroup);
-
     ns.panel._ui = { host, head, title, controls, collapse, status, toggle, track, knob, langGroup };
     document.body.appendChild(host);
-
     toggle.addEventListener('change', () => {
       const s = ns.panel.getState();
       s.enabled = toggle.checked;
@@ -4744,51 +4001,39 @@
       e.stopPropagation();
       ns.panel.setPrefs({ collapsed: !ns.panel.getState().collapsed });
     });
-
     ns.panel._buildLangButtons(langGroup);
     ns.panelMove.applyPos(host, state.pos);
     ns.panelMove.attach(host, head);
     return host;
   }
-
   ns.panel = {
     _state: null,
     _host: null,
     _ui: null,
-
     getState() {
       return ns.panel._state;
     },
-
-    // 初始化面板并应用初始状态
     init() {
       if (ns.panel._host || !document.body) return;
       ns.panel._state = ns.panelStore.load();
       ns.panel._host = buildPanel(ns.panel._state);
       ns.panel.apply(ns.panel._state);
     },
-
-    // 更新状态（持久化 + 应用翻译）
     setState(s) {
       ns.panel._state = s;
       ns.panelStore.save(s);
       ns.panel.apply(s);
     },
-
-    // 仅更新面板偏好（收起 / 位置），不触发整页重译
     setPrefs(patch) {
       const s = ns.panel.getState();
       Object.assign(s, patch);
       ns.panelStore.save(s);
       ns.panel._applyUi(s);
     },
-
-    // 应用状态：通知 scanner 并刷新 UI
     apply(s) {
       ns.scanner.applyState(s);
       ns.panel._applyUi(s);
     },
-
     _applyUi(s) {
       const ui = ns.panel._ui;
       if (!ui) return;
@@ -4797,8 +4042,6 @@
       ui.knob.style.transform = s.enabled ? 'translateX(14px)' : 'translateX(0)';
       ui.status.textContent = s.enabled ? '开启' : '关闭';
       ui.status.style.color = s.enabled ? '#ededed' : '#8f8f8f';
-
-      // 收起：隐藏语言组与状态文字，标题缩为「Vercel 中译」，宽度自适应
       const collapsed = !!s.collapsed;
       ui.langGroup.style.display = collapsed ? 'none' : 'flex';
       ui.status.style.display = collapsed ? 'none' : 'inline';
@@ -4809,11 +4052,8 @@
       ui.collapse.setAttribute('aria-label', label);
       ui.host.style.width = collapsed ? 'auto' : '244px';
       ns.panelMove.clamp(ui.host);
-
       ns.panel._renderLangButtons(s.lang);
     },
-
-    // 生成语言按钮（ID 按语言代码派生，便于断言与自动化点击）
     _buildLangButtons(group) {
       group.textContent = '';
       for (const l of ns.config.LANGUAGES) {
@@ -4838,8 +4078,6 @@
         group.appendChild(b);
       }
     },
-
-    // 按当前语言高亮按钮（选中为白色胶囊，未选中透明）
     _renderLangButtons(activeLang) {
       const ui = ns.panel._ui;
       if (!ui || !ui.langGroup) return;
@@ -4854,33 +4092,20 @@
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
-
-/**
- * Vercel 中文翻译油猴脚本 — 主入口编排模块
- * path: src/main.js
- * version: 0.45.2
- *
- * 职责：初始化控制面板 + 启动动态监听。
- */
 ((ns) => {
   'use strict';
-
   function boot() {
     if (!document.body) {
-      // 极端情况下 body 尚未生成：等一拍再初始化
       setTimeout(boot, 100);
       return;
     }
     ns.panel.init();
     ns.scanner.start();
   }
-
   ns.main = { boot };
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {
     boot();
   }
 })((window.VercelCN = window.VercelCN || {}));
-

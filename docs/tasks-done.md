@@ -445,3 +445,8 @@
 
 - [x] 归入 `dict/integrations.js` 应用管理区块补 6 条：`Sign in with Vercel` 标题、第三方应用登录说明、`Filter...` 占位、`Owned by Vercel` / `Owned by Vercel MCP` 归属、`An MCP client`；MCP 缩写保留原文
 - [x] 抽样补入 `samples-core.mjs` 6 条；`check` / `version:check` / `test:dom` / `build` 全绿；1901 词条 / 70 规则
+
+## 阶段九十二：账单信息页发票设置（v0.45.9，2026-12-09）
+
+- [x] `billing.js` 已满，新建 `dict/billing-invoice.js` 承接发票表单 12 条：发票邮箱接收人、公司名称与发票语言说明、254 / 64 字符数限制、采购订单说明、税号说明
+- [x] 抽样补入 `samples-pages.mjs` 12 条；`check` / `version:check` / `test:dom` / `build` 全绿；1913 词条 / 70 规则

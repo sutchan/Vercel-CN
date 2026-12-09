@@ -9,8 +9,8 @@
 为 https://vercel.com/ 提供 Tampermonkey 油猴脚本，实现界面文案实时中文化（简体 / 繁体 / 英文）。
 
 - 交付形态：单文件 `dist/vercel-cn.user.js`，`@grant none`，离线、零依赖
-- 翻译来源：内置词典（26 个词典子模块 = 24 业务域 + 动态规则，1901 词条 / 70 规则）+ 日期本地化
-- 当前版本：0.45.8（唯一权威为根目录 `VERSION`）
+- 翻译来源：内置词典（28 个词典子模块 = 26 业务域 + 动态规则，1913 词条 / 70 规则）+ 日期本地化
+- 当前版本：0.45.9（唯一权威为根目录 `VERSION`）
 - 技术方案、目录结构、模块契约、质量门禁：见 `docs/项目规范.md`
 
 ## 当前任务
@@ -109,14 +109,15 @@
 | T-125 | 已完成 | CDN 观测页：路由顺序按钮、CDN 缓存 / 命中率 / 缓存未命中 / 绕过缓存 / 错误率 (5xx) / TTFB (p90) 指标与页说明、升级引导长句共 9 条静态词条；新增分钟 / 小时 / 天时间范围下拉 4 条动态规则；1843 词条 / 64 规则（v0.44.0） |
 | T-126 | 已完成 | Caches 缓存管理页：缓存层级卡片（ISR 缓存 / 缓存命中率）、缓存顺序按钮、清除缓存 / 历史记录页签、缓存标签 / 原始图片 / 全部内容选项、清除按钮及层级说明、运行时空态、编程清除说明、清除提问与三类选项副标长句共 18 条静态词条；指标短词归 dict-observe，短标题与长句归 dict-pricing；1861 词条 / 64 规则（v0.45.0） |
 | T-127 | 已完成 | 展示页深色 / 浅色主题切换：CSS 变量双主题，默认跟随系统、手动选择持久化到 localStorage，导航新增日月切换按钮与防闪烁首屏脚本，浅色配色全量适配；词典 / 规则数不变，1861 词条 / 64 规则（v0.45.2） |
-| T-128 | 已完成 | 域名详情抽屉：DNS 传播提示句与 Learn about DNS propagation 链接、`View DNS Records & More for <domain>` 动态规则、307 / 308 重定向规则归位共 2 条词条 + 1 条规则；根因修复 scanner 对原生 `select` 的 `option` 文案放行（仅改文本、不改 value），`Production` 等环境选项随词条生效；`dict-patterns.js` 超 200 行，拆出 `dict-patterns-domain`；samples 拆出 `samples-domain.mjs`；DOM 回归补 select 选项断言；1901 词条 / 70 规则（v0.45.2） |
-| T-130 | 已完成 | `src/` 源码子目录分组：`core/` `dict/` `scan/` `panel/`，modules.mjs 清单键改子目录路径，合并顺序与词典契约不变；dom-test 复用统一清单；规范升 V1.33；纯结构重构未切版本，产物功能零变化，1901 词条 / 70 规则 |
-| T-131 | 已完成 | 账户设置底部卡片：新增 `dict/account-danger.js` 子模块，补入门提示重置（Reset Tips / 错过提示 / 重新出现说明）3 条与删除个人账户长句、Delete Personal Account 按钮 2 条；1901 词条 / 70 规则（v0.45.8） |
-| T-132 | 已完成 | 路由规则页：页面说明长句、路由顺序提示条、搜索占位、Create Route 按钮、No Routing Rules 空态标题与空态长句共 6 条静态词条；新增 Routes usage 动态规则 1 条；新增 `dict/routing` 子模块与 `samples-routing.mjs`；1901 词条 / 70 规则（v0.45.8） |
-| T-133 | 已完成 | 时间范围选择器：新增 `Last N hours / days / minutes` 3 条规则（「最近 N 小时 / 天 / 分钟」），覆盖 Caches 页 `Last 12 hours`；抽样补 3 条；词条不变，1901 词条 / 70 规则（v0.45.8） |
-| T-134 | 已完成 | Speed Insights 接入引导页：Desktop / Mobile 页签、引导说明、三步卡片标题与说明、30 秒排查长句、文档链接前缀、智能体接入两段长句共 11 条；新增 `dict/speed-insights` 子模块与 `samples-speed-insights.mjs`；1901 词条 / 70 规则（v0.45.8） |
-| T-135 | 已完成 | 登录方式 / 双重身份验证 / 团队认证：Sign-in Methods 标题与引导说明、More options、双重验证说明、Authenticator App (TOTP)、Enrolled、Replace、Team Authentication 与两段说明共 10 条静态词条；新增通行密钥注册计数动态规则 1 条；沿用 `dict/account-danger` 子模块；1901 词条 / 70 规则（v0.45.8） |
-| T-136 | 已完成 | Sign in with Vercel 授权应用列表：标题、第三方应用登录说明、Filter 占位、Owned by Vercel / Owned by Vercel MCP 归属、An MCP client 共 6 条静态词条；归入 `dict/integrations` 应用管理区块；1901 词条 / 70 规则（v0.45.8） |
+| T-128 | 已完成 | 域名详情抽屉：DNS 传播提示句与 Learn about DNS propagation 链接、`View DNS Records & More for <domain>` 动态规则、307 / 308 重定向规则归位共 2 条词条 + 1 条规则；根因修复 scanner 对原生 `select` 的 `option` 文案放行（仅改文本、不改 value），`Production` 等环境选项随词条生效；`dict-patterns.js` 超 200 行，拆出 `dict-patterns-domain`；samples 拆出 `samples-domain.mjs`；DOM 回归补 select 选项断言；1913 词条 / 70 规则（v0.45.2） |
+| T-130 | 已完成 | `src/` 源码子目录分组：`core/` `dict/` `scan/` `panel/`，modules.mjs 清单键改子目录路径，合并顺序与词典契约不变；dom-test 复用统一清单；规范升 V1.33；纯结构重构未切版本，产物功能零变化，1913 词条 / 70 规则 |
+| T-131 | 已完成 | 账户设置底部卡片：新增 `dict/account-danger.js` 子模块，补入门提示重置（Reset Tips / 错过提示 / 重新出现说明）3 条与删除个人账户长句、Delete Personal Account 按钮 2 条；1913 词条 / 70 规则（v0.45.9） |
+| T-132 | 已完成 | 路由规则页：页面说明长句、路由顺序提示条、搜索占位、Create Route 按钮、No Routing Rules 空态标题与空态长句共 6 条静态词条；新增 Routes usage 动态规则 1 条；新增 `dict/routing` 子模块与 `samples-routing.mjs`；1913 词条 / 70 规则（v0.45.9） |
+| T-133 | 已完成 | 时间范围选择器：新增 `Last N hours / days / minutes` 3 条规则（「最近 N 小时 / 天 / 分钟」），覆盖 Caches 页 `Last 12 hours`；抽样补 3 条；词条不变，1913 词条 / 70 规则（v0.45.9） |
+| T-134 | 已完成 | Speed Insights 接入引导页：Desktop / Mobile 页签、引导说明、三步卡片标题与说明、30 秒排查长句、文档链接前缀、智能体接入两段长句共 11 条；新增 `dict/speed-insights` 子模块与 `samples-speed-insights.mjs`；1913 词条 / 70 规则（v0.45.9） |
+| T-135 | 已完成 | 登录方式 / 双重身份验证 / 团队认证：Sign-in Methods 标题与引导说明、More options、双重验证说明、Authenticator App (TOTP)、Enrolled、Replace、Team Authentication 与两段说明共 10 条静态词条；新增通行密钥注册计数动态规则 1 条；沿用 `dict/account-danger` 子模块；1913 词条 / 70 规则（v0.45.9） |
+| T-136 | 已完成 | Sign in with Vercel 授权应用列表：标题、第三方应用登录说明、Filter 占位、Owned by Vercel / Owned by Vercel MCP 归属、An MCP client 共 6 条静态词条；归入 `dict/integrations` 应用管理区块；1913 词条 / 70 规则（v0.45.9） |
+| T-137 | 已完成 | 账单信息页发票设置：发票邮箱接收人、公司名称与发票语言说明、字符数限制、采购订单、税号说明共 12 条静态词条；`billing.js` 已满，新建 `dict/billing-invoice.js` 子模块；1913 词条 / 70 规则（v0.45.9） |
 
 ## 后续增强（backlog，暂不实施）
 

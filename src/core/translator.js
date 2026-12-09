@@ -1,10 +1,11 @@
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/core/translator.js
- * version: 0.45.2
+ * version: 0.45.9
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
+ * 性能优化：动态规则按首字符保序跳过（首个命中即停的语义不变）。
  */
 ((ns) => {
   'use strict';
@@ -12,6 +13,7 @@
   const cache = new Map(); // "源文本\0lang" -> 译文（仅缓存命中项）
   const CACHE_MAX = 5000; // 缓存上限，防止长时间浏览后无限增长
   let lowerEntries = null; // 小写 -> 词条对象（大小写不敏感查找）
+  let ruleFirst = null; // 与 patterns 同序的首字符索引：字母 / '#' 数字 / '*' 通配
 
   // 构建小写索引（懒加载，仅一次）
   function ensureLowerEntries() {
@@ -21,6 +23,25 @@
     for (const src of Object.keys(entries)) {
       lowerEntries.set(src.toLowerCase(), entries[src]);
     }
+  }
+
+  // 提取规则首个字面字符，用于跳过不可能命中的规则（保序，不改变首个命中即停）
+  function firstCharOf(re) {
+    const s = re.source;
+    if (!s.startsWith('^')) return '*';
+    const rest = s.slice(1);
+    if (/^[a-zA-Z]/.test(rest)) return rest[0].toLowerCase();
+    const group = rest.match(/^\((?:\?:)?([a-zA-Z])/);
+    if (group) return group[1].toLowerCase();
+    if (/^\\d|^\(\\d/.test(rest)) return '#';
+    return '*';
+  }
+
+  // 构建规则首字符索引（懒加载，仅一次）
+  function ensureRuleFirst() {
+    if (ruleFirst) return;
+    const patterns = ns.dictionary.patterns || [];
+    ruleFirst = patterns.map((p) => firstCharOf(p.test));
   }
 
   // 月份缩写统一成 "Nov" 这种首字母大写形式后再查表
@@ -113,10 +134,16 @@
       // 2) 日期本地化（整串匹配）
       if (result === null) result = localizeDate(src, lang);
 
-      // 3) 动态规则（带变量，如时间/数量）
+      // 3) 动态规则（带变量，如时间/数量）；按首字符跳过不可能命中的规则，顺序不变
       if (result === null) {
+        ensureRuleFirst();
         const patterns = ns.dictionary.patterns || [];
-        for (const p of patterns) {
+        const raw = src.charAt(0);
+        const first = /[a-z]/i.test(raw) ? raw.toLowerCase() : /[0-9]/.test(raw) ? '#' : '*';
+        for (let i = 0; i < patterns.length; i++) {
+          const f = ruleFirst[i];
+          if (f !== '*' && f !== first) continue;
+          const p = patterns[i];
           if (p.test.test(src)) {
             const tpl = p[lang];
             if (tpl) result = src.replace(p.test, tpl);
@@ -126,7 +153,14 @@
       }
 
       if (result !== null) {
-        if (cache.size >= CACHE_MAX) cache.clear(); // 简单阈值回收，避免内存无界增长
+        // 近似 LRU：达到上限时淘汰最早插入的 20%，避免全清造成的热缓存抖动
+        if (cache.size >= CACHE_MAX) {
+          let drop = Math.floor(CACHE_MAX * 0.2);
+          for (const k of cache.keys()) {
+            cache.delete(k);
+            if (--drop <= 0) break;
+          }
+        }
         cache.set(cacheKey, result);
       }
       return result;
@@ -153,6 +187,7 @@
     clearCache() {
       cache.clear();
       lowerEntries = null;
+      ruleFirst = null;
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
