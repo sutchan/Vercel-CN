@@ -233,4 +233,9 @@ export const SAMPLES_PAGES = [
   ["Learn more by visiting v0's pricing page.", 'zh-CN', '了解更多，请访问 v0 的定价页面。'],
   ["Visit Tanox's billing settings for details.", 'zh-CN', '前往 Tanox 的账单设置查看详情。'],
   ["Visit Tanox's billing settings for details.", 'zh-TW', '前往 Tanox 的帳單設定檢視詳情。'],
+
+  // 发票列表空态
+  ['All Invoices', 'zh-CN', '全部发票'],
+  ['The Hobby plan is free and has no billing cycle, so there are no invoices.', 'zh-CN', 'Hobby 套餐免费，没有账单周期，因此暂无发票。'],
+  ['The Hobby plan is free and has no billing cycle, so there are no invoices.', 'zh-TW', 'Hobby 方案免費，沒有帳單週期，因此尚無發票。'],
 ];

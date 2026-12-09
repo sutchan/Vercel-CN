@@ -457,3 +457,8 @@
 - [x] 新建 `dict/billing-items.js`：个人 / 团队分组标题、查看账单设置按钮、v0 定价页说明句共 5 条静态词条
 - [x] 新增团队名占位动态规则 1 条（前往团队账单设置查看详情），归入 `dict/patterns-domain`
 - [x] 抽样补入 `samples-pages.mjs` 7 条；`check` / `version:check` / `test:dom` / `build` 全绿；1918 词条 / 71 规则
+
+## 阶段九十四：发票列表空态（v0.45.11，2026-12-09）
+
+- [x] 归入 `dict/billing-invoice.js` 补 Hobby 套餐免费、无账单周期说明长句 1 条静态词条
+- [x] 抽样补入 `samples-pages.mjs` 3 条；`check` / `version:check` / `test:dom` / `build` 全绿；1919 词条 / 71 规则

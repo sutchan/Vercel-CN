@@ -1,10 +1,10 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账单发票信息设置
  * path: src/dict/billing-invoice.js
- * version: 0.45.10
+ * version: 0.45.11
  *
  * 覆盖 /dashboard/[team]/settings/billing 的发票表单：发票邮箱接收人、
- * 公司名称、账单地址、发票语言、采购订单、税号说明。
+ * 公司名称、账单地址、发票语言、采购订单、税号说明，以及发票列表空态说明。
  */
 ((ns) => {
   'use strict';
@@ -53,6 +53,12 @@
     'Countries that do not use Tax IDs are not listed.': {
       'zh-CN': '不使用税号的国家/地区不在列表中。',
       'zh-TW': '不使用統一編號的國家/地區不在列表中。',
+    },
+
+    // ── 发票列表空态 ──
+    'The Hobby plan is free and has no billing cycle, so there are no invoices.': {
+      'zh-CN': 'Hobby 套餐免费，没有账单周期，因此暂无发票。',
+      'zh-TW': 'Hobby 方案免費，沒有帳單週期，因此尚無發票。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

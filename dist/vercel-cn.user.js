@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.10
+// @version      0.45.11
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1167,6 +1167,10 @@
     'Countries that do not use Tax IDs are not listed.': {
       'zh-CN': '不使用税号的国家/地区不在列表中。',
       'zh-TW': '不使用統一編號的國家/地區不在列表中。',
+    },
+    'The Hobby plan is free and has no billing cycle, so there are no invoices.': {
+      'zh-CN': 'Hobby 套餐免费，没有账单周期，因此暂无发票。',
+      'zh-TW': 'Hobby 方案免費，沒有帳單週期，因此尚無發票。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
