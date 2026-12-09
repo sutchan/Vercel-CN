@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { MODULES } from './modules.mjs';
-import { SAMPLES } from './samples.mjs';
+import { SAMPLES, runRuleIndexRegression } from './samples.mjs';
 import { BANNED_TERMS } from './glossary.mjs';
 import { readVersionFile, checkVersionConsistency } from './version.mjs';
 
@@ -202,6 +202,13 @@ async function main() {
   }
   if (ns.translator.translate('ThisDoesNotExistXYZ', 'zh-CN') !== null) {
     console.error('✗ 未命中词条应返回 null');
+    errors++;
+  }
+
+  // 3.1) 动态规则首字符索引回归（规范 §9.6：修 bug 必补回归）
+  // 由 samples.mjs 注入临时规则并在 finally 中移除、clearCache，规则计数不受影响。
+  for (const msg of runRuleIndexRegression(ns)) {
+    console.error(`✗ ${msg}`);
     errors++;
   }
 

@@ -16,7 +16,7 @@ import { MODULES } from './modules.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const dom = new JSDOM(
-  '<!doctype html><body><p id="t">2 days ago</p><select id="s"><option>Production</option></select><input id="i" placeholder="Search Projects" title="Find in logs" aria-label="Select connection"><img id="img" alt="Production"></body>',
+  '<!doctype html><body><p id="t">2 days ago</p><select id="s"><option>Production</option></select><input id="i" placeholder="Search Projects" title="Find in logs" aria-label="Select connection"><img id="img" alt="Production"><input id="pad" placeholder="  Search Projects  "></body>',
   { url: 'https://vercel.com/', pretendToBeVisual: true, runScripts: 'outside-only' }
 );
 const { window } = dom;
@@ -35,12 +35,15 @@ ns.scanner.start();
 const text = window.document.querySelector('#t');
 const input = window.document.querySelector('#i');
 const img = window.document.querySelector('#img');
+const pad = window.document.querySelector('#pad');
 assert.equal(text.textContent, '2 天前');
 assert.equal(input.getAttribute('placeholder'), '搜索项目');
 // 四类展示属性通道：placeholder / title / aria-label / alt 均参与翻译
 assert.equal(input.getAttribute('title'), '在日志中查找');
 assert.equal(input.getAttribute('aria-label'), '选择连接');
 assert.equal(img.getAttribute('alt'), '生产');
+// 属性首尾空白保真（scanner-attrs 只替换正文，前后空格必须原样保留）
+assert.equal(pad.getAttribute('placeholder'), '  搜索项目  ');
 
 // 原生 select：select 本体跳过，option 文案参与翻译
 const opt = window.document.querySelector('#s').options[0];
@@ -64,6 +67,8 @@ assert.equal(input.getAttribute('placeholder'), 'Search connectors');
 assert.equal(input.getAttribute('title'), 'Find in logs');
 assert.equal(input.getAttribute('aria-label'), 'Select connection');
 assert.equal(img.getAttribute('alt'), 'Production');
+// 还原必须拿回带首尾空格的原始串，而不是 trim 后的值
+assert.equal(pad.getAttribute('placeholder'), '  Search Projects  ');
 
 // 切换繁体：重新翻译为繁体用词
 ns.scanner.applyState({ enabled: true, lang: 'zh-TW' });
@@ -73,6 +78,7 @@ assert.equal(input.getAttribute('placeholder'), '搜尋連接器');
 assert.equal(input.getAttribute('title'), '在日誌中尋找');
 assert.equal(input.getAttribute('aria-label'), '選擇連線');
 assert.equal(img.getAttribute('alt'), '正式');
+assert.equal(pad.getAttribute('placeholder'), '  搜尋專案  ');
 
 ns.scanner.stop();
 
@@ -118,6 +124,28 @@ toggle.dispatchEvent(new window.Event('change'));
 assert.equal(probe.textContent, 'English');
 assert.equal(window.document.getElementById('vercel-cn-panel-title').textContent, 'Vercel 中译');
 
+// 面板拖动把手：松手后恢复 grab（清空会连 cssText 里的 cursor:grab 一并删掉）
+// 同时验证 attach 幂等：重复调用不叠加 window 级监听，一次 pointerup 只落盘一次
+const handle = window.document.getElementById('vercel-cn-panel-head');
+let saveCount = 0;
+const originalSave = ns.panelStore.save;
+try {
+  ns.panelStore.save = (s) => {
+    saveCount += 1;
+    return originalSave(s);
+  };
+  ns.panelMove.attach(host, handle); // 重复 attach，应被幂等 guard 拦截
+  handle.dispatchEvent(new window.MouseEvent('pointerdown', {
+    button: 0, clientX: 100, clientY: 100, bubbles: true, cancelable: true,
+  }));
+  assert.equal(handle.style.cursor, 'grabbing', '按下时把手应为 grabbing');
+  window.dispatchEvent(new window.Event('pointerup'));
+  assert.equal(handle.style.cursor, 'grab', '松手后必须恢复 grab，不能清空 cssText 里的 cursor');
+  assert.equal(saveCount, 1, '重复 attach 不应叠加 pointerup 监听（一次只落盘一次）');
+} finally {
+  ns.panelStore.save = originalSave;
+}
+
 ns.scanner.stop();
 window.close();
-console.log('✓ DOM 回归通过：动态文本 / 属性重译、还原、语言切换、select 选项翻译、面板语义化 ID 与翻译隔离');
+console.log('✓ DOM 回归通过：动态文本 / 属性重译（含首尾空白保真）、还原、语言切换、select 选项翻译、面板语义化 ID、翻译隔离与拖动把手光标/幂等');
