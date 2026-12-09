@@ -20,6 +20,7 @@ export const MODULES = [
   'dict/common',
   'dict/billing',
   'dict/billing-invoice',
+  'dict/billing-items',
   'dict/functions',
   'dict/observe',
   'dict/speed-insights',

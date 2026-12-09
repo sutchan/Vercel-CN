@@ -9,8 +9,8 @@
 为 https://vercel.com/ 提供 Tampermonkey 油猴脚本，实现界面文案实时中文化（简体 / 繁体 / 英文）。
 
 - 交付形态：单文件 `dist/vercel-cn.user.js`，`@grant none`，离线、零依赖
-- 翻译来源：内置词典（28 个词典子模块 = 26 业务域 + 动态规则，1913 词条 / 70 规则）+ 日期本地化
-- 当前版本：0.45.9（唯一权威为根目录 `VERSION`）
+- 翻译来源：内置词典（29 个词典子模块 = 27 业务域 + 动态规则，1918 词条 / 71 规则）+ 日期本地化
+- 当前版本：0.45.10（唯一权威为根目录 `VERSION`）
 - 技术方案、目录结构、模块契约、质量门禁：见 `docs/项目规范.md`
 
 ## 当前任务
@@ -118,6 +118,7 @@
 | T-135 | 已完成 | 登录方式 / 双重身份验证 / 团队认证：Sign-in Methods 标题与引导说明、More options、双重验证说明、Authenticator App (TOTP)、Enrolled、Replace、Team Authentication 与两段说明共 10 条静态词条；新增通行密钥注册计数动态规则 1 条；沿用 `dict/account-danger` 子模块；1913 词条 / 70 规则（v0.45.9） |
 | T-136 | 已完成 | Sign in with Vercel 授权应用列表：标题、第三方应用登录说明、Filter 占位、Owned by Vercel / Owned by Vercel MCP 归属、An MCP client 共 6 条静态词条；归入 `dict/integrations` 应用管理区块；1913 词条 / 70 规则（v0.45.9） |
 | T-137 | 已完成 | 账单信息页发票设置：发票邮箱接收人、公司名称与发票语言说明、字符数限制、采购订单、税号说明共 12 条静态词条；`billing.js` 已满，新建 `dict/billing-invoice.js` 子模块；1913 词条 / 70 规则（v0.45.9） |
+| T-138 | 已完成 | 账单条目页（Billing Items）：个人 / 团队分组标题、查看账单设置按钮、v0 定价页说明句共 5 条静态词条；新增团队名占位动态规则 1 条（前往团队账单设置查看详情）；新建 `dict/billing-items.js` 子模块；1918 词条 / 71 规则（v0.45.10） |
 
 ## 后续增强（backlog，暂不实施）
 

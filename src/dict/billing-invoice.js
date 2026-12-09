@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账单发票信息设置
  * path: src/dict/billing-invoice.js
- * version: 0.45.8
+ * version: 0.45.10
  *
  * 覆盖 /dashboard/[team]/settings/billing 的发票表单：发票邮箱接收人、
  * 公司名称、账单地址、发票语言、采购订单、税号说明。

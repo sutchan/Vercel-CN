@@ -1,7 +1,7 @@
 /**
  * 打包脚本：按依赖顺序合并 src/ 模块，生成单文件油猴脚本 dist/vercel-cn.user.js
  * path: scripts/build.mjs
- * version: 0.45.9
+ * version: 0.45.10
  *
  * 版本号从根目录 VERSION 读取（唯一权威来源），注入脚本头 @version。
  * 体积优化：按行剥离源码注释与空行（保留用户脚本头），不改变任何运行时代码。

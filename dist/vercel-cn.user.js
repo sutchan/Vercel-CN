@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.9
+// @version      0.45.10
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1167,6 +1167,19 @@
     'Countries that do not use Tax IDs are not listed.': {
       'zh-CN': '不使用税号的国家/地区不在列表中。',
       'zh-TW': '不使用統一編號的國家/地區不在列表中。',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Billing Items': { 'zh-CN': '账单条目', 'zh-TW': '帳單項目' },
+    'Personal': { 'zh-CN': '个人', 'zh-TW': '個人' },
+    'Teams': { 'zh-CN': '团队', 'zh-TW': '團隊' },
+    'View Billing Settings': { 'zh-CN': '查看账单设置', 'zh-TW': '檢視帳單設定' },
+    "Learn more by visiting v0's pricing page.": {
+      'zh-CN': '了解更多，请访问 v0 的定价页面。',
+      'zh-TW': '進一步瞭解，請造訪 v0 的定價頁面。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
@@ -3470,6 +3483,11 @@
       test: /^View DNS Records & More for (\S+?)( →)?$/,
       'zh-CN': '查看 $1 的 DNS 记录与更多信息$2',
       'zh-TW': '檢視 $1 的 DNS 記錄與更多資訊$2',
+    },
+    {
+      test: /^Visit (.+?)'s billing settings for details\.$/,
+      'zh-CN': '前往 $1 的账单设置查看详情。',
+      'zh-TW': '前往 $1 的帳單設定檢視詳情。',
     },
   ]);
 })((window.VercelCN = window.VercelCN || {}));

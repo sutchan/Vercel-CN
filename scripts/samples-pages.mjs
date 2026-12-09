@@ -224,4 +224,13 @@ export const SAMPLES_PAGES = [
   ["Authentication methods for connecting to your organization's teams.", 'zh-CN', '用于连接你所属组织团队的身份验证方式。'],
   ["If any of your teams have SAML enabled you'll see them here to connect.", 'zh-TW', '如果你的團隊啟用了 SAML，將在此顯示以供連接。'],
   ['1 passkeys registered', 'zh-CN', '1 个通行密钥已注册'],
+
+  // 账单条目（Billing Items）
+  ['Billing Items', 'zh-CN', '账单条目'],
+  ['Personal', 'zh-TW', '個人'],
+  ['Teams', 'zh-CN', '团队'],
+  ['View Billing Settings', 'zh-TW', '檢視帳單設定'],
+  ["Learn more by visiting v0's pricing page.", 'zh-CN', '了解更多，请访问 v0 的定价页面。'],
+  ["Visit Tanox's billing settings for details.", 'zh-CN', '前往 Tanox 的账单设置查看详情。'],
+  ["Visit Tanox's billing settings for details.", 'zh-TW', '前往 Tanox 的帳單設定檢視詳情。'],
 ];

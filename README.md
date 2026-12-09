@@ -42,7 +42,7 @@ Vercel 控制台只有英文界面。这个脚本在页面加载后把界面文�
 
 - **形态**：单文件 Tampermonkey 用户脚本（`.user.js`），`@grant none`
 - **作用域**：仅 `https://vercel.com/*` 与 `https://*.vercel.com/*`
-- **词典**：28 个词典子模块（26 个业务域 + 2 个动态规则），当前 **1913 条词条 / 70 条规则**
+- **词典**：29 个词典子模块（27 个业务域 + 2 个动态规则），当前 **1918 条词条 / 71 条规则**
 - **语言**：简体中文（默认）/ 繁體中文 / English
 - **可逆性**：关闭开关或切回 English 时，逐字还原原文与展示属性
 
@@ -62,14 +62,14 @@ Vercel 控制台只有英文界面。这个脚本在页面加载后把界面文�
 
 - **实时**：`MutationObserver` 监听新增节点、文本改写与四类展示属性变更，页面刷新同一节点也会重新翻译
 - **安全**：只改文本节点与 `placeholder` / `title` / `aria-label` / `alt`，跳过代码块、富文本与表单值，不改 DOM 结构
-- **离线**：内置词典 **1913 词条 / 70 条动态规则**，运行时零依赖、零 CORS 请求
+- **离线**：内置词典 **1918 词条 / 71 条动态规则**，运行时零依赖、零 CORS 请求
 - **可逆**：切语言或关闭开关时完整还原原文与属性
 - **长句整段翻译**：定价 / 企业 / 安全 FAQ / 文档卡片，不拆半句
 - **日期本地化**：`Nov 6`、`Dec 3, 2026`、`Nov 3, 19:00 - Dec 3, 19:00` 等整串转中文格式
 - **中文面板**：深色紧凑卡片，分段语言控件，可拖动、可收起
 - **可定位可验证**：面板与注入节点统一 `vercel-cn-*` 语义化 ID（如 `vercel-cn-panel-toggle`、`vercel-cn-panel-lang-zh-cn`），面板以 `data-vc-skip` 标记自身、不参与翻译，便于控制台调试与自动化测试
 
-当前版本 **0.45.9**：28 个词典子模块（26 个业务域 + 2 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
+当前版本 **0.45.10**：29 个词典子模块（27 个业务域 + 2 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
 
 ## 安装
 
@@ -163,12 +163,12 @@ npm run build
 | 类型 | Tampermonkey 用户脚本（userscript） |
 | 用途 | 将 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文 |
 | 支持语言 | 简体中文（默认）、繁體中文、English |
-| 词典规模 | 1913 条词条 + 70 条动态规则，含 28 个词典子模块 |
+| 词典规模 | 1918 条词条 + 71 条动态规则，含 29 个词典子模块 |
 | 运行方式 | 纯前端 DOM 改写，`@grant none`，无外部依赖、无网络请求 |
 | 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
 | 安装方式 | Tampermonkey 打开 `dist/vercel-cn.user.js` 安装链接，或本地 `npm run build` 后导入 |
 | 许可证 | MIT |
-| 版本 | 0.45.9（见 `VERSION`） |
+| 版本 | 0.45.10（见 `VERSION`） |
 | 维护者 | sutchan |
 | 与 Vercel 关系 | 非官方，无隶属关系，仅做界面中文化 |
 
@@ -225,7 +225,7 @@ src/main.js          主入口编排
 src/core/config.js   配置与常量（语言、存储键、跳过选择器）
 src/core/dictionary.js 词典聚合器（entries / patterns / months / add）
 src/core/translator.js 翻译引擎（精确查询 / 日期本地化 / 缓存 / API 扩展点）
-src/dict/            28 个词典子模块（26 个业务域 + 动态规则），按业务域分文件
+src/dict/            29 个词典子模块（27 个业务域 + 动态规则），按业务域分文件
 src/scan/scanner.js  DOM 文本扫描、动态监听与增量翻译
 src/scan/scanner-attrs.js 展示属性（placeholder / title / aria-label / alt）翻译通道
 src/panel/panel-store.js  面板设置持久化（开关 / 语言 / 收起 / 位置）

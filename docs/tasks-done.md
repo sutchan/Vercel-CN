@@ -451,3 +451,9 @@
 - [x] `billing.js` 已满，新建 `dict/billing-invoice.js` 承接发票表单 12 条：发票邮箱接收人、公司名称与发票语言说明、254 / 64 字符数限制、采购订单说明、税号说明
 - [x] 引擎优化：动态规则首字符保序跳过（首命中即停语义不变）；缓存上限改近似 LRU 淘汰最早 20%；打包按行剥离注释与空行，运行时代码零变化
 - [x] 抽样补入 `samples-pages.mjs` 12 条；`check` / `version:check` / `test:dom` / `build` 全绿；1913 词条 / 70 规则
+
+## 阶段九十三：账单条目页（Billing Items）（v0.45.10，2026-12-09）
+
+- [x] 新建 `dict/billing-items.js`：个人 / 团队分组标题、查看账单设置按钮、v0 定价页说明句共 5 条静态词条
+- [x] 新增团队名占位动态规则 1 条（前往团队账单设置查看详情），归入 `dict/patterns-domain`
+- [x] 抽样补入 `samples-pages.mjs` 7 条；`check` / `version:check` / `test:dom` / `build` 全绿；1918 词条 / 71 规则
