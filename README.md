@@ -190,6 +190,8 @@ npm run test:dom  # jsdom 回归：动态文本 / 属性重译、还原、语言
 npm run test      # check + test:dom 一起跑
 npm run build     # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
 npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录候选到 .tmp/collected/
+npm run version:sync   # 从 VERSION 派生同步 package.json 与锁文件的版本槽位
+npm run version:check  # 校验全部 13 个版本展示位与 VERSION 一致
 ```
 
 - 版本唯一权威：根目录 `VERSION`，构建时写入脚本头。

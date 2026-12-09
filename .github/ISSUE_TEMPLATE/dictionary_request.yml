@@ -19,8 +19,8 @@ body:
     id: module
     attributes:
       label: 建议归属的子模块
-      description: 例如 src/dict-deploy.js；不确定可留空
-      placeholder: src/dict-*.js
+      description: 例如 src/dict/deploy.js；不确定可留空
+      placeholder: src/dict/*.js
   - type: textarea
     id: entries
     attributes:

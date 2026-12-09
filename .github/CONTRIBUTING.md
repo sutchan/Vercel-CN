@@ -14,7 +14,7 @@
 
 ## 环境准备
 
-- Node.js ≥ 20（CI 使用 Node 22）
+- Node.js 22.x（CI 使用同一版本）
 - npm ≥ 10
 - `npm ci` 只为 DOM 回归测试安装 `jsdom`；`build` / `check` 本身零依赖
 
@@ -37,15 +37,15 @@ npm run build     # 重新生成 dist/vercel-cn.user.js
 
 ## 新增词条的步骤
 
-1. 按业务域选择 `src/dict-*.js`，不要新建无归属模块（确实需要新域名时，在 `scripts/modules.mjs` 的 `MODULES` 登记一次）。
+1. 按业务域选择 `src/dict/*.js`，不要新建无归属模块（确实需要新域名时，在 `scripts/modules.mjs` 的 `MODULES` 登记一次）。
 2. 精确词条格式：
 
 ```js
 'Original text': { 'zh-CN': '简体译文', 'zh-TW': '繁體譯文' }
 ```
 
-3. 动态文案放 `src/dict-patterns.js`，模板用 `$1`、`$2` 引用捕获组，且 `RegExp` 不得与既有规则重复。
-4. 展示属性（`placeholder` / `title` / `aria-label` / `alt`）统一放 `src/dict-input.js`。
+3. 动态文案放 `src/dict/patterns.js`，模板用 `$1`、`$2` 引用捕获组，且 `RegExp` 不得与既有规则重复。
+4. 展示属性（`placeholder` / `title` / `aria-label` / `alt`）统一放 `src/dict/input.js`。
 5. **取证**：登录态页面截图 > 官方文档截图 > 官方文档正文 > 第三方文档 > 公开页面抓取；无法取证不要入词典。
 6. 在 `scripts/samples.mjs` 为新增词条补一条断言；修 bug 必须补回归用例。
 7. 单个源文件不得超过 200 行。
@@ -58,7 +58,7 @@ npm run build     # 产物与 VERSION 对齐
 git diff --exit-code dist/  # 确认产物漂移已提交
 ```
 
-- 版本号只在根目录 `VERSION` 修改，其余槽位由 `npm run version:sync` 派生；纯文档改动不升版。
+- 版本号只在根目录 `VERSION` 修改；`npm run version:sync` 仅派生 package.json 与锁文件，展示页等其余槽位需按发布流程人工同步，用 `npm run version:check` 校验全部 13 个槽位一致；纯文档改动不升版。
 - 行为或能力变化需同步 README 与 `docs/项目规范.md`；术语调整同步 `docs/术语表.md` 与 `scripts/glossary.mjs`。
 - 新需求先在 `docs/tasks.md` 登记编号（`T-xx`），完成后移入 `docs/tasks-done.md`。
 
@@ -71,7 +71,7 @@ git diff --exit-code dist/  # 确认产物漂移已提交
 ## PR 清单
 
 - [ ] 说明动机：哪一页、哪句文案、截图或文档出处
-- [ ] 改动局限在对应 `src/dict-*.js` / 模板文件，未手改 `dist/`
+- [ ] 改动局限在对应 `src/dict/*.js` / 模板文件，未手改 `dist/`
 - [ ] `npm run test` 通过；新增用例覆盖改动
 - [ ] 术语符合 `docs/术语表.md`，未触发 `glossary` 禁用写法
 - [ ] 文档（README / tasks / 项目规范）已同步

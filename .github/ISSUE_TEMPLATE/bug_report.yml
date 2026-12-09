@@ -53,7 +53,7 @@ body:
     attributes:
       label: 环境
       description: 浏览器 / Tampermonkey 版本 / 脚本版本（VERSION 或脚本头 @version）
-      placeholder: Chrome 143 / Tampermonkey 5.x / Vercel-cn 0.29.2
+      placeholder: Chrome 143 / Tampermonkey 5.x / Vercel-cn 0.45.15
     validations:
       required: true
   - type: textarea
