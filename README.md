@@ -207,7 +207,7 @@ npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录�
 按业务域编辑对应的 `src/dict/*.js`：
 
 - 精确词条：`'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
-- 动态规则：在 `src/dict/patterns.js` 新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）
+- 动态规则：按业务域选择规则子模块（`src/dict/patterns.js` 通用规则、`patterns-domain.js` 域名规则、`routing.js` 路由规则等），新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）；须在 `scripts/modules.mjs` 登记模块，且正则不得与既有规则重复
 
 新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；属性文案统一放 `src/dict/input.js`。术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run test` 与 `npm run build`。
 

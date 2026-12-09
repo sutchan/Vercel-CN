@@ -27,6 +27,10 @@
 body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#0d0d0f;color:#e8e8ea}
 a{color:#7cc4ff;text-decoration:none}
 a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #7cc4ff;outline-offset:3px;border-radius:4px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.visually-hidden:focus{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal;padding:10px 18px;background:#f5f5f7;color:#111;z-index:10}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .wrap{max-width:860px;margin:0 auto;padding:48px 24px 72px}
 .hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
 .hero h1{font-size:34px;line-height:1.25;margin:0 0 12px}
@@ -77,7 +81,7 @@ code{background:#1a1a1f;padding:2px 6px;border-radius:5px;font-size:14px}
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Vercel 界面怎么显示中文？", "acceptedAnswer": {"@type": "Answer", "text": "安装 Tampermonkey 后打开 Vercel-cn 的 dist/vercel-cn.user.js 安装链接即可；脚本只在 vercel.com 与子域生效，页面刷新后界面文案自动变为中文。"}},
+    {"@type": "Question", "name": "Vercel 界面怎么显示中文？", "acceptedAnswer": {"@type": "Answer", "text": "安装 Tampermonkey 后打开本页的「一键安装脚本」按钮（指向 GitHub Release 的 vercel-cn.user.js 附件）即可；脚本只在 vercel.com 与子域生效，页面刷新后界面文案自动变为中文。"}},
     {"@type": "Question", "name": "这个脚本需要联网吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。词典内置在脚本中（1931 条词条 + 71 条动态规则），运行时不发任何网络请求，也不读取登录凭据。"}},
     {"@type": "Question", "name": "关闭翻译后能完全恢复英文吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。关闭面板开关或切回 English 时，脚本逐字还原文本与 placeholder/title/aria-label/alt 四类展示属性，页面新写入的内容不会被误覆盖。"}},
     {"@type": "Question", "name": "会不会把代码和命令也翻成中文？", "acceptedAnswer": {"@type": "Answer", "text": "不会。脚本跳过代码块、表单 value 与富文本，只翻译界面文案，保证日志与命令可直接复制使用。"}}
@@ -86,6 +90,7 @@ code{background:#1a1a1f;padding:2px 6px;border-radius:5px;font-size:14px}
 </script>
 </head>
 <body>
+<a class="visually-hidden" href="#site-main">跳到正文</a>
 <main class="wrap" id="site-main">
   <div class="hero" id="site-hero">
     <div>
