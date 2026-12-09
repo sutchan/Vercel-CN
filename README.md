@@ -168,7 +168,7 @@ npm run build
 | 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
 | 安装方式 | Tampermonkey 打开 `dist/vercel-cn.user.js` 安装链接，或本地 `npm run build` 后导入 |
 | 许可证 | MIT |
-| 版本 | 0.45.14（见 `VERSION`） |
+| 版本 | 0.45.15（见 `VERSION`） |
 | 维护者 | sutchan |
 | 与 Vercel 关系 | 非官方，无隶属关系，仅做界面中文化 |
 

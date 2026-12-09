@@ -33,6 +33,7 @@
 - `scripts/version.mjs`：`version:check` 与 `npm run check` 增加 `CITATION.cff` 版本槽位校验，覆盖规范 §10.1 声明的全部受管槽位
 - `scripts/dom-test.mjs`：补齐 `title` / `aria-label` / `alt` 三类展示属性的翻译、还原与语言切换断言，四类属性通道均有回归覆盖
 - `scripts/samples.mjs` / `docs/项目规范.md`：修正 ≤200 行上限适用范围的注释口径（仅约束 `src/` 词典子模块），同步工具链行为说明；规范升 V1.40
+- 版本槽位门禁扩充（不升版）：`scripts/version.mjs` 的 `collectVersionSlots()` 由 9 个槽位扩到 13 个，新增 `README.md` 事实表版本行、`docs/index.html` 事实表版本行、`site/index.html` 的 Hero eyebrow 与 `#stat-version` 四个精确展示槽位；正则统一带 `(?![\d.])` 边界并锚定展示结构，缺失即报「(缺失)」失败；`.github/SECURITY.md` 支持范围的 `x` 通配范围表述（如 `0.45.x`，不绑定具体 PATCH）不纳入精确校验；`docs/项目规范.md` 升 V1.43
 
 ## [0.43.1] - 2026-12-08
 
