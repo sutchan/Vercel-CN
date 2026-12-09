@@ -467,3 +467,8 @@
 
 - [x] 归入 `dict/account-danger.js` 补邀请标题、管理 Vercel 邀请说明、No Invites Yet 空态标题、团队与组织邀请说明句共 4 条静态词条
 - [x] 抽样补入 `samples-pages.mjs` 4 条；`check` / `version:check` / `test:dom` / `build` 全绿；1923 词条 / 71 规则
+
+## 阶段九十六：域名列表页（v0.45.13，2026-12-09）
+
+- [x] 归入 `dict/domain.js` 补页说明句、Add to project 按钮、账户级域名废弃警告标题与说明、搜索占位、Third Party 标签共 6 条静态词条
+- [x] 抽样补入 `samples-domain.mjs` 7 条；`check` / `version:check` / `test:dom` / `build` 全绿；1929 词条 / 71 规则
