@@ -440,3 +440,8 @@
 - [x] 沿用 `dict/account-danger.js` 补 10 条：`Sign-in Methods` 标题与引导说明、两处 `More options`、双重验证说明、`Authenticator App (TOTP)`、`Enrolled`、`Replace`、`Team Authentication` 与组织团队 / SAML 两段说明
 - [x] 新增通行密钥注册计数规则 `(\d+) passkeys? registered`；抽样补入 `samples-pages.mjs` 11 条
 - [x] `check` / `version:check` / `test:dom` / `build` 全绿；1895 词条 / 70 规则
+
+## 阶段九十一：Sign in with Vercel 授权应用列表（v0.45.8，2026-12-09）
+
+- [x] 归入 `dict/integrations.js` 应用管理区块补 6 条：`Sign in with Vercel` 标题、第三方应用登录说明、`Filter...` 占位、`Owned by Vercel` / `Owned by Vercel MCP` 归属、`An MCP client`；MCP 缩写保留原文
+- [x] 抽样补入 `samples-core.mjs` 6 条；`check` / `version:check` / `test:dom` / `build` 全绿；1901 词条 / 70 规则

@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.7
+// @version      0.45.8
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1823,7 +1823,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict/integrations.js
- * version: 0.45.2
+ * version: 0.45.7
  *
  * 覆盖 Integration Marketplace、Git 服务商、数据库与对象存储接入字段、连接器权限设置与应用管理。
  * 品牌名（GitHub / Slack / Postgres 等）保持原文，不纳入词条。
@@ -1914,6 +1914,17 @@
     },
     'Create App': { 'zh-CN': '创建应用', 'zh-TW': '建立應用程式' },
     'No Apps found.': { 'zh-CN': '未找到应用。', 'zh-TW': '找不到應用程式。' },
+
+    // ── Sign in with Vercel 授权应用 ──
+    'Sign in with Vercel': { 'zh-CN': '使用 Vercel 登录', 'zh-TW': '使用 Vercel 登入' },
+    'Use your Vercel account to log in to third-party applications.': {
+      'zh-CN': '使用你的 Vercel 账户登录第三方应用。',
+      'zh-TW': '使用你的 Vercel 帳戶登入第三方應用程式。',
+    },
+    'Filter...': { 'zh-CN': '筛选...', 'zh-TW': '篩選...' },
+    'Owned by Vercel': { 'zh-CN': '归属 Vercel', 'zh-TW': '歸屬 Vercel' },
+    'An MCP client': { 'zh-CN': '一个 MCP 客户端', 'zh-TW': '一個 MCP 用戶端' },
+    'Owned by Vercel MCP': { 'zh-CN': '归属 Vercel MCP', 'zh-TW': '歸屬 Vercel MCP' },
 
     // ── 部署推荐集成 ──
     'Optional Integrations': { 'zh-CN': '可选集成', 'zh-TW': '可選整合' },

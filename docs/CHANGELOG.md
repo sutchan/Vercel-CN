@@ -43,6 +43,14 @@ Caches 缓存管理页：
 - `dict-observe` 补 ISR 缓存、缓存命中率 2 条指标短词；`dict-pricing` 补缓存顺序按钮、清除缓存 / 历史记录页签、缓存标签 / 原始图片 / 全部内容选项、清除按钮，以及层级说明、运行时空态、编程清除说明、清除提问与三类选项副标长句共 16 条静态词条
 - 合并 `Purge Cache` / `Purge cache` 大小写重复键（引擎大小写不敏感查询，保留单键覆盖两种渲染）；`scripts/samples-pages.mjs` 补 18 条回归用例；最终规模 1861 条 / 64 规则
 
+## [0.45.8] - 2026-12-09
+
+Sign in with Vercel 授权应用列表：
+
+- 归入 `dict/integrations.js` 应用管理区块补 6 条：`Sign in with Vercel` 标题、第三方应用登录说明、`Filter...` 搜索占位、`Owned by Vercel` / `Owned by Vercel MCP` 归属标识、`An MCP client`
+- MCP 按不译缩写保留原文；抽样用例补入 `scripts/samples-core.mjs`（6 条）
+- 最终规模 1901 条 / 70 规则
+
 ## [0.45.7] - 2026-12-09
 
 账户登录方式 / 双重身份验证 / 团队认证：
