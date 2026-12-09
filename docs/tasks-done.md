@@ -1,7 +1,7 @@
 # Vercel 中文翻译油猴脚本 — 已完成任务归档
 
-> 本文档归档 `docs/tasks.md` 中已完成的任务，按阶段保留原始编号与验收说明。
-> `docs/tasks.md` 不再重复维护这些条目；最近的同步日期：2026-12-08。
+> 本文档归档 `docs/tasks.md` 中已完成的任务，按阶段保留任务编号与验收说明（阶段编号按完成顺序连续编号，无重复无跳号）。
+> `docs/tasks.md` 不再重复维护这些条目；最近的同步日期：2026-12-09。
 
 ## 阶段一：项目骨架
 
@@ -396,89 +396,89 @@
 
 - [x] T-127 `site/index.html` 新增双主题：CSS 变量抽离深色 / 浅色两套配色，默认跟随系统 `prefers-color-scheme`，手动切换持久化到 localStorage；导航新增日月按钮（`site-theme-toggle`，含 aria-label 与图标显隐），head 内联防闪烁脚本在首屏前写入 `data-theme`；浅色下导航底、主按钮、幽灵按钮、卡片、代码块、辉光等全量适配；监听系统主题变化且未手动选择时跟随；词典 / 规则数不变，1861 词条 / 64 规则
 
-## 阶段八十四：域名详情抽屉与 select 选项翻译（v0.45.2，2026-12-08）
+## 阶段八十五：域名详情抽屉与 select 选项翻译（v0.45.2，2026-12-08）
 
-- [x] 根因修复：`SKIP_SELECTORS` 含 `select` 导致所有 `option` 文案（`Production`、`307 Temporary Redirect`）不参与翻译；scanner 增加 option 例外通道，仍跳过 select 本体、不改 `value`
+- [x] T-128 根因修复：`SKIP_SELECTORS` 含 `select` 导致所有 `option` 文案（`Production`、`307 Temporary Redirect`）不参与翻译；scanner 增加 option 例外通道，仍跳过 select 本体、不改 `value`
 - [x] 词条与规则：`dict-domain` 补 DNS 传播提示句与 `Learn about DNS propagation` 2 条；`dict-patterns-domain` 新增 `View DNS Records & More for <domain>` 规则（保留箭头）
 - [x] 拆分：`dict-patterns.js`（192 行）拆出 `dict-patterns-domain.js`（24 行）；抽样用例新增 `samples-domain.mjs`，`samples-pages.mjs` 回落至 195 行
 - [x] 回归：`dom-test` 补 select / option 三态断言（生产 → Production → 正式），与文本、属性通道同批验证
 - [x] 文档：规范升 V1.32；CHANGELOG / README / llms.txt / CITATION / 两个落地页同步 1863 条 / 65 规则与 v0.45.2
 
-## 阶段八十五：src 源码子目录分组（结构重构，未切版本，2026-12-08）
+## 阶段八十六：src 源码子目录分组（结构重构，未切版本，2026-12-08）
 
 - [x] T-130 `src/` 按职责分子目录：`core/`（config / dictionary / translator）、`dict/`（22 业务域 + 2 动态规则，文件名去掉 `dict-` 前缀）、`scan/`（scanner / scanner-attrs）、`panel/`（panel 系列），`main.js` 留 `src/` 根；`git mv` 保留历史
 - [x] `scripts/modules.mjs` 清单键改为相对 `src/` 的子目录路径，合并顺序不变；`check.mjs` 词典前缀过滤改 `dict/`、去重检测 dictionary 路径同步；`dom-test.mjs` 去掉第二处硬编码模块清单，复用 MODULES；`dict-store.mjs` 复用清单无需改
 - [x] 文档：规范升 V1.33（目录树 / 依赖顺序 / 词典条款）；README、术语表、urls.mjs scope 标签、nextjs-migration 路径口径同步；产物 `path:` 注释随源码路径更新，功能代码零变化，1863 词条 / 65 规则不变
 - [x] 门禁：`check` / `version:check` / `test:dom` / `build` 全绿；产物与重构前仅文件头注释行差异
 
-## 阶段八十六：账户设置底部卡片词条（v0.45.3，2026-12-09）
+## 阶段八十七：账户设置底部卡片词条（v0.45.3，2026-12-09）
 
 - [x] T-131 新增 `dict/account-danger.js` 子模块承接账户偏好重置与删除个人账户；入门提示重置 3 条：`Reset Tips`、`See onboarding tips you might have missed.`、`Resetting will make all onboarding tips re-appear.`；删除个人账户长句 1 条与 `Delete Personal Account` 按钮 1 条
 - [x] 抽样用例补入 `scripts/samples-pages.mjs`；`Used when interacting with the Vercel API.` 既有收录（nav 域），未重复补；门禁 `check` / `version:check` / `test:dom` / `build` 全绿；1868 词条 / 65 规则
 
-## 阶段八十七：CDN 路由规则页（v0.45.4，2026-12-09）
+## 阶段八十八：CDN 路由规则页（v0.45.4，2026-12-09）
 
-- [x] 新增 `src/dict/routing.js`：页面说明长句、路由顺序提示条、搜索占位、`Create Route`、`No Routing Rules` 与空态长句共 6 条
+- [x] T-132 新增 `src/dict/routing.js`：页面说明长句、路由顺序提示条、搜索占位、`Create Route`、`No Routing Rules` 与空态长句共 6 条
 - [x] 新增 `Routes usage` 动态规则（`0 of 100` → 「路由用量：0 / 100」），`scripts/samples-routing.mjs` 补 7 条回归
 - [x] `View Routing Order`、`History` 两条旧词条已存在（分别来自 v0.44.0 / v0.45.0），截图未生效属旧版脚本；更新到最新版即可
 - [x] 文档：规范升 V1.34；CHANGELOG / README / llms / CITATION / 两个落地页同步 1874 条 / 66 规则与 v0.45.4
 
-## 阶段八十八：时间范围选择器（v0.45.5，2026-12-09）
+## 阶段八十九：时间范围选择器（v0.45.5，2026-12-09）
 
-- [x] `dict/patterns` 新增 `Last N hours / days / minutes` 3 条规则，Caches 页右上角时间下拉（`Last 12 hours` 等）可翻译
+- [x] T-133 `dict/patterns` 新增 `Last N hours / days / minutes` 3 条规则，Caches 页右上角时间下拉（`Last 12 hours` 等）可翻译
 - [x] 抽样补 `Last 12 hours` / `Last 7 days` / `Last 30 days` 3 条；`Last hour` / `Last day` 由既有规则覆盖，避免正则重复
 - [x] 复查截图其余英文（`Caches`、`CDN Caching`、`Cache Hit Rate`、`Purge Cache` 等）均已收录，属旧版脚本未生效；文档同步 1874 / 69
 
-## 阶段八十九：Speed Insights 接入引导页（v0.45.6，2026-12-09）
+## 阶段九十：Speed Insights 接入引导页（v0.45.6，2026-12-09）
 
-- [x] 新增 `src/dict/speed-insights.js`：`Desktop` / `Mobile`、引导说明、`Install our package` / `Add the Next.js component` / `Deploy & Visit your Site`、`@vercel/speed-insights` 安装句、`<SpeedInsights/>` 组件句、首批事件句、30 秒排查长句、文档链接前缀、智能体接入两段长句共 11 条
+- [x] T-134 新增 `src/dict/speed-insights.js`：`Desktop` / `Mobile`、引导说明、`Install our package` / `Add the Next.js component` / `Deploy & Visit your Site`、`@vercel/speed-insights` 安装句、`<SpeedInsights/>` 组件句、首批事件句、30 秒排查长句、文档链接前缀、智能体接入两段长句共 11 条
 - [x] 判定依据：既有 `pricing.js`、`agent.js` 词条针对 Web Analytics（`<Analytics>`、`page views`、`Web Analytics`），与本页 `speed-insights` / `first events` 措辞不同，按页面独立建档
 - [x] 抽样新增 `samples-speed-insights.mjs` 9 条；`check` / `test:dom` / `build` 全绿；1885 词条 / 69 规则
 
-## 阶段九十：登录方式与团队认证（v0.45.7，2026-12-09）
+## 阶段九十一：登录方式与团队认证（v0.45.7，2026-12-09）
 
-- [x] 沿用 `dict/account-danger.js` 补 10 条：`Sign-in Methods` 标题与引导说明、两处 `More options`、双重验证说明、`Authenticator App (TOTP)`、`Enrolled`、`Replace`、`Team Authentication` 与组织团队 / SAML 两段说明
+- [x] T-135 沿用 `dict/account-danger.js` 补 10 条：`Sign-in Methods` 标题与引导说明、两处 `More options`、双重验证说明、`Authenticator App (TOTP)`、`Enrolled`、`Replace`、`Team Authentication` 与组织团队 / SAML 两段说明
 - [x] 新增通行密钥注册计数规则 `(\d+) passkeys? registered`；抽样补入 `samples-pages.mjs` 11 条
 - [x] `check` / `version:check` / `test:dom` / `build` 全绿；1895 词条 / 70 规则
 
-## 阶段九十一：Sign in with Vercel 授权应用列表（v0.45.8，2026-12-09）
+## 阶段九十二：Sign in with Vercel 授权应用列表（v0.45.8，2026-12-09）
 
-- [x] 归入 `dict/integrations.js` 应用管理区块补 6 条：`Sign in with Vercel` 标题、第三方应用登录说明、`Filter...` 占位、`Owned by Vercel` / `Owned by Vercel MCP` 归属、`An MCP client`；MCP 缩写保留原文
+- [x] T-136 归入 `dict/integrations.js` 应用管理区块补 6 条：`Sign in with Vercel` 标题、第三方应用登录说明、`Filter...` 占位、`Owned by Vercel` / `Owned by Vercel MCP` 归属、`An MCP client`；MCP 缩写保留原文
 - [x] 抽样补入 `samples-core.mjs` 6 条；`check` / `version:check` / `test:dom` / `build` 全绿；1901 词条 / 70 规则
 
-## 阶段九十二：账单信息页发票设置（v0.45.9，2026-12-09）
+## 阶段九十三：账单信息页发票设置（v0.45.9，2026-12-09）
 
-- [x] `billing.js` 已满，新建 `dict/billing-invoice.js` 承接发票表单 12 条：发票邮箱接收人、公司名称与发票语言说明、254 / 64 字符数限制、采购订单说明、税号说明
+- [x] T-137 `billing.js` 已满，新建 `dict/billing-invoice.js` 承接发票表单 12 条：发票邮箱接收人、公司名称与发票语言说明、254 / 64 字符数限制、采购订单说明、税号说明
 - [x] 引擎优化：动态规则首字符保序跳过（首命中即停语义不变）；缓存上限改近似 LRU 淘汰最早 20%；打包按行剥离注释与空行，运行时代码零变化
 - [x] 抽样补入 `samples-pages.mjs` 12 条；`check` / `version:check` / `test:dom` / `build` 全绿；1913 词条 / 70 规则
 
-## 阶段九十三：账单条目页（Billing Items）（v0.45.10，2026-12-09）
+## 阶段九十四：账单条目页（Billing Items）（v0.45.10，2026-12-09）
 
-- [x] 新建 `dict/billing-items.js`：个人 / 团队分组标题、查看账单设置按钮、v0 定价页说明句共 5 条静态词条
+- [x] T-138 新建 `dict/billing-items.js`：个人 / 团队分组标题、查看账单设置按钮、v0 定价页说明句共 5 条静态词条
 - [x] 新增团队名占位动态规则 1 条（前往团队账单设置查看详情），归入 `dict/patterns-domain`
 - [x] 抽样补入 `samples-pages.mjs` 7 条；`check` / `version:check` / `test:dom` / `build` 全绿；1918 词条 / 71 规则
 
-## 阶段九十四：发票列表空态（v0.45.11，2026-12-09）
+## 阶段九十五：发票列表空态（v0.45.11，2026-12-09）
 
-- [x] 归入 `dict/billing-invoice.js` 补 Hobby 套餐免费、无账单周期说明长句 1 条静态词条
+- [x] T-139 归入 `dict/billing-invoice.js` 补 Hobby 套餐免费、无账单周期说明长句 1 条静态词条
 - [x] 抽样补入 `samples-pages.mjs` 3 条；`check` / `version:check` / `test:dom` / `build` 全绿；1919 词条 / 71 规则
 
-## 阶段九十五：邀请（Invites）页空态（v0.45.12，2026-12-09）
+## 阶段九十六：邀请（Invites）页空态（v0.45.12，2026-12-09）
 
-- [x] 归入 `dict/account-danger.js` 补邀请标题、管理 Vercel 邀请说明、No Invites Yet 空态标题、团队与组织邀请说明句共 4 条静态词条
+- [x] T-140 归入 `dict/account-danger.js` 补邀请标题、管理 Vercel 邀请说明、No Invites Yet 空态标题、团队与组织邀请说明句共 4 条静态词条
 - [x] 抽样补入 `samples-pages.mjs` 4 条；`check` / `version:check` / `test:dom` / `build` 全绿；1923 词条 / 71 规则
 
-## 阶段九十六：域名列表页（v0.45.13，2026-12-09）
+## 阶段九十七：域名列表页（v0.45.13，2026-12-09）
 
-- [x] 归入 `dict/domain.js` 补页说明句、Add to project 按钮、账户级域名废弃警告标题与说明、搜索占位、Third Party 标签共 6 条静态词条
+- [x] T-141 归入 `dict/domain.js` 补页说明句、Add to project 按钮、账户级域名废弃警告标题与说明、搜索占位、Third Party 标签共 6 条静态词条
 - [x] 抽样补入 `samples-domain.mjs` 7 条；`check` / `version:check` / `test:dom` / `build` 全绿；1929 词条 / 71 规则
 
-## 阶段九十七：继续前往 CDN 弹窗（v0.45.14，2026-12-09）
+## 阶段九十八：继续前往 CDN 弹窗（v0.45.14，2026-12-09）
 
-- [x] 新建 `dict/cdn.js` 承接选择项目继续 / 部署 CDN 模板说明句、Find Project… 占位共 2 条静态词条
+- [x] T-142 新建 `dict/cdn.js` 承接选择项目继续 / 部署 CDN 模板说明句、Find Project… 占位共 2 条静态词条
 - [x] 抽样补入 `samples-pages.mjs` 2 条；`check` / `version:check` / `test:dom` / `build` 全绿；1931 词条 / 71 规则
 
-## 阶段九十八：文档与仓库治理（不升版，2026-12-09）
+## 阶段九十九：文档与仓库治理（不升版，2026-12-09）
 
 - [x] T-143 社区健康文件 `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` / `SECURITY.md` 经 `git mv` 迁入 `.github/`（历史保留），README、`llms.txt`、`.github/ISSUE_TEMPLATE/config.yml`、`docs/seo-geo.md` 与 `.github/CONTRIBUTING.md` 内的相对链接（`../docs/`、`../LICENSE`）同步修正
 - [x] 环境基线：`package.json` 与 lockfile 的 `engines.node` 由 `>=20` 收紧为 `22.x`，消除 Vercel 构建的引擎警告；README「环境要求」同步为 Node.js 22.x
@@ -487,3 +487,12 @@
 - [x] 仓库清洁：删除会话级产物 `.tmp/`（1.7 MB：调试截图、`collected/` 报告、Wiki 克隆与一次性脚本）与已弃用定时任务目录 `.mimocode/`（`.cron-lock` 记录的 PID 已不存在）；`.workbuddy/`（AI 协作记忆）写入 `.gitignore`
 - [x] 规范与日志：`docs/项目规范.md` 升 V1.41（版本槽位补两个落地页、工具链基线 Node 22.x / npm ≥ 10、不入库目录说明、展示页版本展示口径）；`docs/CHANGELOG.md` 补治理条目
 - [x] 词条 / 规则数不变（1931 / 71），版本保持 0.45.14（纯文档与仓库治理，不升版）；`npm run version:check` 通过
+
+## 阶段一百：代码审查修复（v0.45.15，2026-12-09）
+
+- [x] T-144 `src/core/translator.js`：缓存键改为保留大小写的规整原文。原先用小写原文作键，缓存命中不区分大小写，使大小写敏感规则（如 `^Get started with (.+) in seconds\.$`）的译文被 `get started with …` 复用，返回本应保持原文的文本
+- [x] `scripts/build.mjs`：压缩改为块注释 / 模板字符串状态机，只剔除真正的整行注释与空行；原实现按行首 `//` / `/*` / `*` 过滤，模板串跨行时会把代码行当注释删掉。对现有 41 个模块比对输出逐字节一致，产物体积不变
+- [x] `scripts/check.mjs`：禁用写法正则容忍空白变体并覆盖 `outerHTML` 赋值、复合赋值与 `document.writeln`；元素 ID 扫描支持双引号字面量；新增动态规则 `g` / `y` 标记拦截（`lastIndex` 会造成间歇性不命中）
+- [x] 回归：`scripts/samples.mjs` 新增缓存键大小写回归并由 `check.mjs` 调用；回退到旧缓存键实现时断言稳定报「小写变体应返回 null」
+- [x] 面板：`panel.js` 展开宽度回落到 CSS 默认值（不再重复写死 244px）；`panel-store.js` 位置校验改用 `Number.isFinite`
+- [x] 规范升 V1.42（缓存键语义、规则不得带 `g`/`y`、门禁覆盖范围、构建压缩模板感知）；词条 / 规则数不变（1931 / 71）；`check` / `version:check` / `test:dom` / `build` 全绿

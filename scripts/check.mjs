@@ -1,14 +1,14 @@
 /**
  * 校验脚本：语法检查 + 词典完整性 + 翻译引擎抽样
  * path: scripts/check.mjs
- * version: 0.45.2
+ * version: 0.45.15
  */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { MODULES } from './modules.mjs';
-import { SAMPLES, runRuleIndexRegression } from './samples.mjs';
+import { SAMPLES, runRuleIndexRegression, runCacheKeyRegression } from './samples.mjs';
 import { BANNED_TERMS } from './glossary.mjs';
 import { readVersionFile, checkVersionConsistency } from './version.mjs';
 
@@ -73,14 +73,16 @@ async function main() {
   }
 
   // 1.1) 安全与 ID 基线：源码禁用内联执行面；元素 id 统一 vercel-cn- 前缀
+  // 正则统一允许标识符与括号之间存在空白（new Function (…) / eval (…)），
+  // 并覆盖 += 等复合赋值与 outerHTML，避免只写标准写法就能绕过门禁。
   const FORBIDDEN = [
-    { re: /\.innerHTML\s*=/, hint: 'innerHTML 赋值（改用 createElement / textContent）' },
-    { re: /insertAdjacentHTML\(/, hint: 'insertAdjacentHTML' },
-    { re: /document\.write\(/, hint: 'document.write' },
-    { re: /\beval\(/, hint: 'eval' },
-    { re: /new Function\(/, hint: 'new Function' },
+    { re: /\.(?:inner|outer)HTML\s*(?:[+\-*/]?=)/, hint: 'innerHTML / outerHTML 赋值（改用 createElement / textContent）' },
+    { re: /insertAdjacentHTML\s*\(/, hint: 'insertAdjacentHTML' },
+    { re: /document\.write(?:ln)?\s*\(/, hint: 'document.write' },
+    { re: /\beval\s*\(/, hint: 'eval' },
+    { re: /new\s+Function\s*\(/, hint: 'new Function' },
   ];
-  const ID_PATTERN = /id:\s*'([^']+)'/g;
+  const ID_PATTERN = /id:\s*['"]([^'"]+)['"]/g;
   for (const name of SRC) {
     const code = await readFile(join(root, 'src', name + '.js'), 'utf8');
     for (const rule of FORBIDDEN) {
@@ -175,6 +177,9 @@ async function main() {
     if (Object.prototype.toString.call(p.test) !== '[object RegExp]') {
       console.error(`✗ 规则 #${i} 缺少正则`);
       errors++;
+    } else if (p.test.global || p.test.sticky) {
+      console.error(`✗ 规则 #${i} 带 g / y 标记：test / replace 会保留 lastIndex，导致间歇性不命中`);
+      errors++;
     } else if (patternSources.has(p.test.source)) {
       console.error(`✗ 规则 #${i} 与已有规则正则重复: ${p.test.source}`);
       errors++;
@@ -208,6 +213,12 @@ async function main() {
   // 3.1) 动态规则首字符索引回归（规范 §9.6：修 bug 必补回归）
   // 由 samples.mjs 注入临时规则并在 finally 中移除、clearCache，规则计数不受影响。
   for (const msg of runRuleIndexRegression(ns)) {
+    console.error(`✗ ${msg}`);
+    errors++;
+  }
+
+  // 3.2) 缓存键大小写回归：大小写敏感规则不得被另一种大小写的缓存结果命中
+  for (const msg of runCacheKeyRegression(ns)) {
     console.error(`✗ ${msg}`);
     errors++;
   }

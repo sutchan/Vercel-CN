@@ -1,7 +1,7 @@
 /**
  * 打包脚本：按依赖顺序合并 src/ 模块，生成单文件油猴脚本 dist/vercel-cn.user.js
  * path: scripts/build.mjs
- * version: 0.45.10
+ * version: 0.45.15
  *
  * 版本号从根目录 VERSION 读取（唯一权威来源），注入脚本头 @version。
  * 体积优化：按行剥离源码注释与空行（保留用户脚本头），不改变任何运行时代码。
@@ -43,19 +43,54 @@ function header(version) {
 `;
 }
 
-// 按行剥离注释与空行：整行 //、/*、*、*/ 均为注释；运行时代码不含行首注释。
-// 先把源文件的 CRLF / CR 归一为 LF，保证产物换行符与源文件风格无关：
-// 部分 src/ 文件在 Windows 检出时为 CRLF，若原样拼接会让 dist 出现混合换行，
-// 进而在 core.autocrlf=true 的本地与 CI(Linux, LF) 之间产生整文件 diff 漂移。
+// 按行剥离整行注释与空行，行内内容（含行尾注释）一律保留。
+// 不能只看行首字符：模板字符串可跨行，行首位于模板内部时即使以 // 或 * 开头
+// 也是运行时代码，按注释删除会直接破坏产物；块注释体则用跨行状态识别。
+// 同时把 CRLF / CR 归一为 LF：部分源文件在 Windows 检出为 CRLF，原样拼接会让
+// 产物出现混合换行，进而在 core.autocrlf=true 的本地与 CI(Linux, LF) 之间产生整文件 diff 漂移。
 function compact(source) {
-  return source
-    .replace(/\r\n?/g, '\n')
-    .split('\n')
-    .filter((line) => {
-      const s = line.trim();
-      return s && !s.startsWith('//') && !s.startsWith('/*') && !s.startsWith('*');
-    })
-    .join('\n');
+  const lines = source.replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  let inBlock = false;
+  let inTemplate = false;
+  for (const line of lines) {
+    if (inBlock) {
+      if (line.includes('*/')) inBlock = false;
+      continue;
+    }
+    if (inTemplate) {
+      out.push(line);
+      inTemplate = toggleTemplate(line, true);
+      continue;
+    }
+    const s = line.trim();
+    if (!s) continue;
+    if (s.startsWith('//')) continue;
+    if (s.startsWith('/*')) {
+      if (!s.includes('*/')) inBlock = true;
+      continue;
+    }
+    out.push(line);
+    inTemplate = toggleTemplate(line, false);
+  }
+  return out.join('\n');
+}
+
+// 统计未转义反引号，返回本行结束后是否仍位于模板字符串内
+function toggleTemplate(line, inside) {
+  let escaped = false;
+  for (const ch of line) {
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (ch === '\\') {
+      escaped = true;
+      continue;
+    }
+    if (ch === '`') inside = !inside;
+  }
+  return inside;
 }
 
 async function main() {

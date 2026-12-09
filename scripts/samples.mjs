@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例聚合器：对 check.mjs 保持 SAMPLES 契约不变
  * path: scripts/samples.mjs
- * version: 0.45.2
+ * version: 0.45.15
  *
  * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights。
  * 注：≤200 行的子模块上限只约束 src/ 词典文件（项目规范 §6），抽样脚本按用例规模增长，不受该门禁限制。
@@ -54,6 +54,44 @@ export function runRuleIndexRegression(ns) {
     const idx = patterns.indexOf(tempRule);
     if (idx !== -1) patterns.splice(idx, 1);
     ns.translator.clearCache(); // 恢复干净索引与缓存
+  }
+  return failures;
+}
+
+/**
+ * 缓存键大小写回归（对应 src/core/translator.js 的 cacheKey）。
+ *
+ * 背景：词条查询大小写不敏感，但动态规则按原文大小写匹配。若缓存键用
+ * 小写原文，先翻译 "Cache probe alpha ok" 后，小写变体会直接命中缓存，
+ * 返回一个本不该命中的译文。缓存键必须保留原文大小写。
+ *
+ * @param {object} ns window.VercelCN（check.mjs 的沙箱命名空间）
+ * @returns {string[]} 失败信息；空数组表示通过
+ */
+export function runCacheKeyRegression(ns) {
+  const failures = [];
+  const patterns = ns.dictionary.patterns;
+  const tempRule = {
+    test: /^Cache probe (\w+) ok$/,
+    'zh-CN': '缓存探针 $1 正常',
+    'zh-TW': '快取探針 $1 正常',
+  };
+  try {
+    patterns.unshift(tempRule);
+    ns.translator.clearCache();
+    const upper = ns.translator.translate('Cache probe alpha ok', 'zh-CN');
+    if (upper !== '缓存探针 alpha 正常') {
+      failures.push(`缓存键回归: 大写原文期望 "缓存探针 alpha 正常"，实际 "${upper}"`);
+    }
+    // 小写变体不匹配大小写敏感规则，不得复用上一步的缓存
+    const lower = ns.translator.translate('cache probe alpha ok', 'zh-CN');
+    if (lower !== null) {
+      failures.push(`缓存键回归: 小写变体应返回 null（规则大小写敏感），实际 "${lower}"`);
+    }
+  } finally {
+    const idx = patterns.indexOf(tempRule);
+    if (idx !== -1) patterns.splice(idx, 1);
+    ns.translator.clearCache();
   }
   return failures;
 }

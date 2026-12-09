@@ -3605,7 +3605,7 @@
       const src = text.trim().replace(/\s+/g, ' ');
       if (!src) return null;
       const key = src.toLowerCase();
-      const cacheKey = key + '\u0000' + lang;
+      const cacheKey = src + '\u0000' + lang;
       if (cache.has(cacheKey)) return cache.get(cacheKey);
       let result = null;
       ensureLowerEntries();
@@ -3864,7 +3864,7 @@
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
   'use strict';
-  const isNum = (v) => typeof v === 'number' && isFinite(v);
+  const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
   ns.panelStore = {
     load() {
       const def = { enabled: true, lang: ns.config.DEFAULT_LANG, collapsed: false, pos: null };
@@ -4107,7 +4107,7 @@
       const label = collapsed ? '展开面板' : '收起面板';
       ui.collapse.title = label;
       ui.collapse.setAttribute('aria-label', label);
-      ui.host.style.width = collapsed ? 'auto' : '244px';
+      ui.host.style.width = collapsed ? 'auto' : ''; // 展开时回落到 CSS 宽度，避免与样式表重复写死 244px
       ns.panelMove.clamp(ui.host);
       ns.panel._renderLangButtons(s.lang);
     },

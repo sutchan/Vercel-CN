@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 翻译引擎模块
  * path: src/core/translator.js
- * version: 0.45.10
+ * version: 0.45.15
  *
  * 职责：词典/规则查询 + 日期本地化 + 命中缓存 + 外部 API 扩展点。
  * 仅做同步查词典（当前版本），异步 API 兜底作为扩展预留。
@@ -122,7 +122,10 @@
       if (!src) return null;
 
       const key = src.toLowerCase();
-      const cacheKey = key + '\u0000' + lang;
+      // 缓存键保留原始大小写：词条查询本身大小写不敏感（走小写索引），
+      // 但动态规则按原文大小写匹配，用 key 作缓存键会让 "get started with…"
+      // 命中 "Get started with…" 的缓存结果，返回本不该翻译的文本。
+      const cacheKey = src + '\u0000' + lang;
       if (cache.has(cacheKey)) return cache.get(cacheKey);
 
       let result = null;
