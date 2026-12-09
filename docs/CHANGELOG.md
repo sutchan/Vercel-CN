@@ -43,6 +43,15 @@ Caches 缓存管理页：
 - `dict-observe` 补 ISR 缓存、缓存命中率 2 条指标短词；`dict-pricing` 补缓存顺序按钮、清除缓存 / 历史记录页签、缓存标签 / 原始图片 / 全部内容选项、清除按钮，以及层级说明、运行时空态、编程清除说明、清除提问与三类选项副标长句共 16 条静态词条
 - 合并 `Purge Cache` / `Purge cache` 大小写重复键（引擎大小写不敏感查询，保留单键覆盖两种渲染）；`scripts/samples-pages.mjs` 补 18 条回归用例；最终规模 1861 条 / 64 规则
 
+## [0.45.6] - 2026-12-09
+
+Speed Insights 接入引导页：
+
+- 新增 `src/dict/speed-insights.js`：设备页签 `Desktop` / `Mobile`、引导说明、三步卡片（安装包 / SpeedInsights 组件 / 部署访问）、30 秒无数据排查长句、文档链接前缀、智能体自动接入两段长句共 11 条
+- 与 Web Analytics 引导页关键词不同（`@vercel/speed-insights`、`<SpeedInsights/>`、`first events`），故独立子模块而非复用既有词条
+- 抽样用例新增 `scripts/samples-speed-insights.mjs`（9 条），聚合器接入第 5 段
+- 文档同步：1885 条 / 69 规则，26 个词典子模块（24 业务域 + 2 动态规则）
+
 ## [0.45.5] - 2026-12-09
 
 缓存 / 观测页的时间范围选择器：

@@ -428,3 +428,9 @@
 - [x] `dict/patterns` 新增 `Last N hours / days / minutes` 3 条规则，Caches 页右上角时间下拉（`Last 12 hours` 等）可翻译
 - [x] 抽样补 `Last 12 hours` / `Last 7 days` / `Last 30 days` 3 条；`Last hour` / `Last day` 由既有规则覆盖，避免正则重复
 - [x] 复查截图其余英文（`Caches`、`CDN Caching`、`Cache Hit Rate`、`Purge Cache` 等）均已收录，属旧版脚本未生效；文档同步 1874 / 69
+
+## 阶段八十九：Speed Insights 接入引导页（v0.45.6，2026-12-09）
+
+- [x] 新增 `src/dict/speed-insights.js`：`Desktop` / `Mobile`、引导说明、`Install our package` / `Add the Next.js component` / `Deploy & Visit your Site`、`@vercel/speed-insights` 安装句、`<SpeedInsights/>` 组件句、首批事件句、30 秒排查长句、文档链接前缀、智能体接入两段长句共 11 条
+- [x] 判定依据：既有 `pricing.js`、`agent.js` 词条针对 Web Analytics（`<Analytics>`、`page views`、`Web Analytics`），与本页 `speed-insights` / `first events` 措辞不同，按页面独立建档
+- [x] 抽样新增 `samples-speed-insights.mjs` 9 条；`check` / `test:dom` / `build` 全绿；1885 词条 / 69 规则
