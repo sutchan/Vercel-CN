@@ -9,8 +9,8 @@
 为 https://vercel.com/ 提供 Tampermonkey 油猴脚本，实现界面文案实时中文化（简体 / 繁体 / 英文）。
 
 - 交付形态：单文件 `dist/vercel-cn.user.js`，`@grant none`，离线、零依赖
-- 翻译来源：内置词典（24 个词典子模块 = 22 业务域 + 动态规则，1863 词条 / 65 规则）+ 日期本地化
-- 当前版本：0.45.2（唯一权威为根目录 `VERSION`）
+- 翻译来源：内置词典（25 个词典子模块 = 23 业务域 + 动态规则，1874 词条 / 66 规则）+ 日期本地化
+- 当前版本：0.45.4（唯一权威为根目录 `VERSION`）
 - 技术方案、目录结构、模块契约、质量门禁：见 `docs/项目规范.md`
 
 ## 当前任务
@@ -109,8 +109,10 @@
 | T-125 | 已完成 | CDN 观测页：路由顺序按钮、CDN 缓存 / 命中率 / 缓存未命中 / 绕过缓存 / 错误率 (5xx) / TTFB (p90) 指标与页说明、升级引导长句共 9 条静态词条；新增分钟 / 小时 / 天时间范围下拉 4 条动态规则；1843 词条 / 64 规则（v0.44.0） |
 | T-126 | 已完成 | Caches 缓存管理页：缓存层级卡片（ISR 缓存 / 缓存命中率）、缓存顺序按钮、清除缓存 / 历史记录页签、缓存标签 / 原始图片 / 全部内容选项、清除按钮及层级说明、运行时空态、编程清除说明、清除提问与三类选项副标长句共 18 条静态词条；指标短词归 dict-observe，短标题与长句归 dict-pricing；1861 词条 / 64 规则（v0.45.0） |
 | T-127 | 已完成 | 展示页深色 / 浅色主题切换：CSS 变量双主题，默认跟随系统、手动选择持久化到 localStorage，导航新增日月切换按钮与防闪烁首屏脚本，浅色配色全量适配；词典 / 规则数不变，1861 词条 / 64 规则（v0.45.2） |
-| T-128 | 已完成 | 域名详情抽屉：DNS 传播提示句与 Learn about DNS propagation 链接、`View DNS Records & More for <domain>` 动态规则、307 / 308 重定向规则归位共 2 条词条 + 1 条规则；根因修复 scanner 对原生 `select` 的 `option` 文案放行（仅改文本、不改 value），`Production` 等环境选项随词条生效；`dict-patterns.js` 超 200 行，拆出 `dict-patterns-domain`；samples 拆出 `samples-domain.mjs`；DOM 回归补 select 选项断言；1863 词条 / 65 规则（v0.45.2） |
-| T-130 | 已完成 | `src/` 源码子目录分组：`core/` `dict/` `scan/` `panel/`，modules.mjs 清单键改子目录路径，合并顺序与词典契约不变；dom-test 复用统一清单；规范升 V1.33；纯结构重构未切版本，产物功能零变化，1863 词条 / 65 规则 |
+| T-128 | 已完成 | 域名详情抽屉：DNS 传播提示句与 Learn about DNS propagation 链接、`View DNS Records & More for <domain>` 动态规则、307 / 308 重定向规则归位共 2 条词条 + 1 条规则；根因修复 scanner 对原生 `select` 的 `option` 文案放行（仅改文本、不改 value），`Production` 等环境选项随词条生效；`dict-patterns.js` 超 200 行，拆出 `dict-patterns-domain`；samples 拆出 `samples-domain.mjs`；DOM 回归补 select 选项断言；1874 词条 / 66 规则（v0.45.2） |
+| T-130 | 已完成 | `src/` 源码子目录分组：`core/` `dict/` `scan/` `panel/`，modules.mjs 清单键改子目录路径，合并顺序与词典契约不变；dom-test 复用统一清单；规范升 V1.33；纯结构重构未切版本，产物功能零变化，1874 词条 / 66 规则 |
+| T-131 | 已完成 | 账户设置底部卡片：新增 `dict/account-danger.js` 子模块，补入门提示重置（Reset Tips / 错过提示 / 重新出现说明）3 条与删除个人账户长句、Delete Personal Account 按钮 2 条；1874 词条 / 66 规则（v0.45.4） |
+| T-132 | 已完成 | 路由规则页：页面说明长句、路由顺序提示条、搜索占位、Create Route 按钮、No Routing Rules 空态标题与空态长句共 6 条静态词条；新增 Routes usage 动态规则 1 条；新增 `dict/routing` 子模块与 `samples-routing.mjs`；1874 词条 / 66 规则（v0.45.4） |
 
 ## 后续增强（backlog，暂不实施）
 

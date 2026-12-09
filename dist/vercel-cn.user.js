@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.2
+// @version      0.45.4
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1730,6 +1730,47 @@
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：路由规则（Routing Rules）
+ * path: src/dict/routing.js
+ * version: 0.45.4
+ *
+ * CDN 边缘路由规则页：页面说明、路由顺序提示条、路由用量、搜索占位、新建按钮与空态长句。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add(
+    {
+      'Manage CDN routing rules that execute at the edge. These rules override any rules defined in the deployment.': {
+        'zh-CN': '管理在边缘执行的 CDN 路由规则。这些规则会覆盖部署中定义的任何规则。',
+        'zh-TW': '管理在邊緣執行的 CDN 路由規則。這些規則會覆寫部署中定義的任何規則。',
+      },
+      'View the full routing order to understand how routing rules are evaluated.': {
+        'zh-CN': '查看完整的路由顺序，了解路由规则是如何被评估的。',
+        'zh-TW': '檢視完整的路由順序，了解路由規則是怎麼被評估的。',
+      },
+      'Search by name, description, or path...': {
+        'zh-CN': '按名称、描述或路径搜索...',
+        'zh-TW': '依名稱、描述或路徑搜尋...',
+      },
+      'Create Route': { 'zh-CN': '创建路由', 'zh-TW': '新增路由' },
+      'No Routing Rules': { 'zh-CN': '暂无路由规则', 'zh-TW': '尚無路由規則' },
+      'There are no routes defined yet for this project. Get started by creating a route and defining your traffic rules.': {
+        'zh-CN': '此项目尚未定义任何路由。先创建一条路由并设置流量规则即可开始。',
+        'zh-TW': '此專案尚未定義任何路由。先建立一條路由並設定流量規則即可開始。',
+      },
+    },
+    [
+      {
+        test: /^Routes usage: (\d+) of (\d+)$/i,
+        'zh-CN': '路由用量：$1 / $2',
+        'zh-TW': '路由用量：$1 / $2',
+      },
+    ]
+  );
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
  * Vercel 中文翻译油猴脚本 — 词典子模块：集成 / 市场 / 存储接入
  * path: src/dict/integrations.js
  * version: 0.45.2
@@ -3096,6 +3137,37 @@
     'All Team Roles': { 'zh-CN': '所有团队角色', 'zh-TW': '所有團隊角色' },
     '2FA Status': { 'zh-CN': '双重验证状态', 'zh-TW': '雙重驗證狀態' },
     'Date': { 'zh-CN': '日期', 'zh-TW': '日期' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+
+/**
+ * Vercel 中文翻译油猴脚本 — 词典子模块：账户偏好重置与危险操作
+ * path: src/dict/account-danger.js
+ * version: 0.45.3
+ *
+ * 覆盖 /account/settings 底部：入门提示（onboarding tips）重置、个人账户删除。
+ */
+((ns) => {
+  'use strict';
+
+  ns.dictionary.add({
+    // ── 入门提示重置 ──
+    'Reset Tips': { 'zh-CN': '重置提示', 'zh-TW': '重設提示' },
+    'See onboarding tips you might have missed.': {
+      'zh-CN': '查看你可能错过的入门提示。',
+      'zh-TW': '查看你可能錯過的入門提示。',
+    },
+    'Resetting will make all onboarding tips re-appear.': {
+      'zh-CN': '重置后，所有入门提示将重新出现。',
+      'zh-TW': '重設後，所有入門提示將重新出現。',
+    },
+
+    // ── 删除个人账户 ──
+    'Permanently remove your Personal Account and all of its contents from the Vercel platform. This action is not reversible, so please continue with caution.': {
+      'zh-CN': '永久从 Vercel 平台移除你的个人账户及其全部内容。此操作不可撤销，请谨慎继续。',
+      'zh-TW': '永久從 Vercel 平台移除你的個人帳戶及其全部內容。此操作不可撤銷，請謹慎繼續。',
+    },
+    'Delete Personal Account': { 'zh-CN': '删除个人账户', 'zh-TW': '刪除個人帳戶' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 

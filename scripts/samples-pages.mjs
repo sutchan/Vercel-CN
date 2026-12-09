@@ -192,4 +192,11 @@ export const SAMPLES_PAGES = [
   ['Cached responses associated with a specific user-defined tag.', 'zh-TW', '與特定使用者自訂標籤關聯的快取回應。'],
   ['Image optimization transformed images based on original source image URL.', 'zh-CN', '基于原始图片 URL 经图像优化转换后的图片。'],
   ['Purge all cached data and force revalidation across this entire project.', 'zh-TW', '清除所有快取資料，並強制對整個專案重新驗證。'],
+
+  // 账户设置底部：提示重置与删除个人账户
+  ['Reset Tips', 'zh-CN', '重置提示'],
+  ['See onboarding tips you might have missed.', 'zh-TW', '查看你可能錯過的入門提示。'],
+  ['Resetting will make all onboarding tips re-appear.', 'zh-CN', '重置后，所有入门提示将重新出现。'],
+  ['Permanently remove your Personal Account and all of its contents from the Vercel platform. This action is not reversible, so please continue with caution.', 'zh-CN', '永久从 Vercel 平台移除你的个人账户及其全部内容。此操作不可撤销，请谨慎继续。'],
+  ['Delete Personal Account', 'zh-TW', '刪除個人帳戶'],
 ];

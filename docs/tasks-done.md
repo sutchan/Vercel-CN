@@ -411,3 +411,14 @@
 - [x] 文档：规范升 V1.33（目录树 / 依赖顺序 / 词典条款）；README、术语表、urls.mjs scope 标签、nextjs-migration 路径口径同步；产物 `path:` 注释随源码路径更新，功能代码零变化，1863 词条 / 65 规则不变
 - [x] 门禁：`check` / `version:check` / `test:dom` / `build` 全绿；产物与重构前仅文件头注释行差异
 
+## 阶段八十六：账户设置底部卡片词条（v0.45.3，2026-12-09）
+
+- [x] T-131 新增 `dict/account-danger.js` 子模块承接账户偏好重置与删除个人账户；入门提示重置 3 条：`Reset Tips`、`See onboarding tips you might have missed.`、`Resetting will make all onboarding tips re-appear.`；删除个人账户长句 1 条与 `Delete Personal Account` 按钮 1 条
+- [x] 抽样用例补入 `scripts/samples-pages.mjs`；`Used when interacting with the Vercel API.` 既有收录（nav 域），未重复补；门禁 `check` / `version:check` / `test:dom` / `build` 全绿；1868 词条 / 65 规则
+
+## 阶段八十七：CDN 路由规则页（v0.45.4，2026-12-09）
+
+- [x] 新增 `src/dict/routing.js`：页面说明长句、路由顺序提示条、搜索占位、`Create Route`、`No Routing Rules` 与空态长句共 6 条
+- [x] 新增 `Routes usage` 动态规则（`0 of 100` → 「路由用量：0 / 100」），`scripts/samples-routing.mjs` 补 7 条回归
+- [x] `View Routing Order`、`History` 两条旧词条已存在（分别来自 v0.44.0 / v0.45.0），截图未生效属旧版脚本；更新到最新版即可
+- [x] 文档：规范升 V1.34；CHANGELOG / README / llms / CITATION / 两个落地页同步 1874 条 / 66 规则与 v0.45.4

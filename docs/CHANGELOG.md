@@ -43,6 +43,22 @@ Caches 缓存管理页：
 - `dict-observe` 补 ISR 缓存、缓存命中率 2 条指标短词；`dict-pricing` 补缓存顺序按钮、清除缓存 / 历史记录页签、缓存标签 / 原始图片 / 全部内容选项、清除按钮，以及层级说明、运行时空态、编程清除说明、清除提问与三类选项副标长句共 16 条静态词条
 - 合并 `Purge Cache` / `Purge cache` 大小写重复键（引擎大小写不敏感查询，保留单键覆盖两种渲染）；`scripts/samples-pages.mjs` 补 18 条回归用例；最终规模 1861 条 / 64 规则
 
+## [0.45.4] - 2026-12-09
+
+路由规则（Routing Rules）页：
+
+- 新增 `src/dict/routing.js` 子模块：页面说明长句（边缘执行的 CDN 路由规则、覆盖部署内规则）、路由顺序提示条与 `View Routing Order`、搜索占位、`Create Route` 按钮、`No Routing Rules` 空态标题与三段空态长句共 6 条词条
+- 新增规则 `/^Routes usage: (\d+) of (\d+)$/` → 「路由用量：$1 / $2」
+- 抽样用例新增 `scripts/samples-routing.mjs`（7 条），`scripts/samples.mjs` 聚合第 4 段
+- 文档：README、`llms.txt`、`CITATION.cff`、`site/index.html`、`docs/index.html` 同步 1874 条 / 66 规则与 v0.45.4
+
+## [0.45.3] - 2026-12-09
+
+账户设置底部卡片：
+
+- 新增 `dict/account-danger.js` 子模块承接账户偏好重置与删除个人账户词条；`Reset Tips`、`See onboarding tips you might have missed.`、`Resetting will make all onboarding tips re-appear.` 共 3 条入门提示重置文案，以及删除个人账户说明长句、`Delete Personal Account` 按钮共 2 条
+- 抽样用例补入 `scripts/samples-pages.mjs`；最终规模 1868 条 / 65 规则
+
 ## [0.45.2] - 2026-12-08
 
 域名详情抽屉与 `select` 选项翻译：
