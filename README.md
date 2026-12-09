@@ -199,7 +199,7 @@ npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录�
 ### 环境要求
 
 - Node.js 22.x（`package.json` `engines` 固定；CI 使用 Node 22）
-- npm ≥ 10（随 Node 20+ 附带）
+- npm ≥ 10（Node.js 22 附带 npm 10.x）
 - 依赖仅 `jsdom`（`devDependencies`，DOM 回归测试用）；`build` / `check` 本身零依赖，跳过 `npm ci` 也能直接跑
 
 ### 扩展词典

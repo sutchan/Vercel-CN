@@ -18,8 +18,13 @@
 - 仓库页 SEO/GEO：README 按「定义 → 与浏览器翻译对比 → 安装 → 使用 → 覆盖范围 → FAQ → 机器可读事实表」重构；新增 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`CITATION.cff`、`llms.txt`、Issue / PR 模板、`docs/index.html` Pages 落地页（含 SoftwareApplication 与 FAQPage 结构化数据）、`docs/assets/social-preview.png`（1280×640）与 `docs/seo-geo.md`（基线、关键词矩阵、评估口径）
 - 仓库设置上线：About 中英双语描述（230 字符）、15 个 Topics、Website 指向 Pages、社交预览上传、Wiki 启用并落 5 页、Pages 以 `main` / `docs` 启用、`v0.29.2` Release 结构化正文
 - 文档全面同步（2026-12-08）：`docs/项目规范.md` 升 V1.27（文档体系补模板与 `docs/assets/`、新增对外元信息同步条款、版本槽位补 `CITATION.cff`、可见性表述与现状对齐、验收清单增加文档一致性项）；`llms.txt` 补 Pages / Wiki / Release 与方案文档入口；`CITATION.cff` 补 `date-released` 并把主页指向 Pages；README 相关链接补项目主页与 `llms.txt`；任务 T-98 / T-99 / T-100 归档
-- 文档批次本身不含功能与词条变化；同批功能发布见 [0.29.3]
 - 文档同步（2026-12-08）：展示页 `site/index.html` 与 Pages 落地页 `docs/index.html` 的词典规模、软件版本对齐到 0.45.0 / 1861 条 / 64 规则；`docs/tasks-done.md` 阶段八十一的规范版本更正为 V1.31
+- 仓库治理（2026-12-09）：社区健康文件 `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` / `SECURITY.md` 经 `git mv` 迁入 `.github/`（保留历史），README、`llms.txt`、Issue 模板配置、`docs/seo-geo.md` 与 `.github/CONTRIBUTING.md` 内的相对链接同步修正
+- 环境基线（2026-12-09）：`package.json` 的 `engines.node` 由 `>=20` 收紧为 `22.x`，消除 Vercel 构建的引擎警告；README「环境要求」同步为 Node.js 22.x
+- 版本槽位（2026-12-09）：`version:check` 新增 `site/index.html` 与 `docs/index.html` 的 JSON-LD `"softwareVersion"` 槽位（只校验不改写）；展示页删除运行时用 GitHub Release `tag_name` 覆盖 `#stat-version` 的逻辑，改为只读构建期槽位，避免 Release 滞后于 `VERSION` 时页面显示失真版本号
+- 仓库清洁（2026-12-09）：清理会话级产物 `.tmp/`（1.7 MB：调试截图、`collected/` 报告、Wiki 克隆与一次性脚本）与已弃用的定时任务目录 `.mimocode/`（`.cron-lock` 记录的进程已不存在）；`.workbuddy/`（AI 协作记忆）纳入 `.gitignore`，与 `node_modules/`、`.tmp/` 一并排除
+- 规范：`docs/项目规范.md` 升 V1.41（版本槽位补两个落地页、工具链基线 Node 22.x / npm ≥ 10、不入库目录说明、展示页版本展示口径）
+- 治理批次不含功能与词条变化；同批功能发布见 [0.29.3]
 
 ### 工具链健壮性（不升版）
 

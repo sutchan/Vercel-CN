@@ -210,7 +210,7 @@ file docs/assets/social-preview.png   # macOS/Linux
 | 指标 | 优化前 | 优化后 | 采集日期 |
 |---|---|---|---|
 | 页面 title | 纯英文描述 | 中英双语描述（`GitHub - sutchan/Vercel-cn: 把 vercel.com 界面… · GitHub`） | 2026-12-07 |
-| About 描述 | 纯英文 | 中英双语，中文关键词前置（含「中文翻译 / 油猴脚本 / 1529 条离线词典」） | 2026-12-07 |
+| About 描述 | 纯英文 | 中英双语，中文关键词前置（含「中文翻译 / 油猴脚本 / 1529 条离线词典」） | 2026-12-07（词条数已增长，线上 About 数值待按当前口径复核，见 `docs/tasks.md` backlog） |
 | Topics 数量 | 0 | 15 | 2026-12-07 |
 | Website 字段 | 空 | https://sutchan.github.io/Vercel-cn/ | 2026-12-07 |
 | Social preview | 默认 | 自制 1280×640 卡片（Settings 预览已生效） | 2026-12-07 |

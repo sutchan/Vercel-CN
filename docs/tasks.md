@@ -123,11 +123,13 @@
 | T-140 | 已完成 | 邀请（Invites）页空态：邀请标题、管理 Vercel 邀请说明、No Invites Yet 空态标题、团队与组织邀请说明句共 4 条静态词条；归入 `dict/account-danger.js`；1923 词条 / 71 规则（v0.45.12） |
 | T-141 | 已完成 | 域名列表页：页说明句、Add to project 按钮、账户级域名废弃警告标题与说明、搜索占位、Third Party 标签共 6 条静态词条；归入 `dict/domain.js`；1929 词条 / 71 规则（v0.45.13） |
 | T-142 | 已完成 | 继续前往 CDN 弹窗：选择项目继续 / 部署 CDN 模板说明句、Find Project… 占位共 2 条静态词条；新建 `dict/cdn.js` 子模块；1931 词条 / 71 规则（v0.45.14） |
+| T-143 | 已完成 | 文档与仓库治理：社区健康文件迁入 `.github/` 并修正全站链接；`engines.node` 收紧为 `22.x`；版本槽位补两个落地页 `softwareVersion` 并移除展示页运行时 Release tag 覆盖；清理 `.tmp/` 与 `.mimocode/`，`.workbuddy/` 纳入 `.gitignore`；规范升 V1.41；词条 / 规则数不变，1931 词条 / 71 规则（不升版） |
 
 ## 后续增强（backlog，暂不实施）
 
 - [ ] 外部翻译 API 兜底（未命中词典时）
 - [ ] 词典在线更新 / 用户自定义词典
+- [ ] GitHub About 描述中的词典条数需按当前口径复核：`docs/seo-geo.md` §6.5 记录的线上 About 为「1529 条离线词典」，当前实为 1931 条，宜改为不写死数字或更新为当前值（平台侧人工操作）
 - [ ] T-129 展示页迁移 Next.js：方案与 Blob 选型见 `docs/nextjs-migration.md`；已确认以 Next 源码承接、落点 `src/site/`（与脚本打包源隔离）、App Router；待拍板渲染形态（静态导出 / SSR-ISR / 混合）、迁移范围（仅 `site/` / 含 `docs/` 落地页）、Blob 交付深度后立项；现网 `site/index.html` 在 Next 工程 CI 构建与主题/统计验证通过前保持可用
 
 ## 任务流转

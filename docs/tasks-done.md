@@ -477,3 +477,13 @@
 
 - [x] 新建 `dict/cdn.js` 承接选择项目继续 / 部署 CDN 模板说明句、Find Project… 占位共 2 条静态词条
 - [x] 抽样补入 `samples-pages.mjs` 2 条；`check` / `version:check` / `test:dom` / `build` 全绿；1931 词条 / 71 规则
+
+## 阶段九十八：文档与仓库治理（不升版，2026-12-09）
+
+- [x] T-143 社区健康文件 `CONTRIBUTING.md` / `CODE_OF_CONDUCT.md` / `SECURITY.md` 经 `git mv` 迁入 `.github/`（历史保留），README、`llms.txt`、`.github/ISSUE_TEMPLATE/config.yml`、`docs/seo-geo.md` 与 `.github/CONTRIBUTING.md` 内的相对链接（`../docs/`、`../LICENSE`）同步修正
+- [x] 环境基线：`package.json` 与 lockfile 的 `engines.node` 由 `>=20` 收紧为 `22.x`，消除 Vercel 构建的引擎警告；README「环境要求」同步为 Node.js 22.x
+- [x] 版本槽位：`scripts/version.mjs` 的 `collectVersionSlots()` 纳入 `site/index.html` 与 `docs/index.html` 的 JSON-LD `softwareVersion`（只校验不改写）；展示页删除 `paint()` 中用 `releases[0].tag_name` 覆盖 `#stat-version` 的逻辑，刷新时间改标「统计更新于」，避免最新 Release 滞后于 `VERSION` 时显示失真版本号
+- [x] 无障碍：两个落地页补齐 `:focus-visible` 焦点样式、`prefers-reduced-motion` 减弱动画与 `.visually-hidden` 跳转正文链接（移除内联样式）
+- [x] 仓库清洁：删除会话级产物 `.tmp/`（1.7 MB：调试截图、`collected/` 报告、Wiki 克隆与一次性脚本）与已弃用定时任务目录 `.mimocode/`（`.cron-lock` 记录的 PID 已不存在）；`.workbuddy/`（AI 协作记忆）写入 `.gitignore`
+- [x] 规范与日志：`docs/项目规范.md` 升 V1.41（版本槽位补两个落地页、工具链基线 Node 22.x / npm ≥ 10、不入库目录说明、展示页版本展示口径）；`docs/CHANGELOG.md` 补治理条目
+- [x] 词条 / 规则数不变（1931 / 71），版本保持 0.45.14（纯文档与仓库治理，不升版）；`npm run version:check` 通过
