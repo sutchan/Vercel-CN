@@ -33,9 +33,12 @@
       if (!trimmed) continue;
       const translated = ns.translator.translate(trimmed, ns.scanner.lang);
       if (translated === null || translated === trimmed) continue;
+      // 与文本通道一致：只替换正文，保留属性值的首尾空白
+      const idx = value.indexOf(trimmed);
+      const out = value.slice(0, idx) + translated + value.slice(idx + trimmed.length);
       if (!store) store = {};
-      store[attr] = { src: value, out: translated };
-      el.setAttribute(attr, translated);
+      store[attr] = { src: value, out };
+      el.setAttribute(attr, out);
     }
     if (store) ns.scanner.attrOriginals.set(el, store);
     else ns.scanner.attrOriginals.delete(el);

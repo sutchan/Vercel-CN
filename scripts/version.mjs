@@ -3,8 +3,9 @@
  * path: scripts/version.mjs
  * version: 0.45.2
  *
- * 下游槽位由 VERSION 派生：package.json、package-lock.json、构建产物 @version、当前文档版本。
- * 历史 CHANGELOG 与归档任务不回填版本。
+ * 下游槽位由 VERSION 派生：package.json、package-lock.json、构建产物 @version、README/tasks 当前版本、CITATION.cff、两个展示页版本号。
+ * check 会校验全部受管槽位一致；sync 只负责可安全自动改写的 package.json 与锁文件，
+ * README/tasks/CITATION/展示页属人工维护槽位，由发布流程同步。历史 CHANGELOG 与归档任务不回填版本。
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -60,8 +61,15 @@ async function collectVersionSlots() {
   const bundleMatch = bundle.match(/^\/\/ @version\s+(\S+)/m);
   const readme = await readFile(join(root, 'README.md'), 'utf8');
   const tasks = await readFile(join(root, 'docs', 'tasks.md'), 'utf8');
+  const citation = await readFile(join(root, 'CITATION.cff'), 'utf8').catch(() => '');
+  const sitePage = await readFile(join(root, 'site', 'index.html'), 'utf8').catch(() => '');
+  const docsPage = await readFile(join(root, 'docs', 'index.html'), 'utf8').catch(() => '');
   const readmeMatch = readme.match(/当前版本 \*\*(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)\*\*/);
   const tasksMatch = tasks.match(/当前版本：(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)/);
+  const citationMatch = citation.match(/^version:\s*["']?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)/m);
+  const pageVersionRe = /"softwareVersion":\s*"(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)"/;
+  const siteMatch = sitePage.match(pageVersionRe);
+  const docsMatch = docsPage.match(pageVersionRe);
 
   return {
     version,
@@ -72,6 +80,9 @@ async function collectVersionSlots() {
       ['dist/vercel-cn.user.js', bundleMatch?.[1]],
       ['README.md', readmeMatch?.[1]],
       ['docs/tasks.md', tasksMatch?.[1]],
+      ['CITATION.cff', citationMatch?.[1]],
+      ['site/index.html', siteMatch?.[1]],
+      ['docs/index.html', docsMatch?.[1]],
     ],
   };
 }

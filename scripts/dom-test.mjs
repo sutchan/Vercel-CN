@@ -16,7 +16,7 @@ import { MODULES } from './modules.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const dom = new JSDOM(
-  '<!doctype html><body><p id="t">2 days ago</p><select id="s"><option>Production</option></select><input id="i" placeholder="Search Projects"></body>',
+  '<!doctype html><body><p id="t">2 days ago</p><select id="s"><option>Production</option></select><input id="i" placeholder="Search Projects" title="Find in logs" aria-label="Select connection"><img id="img" alt="Production"></body>',
   { url: 'https://vercel.com/', pretendToBeVisual: true, runScripts: 'outside-only' }
 );
 const { window } = dom;
@@ -34,8 +34,13 @@ ns.scanner.start();
 
 const text = window.document.querySelector('#t');
 const input = window.document.querySelector('#i');
+const img = window.document.querySelector('#img');
 assert.equal(text.textContent, '2 天前');
 assert.equal(input.getAttribute('placeholder'), '搜索项目');
+// 四类展示属性通道：placeholder / title / aria-label / alt 均参与翻译
+assert.equal(input.getAttribute('title'), '在日志中查找');
+assert.equal(input.getAttribute('aria-label'), '选择连接');
+assert.equal(img.getAttribute('alt'), '生产');
 
 // 原生 select：select 本体跳过，option 文案参与翻译
 const opt = window.document.querySelector('#s').options[0];
@@ -56,12 +61,18 @@ ns.scanner.applyState({ enabled: false, lang: 'zh-CN' });
 assert.equal(text.textContent, '3 days ago');
 assert.equal(opt.textContent, 'Production');
 assert.equal(input.getAttribute('placeholder'), 'Search connectors');
+assert.equal(input.getAttribute('title'), 'Find in logs');
+assert.equal(input.getAttribute('aria-label'), 'Select connection');
+assert.equal(img.getAttribute('alt'), 'Production');
 
 // 切换繁体：重新翻译为繁体用词
 ns.scanner.applyState({ enabled: true, lang: 'zh-TW' });
 assert.equal(text.textContent, '3 天前');
 assert.equal(opt.textContent, '正式');
 assert.equal(input.getAttribute('placeholder'), '搜尋連接器');
+assert.equal(input.getAttribute('title'), '在日誌中尋找');
+assert.equal(input.getAttribute('aria-label'), '選擇連線');
+assert.equal(img.getAttribute('alt'), '正式');
 
 ns.scanner.stop();
 

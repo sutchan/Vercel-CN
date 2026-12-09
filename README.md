@@ -207,7 +207,7 @@ npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录�
 按业务域编辑对应的 `src/dict/*.js`：
 
 - 精确词条：`'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
-- 动态规则：按业务域选择规则子模块（`src/dict/patterns.js` 通用规则、`patterns-domain.js` 域名规则、`routing.js` 路由规则等），新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）；须在 `scripts/modules.mjs` 登记模块，且正则不得与既有规则重复
+- 动态规则：通用规则放 `src/dict/patterns.js`，域名相关放 `src/dict/patterns-domain.js`（其它业务域模块如 `routing.js` 也承载本域的少量规则）；新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）；须在 `scripts/modules.mjs` 登记模块，且正则不得与既有规则重复
 
 新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；属性文案统一放 `src/dict/input.js`。术语改动先看 [术语表](docs/术语表.md)。改完跑 `npm run test` 与 `npm run build`。
 
@@ -221,11 +221,14 @@ npm run collect   # 按内置 URL 清单采集公开页文案，输出未收录�
 
 ```
 VERSION              版本号唯一来源（SemVer）
+vercel.json          根级 Vercel 部署配置（outputDirectory: site）
+site/                展示页（单文件 HTML + 本地图片，零构建）
 src/main.js          主入口编排
 src/core/config.js   配置与常量（语言、存储键、跳过选择器）
 src/core/dictionary.js 词典聚合器（entries / patterns / months / add）
 src/core/translator.js 翻译引擎（精确查询 / 日期本地化 / 缓存 / API 扩展点）
-src/dict/            30 个词典子模块（28 个业务域 + 动态规则），按业务域分文件
+src/dict/            30 个词典子模块（28 个业务域 + 2 个动态规则），按业务域分文件；
+                     含定价 pricing.js、结账 checkout.js、构建日志 build.js 等
 src/scan/scanner.js  DOM 文本扫描、动态监听与增量翻译
 src/scan/scanner-attrs.js 展示属性（placeholder / title / aria-label / alt）翻译通道
 src/panel/panel-store.js  面板设置持久化（开关 / 语言 / 收起 / 位置）
@@ -237,7 +240,8 @@ scripts/build.mjs    打包脚本
 scripts/modules.mjs  模块清单（build 与 check 共用）
 scripts/check.mjs    校验脚本
 scripts/dom-test.mjs DOM 回归测试（jsdom）
-scripts/samples.mjs  抽样用例聚合器（核心 + 页面两组）
+scripts/samples.mjs  抽样用例聚合器（核心 / 页面 / 域名 / 路由 / Speed Insights 五组）
+scripts/samples-*.mjs 五组抽样用例（core / pages / domain / routing / speed-insights）
 scripts/glossary.mjs 术语禁用写法门禁
 scripts/urls.mjs     Vercel 已知页面 URL 清单
 scripts/dict-store.mjs 词典加载（供采集工具比对已收录词条）

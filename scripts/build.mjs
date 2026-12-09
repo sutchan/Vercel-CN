@@ -44,8 +44,12 @@ function header(version) {
 }
 
 // 按行剥离注释与空行：整行 //、/*、*、*/ 均为注释；运行时代码不含行首注释。
+// 先把源文件的 CRLF / CR 归一为 LF，保证产物换行符与源文件风格无关：
+// 部分 src/ 文件在 Windows 检出时为 CRLF，若原样拼接会让 dist 出现混合换行，
+// 进而在 core.autocrlf=true 的本地与 CI(Linux, LF) 之间产生整文件 diff 漂移。
 function compact(source) {
   return source
+    .replace(/\r\n?/g, '\n')
     .split('\n')
     .filter((line) => {
       const s = line.trim();

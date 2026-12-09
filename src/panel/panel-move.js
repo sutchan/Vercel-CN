@@ -10,6 +10,7 @@
   'use strict';
 
   const M = 8; // 距视口边缘的最小间距
+  let attached = false; // attach 幂等：避免重复 init 叠加多个 window 级监听
 
   function clamp(host) {
     if (!host.style.left) return;
@@ -44,6 +45,8 @@
 
     // 让标题栏可拖动；按钮 / 开关 / 输入不触发拖动
     attach(host, handle) {
+      if (attached) return;
+      attached = true;
       let sx = 0;
       let sy = 0;
       let ox = 0;
@@ -76,7 +79,8 @@
       const up = () => {
         if (!on) return;
         on = false;
-        handle.style.cursor = '';
+        // 恢复 grab 而非清空：clear 会连 cssText 里的 cursor:grab 一并删掉，拖动把手将失去可拖提示
+        handle.style.cursor = 'grab';
         savePos(host);
       };
 

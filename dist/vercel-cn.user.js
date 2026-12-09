@@ -3546,8 +3546,6 @@
     if (!s.startsWith('^')) return '*';
     const rest = s.slice(1);
     if (/^[a-zA-Z]/.test(rest)) return rest[0].toLowerCase();
-    const group = rest.match(/^\((?:\?:)?([a-zA-Z])/);
-    if (group) return group[1].toLowerCase();
     if (/^\\d|^\(\\d/.test(rest)) return '#';
     return '*';
   }
@@ -3823,9 +3821,11 @@
       if (!trimmed) continue;
       const translated = ns.translator.translate(trimmed, ns.scanner.lang);
       if (translated === null || translated === trimmed) continue;
+      const idx = value.indexOf(trimmed);
+      const out = value.slice(0, idx) + translated + value.slice(idx + trimmed.length);
       if (!store) store = {};
-      store[attr] = { src: value, out: translated };
-      el.setAttribute(attr, translated);
+      store[attr] = { src: value, out };
+      el.setAttribute(attr, out);
     }
     if (store) ns.scanner.attrOriginals.set(el, store);
     else ns.scanner.attrOriginals.delete(el);
@@ -3918,6 +3918,7 @@
 ((ns) => {
   'use strict';
   const M = 8; // 距视口边缘的最小间距
+  let attached = false; // attach 幂等：避免重复 init 叠加多个 window 级监听
   function clamp(host) {
     if (!host.style.left) return;
     const w = host.offsetWidth;
@@ -3945,6 +3946,8 @@
       clamp(host);
     },
     attach(host, handle) {
+      if (attached) return;
+      attached = true;
       let sx = 0;
       let sy = 0;
       let ox = 0;
@@ -3974,7 +3977,7 @@
       const up = () => {
         if (!on) return;
         on = false;
-        handle.style.cursor = '';
+        handle.style.cursor = 'grab';
         savePos(host);
       };
       handle.addEventListener('pointerdown', down);

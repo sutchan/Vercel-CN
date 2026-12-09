@@ -434,11 +434,10 @@ footer{border-top:1px solid var(--line-soft);padding:34px 0 48px;color:var(--fg-
     if (typeof data.stars === 'number') {
       document.getElementById('stat-stars').textContent = fmt(data.stars);
     }
-    if (data.version) {
-      document.getElementById('stat-version').textContent = 'v' + data.version;
-    }
+    // 版本号以仓库 VERSION 为准（静态写入），不用最新 Release tag 覆盖：
+    // Release 发布节奏可能落后于版本 bump，覆盖会让展示页显示旧版本。
     var updated = document.getElementById('stats-updated');
-    if (updated) updated.textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+    if (updated) updated.textContent = '统计更新于 ' + new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
   }
 
   function readCache() {

@@ -26,13 +26,14 @@
   }
 
   // 提取规则首个字面字符，用于跳过不可能命中的规则（保序，不改变首个命中即停）
+  // 仅当首字符唯一确定时才返回字母 / '#'；含分支的组（如 ^(?:All|Saved)）必须退回 '*'，
+  // 否则按组首字符建索引会漏掉分支里的其它首字符（Saved (3) 这类文案将不再命中）。
   function firstCharOf(re) {
     const s = re.source;
     if (!s.startsWith('^')) return '*';
     const rest = s.slice(1);
     if (/^[a-zA-Z]/.test(rest)) return rest[0].toLowerCase();
-    const group = rest.match(/^\((?:\?:)?([a-zA-Z])/);
-    if (group) return group[1].toLowerCase();
+    // 以捕获组开头时只有 \d 的首字符确定；字母组可能含多分支，一律放行
     if (/^\\d|^\(\\d/.test(rest)) return '#';
     return '*';
   }

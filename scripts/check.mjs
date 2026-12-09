@@ -61,8 +61,15 @@ async function main() {
   try {
     const bundle = await readFile(join(root, 'dist', 'vercel-cn.user.js'), 'utf8');
     syntaxCheck(bundle, 'dist/vercel-cn.user.js');
-  } catch {
-    /* 尚未构建，跳过 */
+  } catch (e) {
+    // 仅当产物尚未生成时跳过；已存在产物若语法错误必须计入失败，
+    // 否则损坏的 dist 会在 check 阶段被静默放过。
+    if (e.code === 'ENOENT') {
+      /* 尚未构建，跳过 */
+    } else {
+      console.error('✗', e.message);
+      errors++;
+    }
   }
 
   // 1.1) 安全与 ID 基线：源码禁用内联执行面；元素 id 统一 vercel-cn- 前缀
@@ -151,15 +158,18 @@ async function main() {
   const patterns = ns.dictionary.patterns || [];
 
   // 2.5) 术语一致性（见 docs/术语表.md 与 scripts/glossary.mjs）
-  for (const src of Object.keys(entries)) {
+  // 词条与动态规则模板同检：规则译文同样可能写错术语，此前只覆盖词条。
+  const checkTerms = (label, record) => {
     for (const rule of BANNED_TERMS) {
-      const value = entries[src] && entries[src][rule.field];
+      const value = record && record[rule.field];
       if (value && rule.re.test(value)) {
-        console.error(`✗ 术语不一致: "${src}" → "${value}"，应改用「${rule.fix}」`);
+        console.error(`✗ 术语不一致: "${label}" → "${value}"，应改用「${rule.fix}」`);
         errors++;
       }
     }
-  }
+  };
+  for (const src of Object.keys(entries)) checkTerms(src, entries[src]);
+  patterns.forEach((p, i) => checkTerms(`规则 #${i}`, p));
   const patternSources = new Set();
   patterns.forEach((p, i) => {
     if (Object.prototype.toString.call(p.test) !== '[object RegExp]') {

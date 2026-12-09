@@ -18,7 +18,7 @@
 ## Docs
 
 - [README](https://github.com/sutchan/Vercel-cn/blob/main/README.md)：项目简介、功能、安装、使用与常见问题
-- [安装脚本](https://raw.githubusercontent.com/sutchan/Vercel-cn/main/dist/vercel-cn.user.js)：Tampermonkey 一键安装地址
+- [安装脚本](https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js)：Tampermonkey 一键安装地址（计入下载统计；`raw.githubusercontent.com` 仅作镜像，不计入统计）
 - [变更日志](https://github.com/sutchan/Vercel-cn/blob/main/docs/CHANGELOG.md)：按版本记录功能与词条规模
 - [项目规范](https://github.com/sutchan/Vercel-cn/blob/main/docs/项目规范.md)：模块契约、质量门禁与版本流程
 - [术语表](https://github.com/sutchan/Vercel-cn/blob/main/docs/术语表.md)：权威译名口径与不译清单
