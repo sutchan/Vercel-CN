@@ -472,3 +472,8 @@
 
 - [x] 归入 `dict/domain.js` 补页说明句、Add to project 按钮、账户级域名废弃警告标题与说明、搜索占位、Third Party 标签共 6 条静态词条
 - [x] 抽样补入 `samples-domain.mjs` 7 条；`check` / `version:check` / `test:dom` / `build` 全绿；1929 词条 / 71 规则
+
+## 阶段九十七：继续前往 CDN 弹窗（v0.45.14，2026-12-09）
+
+- [x] 新建 `dict/cdn.js` 承接选择项目继续 / 部署 CDN 模板说明句、Find Project… 占位共 2 条静态词条
+- [x] 抽样补入 `samples-pages.mjs` 2 条；`check` / `version:check` / `test:dom` / `build` 全绿；1931 词条 / 71 规则

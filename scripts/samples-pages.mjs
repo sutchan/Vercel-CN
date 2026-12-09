@@ -244,4 +244,8 @@ export const SAMPLES_PAGES = [
   ['Manage your Vercel invites.', 'zh-TW', '管理你的 Vercel 邀請。'],
   ['No Invites Yet', 'zh-CN', '暂无邀请'],
   ['Invitations from teams and organizations appear here.', 'zh-TW', '來自團隊與組織的邀請將顯示在此。'],
+
+  // 继续前往 CDN 弹窗
+  ['Choose a project to continue, or deploy a CDN template', 'zh-CN', '选择一个项目继续，或部署一个 CDN 模板。'],
+  ['Find Project...', 'zh-TW', '尋找專案…'],
 ];

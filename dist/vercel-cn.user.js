@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.13
+// @version      0.45.14
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -1521,6 +1521,16 @@
     { test: /^Last (\d+) hours$/i, 'zh-CN': '最近 $1 小时', 'zh-TW': '最近 $1 小時' },
     { test: /^Last (\d+) days$/i, 'zh-CN': '最近 $1 天', 'zh-TW': '最近 $1 天' },
   ]);
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Choose a project to continue, or deploy a CDN template': {
+      'zh-CN': '选择一个项目继续，或部署一个 CDN 模板。',
+      'zh-TW': '選擇一個專案繼續，或部署一個 CDN 範本。',
+    },
+    'Find Project...': { 'zh-CN': '查找项目…', 'zh-TW': '尋找專案…' },
+  });
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
   'use strict';
