@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账户偏好重置与危险操作
  * path: src/dict/account-danger.js
- * version: 0.45.3
+ * version: 0.45.4
  *
  * 覆盖 /account/settings 底部：入门提示（onboarding tips）重置、个人账户删除。
  */

@@ -42,7 +42,7 @@ Vercel 控制台只有英文界面。这个脚本在页面加载后把界面文�
 
 - **形态**：单文件 Tampermonkey 用户脚本（`.user.js`），`@grant none`
 - **作用域**：仅 `https://vercel.com/*` 与 `https://*.vercel.com/*`
-- **词典**：25 个词典子模块（23 个业务域 + 2 个动态规则），当前 **1874 条词条 / 66 条规则**
+- **词典**：26 个词典子模块（24 个业务域 + 2 个动态规则），当前 **1874 条词条 / 66 条规则**
 - **语言**：简体中文（默认）/ 繁體中文 / English
 - **可逆性**：关闭开关或切回 English 时，逐字还原原文与展示属性
 
@@ -69,7 +69,7 @@ Vercel 控制台只有英文界面。这个脚本在页面加载后把界面文�
 - **中文面板**：深色紧凑卡片，分段语言控件，可拖动、可收起
 - **可定位可验证**：面板与注入节点统一 `vercel-cn-*` 语义化 ID（如 `vercel-cn-panel-toggle`、`vercel-cn-panel-lang-zh-cn`），面板以 `data-vc-skip` 标记自身、不参与翻译，便于控制台调试与自动化测试
 
-当前版本 **0.45.4**：25 个词典子模块（23 个业务域 + 2 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
+当前版本 **0.45.4**：26 个词典子模块（24 个业务域 + 2 个动态规则）。整页覆盖按 minor 升版，零散词条与术语修正按 patch 升版，历史变更见[变更日志](docs/CHANGELOG.md)。
 
 ## 安装
 
@@ -163,7 +163,7 @@ npm run build
 | 类型 | Tampermonkey 用户脚本（userscript） |
 | 用途 | 将 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文 |
 | 支持语言 | 简体中文（默认）、繁體中文、English |
-| 词典规模 | 1874 条词条 + 66 条动态规则，含 25 个词典子模块 |
+| 词典规模 | 1874 条词条 + 66 条动态规则，含 26 个词典子模块 |
 | 运行方式 | 纯前端 DOM 改写，`@grant none`，无外部依赖、无网络请求 |
 | 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
 | 安装方式 | Tampermonkey 打开 `dist/vercel-cn.user.js` 安装链接，或本地 `npm run build` 后导入 |
@@ -225,7 +225,7 @@ src/main.js          主入口编排
 src/core/config.js   配置与常量（语言、存储键、跳过选择器）
 src/core/dictionary.js 词典聚合器（entries / patterns / months / add）
 src/core/translator.js 翻译引擎（精确查询 / 日期本地化 / 缓存 / API 扩展点）
-src/dict/            25 个词典子模块（23 个业务域 + 动态规则），按业务域分文件
+src/dict/            26 个词典子模块（24 个业务域 + 动态规则），按业务域分文件
 src/scan/scanner.js  DOM 文本扫描、动态监听与增量翻译
 src/scan/scanner-attrs.js 展示属性（placeholder / title / aria-label / alt）翻译通道
 src/panel/panel-store.js  面板设置持久化（开关 / 语言 / 收起 / 位置）

@@ -205,4 +205,10 @@ export const SAMPLES_CORE = [
   ['Deployment Protection Exceptions', 'zh-CN', '部署保护例外'],
   ['Protected Sourcemaps', 'zh-TW', '受保護 Sourcemaps'],
 
+
+  // 时间范围选择器（缓存 / 观测页）
+  ['Last 12 hours', 'zh-CN', '最近 12 小时'],
+  ['Last 7 days', 'zh-TW', '最近 7 天'],
+  ['Last 30 days', 'zh-CN', '最近 30 天'],
+
 ];
