@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.4
+// @version      0.45.5
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -3923,8 +3923,6 @@
     { test: /^Last (\d+) hours?$/i, 'zh-CN': '最近 $1 小时', 'zh-TW': '最近 $1 小時' },
     { test: /^Last (\d+) days?$/i, 'zh-CN': '最近 $1 天', 'zh-TW': '最近 $1 天' },
     { test: /^Last (\d+) minutes?$/i, 'zh-CN': '最近 $1 分钟', 'zh-TW': '最近 $1 分鐘' },
-    { test: /^Last hour$/i, 'zh-CN': '最近 1 小时', 'zh-TW': '最近 1 小時' },
-    { test: /^Last day$/i, 'zh-CN': '最近 1 天', 'zh-TW': '最近 1 天' },
 
     // ── 资源徽标计数（如 "All (37)" / "Image (5)" / "PAGE (9)"） ──
     { test: /^All \((\d+)\)$/i, 'zh-CN': '全部（$1）', 'zh-TW': '全部（$1）' },

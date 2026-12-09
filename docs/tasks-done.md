@@ -422,3 +422,9 @@
 - [x] 新增 `Routes usage` 动态规则（`0 of 100` → 「路由用量：0 / 100」），`scripts/samples-routing.mjs` 补 7 条回归
 - [x] `View Routing Order`、`History` 两条旧词条已存在（分别来自 v0.44.0 / v0.45.0），截图未生效属旧版脚本；更新到最新版即可
 - [x] 文档：规范升 V1.34；CHANGELOG / README / llms / CITATION / 两个落地页同步 1874 条 / 66 规则与 v0.45.4
+
+## 阶段八十八：时间范围选择器（v0.45.5，2026-12-09）
+
+- [x] `dict/patterns` 新增 `Last N hours / days / minutes` 3 条规则，Caches 页右上角时间下拉（`Last 12 hours` 等）可翻译
+- [x] 抽样补 `Last 12 hours` / `Last 7 days` / `Last 30 days` 3 条；`Last hour` / `Last day` 由既有规则覆盖，避免正则重复
+- [x] 复查截图其余英文（`Caches`、`CDN Caching`、`Cache Hit Rate`、`Purge Cache` 等）均已收录，属旧版脚本未生效；文档同步 1874 / 69

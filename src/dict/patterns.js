@@ -160,8 +160,6 @@
     { test: /^Last (\d+) hours?$/i, 'zh-CN': '最近 $1 小时', 'zh-TW': '最近 $1 小時' },
     { test: /^Last (\d+) days?$/i, 'zh-CN': '最近 $1 天', 'zh-TW': '最近 $1 天' },
     { test: /^Last (\d+) minutes?$/i, 'zh-CN': '最近 $1 分钟', 'zh-TW': '最近 $1 分鐘' },
-    { test: /^Last hour$/i, 'zh-CN': '最近 1 小时', 'zh-TW': '最近 1 小時' },
-    { test: /^Last day$/i, 'zh-CN': '最近 1 天', 'zh-TW': '最近 1 天' },
 
     // ── 资源徽标计数（如 "All (37)" / "Image (5)" / "PAGE (9)"） ──
     { test: /^All \((\d+)\)$/i, 'zh-CN': '全部（$1）', 'zh-TW': '全部（$1）' },
