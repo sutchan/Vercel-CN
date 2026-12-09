@@ -462,3 +462,8 @@
 
 - [x] 归入 `dict/billing-invoice.js` 补 Hobby 套餐免费、无账单周期说明长句 1 条静态词条
 - [x] 抽样补入 `samples-pages.mjs` 3 条；`check` / `version:check` / `test:dom` / `build` 全绿；1919 词条 / 71 规则
+
+## 阶段九十五：邀请（Invites）页空态（v0.45.12，2026-12-09）
+
+- [x] 归入 `dict/account-danger.js` 补邀请标题、管理 Vercel 邀请说明、No Invites Yet 空态标题、团队与组织邀请说明句共 4 条静态词条
+- [x] 抽样补入 `samples-pages.mjs` 4 条；`check` / `version:check` / `test:dom` / `build` 全绿；1923 词条 / 71 规则

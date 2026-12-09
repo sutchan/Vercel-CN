@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.11
+// @version      0.45.12
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -2782,6 +2782,16 @@
     'If any of your teams have SAML enabled you\'ll see them here to connect.': {
       'zh-CN': '如果你的团队启用了 SAML，将在此显示以供连接。',
       'zh-TW': '如果你的團隊啟用了 SAML，將在此顯示以供連接。',
+    },
+    'Invites': { 'zh-CN': '邀请', 'zh-TW': '邀請' },
+    'Manage your Vercel invites.': {
+      'zh-CN': '管理你的 Vercel 邀请。',
+      'zh-TW': '管理你的 Vercel 邀請。',
+    },
+    'No Invites Yet': { 'zh-CN': '暂无邀请', 'zh-TW': '尚無邀請' },
+    'Invitations from teams and organizations appear here.': {
+      'zh-CN': '来自团队与组织的邀请将显示在此。',
+      'zh-TW': '來自團隊與組織的邀請將顯示在此。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

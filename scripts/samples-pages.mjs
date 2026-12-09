@@ -238,4 +238,10 @@ export const SAMPLES_PAGES = [
   ['All Invoices', 'zh-CN', '全部发票'],
   ['The Hobby plan is free and has no billing cycle, so there are no invoices.', 'zh-CN', 'Hobby 套餐免费，没有账单周期，因此暂无发票。'],
   ['The Hobby plan is free and has no billing cycle, so there are no invoices.', 'zh-TW', 'Hobby 方案免費，沒有帳單週期，因此尚無發票。'],
+
+  // 邀请（Invites）空态
+  ['Invites', 'zh-CN', '邀请'],
+  ['Manage your Vercel invites.', 'zh-TW', '管理你的 Vercel 邀請。'],
+  ['No Invites Yet', 'zh-CN', '暂无邀请'],
+  ['Invitations from teams and organizations appear here.', 'zh-TW', '來自團隊與組織的邀請將顯示在此。'],
 ];

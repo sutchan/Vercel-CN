@@ -1,9 +1,9 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：账户安全与认证
  * path: src/dict/account-danger.js
- * version: 0.45.7
+ * version: 0.45.12
  *
- * 覆盖 /account/settings：登录方式、双重身份验证、团队认证、
+ * 覆盖 /account/settings：登录方式、双重身份验证、团队认证、邀请（Invites）、
  * 入门提示（onboarding tips）重置、个人账户删除。
  */
 ((ns) => {
@@ -54,6 +54,18 @@
     'If any of your teams have SAML enabled you\'ll see them here to connect.': {
       'zh-CN': '如果你的团队启用了 SAML，将在此显示以供连接。',
       'zh-TW': '如果你的團隊啟用了 SAML，將在此顯示以供連接。',
+    },
+
+    // ── 邀请（Invites）空态 ──
+    'Invites': { 'zh-CN': '邀请', 'zh-TW': '邀請' },
+    'Manage your Vercel invites.': {
+      'zh-CN': '管理你的 Vercel 邀请。',
+      'zh-TW': '管理你的 Vercel 邀請。',
+    },
+    'No Invites Yet': { 'zh-CN': '暂无邀请', 'zh-TW': '尚無邀請' },
+    'Invitations from teams and organizations appear here.': {
+      'zh-CN': '来自团队与组织的邀请将显示在此。',
+      'zh-TW': '來自團隊與組織的邀請將顯示在此。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));
