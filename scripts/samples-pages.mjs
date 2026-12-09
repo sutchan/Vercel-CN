@@ -199,4 +199,17 @@ export const SAMPLES_PAGES = [
   ['Resetting will make all onboarding tips re-appear.', 'zh-CN', '重置后，所有入门提示将重新出现。'],
   ['Permanently remove your Personal Account and all of its contents from the Vercel platform. This action is not reversible, so please continue with caution.', 'zh-CN', '永久从 Vercel 平台移除你的个人账户及其全部内容。此操作不可撤销，请谨慎继续。'],
   ['Delete Personal Account', 'zh-TW', '刪除個人帳戶'],
+
+  // 登录方式 / 双重身份验证 / 团队认证
+  ['Sign-in Methods', 'zh-CN', '登录方式'],
+  ['Customize how you access your account. Link your Git profiles and set up passkeys for seamless, secure authentication.', 'zh-TW', '自訂你存取帳戶的方式。連結 Git 資料並設定通行金鑰，實現流暢、安全的身分驗證。'],
+  ['More options', 'zh-CN', '更多选项'],
+  ['Protects your account by requiring a second factor at sign-in.', 'zh-TW', '登入時要求提供第二重驗證因素，以保護你的帳戶。'],
+  ['Authenticator App (TOTP)', 'zh-CN', '身份验证器应用 (TOTP)'],
+  ['Enrolled', 'zh-TW', '已註冊'],
+  ['Replace', 'zh-CN', '更换'],
+  ['Team Authentication', 'zh-TW', '團隊認證'],
+  ["Authentication methods for connecting to your organization's teams.", 'zh-CN', '用于连接你所属组织团队的身份验证方式。'],
+  ["If any of your teams have SAML enabled you'll see them here to connect.", 'zh-TW', '如果你的團隊啟用了 SAML，將在此顯示以供連接。'],
+  ['1 passkeys registered', 'zh-CN', '1 个通行密钥已注册'],
 ];

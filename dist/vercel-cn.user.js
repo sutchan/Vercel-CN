@@ -4,7 +4,7 @@
 // @homepageURL  https://github.com/sutchan/Vercel-cn
 // @downloadURL  https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-cn/releases/latest/download/vercel-cn.user.js
-// @version      0.45.6
+// @version      0.45.7
 // @description  将 vercel.com 的英文界面实时翻译为中文（支持简体/繁体/英文切换，可开关）
 // @author       sutchan
 // @license      MIT
@@ -3191,11 +3191,12 @@
 })((window.VercelCN = window.VercelCN || {}));
 
 /**
- * Vercel 中文翻译油猴脚本 — 词典子模块：账户偏好重置与危险操作
+ * Vercel 中文翻译油猴脚本 — 词典子模块：账户安全与认证
  * path: src/dict/account-danger.js
- * version: 0.45.4
+ * version: 0.45.7
  *
- * 覆盖 /account/settings 底部：入门提示（onboarding tips）重置、个人账户删除。
+ * 覆盖 /account/settings：登录方式、双重身份验证、团队认证、
+ * 入门提示（onboarding tips）重置、个人账户删除。
  */
 ((ns) => {
   'use strict';
@@ -3218,6 +3219,34 @@
       'zh-TW': '永久從 Vercel 平台移除你的個人帳戶及其全部內容。此操作不可撤銷，請謹慎繼續。',
     },
     'Delete Personal Account': { 'zh-CN': '删除个人账户', 'zh-TW': '刪除個人帳戶' },
+
+    // ── 登录方式 ──
+    'Sign-in Methods': { 'zh-CN': '登录方式', 'zh-TW': '登入方式' },
+    'Customize how you access your account. Link your Git profiles and set up passkeys for seamless, secure authentication.': {
+      'zh-CN': '自定义你访问账户的方式。关联 Git 资料并设置通行密钥，实现流畅、安全的身份验证。',
+      'zh-TW': '自訂你存取帳戶的方式。連結 Git 資料並設定通行金鑰，實現流暢、安全的身分驗證。',
+    },
+    'More options': { 'zh-CN': '更多选项', 'zh-TW': '更多選項' },
+
+    // ── 双重身份验证 ──
+    'Protects your account by requiring a second factor at sign-in.': {
+      'zh-CN': '在登录时要求提供第二重验证因素，以保护你的账户。',
+      'zh-TW': '登入時要求提供第二重驗證因素，以保護你的帳戶。',
+    },
+    'Authenticator App (TOTP)': { 'zh-CN': '身份验证器应用 (TOTP)', 'zh-TW': '驗證器應用程式 (TOTP)' },
+    'Enrolled': { 'zh-CN': '已注册', 'zh-TW': '已註冊' },
+    'Replace': { 'zh-CN': '更换', 'zh-TW': '更換' },
+
+    // ── 团队认证 ──
+    'Team Authentication': { 'zh-CN': '团队认证', 'zh-TW': '團隊認證' },
+    'Authentication methods for connecting to your organization\'s teams.': {
+      'zh-CN': '用于连接你所属组织团队的身份验证方式。',
+      'zh-TW': '用於連接你所屬組織團隊的身分驗證方式。',
+    },
+    'If any of your teams have SAML enabled you\'ll see them here to connect.': {
+      'zh-CN': '如果你的团队启用了 SAML，将在此显示以供连接。',
+      'zh-TW': '如果你的團隊啟用了 SAML，將在此顯示以供連接。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 
@@ -3986,6 +4015,7 @@
     { test: /^Meta \((\d+)\)$/i, 'zh-CN': '元数据（$1）', 'zh-TW': '中繼資料（$1）' },
     { test: /^(\d+) Recommendations?$/i, 'zh-CN': '$1 条建议', 'zh-TW': '$1 項建議' },
     { test: /^(\d+) online$/i, 'zh-CN': '$1 个在线', 'zh-TW': '$1 個線上' },
+    { test: /^(\d+)\s+passkeys?\s+registered$/i, 'zh-CN': '$1 个通行密钥已注册', 'zh-TW': '$1 個通行金鑰已註冊' },
     { test: /^(\d+) warning lines?$/i, 'zh-CN': '$1 条警告日志', 'zh-TW': '$1 條警告日誌' },
 
     { test: /^(\d+)\s+high priority issues? remaining$/i, 'zh-CN': '剩余 $1 个高优先级问题', 'zh-TW': '剩餘 $1 個高優先級問題' },

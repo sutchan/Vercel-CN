@@ -434,3 +434,9 @@
 - [x] 新增 `src/dict/speed-insights.js`：`Desktop` / `Mobile`、引导说明、`Install our package` / `Add the Next.js component` / `Deploy & Visit your Site`、`@vercel/speed-insights` 安装句、`<SpeedInsights/>` 组件句、首批事件句、30 秒排查长句、文档链接前缀、智能体接入两段长句共 11 条
 - [x] 判定依据：既有 `pricing.js`、`agent.js` 词条针对 Web Analytics（`<Analytics>`、`page views`、`Web Analytics`），与本页 `speed-insights` / `first events` 措辞不同，按页面独立建档
 - [x] 抽样新增 `samples-speed-insights.mjs` 9 条；`check` / `test:dom` / `build` 全绿；1885 词条 / 69 规则
+
+## 阶段九十：登录方式与团队认证（v0.45.7，2026-12-09）
+
+- [x] 沿用 `dict/account-danger.js` 补 10 条：`Sign-in Methods` 标题与引导说明、两处 `More options`、双重验证说明、`Authenticator App (TOTP)`、`Enrolled`、`Replace`、`Team Authentication` 与组织团队 / SAML 两段说明
+- [x] 新增通行密钥注册计数规则 `(\d+) passkeys? registered`；抽样补入 `samples-pages.mjs` 11 条
+- [x] `check` / `version:check` / `test:dom` / `build` 全绿；1895 词条 / 70 规则
