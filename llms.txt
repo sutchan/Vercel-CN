@@ -35,7 +35,7 @@
 
 ## Releases
 
-- [v0.29.3](https://github.com/sutchan/Vercel-cn/releases/tag/v0.29.3)：当前最新发布，正文含新增、词典规模、安装与校验四段
+- [发布记录](https://github.com/sutchan/Vercel-cn/releases)：按版本倒序列出各次 Release 的发布说明与安装附件（当前版本以仓库根目录 `VERSION` 与 `docs/CHANGELOG.md` 为准）
 
 ## Optional
 
