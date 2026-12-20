@@ -558,3 +558,15 @@
 - [x] 版本槽位：`VERSION` 0.45.18 → 0.45.19，`version:sync` + `build` 派生 package / 锁文件 / 产物；README、`tasks.md`、`CITATION.cff`、两个落地页 5 个手工位人工同步
 - [x] 规范升 V1.47（§9 门禁四项变八项、目录树补 `landing-check.mjs`）；`docs/发布流程.md` §3.2 / §3.6 补门禁命令并写明「别只提交不打标签」的 `latest` 依赖与 12 个版本的踩坑
 - [x] 门禁：`check`（1952 / 71）、`version:check`、`check:landing`、`test:dom`、`build` 全绿
+
+## 阶段一百零八：巡检自动化（不升版，2026-12-20）
+
+- [x] T-152 `scripts/coverage.mjs`（`npm run coverage`）：公开页抓取 → 归一（小写 / 压空白 / 剥尾随标点）→ 过滤虚词与纯符号 → 与词典键集合比对 → 跨页频次统计，把 ≥ 半数页面出现的文案单列为「全站通用」（导航 / 页脚），页面排序改看「专属待补」。参数 `--top / --group / --url / --save`；报告默认写 `.tmp/coverage/coverage.md`，`--save` 才落 `docs/覆盖率巡检.md`；全页抓取失败退出码 1，防止「0 待补」伪通过
+- [x] 首跑实测（2026-12-20）：13 个公开页、待补 1233 条、其中全站通用 38 条、抓取失败 0 页；专属待补 Top：`/pricing` 185/441、`/integrations` 124/214、`/security` 119/241、`/docs/analytics/limits-and-pricing` 110/324、`/docs` 91/276
+- [x] T-152 `scripts/channels-check.mjs`（`npm run check:channels`）：本地 `VERSION` + `dist` 字节数 / GitHub `releases/latest`（`tag_name`、附件字节、缺附件检测）/ GreasyFork `610969.json`（`version`、`code_size`）三方对齐，另校验 GreasyFork `namespace` = `https://github.com/sutchan/Vercel-CN`；支持 `--json`；退出码 0 一致 / 1 不一致 / 2 不可达
+- [x] 代理根因与处置：本机 WinINET 系统代理 `192.168.10.100:20172` 生效，`Invoke-RestMethod` 可读 greasyfork，而 Node 裸 `fetch`、`undici`、`curl.exe` 一律 `UND_ERR_CONNECT_TIMEOUT`（Node 不读 WinINET 代理）。实测「env 预置 + `--use-env-proxy`」可通、「运行中设 env」不通，故脚本在 Windows 下读注册表 `ProxyServer`（仅 `ProxyEnable=0x1` 时）并以 `--use-env-proxy --disable-warning=UNDICI-EHPA` 自我重启，`VCN_CHANNELS_RETRY` 防递归
+- [x] 验证：`npm run check:channels` 输出「✓ 双渠道一致：v0.45.19 · 277374 B · GreasyFork namespace 指向本仓库」，三方版本与字节全等
+- [x] 文档：`docs/项目规范.md` 升 V1.48（目录树补两脚本、§9 新增「人工触发门禁」段、§10.4 补两渠道机械核对、§12 补 coverage 与 collect 分工）；`docs/发布流程.md` §4.E 补 `check:channels` 验证项、§5 补同步生效核对；`docs/tasks.md` 记 T-152 并把「公开页覆盖率回补」列入 §4（P1 待排期）
+- [x] 巡检快照入库 `docs/覆盖率巡检.md`（`--save` 生成，2026-12-20 首版；`docs/tasks.md` §4 的「公开页覆盖率回补」backlog 指向它）
+- [x] 编号说明：T-151 已在阶段一百零六被 README 关键词任务占用且未在 `tasks.md` §3 单列（历史重号），本轮顺延取 T-152
+- [x] 门禁：`check`（1952 / 71）、`version:check`、`test:dom`、`check:landing`、`build` 全绿；版本保持 0.45.19

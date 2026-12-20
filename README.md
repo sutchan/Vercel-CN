@@ -191,6 +191,8 @@ npm run check          # 语法 / 行数 / 跨模块重复 / 术语 / 版本 / �
 npm run test:dom       # jsdom 回归：动态重译、还原、语言切换、面板隔离
 npm test               # check + test:dom
 npm run collect        # 按内置 URL 清单采集公开页文案，未收录候选写入 .tmp/collected/
+npm run coverage       # 覆盖率巡检：按页排出待补缺口（含全站通用），报告写 .tmp/coverage/
+npm run check:channels # 三方一致性：本地 VERSION·dist / GitHub latest / GreasyFork 版本与字节
 npm run version:sync   # 从 VERSION 派生同步 package.json 与锁文件的版本槽位
 npm run version:check  # 校验全部版本展示位与 VERSION 一致
 npm run release:notes  # 从 CHANGELOG 生成 Release 正文（release.yml 同用）
@@ -198,7 +200,8 @@ npm run release:notes  # 从 CHANGELOG 生成 Release 正文（release.yml 同�
 
 - 版本唯一权威：根目录 `VERSION`，构建时写入脚本头；README、`llms.txt`、`CITATION.cff` 与两个落地页为人工维护槽位。
 - 单个源文件 ≤ 200 行；`dist/` 为构建产物，请勿直接编辑。
-- CI（GitHub Actions）依次执行 `check → test:dom → build → git diff --exit-code`，产物与源码不一致会直接失败。
+- CI（GitHub Actions）依次执行 `check → version:check → test:dom → check:landing → build → git diff --exit-code`，产物或展示页与源码不一致会直接失败。
+- `coverage` 与 `check:channels` 依赖外网抓取，**不进 CI**，按需手动跑：前者的报告默认只落 `.tmp/coverage/`（`--save` 才写 `docs/覆盖率巡检.md`）；后者在 Windows 会自动借用系统代理访问 greasyfork.org，其它平台需先设 `HTTPS_PROXY`，退出码 1 = 有分叉、2 = 网络不可达（不能当成通过）。
 
 ### 扩展词典
 
@@ -215,6 +218,8 @@ npm run release:notes  # 从 CHANGELOG 生成 Release 正文（release.yml 同�
 `npm run collect` 按 `scripts/urls.mjs` 内置清单抓取可匿名访问的公开页，提取文本节点与四类展示属性，与现有词典比对后把未收录候选写入 `.tmp/collected/strings.md`（同名 JSON 供机器读取）。登录态页面只列入清单、不抓取；候选词条仍需对照截图 / 官方文档取证后再入词典，工具不自动改写 `src/`。
 
 常用参数：`--list` 只列 URL 清单；`--public` 仅公开页；`--group <public|console|account>`；`--url <path>`；`--out <dir>`。
+
+`npm run coverage` 与 `collect` 同源不同用：collect 给「逐条候选」全量清单（取证用），coverage 给「按页排序」的结论（排期用），会把多页重复出现的导航 / 页脚文案单列为「全站通用」并从页面排序中剔除，直接回答「下一轮先补哪几页」。参数 `--top <n>`、`--group`、`--url`、`--save`。
 
 ### 目录
 

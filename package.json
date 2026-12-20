@@ -19,8 +19,10 @@
     "version:sync": "node scripts/version.mjs sync",
     "version:check": "node scripts/version.mjs check",
     "check:landing": "node scripts/landing-check.mjs",
+    "check:channels": "node scripts/channels-check.mjs",
     "release:notes": "node scripts/release-notes.mjs",
     "collect": "node scripts/collect.mjs",
+    "coverage": "node scripts/coverage.mjs",
     "test": "npm run check && npm run test:dom"
   },
   "license": "MIT",

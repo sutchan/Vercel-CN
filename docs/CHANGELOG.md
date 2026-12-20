@@ -11,6 +11,16 @@
 
 词条数 / 规则数为该版本发布时 `npm run check` 实测值。
 
+## [Unreleased]
+
+### 巡检自动化（不升版，治理）
+
+- **新增 `scripts/coverage.mjs`（`npm run coverage`）**：按 `scripts/urls.mjs` 的公开页清单抓取，剔除纯符号 / 数字 / 虚词并把同一文案在多页重复出现的情况单列为「全站通用」，再按「专属待补」降序输出 Top N，回答「下一轮先补哪几页」。与 `collect.mjs` 分工：collect 出逐条候选（取证用），coverage 出按页结论（排期用）。报告默认只写 `.tmp/coverage/coverage.md`，`--save` 才写 `docs/覆盖率巡检.md`；全部页面抓取失败时退出码 1，避免把网络异常误读成已覆盖。首跑实测：13 个公开页共 1233 条待补，`/pricing` 185/441 最缺口
+- **新增 `scripts/channels-check.mjs`（`npm run check:channels`）**：一次比对本地 `VERSION` + `dist/vercel-cn.user.js` 字节数、GitHub `releases/latest` 的 `tag_name` 与附件字节、GreasyFork `610969.json` 的 `version` / `code_size`，并校验 GreasyFork `namespace` 指向 `sutchan/Vercel-CN`。退出码 0 一致 / 1 不一致 / 2 网络不可达（不得当成通过）。Node 的 `fetch` 不读系统代理，Windows 下脚本自动从注册表取 `ProxyServer` 并以 `--use-env-proxy` 自我重启——这是本机 greasyfork.org 直连超时、curl 与裸 fetch 均 `UND_ERR_CONNECT_TIMEOUT` 而 PowerShell 走系统代理能通的根因
+- **两项都不进 CI**：依赖外网抓取，站点抖动会让每次 push 变成随机失败；定位是发布后验证与周期巡检（规范 §9「人工触发门禁」段、`docs/发布流程.md` §4.E / §5）
+- 巡检快照入库：[`docs/覆盖率巡检.md`](./覆盖率巡检.md)（`npm run coverage -- --save` 生成，2026-12-20 首版），作为下一轮补词排期依据
+- 版本保持 0.45.19：纯开发工具与文档改动，无词条 / 界面 / 产物变化
+
 ## [0.45.19] - 2026-12-16
 
 ### 全仓审查收口（仓库名 / 展示页 / 门禁）
