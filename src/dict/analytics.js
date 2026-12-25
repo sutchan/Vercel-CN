@@ -1,7 +1,7 @@
 /**
  * Vercel 中文翻译油猴脚本 — 词典子模块：分析引导卡
  * path: src/dict/analytics.js
- * version: 0.45.16
+ * version: 0.45.20
  *
  * 覆盖仪表盘 Tips 的网站分析引导卡（标题 / 说明 / 启用按钮）。
  * observe.js 已接近 200 行上限，Analytics 新文案落在此模块。
@@ -20,5 +20,9 @@
       'zh-TW': '檢視即時流量、熱門頁面與受眾趨勢。',
     },
     'Enable Analytics': { 'zh-CN': '启用分析', 'zh-TW': '啟用分析' },
+    'Collect insights on user behavior and site performance with page view metrics.': {
+      'zh-CN': '通过页面浏览量指标，洞察用户行为与站点性能。',
+      'zh-TW': '透過頁面瀏覽量指標，洞察使用者行為與網站效能。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));

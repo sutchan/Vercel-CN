@@ -21,6 +21,11 @@
 - 巡检快照入库：[`docs/覆盖率巡检.md`](./覆盖率巡检.md)（`npm run coverage -- --save` 生成，2026-12-20 首版），作为下一轮补词排期依据
 - 版本保持 0.45.19：纯开发工具与文档改动，无词条 / 界面 / 产物变化
 
+## [0.45.20] - 2026-12-25
+
+- 补齐首页 Tips「网站分析」引导卡漏译长句 `Collect insights on user behavior and site performance with page view metrics.`：`dict/analytics.js` 新增简中「通过页面浏览量指标，洞察用户行为与站点性能。」与繁中「透過頁面瀏覽量指標，洞察使用者行為與網站效能。」，术语对齐 `dict/observe.js`；`scripts/samples-pages.mjs` 补 2 条回归用例
+- 全链路版本与计数同步：`VERSION` 0.45.19 → 0.45.20，`version:sync` + `build` 派生锁文件与产物，README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步；最终规模 1953 条 / 71 规则 / 32 个词典子模块，门禁全绿
+
 ## [0.45.19] - 2026-12-16
 
 ### 全仓审查收口（仓库名 / 展示页 / 门禁）

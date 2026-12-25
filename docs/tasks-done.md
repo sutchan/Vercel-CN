@@ -1,7 +1,7 @@
 # Vercel 中文翻译油猴脚本 — 已完成任务归档
 
 > 本文档归档 `docs/tasks.md` 中已完成的任务，按阶段保留任务编号与验收说明（阶段编号按完成顺序连续编号，无重复无跳号）。
-> `docs/tasks.md` 不再重复维护这些条目；最近的同步日期：2026-12-09。
+> `docs/tasks.md` 不再重复维护这些条目；最近的同步日期：2026-12-25。
 
 ## 阶段一：项目骨架
 
@@ -570,3 +570,10 @@
 - [x] 巡检快照入库 `docs/覆盖率巡检.md`（`--save` 生成，2026-12-20 首版；`docs/tasks.md` §4 的「公开页覆盖率回补」backlog 指向它）
 - [x] 编号说明：T-151 已在阶段一百零六被 README 关键词任务占用且未在 `tasks.md` §3 单列（历史重号），本轮顺延取 T-152
 - [x] 门禁：`check`（1952 / 71）、`version:check`、`test:dom`、`check:landing`、`build` 全绿；版本保持 0.45.19
+
+## 阶段一百零九：Tips「网站分析」引导卡漏译长句（v0.45.20，2026-12-25）
+
+- [x] T-153 依据用户截图补入 `Collect insights on user behavior and site performance with page view metrics.` 简中「通过页面浏览量指标，洞察用户行为与站点性能。」与繁中「透過頁面瀏覽量指標，洞察使用者行為與網站效能。」，归入 `src/dict/analytics.js`；术语对齐 `dict/observe.js`（页面浏览量 / 使用者行為 / 效能）
+- [x] `scripts/samples-pages.mjs` 补简中 / 繁中 2 条回归用例；改动模块头同步为 0.45.20
+- [x] 版本与全链路同步：`VERSION` 0.45.19 → 0.45.20，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 版本 / 1953 计数槽位同步，`docs/CHANGELOG.md` 补 0.45.20 小节
+- [x] 门禁：`check`（1953 词条 / 71 规则）、`version:check`、`test:dom`、`check:landing`、`build` 全绿

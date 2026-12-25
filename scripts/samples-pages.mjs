@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例（第 2 部分：设置页 / 活动页 / 定价与结账 / 域名筛选）
  * path: scripts/samples-pages.mjs
- * version: 0.45.19
+ * version: 0.45.20
  *
  * 由 scripts/samples.mjs 聚合导出；新增设置类词条用例请追加到此文件。
  */
@@ -254,6 +254,8 @@ export const SAMPLES_PAGES = [
   ['Track Visitors and Page Views', 'zh-TW', '追蹤訪客與頁面瀏覽量'],
   ['See real-time traffic, top pages, and audience trends.', 'zh-CN', '查看实时流量、热门页面与受众趋势。'],
   ['Enable Analytics', 'zh-TW', '啟用分析'],
+  ['Collect insights on user behavior and site performance with page view metrics.', 'zh-CN', '通过页面浏览量指标，洞察用户行为与站点性能。'],
+  ['Collect insights on user behavior and site performance with page view metrics.', 'zh-TW', '透過頁面瀏覽量指標，洞察使用者行為與網站效能。'],
 
   // 首页 Tips：集成引导卡
   ['No Integrations Detected', 'zh-CN', '未检测到集成'],
