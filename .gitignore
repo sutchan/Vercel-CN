@@ -1,4 +1,6 @@
 node_modules/
+src/site/.next/
+src/site/out/
 .tmp/
 .workbuddy/
 *.log

@@ -1,7 +1,7 @@
 /**
  * 翻译抽样用例（第 2 部分：设置页 / 活动页 / 定价与结账 / 域名筛选）
  * path: scripts/samples-pages.mjs
- * version: 0.45.20
+ * version: 0.45.21
  *
  * 由 scripts/samples.mjs 聚合导出；新增设置类词条用例请追加到此文件。
  */
@@ -284,4 +284,41 @@ export const SAMPLES_PAGES = [
   ['Enable access to', 'zh-TW', '允許存取'],
   ['System Environment Variables', 'zh-CN', '系统环境变量'],
   ['Search variables...', 'zh-TW', '搜尋變數…'],
+
+  // 项目设置 · Git 页
+  ['Connected Git Repository', 'zh-CN', '已连接的 Git 仓库'],
+  ['Connected Git Repository', 'zh-TW', '已連線的 Git 儲存庫'],
+  ['Seamlessly create Deployments for any commits pushed to your Git repository.', 'zh-CN', '为推送到 Git 仓库的任意提交无缝创建部署。'],
+  ['Seamlessly create Deployments for any commits pushed to your Git repository.', 'zh-TW', '為推送到 Git 儲存庫的任意提交無縫建立部署。'],
+  ['Automatic code and security reviews', 'zh-CN', '自动代码与安全审查'],
+  ['Automatic code and security reviews', 'zh-TW', '自動程式碼與安全審查'],
+  ['Vercel Agent reviews every pull request and push, and suggests tested fixes.', 'zh-CN', 'Vercel Agent 会审查每次拉取请求和推送，并给出经过测试的修复建议。'],
+  ['Vercel Agent reviews every pull request and push, and suggests tested fixes.', 'zh-TW', 'Vercel Agent 會審查每次拉取請求與推送，並提供經過測試的修正建議。'],
+  ['Available on Pro and Enterprise plans.', 'zh-CN', '适用于 Pro 和 Enterprise 套餐。'],
+  ['Available on Pro and Enterprise plans.', 'zh-TW', '適用於 Pro 與 Enterprise 方案。'],
+  ['Pull Request Comments', 'zh-CN', '拉取请求评论'],
+  ['Pull Request Comments', 'zh-TW', '拉取請求留言'],
+  ['Commit Comments', 'zh-TW', '提交留言'],
+  ['Manage projects', 'zh-TW', '管理專案'],
+  ['Git Commits', 'zh-CN', 'Git 提交'],
+  ['Control how Vercel handles commits in your connected Git repository.', 'zh-CN', '控制 Vercel 如何处理已连接 Git 仓库中的提交。'],
+  ['Control how Vercel handles commits in your connected Git repository.', 'zh-TW', '控制 Vercel 如何處理已連線 Git 儲存庫中的提交。'],
+  ['Commit Status', 'zh-TW', '提交狀態'],
+  ['Consolidated Commit Status', 'zh-CN', '合并提交状态'],
+  ['With Soft Failures', 'zh-TW', '允許軟失敗'],
+  ['Inherit from Team (Disabled)', 'zh-CN', '继承自团队（已禁用）'],
+  ['Inherit from Team (Disabled)', 'zh-TW', '繼承自團隊（已停用）'],
+  ['Git Large File Storage (LFS)', 'zh-CN', 'Git 大文件存储 (LFS)'],
+  ['Git Large File Storage (LFS)', 'zh-TW', 'Git 大型檔案儲存 (LFS)'],
+  ['Git LFS replaces large files such as audio samples, videos, datasets, and graphics with text pointers inside Git, while storing the file contents on a remote server like GitHub.com or GitHub Enterprise.', 'zh-TW', 'Git LFS 會以 Git 內的文字指標取代音訊樣本、影片、資料集與圖形等大型檔案，同時將檔案內容儲存在 GitHub.com 或 GitHub Enterprise 等遠端伺服器上。'],
+  ['Deploy Hooks', 'zh-CN', '部署钩子'],
+  ['Deploy Hooks', 'zh-TW', '部署鉤子'],
+  ['Deploy hooks are unique URLs that allow you to trigger a deployment of a given branch.', 'zh-CN', '部署钩子是唯一的 URL，可用于触发指定分支的部署。'],
+  ['Deploy hooks are unique URLs that allow you to trigger a deployment of a given branch.', 'zh-TW', '部署鉤子是唯一的 URL，可用於觸發指定分支的部署。'],
+  ['This project does not have any deploy hooks.', 'zh-CN', '此项目没有任何部署钩子。'],
+  ['This project does not have any deploy hooks.', 'zh-TW', '此專案沒有任何部署鉤子。'],
+  ['Name', 'zh-CN', '名称'],
+  ['Create Hook', 'zh-TW', '建立鉤子'],
+  ['My Example Hook', 'zh-CN', '我的示例钩子'],
+  ['My Example Hook', 'zh-TW', '我的範例鉤子'],
 ];

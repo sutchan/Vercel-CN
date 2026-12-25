@@ -20,4 +20,6 @@ jobs:
       - run: npm run test:dom
       - run: npm run check:landing
       - run: npm run build
+      - run: npm ci --prefix src/site
+      - run: npm run build:site
       - run: git diff --exit-code

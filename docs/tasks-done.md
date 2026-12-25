@@ -577,3 +577,11 @@
 - [x] `scripts/samples-pages.mjs` 补简中 / 繁中 2 条回归用例；改动模块头同步为 0.45.20
 - [x] 版本与全链路同步：`VERSION` 0.45.19 → 0.45.20，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 版本 / 1953 计数槽位同步，`docs/CHANGELOG.md` 补 0.45.20 小节
 - [x] 门禁：`check`（1953 词条 / 71 规则）、`version:check`、`test:dom`、`check:landing`、`build` 全绿
+
+## 阶段一百一十：项目设置 Git 页补词（v0.45.21，2026-12-25）
+
+- [x] T-154 依据用户登录态截图（`/sut/dns-shield/settings/git`）新增 `src/dict/git.js`（第 33 个词典子模块）承接该页 21 条词条：`Connected Git Repository` 标题与说明、自动代码与安全审查卡片（`Automatic code and security reviews` / Agent 审查说明 / `Available on Pro and Enterprise plans.`）、`Pull Request Comments` / `Commit Comments` / `Manage projects`、`Git Commits` 区块（`Commit Status` / `Consolidated Commit Status` / `With Soft Failures` / `Inherit from Team (Disabled)`）、`Git Large File Storage (LFS)` 标题与长句说明、`Deploy Hooks` 区块（标题 / 说明 / 空态 / `Name` / `Create Hook`）；占位 `My Example Hook` 归 `src/dict/input.js`
+- [x] 取证说明：`deployment_status 事件` / `repository_dispatch 事件` 的事件后缀已由既有词条 `Events` 命中，`Learn more about` 已由既有词条命中，均不重复登记
+- [x] `scripts/modules.mjs` 在 `dict/env` 后登记 `dict/git`；`scripts/samples-pages.mjs` 补 35 条简中 / 繁中抽样用例
+- [x] 版本与全链路同步：`VERSION` 0.45.20 → 0.45.21，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1975 条 / 71 规则 / 33 子模块，`docs/CHANGELOG.md` 补 0.45.21 小节，`docs/项目规范.md` 升 V1.50（目录树补 `src/dict/git.js`，子模块 33 个 = 31 业务域 + 2 动态规则）
+- [x] 门禁：`check`（1975 词条 / 71 规则）、`version:check`、`test:dom`、`check:landing`、`build` 全绿
