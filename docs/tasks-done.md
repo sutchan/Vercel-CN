@@ -585,3 +585,11 @@
 - [x] `scripts/modules.mjs` 在 `dict/env` 后登记 `dict/git`；`scripts/samples-pages.mjs` 补 35 条简中 / 繁中抽样用例
 - [x] 版本与全链路同步：`VERSION` 0.45.20 → 0.45.21，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1975 条 / 71 规则 / 33 子模块，`docs/CHANGELOG.md` 补 0.45.21 小节，`docs/项目规范.md` 升 V1.50（目录树补 `src/dict/git.js`，子模块 33 个 = 31 业务域 + 2 动态规则）
 - [x] 门禁：`check`（1975 词条 / 71 规则）、`version:check`、`test:dom`、`check:landing`、`build` 全绿
+
+## 阶段一百一十一：展示页迁移 Next.js 静态导出（T-129，0.45.21，2026-12-25）
+
+- [x] T-129 按已拍板方案落地：渲染形态为静态导出（`output: 'export'`），范围仅 `site/` 展示页（`docs/index.html` 保持 GitHub Pages 独立落地页），Blob 仅保留选型分析本轮不接入；源码落点 `src/site/`（Next 15 App Router + React 19，独立 `package.json` / `package-lock.json`，不进 `scripts/modules.mjs` 油猴打包清单）
+- [x] 区块与语义化 ID 完整迁移：`SiteNav`（主题切换，客户端）、`Hero` / `Stats`（GitHub Release 附件下载量与 Stars 客户端取数 + localStorage 10 分钟缓存，客户端）、`Features`、`Shots`、`InstallSteps`、`Specs`、`Faq`、`SiteFooter`；保留 `site-*` / `cta-*` / `faq-*` ID、双主题防闪烁脚本、GA4 与两段 JSON-LD
+- [x] `src/site/lib/site-facts.mjs` 构建期从根 `VERSION` 与词典实测派生版本 / 词条 / 规则 / 子模块槽位；`scripts/build-site.mjs`（`npm run build:site`）导出 `src/site/out` → `site/`，保留 `site/vercel.json`，抹去 Next generator meta、localhost 预览 URL 与随机 DOCTYPE 注释，固定 chunk 顺序与构建 ID；GitHub 图标改 `assets/github.svg` 避免 SVG path 坐标串被 `check:landing` 误判为版本号
+- [x] 工程衔接：根 `.gitignore` 忽略 `src/site/.next/` 与 `src/site/out/`；`check.yml` 补 `npm ci --prefix src/site` 与 `npm run build:site`，因 Next RSC flight 载荷跨平台存在模块引用顺序差异，`git diff --exit-code` 排除 `site/`，语义一致性由 `check:landing` 与 `version:check` 保证；`docs/项目规范.md` V1.49 改写 §14 与 §9，`docs/nextjs-migration.md` §8 同步决策与落地状态
+- [x] 门禁：`check`（1975 词条 / 71 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；jsdom 冒烟确认 20 个关键语义 ID、2 段 JSON-LD、GA4 与 `site/vercel.json` 均完整

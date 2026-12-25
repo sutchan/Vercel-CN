@@ -22,4 +22,6 @@ jobs:
       - run: npm run build
       - run: npm ci --prefix src/site
       - run: npm run build:site
-      - run: git diff --exit-code
+      # Next 静态导出的 RSC flight 载荷在 Windows / Linux 间存在模块引用顺序差异，
+      # 无法保证 site/ 字节级可复现；语义一致性由 check:landing 与 version:check 保证。
+      - run: git diff --exit-code -- . ':!site'

@@ -1,6 +1,6 @@
 # Next.js 展示页迁移方案与 Blob 存储选型分析
 
-> 状态：**方案与选型已拍板（2026-12-25），待立项实施**。本文不改动现网可用的 `site/index.html`，不安装 Next 依赖，不调整部署配置。
+> 状态：**已实施（2026-12-25，T-129）**。本文为迁移方案与选型分析档案；现行实现见 `src/site/`，产物见 `site/`，工程口径见 `docs/项目规范.md` §14。
 > 基线：v0.45.2，1863 词条 / 65 规则（24 个词典子模块）。本文为历史方案，当前规模见仓库根目录 `VERSION` 与 `docs/CHANGELOG.md`。
 
 ## 1. 现状盘点
@@ -139,7 +139,7 @@ site/                         # Next 静态导出产物目录（Vercel 部署口
 - **口径隔离**：安装脚本与下载量统计仍走 GitHub Release，不与 Blob 资源混用；Blob 仅承载展示素材与运行时产物。
 - **凭证边界**：上传/写 Blob 只在服务端或受控 CI 执行，前端不暴露写凭证。
 
-## 8. 决策状态（工程落地前）
+## 8. 决策状态（已实施）
 
 已确认（2026-12-08）：
 - 展示页以 Next.js 源码形式承接，源码落点 `src/site/`，与脚本打包源隔离。
@@ -150,4 +150,4 @@ site/                         # Next 静态导出产物目录（Vercel 部署口
 2. 迁移范围：**仅 `site/` 展示页**；`docs/index.html`（GitHub Pages）保持独立静态落地页不动。
 3. Blob 深度：**仅保留本文件的选型分析，本轮不接入**；现有 70 KB 素材留 git，分发物继续走 GitHub Release 保住下载量口径。
 
-下一步（立项后执行）：在 `src/site/` 安装独立 Next / React 依赖并搭建 App Router 工程，静态导出到 `site/`，改写规范 §14 与版本槽位注入方式；现网 `site/index.html` 在 Next 工程 CI 构建与主题 / 统计验证通过前保持可用。
+实施结果（2026-12-25，T-129 已归档至 `docs/tasks-done.md` 阶段一百一十一）：`src/site/` 已建成 Next 15 App Router 静态导出工程，`npm run build:site` 产出 `site/`，构建期从根 `VERSION` 与词典实测派生版本 / 计数槽位；规范 §14 / §9 已改写，CI 补 `npm ci --prefix src/site` 与 `npm run build:site`。`docs/index.html` 仍为 GitHub Pages 独立落地页，本轮未接入 Blob。

@@ -26,6 +26,7 @@
 - 依据用户登录态截图（项目设置 → Git）补齐漏译：新增 `src/dict/git.js` 承接 `Connected Git Repository`、自动代码与安全审查卡片、`Git Commits` 提交状态开关、`Git Large File Storage (LFS)` 说明、`Deploy Hooks` 空态与创建表单等 21 条词条；`src/dict/input.js` 补占位 `My Example Hook`
 - `scripts/modules.mjs` 在 `dict/env` 后登记 `dict/git`（第 33 个词典子模块）；`scripts/samples-pages.mjs` 补 35 条简中 / 繁中抽样用例
 - 全链路版本与计数同步：`VERSION` 0.45.20 → 0.45.21，`version:sync` 派生锁文件，`build` 重建 `dist/vercel-cn.user.js`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步为 1975 条 / 71 规则 / 33 个词典子模块；`docs/项目规范.md` 升 V1.50（目录树补 `src/dict/git.js`）
+- T-129 展示页迁移落地：按已拍板方案（静态导出 / 仅 `site/` / 不接入 Blob）在 `src/site/` 建立 Next 15 App Router 工程与独立依赖，`npm run build:site`（`scripts/build-site.mjs`）静态导出到 `site/` 并保留 `site/vercel.json`；构建期从 `VERSION` 与词典实测派生版本与计数槽位，保留全部语义化 ID、双主题、GA4、JSON-LD 与 Release 下载量口径；CI 补 `npm ci --prefix src/site` + `build:site`，`git diff --exit-code` 排除 `site/`（RSC flight 载荷跨平台顺序差异），规范 §14 / §9 同步改写，T-129 归档
 
 ## [0.45.20] - 2026-12-25
 

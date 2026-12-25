@@ -50,12 +50,22 @@ let html = readFileSync(htmlPath, 'utf8')
   .replace(/<meta name="generator" content="Next\.js[^"]*"\s*\/?>\s*/g, '')
   .replaceAll('http://localhost:3000/assets/', 'assets/');
 
-// Next 异步 chunk 与 GA4 外链在 head 中的相对顺序不稳定，固定 GA4 于 gtag 初始化脚本前
-const gaTag = html.match(/<script async="" src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=[^"]+"><\/script>/)?.[0];
-if (gaTag) {
-  html = html.replace(gaTag + '\s*', '');
-  html = html.replace('<script>window.dataLayer', gaTag + '<script>window.dataLayer');
-}
+// Next 异步 chunk 与 GA4 外链在 head 中的相对顺序不稳定，按固定顺序重排以保证导出字节级可复现
+const headEnd = html.indexOf('</head>');
+let head = html.slice(0, headEnd);
+const scriptRe = /<script (?:src="\/_next\/static\/chunks\/[^"]+" async=""|async="" src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=[^"]+")><\/script>/g;
+const tags = [...head.matchAll(scriptRe)].map((m) => m[0]);
+head = head.replace(scriptRe, '');
+const priority = (tag) => {
+  if (tag.includes('/webpack-')) return 0;
+  if (tag.includes('/main-app-')) return 2;
+  if (tag.includes('/app/page-')) return 3;
+  return 1;
+};
+const chunks = tags.filter((t) => t.includes('/_next/static/chunks/')).sort((a, b) => priority(a) - priority(b) || a.localeCompare(b));
+const ga = tags.filter((t) => t.includes('googletagmanager'));
+head = head.replace('<title>', [...chunks, ...ga].join('') + '<title>');
+html = head + html.slice(headEnd);
 writeFileSync(htmlPath, html);
 
 console.log(`[build-site] 已导出 site/（${html.length} 字节 HTML）`);
