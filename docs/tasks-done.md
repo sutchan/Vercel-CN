@@ -593,3 +593,11 @@
 - [x] `src/site/lib/site-facts.mjs` 构建期从根 `VERSION` 与词典实测派生版本 / 词条 / 规则 / 子模块槽位；`scripts/build-site.mjs`（`npm run build:site`）导出 `src/site/out` → `site/`，保留 `site/vercel.json`，抹去 Next generator meta、localhost 预览 URL 与随机 DOCTYPE 注释，固定 chunk 顺序与构建 ID；GitHub 图标改 `assets/github.svg` 避免 SVG path 坐标串被 `check:landing` 误判为版本号
 - [x] 工程衔接：根 `.gitignore` 忽略 `src/site/.next/` 与 `src/site/out/`；`check.yml` 补 `npm ci --prefix src/site` 与 `npm run build:site`，因 Next RSC flight 载荷跨平台存在模块引用顺序差异，`git diff --exit-code` 排除 `site/`，语义一致性由 `check:landing` 与 `version:check` 保证；`docs/项目规范.md` V1.49 改写 §14 与 §9，`docs/nextjs-migration.md` §8 同步决策与落地状态
 - [x] 门禁：`check`（1975 词条 / 71 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；jsdom 冒烟确认 20 个关键语义 ID、2 段 JSON-LD、GA4 与 `site/vercel.json` 均完整
+
+## 阶段一百一十二：项目活动页动态规则（v0.45.22，2026-12-25）
+
+- [x] T-155 依据用户登录态截图（`/sut/github-cn/settings/activity`）新增 `src/dict/patterns-activity.js`（第 34 个词典子模块、第 3 个动态规则模块），覆盖时间范围 `Last Day` / `Last Month` / `Last N Months`、别名分配 `assigned N alias(es) to <domain>` 与部署事件 `You deployed ... to Production / Preview / (截断)` 共 7 条动态规则，简中 / 繁中同步；`scripts/modules.mjs` 在 `dict/patterns-domain` 后登记 `dict/patterns-activity`
+- [x] `scripts/samples-activity.mjs` 新增 10 条回归用例，`scripts/samples.mjs` 聚合导出；修复别名规则 `aliases?` 无法匹配单数 `alias` 的正则缺陷，改为 `alias(?:es)?`
+- [x] `src/site/app/layout.jsx` 的 description 规则数由硬编码 71 改为从 `getSiteFacts()` 的 `patterns` 实测值派生，防止后续规则数变动造成展示页漂移
+- [x] 版本与全链路同步：`VERSION` 0.45.21 → 0.45.22，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1975 条 / 78 规则 / 34 子模块，`docs/CHANGELOG.md` 补 0.45.22 小节，`docs/项目规范.md` 升 V1.51（目录树与依赖顺序补 `patterns-activity.js`、`samples-activity.mjs`）
+- [x] 门禁：`check`（1975 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿

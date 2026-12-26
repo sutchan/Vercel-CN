@@ -46,6 +46,7 @@ export const MODULES = [
   'dict/docs',
   'dict/patterns',
   'dict/patterns-domain',
+  'dict/patterns-activity',
   'core/translator',
   'scan/scanner',
   'scan/scanner-attrs',

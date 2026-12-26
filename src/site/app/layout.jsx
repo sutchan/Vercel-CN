@@ -1,7 +1,7 @@
 /**
  * 展示页全局布局：metadata、双主题防闪烁、JSON-LD 与 GA4
  * path: src/site/app/layout.jsx
- * version: 0.45.20
+ * version: 0.45.22
  */
 import './globals.css';
 import { getSiteFacts } from '../lib/site-facts.mjs';
@@ -26,9 +26,9 @@ gtag('js', new Date());
 gtag('config', '${GA_ID}', { anonymize_ip: true });`;
 
 export async function generateMetadata() {
-  const { version, entries } = await getSiteFacts();
+  const { version, entries, patterns } = await getSiteFacts();
   const title = `Vercel 汉化脚本（离线词典·简繁英切换）· 油猴脚本（Vercel-cn）— 官方展示页`;
-  const description = `Vercel-cn：把 vercel.com 与 Vercel 控制台实时翻译成简体 / 繁体中文的 Tampermonkey 油猴脚本。${entries} 条离线词条、71 条动态规则、零网络请求、一键还原，MIT 开源。`;
+  const description = `Vercel-cn：把 vercel.com 与 Vercel 控制台实时翻译成简体 / 繁体中文的 Tampermonkey 油猴脚本。${entries} 条离线词条、${patterns} 条动态规则、零网络请求、一键还原，MIT 开源。`;
   return {
     title,
     description,

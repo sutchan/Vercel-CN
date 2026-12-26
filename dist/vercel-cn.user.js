@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.45.21
+// @version      0.45.22
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -3644,6 +3644,34 @@
       test: /^Visit (.+?)'s billing settings for details\.$/,
       'zh-CN': '前往 $1 的账单设置查看详情。',
       'zh-TW': '前往 $1 的帳單設定檢視詳情。',
+    },
+  ]);
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add(null, [
+    { test: /^Last Day$/i, 'zh-CN': '最近 1 天', 'zh-TW': '最近 1 天' },
+    { test: /^Last Month$/i, 'zh-CN': '最近 1 个月', 'zh-TW': '最近 1 個月' },
+    { test: /^Last (\d+) Months?$/i, 'zh-CN': '最近 $1 个月', 'zh-TW': '最近 $1 個月' },
+    {
+      test: /^(.+?) assigned (\d+) alias(?:es)? to (\S+)$/i,
+      'zh-CN': '$1 将 $2 个别名分配给 $3',
+      'zh-TW': '$1 將 $2 個別名指派給 $3',
+    },
+    {
+      test: /^You deployed (.+?) from (\S+) ([0-9a-f]{7,40}) \((.+?)\) to Production$/i,
+      'zh-CN': '你部署了 $1（来自 $2 $3，$4 分支）到生产',
+      'zh-TW': '你部署了 $1（來自 $2 $3，$4 分支）到正式',
+    },
+    {
+      test: /^You deployed (.+?) from (\S+) ([0-9a-f]{7,40}) \((.+?)\) to Preview$/i,
+      'zh-CN': '你部署了 $1（来自 $2 $3，$4 分支）到预览',
+      'zh-TW': '你部署了 $1（來自 $2 $3，$4 分支）到預覽',
+    },
+    {
+      test: /^You deployed (.+?) from (\S+) ([0-9a-f]{7,40}) \((.+?)\) to\s*$/i,
+      'zh-CN': '你部署了 $1（来自 $2 $3，$4 分支）到',
+      'zh-TW': '你部署了 $1（來自 $2 $3，$4 分支）到',
     },
   ]);
 })((window.VercelCN = window.VercelCN || {}));

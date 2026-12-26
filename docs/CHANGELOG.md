@@ -21,6 +21,12 @@
 - 巡检快照入库：[`docs/覆盖率巡检.md`](./覆盖率巡检.md)（`npm run coverage -- --save` 生成，2026-12-20 首版），作为下一轮补词排期依据
 - 版本保持 0.45.19：纯开发工具与文档改动，无词条 / 界面 / 产物变化
 
+## [0.45.22] - 2026-12-25
+
+- 依据用户登录态截图（`/sut/github-cn/settings/activity`）补齐项目活动页漏译：新增 `src/dict/patterns-activity.js`（第 3 个动态规则模块、第 34 个词典子模块）覆盖时间范围 `Last Day` / `Last Month` / `Last N Months`，别名分配 `assigned N alias(es) to <domain>` 与部署事件 `You deployed ... to Production / Preview / (截断)` 共 7 条动态规则，简中 / 繁中同步；`scripts/modules.mjs` 登记 `dict/patterns-activity`，`scripts/samples-activity.mjs` 新增 10 条回归用例并接入 `scripts/samples.mjs`
+- 修复 `src/site/app/layout.jsx` 的 description 硬编码「71 条动态规则」，改为从 `getSiteFacts()` 的 `patterns` 实测值派生，避免后续规则数变动造成展示页漂移
+- 全链路版本与计数同步：`VERSION` 0.45.21 → 0.45.22，`version:sync` 派生锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步为 1975 条 / 78 规则 / 34 个词典子模块；`docs/项目规范.md` 升 V1.51（目录树补 `patterns-activity.js` 与 `samples-activity.mjs`）
+
 ## [0.45.21] - 2026-12-25
 
 - 依据用户登录态截图（项目设置 → Git）补齐漏译：新增 `src/dict/git.js` 承接 `Connected Git Repository`、自动代码与安全审查卡片、`Git Commits` 提交状态开关、`Git Large File Storage (LFS)` 说明、`Deploy Hooks` 空态与创建表单等 21 条词条；`src/dict/input.js` 补占位 `My Example Hook`

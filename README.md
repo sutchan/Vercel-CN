@@ -24,7 +24,7 @@
 
 </div>
 
-当前版本 **0.45.21**（词典 1975 条 / 动态规则 71 条 · 33 个词典子模块：31 个业务域 + 2 个动态规则）
+当前版本 **0.45.22**（词典 1975 条 / 动态规则 78 条 · 34 个词典子模块：31 个业务域 + 3 个动态规则）
 
 Vercel 控制台只有英文界面，而浏览器自带的整页翻译会连构建日志、终端命令、代码块和品牌名一起改写。**Vercel-cn** 换一种做法：只维护一份人工校对的界面词典，在 DOM 层精确替换稳定 UI 文案；代码、表单值和用户内容保持原样，关掉开关即逐字还原。
 
@@ -169,12 +169,12 @@ npm run build
 | 类型 | Tampermonkey 用户脚本（userscript） |
 | 用途 | 将 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文 |
 | 支持语言 | 简体中文（默认）、繁體中文、English |
-| 词典规模 | 1975 条词条 + 71 条动态规则，含 33 个词典子模块 |
+| 词典规模 | 1975 条词条 + 78 条动态规则，含 34 个词典子模块 |
 | 运行方式 | 纯前端 DOM 改写，`@grant none`，无外部依赖、无网络请求 |
 | 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
 | 安装方式 | Tampermonkey 打开 Release 脚本附件链接，或本地 `npm run build` 后导入 |
 | 许可证 | MIT |
-| 版本 | 0.45.21（见 `VERSION`） |
+| 版本 | 0.45.22（见 `VERSION`） |
 | 维护者 | sutchan |
 | 与 Vercel 关系 | 非官方，无隶属关系，仅做界面中文化 |
 
@@ -200,7 +200,7 @@ npm run release:notes  # 从 CHANGELOG 生成 Release 正文（release.yml 同�
 
 - 版本唯一权威：根目录 `VERSION`，构建时写入脚本头；README、`llms.txt`、`CITATION.cff` 与两个落地页为人工维护槽位。
 - 单个源文件 ≤ 200 行；`dist/` 为构建产物，请勿直接编辑。
-- CI（GitHub Actions）依次执行 `check → version:check → test:dom → check:landing → build → git diff --exit-code`，产物或展示页与源码不一致会直接失败。
+- CI（GitHub Actions）依次执行 `check → version:check → test:dom → check:landing → build → npm ci --prefix src/site → build:site → git diff --exit-code -- . ':!site'`，产物与源码不一致会直接失败（`site/` 因 RSC flight 载荷跨平台顺序差异排除字节级比对，语义一致性由 `check:landing` 与 `version:check` 保证）。
 - `coverage` 与 `check:channels` 依赖外网抓取，**不进 CI**，按需手动跑：前者的报告默认只落 `.tmp/coverage/`（`--save` 才写 `docs/覆盖率巡检.md`）；后者在 Windows 会自动借用系统代理访问 greasyfork.org，其它平台需先设 `HTTPS_PROXY`，退出码 1 = 有分叉、2 = 网络不可达（不能当成通过）。
 
 ### 扩展词典
@@ -208,7 +208,7 @@ npm run release:notes  # 从 CHANGELOG 生成 Release 正文（release.yml 同�
 按业务域编辑对应的 `src/dict/*.js`：
 
 - 精确词条：`'原文': { 'zh-CN': '简体', 'zh-TW': '繁体' }`
-- 动态规则：通用规则放 `src/dict/patterns.js`，域名相关放 `src/dict/patterns-domain.js`（其它业务域模块如 `routing.js` 也承载本域的少量规则）；新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）；正则整串锚定且不得与既有规则重复
+- 动态规则：通用规则放 `src/dict/patterns.js`，域名相关放 `src/dict/patterns-domain.js`，项目活动页时间范围与事件句放 `src/dict/patterns-activity.js`（其它业务域模块如 `routing.js` 也承载本域的少量规则）；新增 `{ test: /正则/, 'zh-CN': '模板', 'zh-TW': '模板' }`（模板用 `$1` / `$2`）；正则整串锚定且不得与既有规则重复
 - 属性文案统一放 `src/dict/input.js`；长句分流到 `longtext.js` 或对应业务域
 
 新增子模块只需在 `scripts/modules.mjs` 的 `MODULES` 里登记一次，`build` 与 `check` 自动同步；同一英文键不得跨模块重复。术语改动先看[术语表](docs/术语表.md)，改完跑 `npm run test` 与 `npm run build`。
@@ -226,10 +226,11 @@ npm run release:notes  # 从 CHANGELOG 生成 Release 正文（release.yml 同�
 ```text
 VERSION                   版本号唯一来源（SemVer）
 vercel.json               根级 Vercel 部署配置（outputDirectory: site）
-site/                     展示页（单文件 HTML + 本地图片，零构建）
+src/site/                 展示页 Next.js 源码（静态导出，npm run build:site 产出 site/）
+site/                     展示页构建产物（静态 HTML + 本地图片）
 src/main.js               主入口编排
 src/core/                 配置、词典聚合器、翻译引擎
-src/dict/                 33 个词典子模块（31 业务域 + 2 动态规则）
+src/dict/                 34 个词典子模块（31 业务域 + 3 动态规则）
 src/scan/                 文本节点与展示属性扫描、MutationObserver
 src/panel/                面板 UI、样式、拖动、偏好存储
 scripts/                  构建、校验、版本、抽样、DOM 回归、采集
