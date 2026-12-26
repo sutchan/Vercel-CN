@@ -622,3 +622,10 @@
 - [x] `scripts/modules.mjs` 在 `dict/product` 后登记 `dict/sandbox-regions`；`scripts/samples-sandbox-regions.mjs` 新增 20 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
 - [x] 版本与全链路同步：`VERSION` 0.45.24 → 0.45.25，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1998 条 / 78 规则 / 37 子模块，`docs/CHANGELOG.md` 补 0.45.25 小节，`docs/项目规范.md` 升 V1.54（目录树补 `sandbox-regions.js` 与 `samples-sandbox-regions.mjs`）
 - [x] 门禁：`check`（1998 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；按用户选择仅本地提交，暂不推送 main、不打标签
+
+## 阶段一百一十六：部署保护页补词（v0.45.26，2026-12-26）
+
+- [x] T-159 依据用户登录态截图（`/sut/github-cn/settings/deployment-protection`）补齐漏译：根因是 Vercel 把 `OIDC tokens` / `IP addresses` / `CORS preflight` / `x-vercel-protection-bypass` / `VERCEL_AUTOMATION_BYPASS_SECRET` / `pre-production domains` 渲染为内联链接或代码元素，导致文本节点被拆分、`deploy.js` 与 `project-settings.js` 的整句词条失配；另有 3 处文案微调（`CI, or local tooling` → `CLI, or local testing`、URL 后加逗号、`Preview deployment` → `Preview Deployment`）。因两模块已 195 / 200 行满额，新建 `src/dict/deployment-protection.js`（第 38 个词典子模块、第 35 个业务域模块）承接 21 条简繁新变体与拆分片段，旧词条保留兼容旧页面
+- [x] `scripts/modules.mjs` 在 `dict/deploy` 后登记 `dict/deployment-protection`；`scripts/samples-deployment-protection.mjs` 新增 29 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
+- [x] 版本与全链路同步：`VERSION` 0.45.25 → 0.45.26，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 2019 条 / 78 规则 / 38 子模块，`docs/CHANGELOG.md` 补 0.45.26 小节，`docs/项目规范.md` 升 V1.55（目录树补 `deployment-protection.js` 与 `samples-deployment-protection.mjs`）
+- [x] 门禁：`check`（2019 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；按用户选择仅本地提交，暂不推送 main、不打标签

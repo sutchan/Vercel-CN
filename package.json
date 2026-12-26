@@ -1,6 +1,6 @@
 {
   "name": "vercel-cn",
-  "version": "0.45.25",
+  "version": "0.45.26",
   "description": "Vercel 汉化脚本（离线词典·简繁英切换）：内置离线本地词典，零网络请求，只翻界面不翻项目名、提交信息、构建日志与代码的 Tampermonkey 油猴脚本",
   "type": "module",
   "private": true,

@@ -25,6 +25,12 @@
 
 - `docs/发布流程.md` §5.4 记录 GreasyFork webhook 实测结论：GitHub `ping` / `push` 投递与直接 POST 均返回 403（用户 ID 与代理已排除），该自动同步方式当前不可用，测试 webhook 已删除；改用管理页「更新设置并立即同步」或手动更新后以 `npm run check:channels` 回验。纯文档改动，版本保持 0.45.23
 
+## [0.45.26] - 2026-12-26
+
+- 依据用户登录态截图（`/sut/github-cn/settings/deployment-protection`）补齐部署保护页漏译：根因是 Vercel 将 `OIDC tokens` / `IP addresses` / `CORS preflight` / `x-vercel-protection-bypass` / `VERCEL_AUTOMATION_BYPASS_SECRET` / `pre-production domains` 渲染为内联链接或代码元素，导致文本节点被拆分、`deploy.js` 与 `project-settings.js` 中的整句词条失配；另有 3 处文案微调（`CI, or local tooling` → `CLI, or local testing`、URL 后加逗号、`Preview deployment` → `Preview Deployment`）。因两模块已 195 / 200 行满额，新建 `src/dict/deployment-protection.js`（第 38 个词典子模块、第 35 个业务域模块）承接新变体与链接拆分片段共 21 条简繁词条，旧词条保留以兼容旧页面
+- `scripts/modules.mjs` 在 `dict/deploy` 后登记 `dict/deployment-protection`；`scripts/samples-deployment-protection.mjs` 新增 29 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
+- 全链路版本与计数同步：`VERSION` 0.45.25 → 0.45.26，`version:sync` 派生锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步为 2019 条 / 78 规则 / 38 个词典子模块；`docs/项目规范.md` 升 V1.55（目录树补 `deployment-protection.js` 与 `samples-deployment-protection.mjs`）
+
 ## [0.45.25] - 2026-12-26
 
 - 依据用户登录态截图（`/sut/github-cn/settings/sandboxes`）补齐沙箱区域页 Vercel 文案更新后的漏译：将 `src/dict/product.js` 原「沙箱区域」段（7 条）迁至新建 `src/dict/sandbox-regions.js`（第 37 个词典子模块、第 34 个业务域模块，product.js 已 195 行接近上限），并补入新版 `Sandboxes can only use Snapshots and Drives ...`、`Follower regions`、`Failover regions are available ...`、`Upgrade to Pro.` 及 `Sandboxes can only use` / `and` / `from the same region...` 链接拆分片段共 8 条简繁词条；沿用「备用区域」口径并保留旧版词条兼容旧页面；区域名 `Washington, D.C., USA (East) – iad1` 按不译口径保留
