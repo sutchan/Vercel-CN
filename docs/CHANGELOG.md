@@ -21,6 +21,10 @@
 - 巡检快照入库：[`docs/覆盖率巡检.md`](./覆盖率巡检.md)（`npm run coverage -- --save` 生成，2026-12-20 首版），作为下一轮补词排期依据
 - 版本保持 0.45.19：纯开发工具与文档改动，无词条 / 界面 / 产物变化
 
+### 发布流程文档校准（不升版，2026-12-26）
+
+- `docs/发布流程.md` §5.4 记录 GreasyFork webhook 实测结论：GitHub `ping` / `push` 投递与直接 POST 均返回 403（用户 ID 与代理已排除），该自动同步方式当前不可用，测试 webhook 已删除；改用管理页「更新设置并立即同步」或手动更新后以 `npm run check:channels` 回验。纯文档改动，版本保持 0.45.23
+
 ## [0.45.23] - 2026-12-26
 
 - 依据用户登录态截图（`/sut/github-cn/settings/tracing`）补齐项目设置 · Tracing 页漏译：新增 `src/dict/tracing.js`（第 35 个词典子模块、第 32 个业务域模块）承接 4 条简繁词条——`Configure how traces are sampled and collected for this project.`、`No sampling rules configured`、`Configure rules to set sampling rates by environment or path prefix.`、`Add Sampling Rule`；术语对齐 `src/dict/observe.js`（Traces＝追踪记录／追蹤紀錄，Sampling＝采样／取樣），因 `observe.js` 已 196 行接近 200 行上限故按业务域另立模块
