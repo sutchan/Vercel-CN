@@ -615,3 +615,10 @@
 - [x] `scripts/modules.mjs` 在 `dict/project-settings` 后登记 `dict/project-members`；`scripts/samples-project-members.mjs` 新增 18 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
 - [x] 版本与全链路同步：`VERSION` 0.45.23 → 0.45.24，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1990 条 / 78 规则 / 36 子模块，`docs/CHANGELOG.md` 补 0.45.24 小节，`docs/项目规范.md` 升 V1.53（目录树补 `project-members.js` 与 `samples-project-members.mjs`）
 - [x] 门禁：`check`（1990 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；按用户选择仅本地提交，暂不推送 main、不打标签
+
+## 阶段一百一十五：沙箱区域页新版文案补词（v0.45.25，2026-12-26）
+
+- [x] T-158 依据用户登录态截图（`/sut/github-cn/settings/sandboxes`）在 `src/dict/sandbox-regions.js`（第 37 个词典子模块、第 34 个业务域模块）承接 `src/dict/product.js` 原「沙箱区域」段 7 条词条（product.js 已 195 行接近上限，迁出后不删旧词条以兼容旧页面），并补入新版文案 `Sandboxes can only use Snapshots and Drives from the same region...`、`Follower regions`、`Failover regions are available on the Pro and Enterprise plans...`、`Upgrade to Pro.` 及 `Sandboxes can only use` / `and` / `from the same region...` 链接拆分片段共 8 条简繁词条；沿用「备用区域」口径，区域名 `Washington, D.C., USA (East) – iad1` 按不译口径保留
+- [x] `scripts/modules.mjs` 在 `dict/product` 后登记 `dict/sandbox-regions`；`scripts/samples-sandbox-regions.mjs` 新增 20 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
+- [x] 版本与全链路同步：`VERSION` 0.45.24 → 0.45.25，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1998 条 / 78 规则 / 37 子模块，`docs/CHANGELOG.md` 补 0.45.25 小节，`docs/项目规范.md` 升 V1.54（目录树补 `sandbox-regions.js` 与 `samples-sandbox-regions.mjs`）
+- [x] 门禁：`check`（1998 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；按用户选择仅本地提交，暂不推送 main、不打标签

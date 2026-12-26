@@ -25,6 +25,12 @@
 
 - `docs/发布流程.md` §5.4 记录 GreasyFork webhook 实测结论：GitHub `ping` / `push` 投递与直接 POST 均返回 403（用户 ID 与代理已排除），该自动同步方式当前不可用，测试 webhook 已删除；改用管理页「更新设置并立即同步」或手动更新后以 `npm run check:channels` 回验。纯文档改动，版本保持 0.45.23
 
+## [0.45.25] - 2026-12-26
+
+- 依据用户登录态截图（`/sut/github-cn/settings/sandboxes`）补齐沙箱区域页 Vercel 文案更新后的漏译：将 `src/dict/product.js` 原「沙箱区域」段（7 条）迁至新建 `src/dict/sandbox-regions.js`（第 37 个词典子模块、第 34 个业务域模块，product.js 已 195 行接近上限），并补入新版 `Sandboxes can only use Snapshots and Drives ...`、`Follower regions`、`Failover regions are available ...`、`Upgrade to Pro.` 及 `Sandboxes can only use` / `and` / `from the same region...` 链接拆分片段共 8 条简繁词条；沿用「备用区域」口径并保留旧版词条兼容旧页面；区域名 `Washington, D.C., USA (East) – iad1` 按不译口径保留
+- `scripts/modules.mjs` 在 `dict/product` 后登记 `dict/sandbox-regions`；`scripts/samples-sandbox-regions.mjs` 新增 20 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
+- 全链路版本与计数同步：`VERSION` 0.45.24 → 0.45.25，`version:sync` 派生锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步为 1998 条 / 78 规则 / 37 个词典子模块；`docs/项目规范.md` 升 V1.54（目录树补 `sandbox-regions.js` 与 `samples-sandbox-regions.mjs`）
+
 ## [0.45.24] - 2026-12-26
 
 - 依据用户登录态截图（`/sut/github-cn/settings/project-members`）补齐项目设置 · 项目成员页漏译：新增 `src/dict/project-members.js`（第 36 个词典子模块、第 33 个业务域模块）承接页面说明、分配项目角色区块、表单标签与 `Project Viewer` 等 10 条简繁词条，并覆盖 `Team settings` / `Developer` / `Contributor` 链接拆分产生的文本片段；`src/dict/input.js` 补占位 `Add member, access group or email...`；术语对齐 `nav.js` / `console.js`（Viewer＝查看者／檢視者，Access Groups＝访问组／存取群組）

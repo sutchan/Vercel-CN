@@ -38,6 +38,7 @@ export const MODULES = [
   'dict/build',
   'dict/domain',
   'dict/product',
+  'dict/sandbox-regions',
   'dict/console',
   'dict/input',
   'dict/agent',
