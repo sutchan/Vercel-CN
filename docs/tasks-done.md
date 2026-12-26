@@ -601,3 +601,10 @@
 - [x] `src/site/app/layout.jsx` 的 description 规则数由硬编码 71 改为从 `getSiteFacts()` 的 `patterns` 实测值派生，防止后续规则数变动造成展示页漂移
 - [x] 版本与全链路同步：`VERSION` 0.45.21 → 0.45.22，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1975 条 / 78 规则 / 34 子模块，`docs/CHANGELOG.md` 补 0.45.22 小节，`docs/项目规范.md` 升 V1.51（目录树与依赖顺序补 `patterns-activity.js`、`samples-activity.mjs`）
 - [x] 门禁：`check`（1975 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿
+
+## 阶段一百一十三：项目设置 Tracing 页补词（v0.45.23，2026-12-26）
+
+- [x] T-156 依据用户登录态截图（`/sut/github-cn/settings/tracing`）新增 `src/dict/tracing.js`（第 35 个词典子模块、第 32 个业务域模块）承接 4 条简繁词条：`Configure how traces are sampled and collected for this project.`、`No sampling rules configured`、`Configure rules to set sampling rates by environment or path prefix.`、`Add Sampling Rule`；术语对齐 `src/dict/observe.js`（Traces＝追踪记录／追蹤紀錄，Sampling＝采样／取樣），因 `observe.js` 196 行接近 200 行上限按业务域另立模块
+- [x] `scripts/modules.mjs` 在 `dict/observe` 后登记 `dict/tracing`；`scripts/samples-tracing.mjs` 新增 8 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`，顺手修正其注释中写死的规则数 71
+- [x] 版本与全链路同步：`VERSION` 0.45.22 → 0.45.23，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1979 条 / 78 规则 / 35 子模块，`docs/CHANGELOG.md` 补 0.45.23 小节，`docs/项目规范.md` 升 V1.52（目录树补 `tracing.js` 与 `samples-tracing.mjs`）
+- [x] 门禁：`check`（1979 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿

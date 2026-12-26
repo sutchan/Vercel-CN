@@ -21,6 +21,12 @@
 - 巡检快照入库：[`docs/覆盖率巡检.md`](./覆盖率巡检.md)（`npm run coverage -- --save` 生成，2026-12-20 首版），作为下一轮补词排期依据
 - 版本保持 0.45.19：纯开发工具与文档改动，无词条 / 界面 / 产物变化
 
+## [0.45.23] - 2026-12-26
+
+- 依据用户登录态截图（`/sut/github-cn/settings/tracing`）补齐项目设置 · Tracing 页漏译：新增 `src/dict/tracing.js`（第 35 个词典子模块、第 32 个业务域模块）承接 4 条简繁词条——`Configure how traces are sampled and collected for this project.`、`No sampling rules configured`、`Configure rules to set sampling rates by environment or path prefix.`、`Add Sampling Rule`；术语对齐 `src/dict/observe.js`（Traces＝追踪记录／追蹤紀錄，Sampling＝采样／取樣），因 `observe.js` 已 196 行接近 200 行上限故按业务域另立模块
+- `scripts/modules.mjs` 在 `dict/observe` 后登记 `dict/tracing`；`scripts/samples-tracing.mjs` 新增 8 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`，顺手修正其历史注释中写死的规则数 71
+- 全链路版本与计数同步：`VERSION` 0.45.22 → 0.45.23，`version:sync` 派生锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步为 1979 条 / 78 规则 / 35 个词典子模块；`docs/项目规范.md` 升 V1.52（目录树补 `tracing.js` 与 `samples-tracing.mjs`）
+
 ## [0.45.22] - 2026-12-25
 
 - 依据用户登录态截图（`/sut/github-cn/settings/activity`）补齐项目活动页漏译：新增 `src/dict/patterns-activity.js`（第 3 个动态规则模块、第 34 个词典子模块）覆盖时间范围 `Last Day` / `Last Month` / `Last N Months`，别名分配 `assigned N alias(es) to <domain>` 与部署事件 `You deployed ... to Production / Preview / (截断)` 共 7 条动态规则，简中 / 繁中同步；`scripts/modules.mjs` 登记 `dict/patterns-activity`，`scripts/samples-activity.mjs` 新增 10 条回归用例并接入 `scripts/samples.mjs`

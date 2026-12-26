@@ -1,7 +1,7 @@
 /**
  * 展示页全局布局：metadata、双主题防闪烁、JSON-LD 与 GA4
  * path: src/site/app/layout.jsx
- * version: 0.45.22
+ * version: 0.45.23
  */
 import './globals.css';
 import { getSiteFacts } from '../lib/site-facts.mjs';

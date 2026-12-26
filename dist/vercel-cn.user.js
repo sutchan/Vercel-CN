@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.45.22
+// @version      0.45.23
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -1609,6 +1609,27 @@
     { test: /^Last (\d+) hours$/i, 'zh-CN': '最近 $1 小时', 'zh-TW': '最近 $1 小時' },
     { test: /^Last (\d+) days$/i, 'zh-CN': '最近 $1 天', 'zh-TW': '最近 $1 天' },
   ]);
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Configure how traces are sampled and collected for this project.': {
+      'zh-CN': '配置此项目的追踪记录如何采样与收集。',
+      'zh-TW': '設定此專案的追蹤紀錄如何取樣與收集。',
+    },
+    'No sampling rules configured': {
+      'zh-CN': '未配置采样规则',
+      'zh-TW': '尚未設定取樣規則',
+    },
+    'Configure rules to set sampling rates by environment or path prefix.': {
+      'zh-CN': '配置规则，按环境或路径前缀设置采样率。',
+      'zh-TW': '設定規則，依環境或路徑前綴設定取樣率。',
+    },
+    'Add Sampling Rule': {
+      'zh-CN': '添加采样规则',
+      'zh-TW': '新增取樣規則',
+    },
+  });
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
   'use strict';

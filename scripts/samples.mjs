@@ -3,7 +3,7 @@
  * path: scripts/samples.mjs
  * version: 0.45.15
  *
- * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights。
+ * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights / samples-activity / samples-tracing。
  * 注：≤200 行的子模块上限只约束 src/ 词典文件（项目规范 §6），抽样脚本按用例规模增长，不受该门禁限制。
  */
 import { SAMPLES_CORE } from './samples-core.mjs';
@@ -12,8 +12,9 @@ import { SAMPLES_DOMAIN } from './samples-domain.mjs';
 import { SAMPLES_ROUTING } from './samples-routing.mjs';
 import { SAMPLES_SPEED_INSIGHTS } from './samples-speed-insights.mjs';
 import { SAMPLES_ACTIVITY } from './samples-activity.mjs';
+import { SAMPLES_TRACING } from './samples-tracing.mjs';
 
-export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ...SAMPLES_ROUTING, ...SAMPLES_SPEED_INSIGHTS, ...SAMPLES_ACTIVITY];
+export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ...SAMPLES_ROUTING, ...SAMPLES_SPEED_INSIGHTS, ...SAMPLES_ACTIVITY, ...SAMPLES_TRACING];
 
 /**
  * 动态规则首字符索引回归（对应 src/core/translator.js 的 firstCharOf）。
@@ -22,7 +23,7 @@ export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ..
  * 否则分支里的其它首字母（Saved）会被整条跳过、查询返回 null。
  * 本用例注入一条临时规则并 clearCache() 重建索引后校验命中，
  * 用毕在 finally 中移除规则并再次 clearCache()，保证不污染 check.mjs 的其余
- * 抽样与规则计数（check 展示的规则数必须仍为 71）。
+ * 抽样与规则计数（check 展示的规则数须与当前实测一致）。
  *
  * @param {object} ns window.VercelCN（check.mjs 的沙箱命名空间）
  * @returns {string[]} 失败信息；空数组表示通过
