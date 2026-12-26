@@ -3,7 +3,7 @@
  * path: scripts/samples.mjs
  * version: 0.45.15
  *
- * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights / samples-activity / samples-tracing。
+ * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights / samples-activity / samples-tracing / samples-project-members。
  * 注：≤200 行的子模块上限只约束 src/ 词典文件（项目规范 §6），抽样脚本按用例规模增长，不受该门禁限制。
  */
 import { SAMPLES_CORE } from './samples-core.mjs';
@@ -13,8 +13,9 @@ import { SAMPLES_ROUTING } from './samples-routing.mjs';
 import { SAMPLES_SPEED_INSIGHTS } from './samples-speed-insights.mjs';
 import { SAMPLES_ACTIVITY } from './samples-activity.mjs';
 import { SAMPLES_TRACING } from './samples-tracing.mjs';
+import { SAMPLES_PROJECT_MEMBERS } from './samples-project-members.mjs';
 
-export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ...SAMPLES_ROUTING, ...SAMPLES_SPEED_INSIGHTS, ...SAMPLES_ACTIVITY, ...SAMPLES_TRACING];
+export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ...SAMPLES_ROUTING, ...SAMPLES_SPEED_INSIGHTS, ...SAMPLES_ACTIVITY, ...SAMPLES_TRACING, ...SAMPLES_PROJECT_MEMBERS];
 
 /**
  * 动态规则首字符索引回归（对应 src/core/translator.js 的 firstCharOf）。

@@ -608,3 +608,10 @@
 - [x] `scripts/modules.mjs` 在 `dict/observe` 后登记 `dict/tracing`；`scripts/samples-tracing.mjs` 新增 8 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`，顺手修正其注释中写死的规则数 71
 - [x] 版本与全链路同步：`VERSION` 0.45.22 → 0.45.23，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1979 条 / 78 规则 / 35 子模块，`docs/CHANGELOG.md` 补 0.45.23 小节，`docs/项目规范.md` 升 V1.52（目录树补 `tracing.js` 与 `samples-tracing.mjs`）
 - [x] 门禁：`check`（1979 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿
+
+## 阶段一百一十四：项目设置项目成员页补词（v0.45.24，2026-12-26）
+
+- [x] T-157 依据用户登录态截图（`/sut/github-cn/settings/project-members`）新增 `src/dict/project-members.js`（第 36 个词典子模块、第 33 个业务域模块）承接 10 条简繁词条：页面说明整句与 `Team settings` 链接拆分前半段、`Assign project role`、角色说明整句与 `Team members with the` / `or` / `role can have Project Roles assigned...` 链接拆分片段、`Team Member, Access Group or Email`、`Project Role`、`Project Viewer`；术语对齐 `nav.js` / `console.js`（Viewer＝查看者／檢視者，Access Groups＝访问组／存取群組，Developer＝开发者／開發者，Contributor＝贡献者／貢獻者）；`dict/input.js` 补占位 `Add member, access group or email...`
+- [x] `scripts/modules.mjs` 在 `dict/project-settings` 后登记 `dict/project-members`；`scripts/samples-project-members.mjs` 新增 18 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
+- [x] 版本与全链路同步：`VERSION` 0.45.23 → 0.45.24，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 1990 条 / 78 规则 / 36 子模块，`docs/CHANGELOG.md` 补 0.45.24 小节，`docs/项目规范.md` 升 V1.53（目录树补 `project-members.js` 与 `samples-project-members.mjs`）
+- [x] 门禁：`check`（1990 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；按用户选择仅本地提交，暂不推送 main、不打标签

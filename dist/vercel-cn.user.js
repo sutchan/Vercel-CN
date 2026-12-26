@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.45.23
+// @version      0.45.24
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -628,6 +628,36 @@
       'zh-CN': '这些是 Vercel 网络上你的函数将执行所在的区域。当前 Hobby 套餐仅限 1 个区域。',
       'zh-TW': '這些是 Vercel 網路上你的函式將執行所在的區域。目前 Hobby 方案僅限 1 個區域。',
     },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Manage and assign roles on this project. Team members can be managed from Team settings.': {
+      'zh-CN': '管理并分配此项目的角色。团队成员可在团队设置中管理。',
+      'zh-TW': '管理並指派此專案的角色。團隊成員可在團隊設定中管理。',
+    },
+    'Manage and assign roles on this project. Team members can be managed from': {
+      'zh-CN': '管理并分配此项目的角色。团队成员管理请前往',
+      'zh-TW': '管理並指派此專案的角色。團隊成員管理請前往',
+    },
+    'Assign project role': { 'zh-CN': '分配项目角色', 'zh-TW': '指派專案角色' },
+    'Team members with the Developer or Contributor role can have Project Roles assigned. You can also map Access Groups to this project and invite new team members with access to only this project as Contributors.': {
+      'zh-CN': '拥有开发者或贡献者角色的团队成员可被分配项目角色。你还可以将访问组映射到该项目，并以贡献者身份邀请仅可访问此项目的新团队成员。',
+      'zh-TW': '擁有開發者或貢獻者角色的團隊成員可被指派專案角色。你還可以將存取群組對應到此專案，並以貢獻者身分邀請僅可存取此專案的新團隊成員。',
+    },
+    'Team members with the': { 'zh-CN': '拥有', 'zh-TW': '擁有' },
+    'or': { 'zh-CN': '或', 'zh-TW': '或' },
+    'role can have Project Roles assigned. You can also map Access Groups to this project and invite new team members with access to only this project as Contributors.': {
+      'zh-CN': '角色的团队成员可被分配项目角色。你还可以将访问组映射到该项目，并以贡献者身份邀请仅可访问此项目的新团队成员。',
+      'zh-TW': '角色的團隊成員可被指派專案角色。你還可以將存取群組對應到此專案，並以貢獻者身分邀請僅可存取此專案的新團隊成員。',
+    },
+    'Team Member, Access Group or Email': {
+      'zh-CN': '团队成员、访问组或邮箱',
+      'zh-TW': '團隊成員、存取群組或電子郵件',
+    },
+    'Project Role': { 'zh-CN': '项目角色', 'zh-TW': '專案角色' },
+    'Project Viewer': { 'zh-CN': '项目查看者', 'zh-TW': '專案檢視者' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
@@ -2645,6 +2675,10 @@
     'All users...': { 'zh-CN': '所有用户…', 'zh-TW': '所有使用者…' },
     'Search variables...': { 'zh-CN': '搜索变量…', 'zh-TW': '搜尋變數…' },
     'My Example Hook': { 'zh-CN': '我的示例钩子', 'zh-TW': '我的範例鉤子' },
+    'Add member, access group or email...': {
+      'zh-CN': '添加成员、访问组或邮箱...',
+      'zh-TW': '新增成員、存取群組或電子郵件...',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {

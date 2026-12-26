@@ -25,6 +25,12 @@
 
 - `docs/发布流程.md` §5.4 记录 GreasyFork webhook 实测结论：GitHub `ping` / `push` 投递与直接 POST 均返回 403（用户 ID 与代理已排除），该自动同步方式当前不可用，测试 webhook 已删除；改用管理页「更新设置并立即同步」或手动更新后以 `npm run check:channels` 回验。纯文档改动，版本保持 0.45.23
 
+## [0.45.24] - 2026-12-26
+
+- 依据用户登录态截图（`/sut/github-cn/settings/project-members`）补齐项目设置 · 项目成员页漏译：新增 `src/dict/project-members.js`（第 36 个词典子模块、第 33 个业务域模块）承接页面说明、分配项目角色区块、表单标签与 `Project Viewer` 等 10 条简繁词条，并覆盖 `Team settings` / `Developer` / `Contributor` 链接拆分产生的文本片段；`src/dict/input.js` 补占位 `Add member, access group or email...`；术语对齐 `nav.js` / `console.js`（Viewer＝查看者／檢視者，Access Groups＝访问组／存取群組）
+- `scripts/modules.mjs` 在 `dict/project-settings` 后登记 `dict/project-members`；`scripts/samples-project-members.mjs` 新增 18 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
+- 全链路版本与计数同步：`VERSION` 0.45.23 → 0.45.24，`version:sync` 派生锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步为 1990 条 / 78 规则 / 36 个词典子模块；`docs/项目规范.md` 升 V1.53（目录树补 `project-members.js` 与 `samples-project-members.mjs`）
+
 ## [0.45.23] - 2026-12-26
 
 - 依据用户登录态截图（`/sut/github-cn/settings/tracing`）补齐项目设置 · Tracing 页漏译：新增 `src/dict/tracing.js`（第 35 个词典子模块、第 32 个业务域模块）承接 4 条简繁词条——`Configure how traces are sampled and collected for this project.`、`No sampling rules configured`、`Configure rules to set sampling rates by environment or path prefix.`、`Add Sampling Rule`；术语对齐 `src/dict/observe.js`（Traces＝追踪记录／追蹤紀錄，Sampling＝采样／取樣），因 `observe.js` 已 196 行接近 200 行上限故按业务域另立模块
