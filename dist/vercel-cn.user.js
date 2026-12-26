@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.45.26
+// @version      0.45.27
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -3822,6 +3822,835 @@
       'zh-TW': '你部署了 $1（來自 $2 $3，$4 分支）到',
     },
   ]);
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Access & Deployment Security': { 'zh-CN': '访问与部署安全', 'zh-TW': '存取與部署安全' },
+    'Active CPU pricing': { 'zh-CN': 'Active CPU 定价', 'zh-TW': 'Active CPU 定價' },
+    'Advanced & custom metrics': { 'zh-CN': '高级与自定义指标', 'zh-TW': '進階與自訂指標' },
+    'Advanced Support': { 'zh-CN': '高级支持', 'zh-TW': '進階支援' },
+    'All the tokens and infrastructure you need to ship your idea to production.': {
+      'zh-CN': '将创意交付生产所需的所有令牌与基础设施。',
+      'zh-TW': '將構想交付正式環境所需的所有權杖與基礎設施。',
+    },
+    'API Operations': { 'zh-CN': 'API 操作', 'zh-TW': 'API 操作' },
+    'Automated Compression': { 'zh-CN': '自动压缩', 'zh-TW': '自動壓縮' },
+    'Automatic CI/CD': { 'zh-CN': '自动 CI/CD', 'zh-TW': '自動 CI/CD' },
+    'Automatic Region Failover': { 'zh-CN': '自动区域故障转移', 'zh-TW': '自動區域故障轉移' },
+    'Automatic retries': { 'zh-CN': '自动重试', 'zh-TW': '自動重試' },
+    'Background Revalidation': { 'zh-CN': '后台重新验证', 'zh-TW': '背景重新驗證' },
+    'Basic checks included': { 'zh-CN': '包含基础检查', 'zh-TW': '包含基礎檢查' },
+    'Billed separately': { 'zh-CN': '单独计费', 'zh-TW': '單獨計費' },
+    'Concurrent Sandboxes': { 'zh-CN': '并发沙箱', 'zh-TW': '並行沙箱' },
+    'Content, Caching & Optimization': { 'zh-CN': '内容、缓存与优化', 'zh-TW': '內容、快取與最佳化' },
+    'Control your spending': { 'zh-CN': '控制支出', 'zh-TW': '控制支出' },
+    'Custom Domain Suffix': { 'zh-CN': '自定义域名后缀', 'zh-TW': '自訂網域後綴' },
+    'Custom Security Questionnaire': { 'zh-CN': '自定义安全问卷', 'zh-TW': '自訂安全問卷' },
+    'Daemons Active CPU': { 'zh-CN': '守护进程 Active CPU', 'zh-TW': '精靈程式 Active CPU' },
+    'Daemons Provisioned Memory': { 'zh-CN': '守护进程预置内存', 'zh-TW': '精靈程式預置記憶體' },
+    'Drive Reads': { 'zh-CN': 'Drive 读取', 'zh-TW': 'Drive 讀取' },
+    'Drive Storage': { 'zh-CN': 'Drive 存储', 'zh-TW': 'Drive 儲存' },
+    'Drive Writes': { 'zh-CN': 'Drive 写入', 'zh-TW': 'Drive 寫入' },
+    'Extended retention': { 'zh-CN': '延长保留期', 'zh-TW': '延長保留期' },
+    'Featured model monthly allowances': {
+      'zh-CN': '精选模型每月额度',
+      'zh-TW': '精選模型每月額度',
+    },
+    'Firewall Rate Limit Requests': { 'zh-CN': '防火墙速率限制请求', 'zh-TW': '防火牆速率限制要求' },
+    'Flag Requests': { 'zh-CN': '功能开关请求', 'zh-TW': '功能開關要求' },
+    'Flags Explorer - Unlimited Overrides': {
+      'zh-CN': 'Flags Explorer — 无限覆盖',
+      'zh-TW': 'Flags Explorer — 無限覆寫',
+    },
+    'Get Holiday Bundle': { 'zh-CN': '获取节日礼包', 'zh-TW': '取得節日組合包' },
+    'Get Token Pass': { 'zh-CN': '获取 Token Pass', 'zh-TW': '取得 Token Pass' },
+    'Global Config Reads': { 'zh-CN': '全局配置读取', 'zh-TW': '全域設定讀取' },
+    'Global Config Writes': { 'zh-CN': '全局配置写入', 'zh-TW': '全域設定寫入' },
+    'Guest & Team access controls': { 'zh-CN': '访客与团队访问控制', 'zh-TW': '訪客與團隊存取控制' },
+    'Holiday Bundle': { 'zh-CN': '节日礼包', 'zh-TW': '節日組合包' },
+    'How can I manage my spend?': { 'zh-CN': '如何管理支出？', 'zh-TW': '如何管理支出？' },
+    'I have a Hobby account, how do I upgrade to a paid plan?': {
+      'zh-CN': '我使用的是 Hobby 账户，如何升级到付费套餐？',
+      'zh-TW': '我使用的是 Hobby 帳戶，如何升級至付費方案？',
+    },
+    'I want to transfer a domain name to Vercel. Is there a fee?': {
+      'zh-CN': '我想把域名转移到 Vercel，需要付费吗？',
+      'zh-TW': '我想把網域轉移至 Vercel，需要付費嗎？',
+    },
+    'I went over my included credit. What can I do?': {
+      'zh-CN': '我超出了包含的额度，该怎么办？',
+      'zh-TW': '我超出了包含的額度，該怎麼辦？',
+    },
+    'Image Optimization Cache Reads': { 'zh-CN': '图片优化缓存读取', 'zh-TW': '圖片最佳化快取讀取' },
+    'Image Optimization Cache Writes': { 'zh-CN': '图片优化缓存写入', 'zh-TW': '圖片最佳化快取寫入' },
+    'Image Optimization Transformation': { 'zh-CN': '图片优化转换', 'zh-TW': '圖片最佳化轉換' },
+    'Import your repo, deploy in seconds': {
+      'zh-CN': '导入仓库，数秒内完成部署',
+      'zh-TW': '匯入儲存庫，數秒內完成部署',
+    },
+    'Incremental Static Regeneration (ISR)': {
+      'zh-CN': '增量静态再生 (ISR)',
+      'zh-TW': '增量靜態再生 (ISR)',
+    },
+    'Is there a limit to how many teams I can have?': {
+      'zh-CN': '我可以创建的团队数量有限制吗？',
+      'zh-TW': '我可以建立的團隊數量有限制嗎？',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Learn about Fluid Compute': { 'zh-CN': '了解 Fluid Compute', 'zh-TW': '瞭解 Fluid Compute' },
+    'Learn about Spend Management': { 'zh-CN': '了解支出管理', 'zh-TW': '瞭解支出管理' },
+    'Learn more about taxes': { 'zh-CN': '了解更多税务信息', 'zh-TW': '瞭解更多稅務資訊' },
+    'Managed WAF Rulesets': { 'zh-CN': '托管 WAF 规则集', 'zh-TW': '代管 WAF 規則集' },
+    'Microfrontends Support': { 'zh-CN': '微前端支持', 'zh-TW': '微前端支援' },
+    'Monthly allowance is shared across all featured models.': {
+      'zh-CN': '每月额度由所有精选模型共享。',
+      'zh-TW': '每月額度由所有精選模型共用。',
+    },
+    'No idle, no waste': { 'zh-CN': '无空闲，无浪费', 'zh-TW': '無閒置，無浪費' },
+    'No, there is not a limit.': { 'zh-CN': '不，没有限制。', 'zh-TW': '不，沒有限制。' },
+    'Optional add-on': { 'zh-CN': '可选附加项', 'zh-TW': '選用附加元件' },
+    'Paid add-on': { 'zh-CN': '付费附加项', 'zh-TW': '付費附加元件' },
+    'Previewers': { 'zh-CN': '预览者', 'zh-TW': '預覽者' },
+    'Priority Projects': { 'zh-CN': '优先项目', 'zh-TW': '優先專案' },
+    'Production inference and app fees': { 'zh-CN': '生产推理与应用费用', 'zh-TW': '正式推理與應用程式費用' },
+    'Regional pricing': { 'zh-CN': '区域定价', 'zh-TW': '區域定價' },
+    'Regular price': { 'zh-CN': '常规价格', 'zh-TW': '常規價格' },
+    'Sandbox Active CPU': { 'zh-CN': '沙箱 Active CPU', 'zh-TW': '沙箱 Active CPU' },
+    'Sandbox Creations': { 'zh-CN': '沙箱创建次数', 'zh-TW': '沙箱建立次數' },
+    'Sandbox Data Transfer': { 'zh-CN': '沙箱数据传输', 'zh-TW': '沙箱資料傳輸' },
+    'Sandbox Provisioned Memory': { 'zh-CN': '沙箱预置内存', 'zh-TW': '沙箱預置記憶體' },
+    'SCIM & Directory Sync': { 'zh-CN': 'SCIM 与目录同步', 'zh-TW': 'SCIM 與目錄同步' },
+    'Security Review': { 'zh-CN': '安全审查', 'zh-TW': '安全審查' },
+    'Service Requests': { 'zh-CN': '服务请求', 'zh-TW': '服務要求' },
+    'Snapshot Storage': { 'zh-CN': '快照存储', 'zh-TW': '快照儲存' },
+    'Speed Insights Plus Events': { 'zh-CN': 'Speed Insights Plus 事件', 'zh-TW': 'Speed Insights Plus 事件' },
+    'Stale-While-Revalidate': { 'zh-CN': '过期时重新验证', 'zh-TW': '過期時重新驗證' },
+    'Team & project level': { 'zh-CN': '团队与项目级别', 'zh-TW': '團隊與專案層級' },
+    'Team collaboration & free viewer seats': {
+      'zh-CN': '团队协作与免费查看者席位',
+      'zh-TW': '團隊協作與免費檢視者席次',
+    },
+    'Team level': { 'zh-CN': '团队级别', 'zh-TW': '團隊層級' },
+    'Token Pass availability': { 'zh-CN': 'Token Pass 可用性', 'zh-TW': 'Token Pass 可用性' },
+    'Triggers': { 'zh-CN': '触发器', 'zh-TW': '觸發程序' },
+    'Two-Factor Authentication (2FA)': {
+      'zh-CN': '双重身份验证 (2FA)',
+      'zh-TW': '雙重身分驗證 (2FA)',
+    },
+    'Web Analytics Events': { 'zh-CN': 'Web Analytics 事件', 'zh-TW': 'Web Analytics 事件' },
+    'Web Analytics Plus': { 'zh-CN': 'Web Analytics Plus', 'zh-TW': 'Web Analytics Plus' },
+    'What are the limits for each plan?': { 'zh-CN': '每个套餐有哪些限额？', 'zh-TW': '每個方案有哪些限額？' },
+    'What can I spend my included usage credit on?': {
+      'zh-CN': '包含的用量额度可用于哪些方面？',
+      'zh-TW': '包含的用量額度可用於哪些方面？',
+    },
+    'What currency are Vercel prices shown in, and do they include taxes?': {
+      'zh-CN': 'Vercel 价格以哪种货币显示，是否含税？',
+      'zh-TW': 'Vercel 價格以哪種貨幣顯示，是否含稅？',
+    },
+    'Which Vercel plan is right for me?': { 'zh-CN': '哪个 Vercel 套餐适合我？', 'zh-TW': '哪個 Vercel 方案適合我？' },
+    'Workflow Events': { 'zh-CN': 'Workflow 事件', 'zh-TW': 'Workflow 事件' },
+    'Workflow Storage Retention': { 'zh-CN': 'Workflow 存储保留期', 'zh-TW': 'Workflow 儲存保留期' },
+    'Workflow Storage Writes': { 'zh-CN': 'Workflow 存储写入', 'zh-TW': 'Workflow 儲存寫入' },
+    'Workflows from code to production.': {
+      'zh-CN': '从代码到生产的 Workflows。',
+      'zh-TW': '從程式碼到正式環境的 Workflows。',
+    },
+    'Yes, we offer custom invoicing for Enterprise customers.': {
+      'zh-CN': '是的，我们为企业客户提供自定义开票。',
+      'zh-TW': '是的，我們為企業客戶提供自訂開票。',
+    },
+    'Yes! On top of your included credit on Pro, you can pay as you go, uncapped. If you have a free Hobby account, you are limited to the usage caps and cannot purchase additional usage. Read more details': {
+      'zh-CN': '可以！在 Pro 套餐包含额度之外，你可按需付费、不设上限。若使用免费的 Hobby 账户，则受用量上限限制，无法购买额外用量。了解更多详情',
+      'zh-TW': '可以！在 Pro 方案包含額度之外，你可按需付費、不設上限。若使用免費的 Hobby 帳戶，則受用量上限限制，無法購買額外用量。瞭解更多詳情',
+    },
+    'Zero-config CDN cache': { 'zh-CN': '零配置 CDN 缓存', 'zh-TW': '零設定 CDN 快取' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Agentic Infrastructure': { 'zh-CN': '智能体基础设施', 'zh-TW': '智慧代理基礎設施' },
+    'Agent Stack': { 'zh-CN': '智能体技术栈', 'zh-TW': '智慧代理技術棧' },
+    'AI Apps': { 'zh-CN': 'AI 应用', 'zh-TW': 'AI 應用程式' },
+    'Automated by agents': { 'zh-CN': '由智能体自动化', 'zh-TW': '由智慧代理自動化' },
+    'Built by you, or your agents': {
+      'zh-CN': '由你或你的智能体构建',
+      'zh-TW': '由你或你的智慧代理建置',
+    },
+    'Commerce': { 'zh-CN': '电商', 'zh-TW': '電子商務' },
+    'Custom SSL Certificates': { 'zh-CN': '自定义 SSL 证书', 'zh-TW': '自訂 SSL 憑證' },
+    'Daemon': { 'zh-CN': '守护进程', 'zh-TW': '精靈程式' },
+    'Deployment Environments': { 'zh-CN': '部署环境', 'zh-TW': '部署環境' },
+    'Design Engineers': { 'zh-CN': '设计工程师', 'zh-TW': '設計工程師' },
+    'Domain Management': { 'zh-CN': '域名管理', 'zh-TW': '網域管理' },
+    'Durable Orchestration': { 'zh-CN': '持久化编排', 'zh-TW': '持久化編排' },
+    'Global Delivery': { 'zh-CN': '全球分发', 'zh-TW': '全球交付' },
+    'Host platforms that serve every customer': {
+      'zh-CN': '为每一位客户提供服务的托管平台',
+      'zh-TW': '為每位客戶提供服務的代管平台',
+    },
+    'How did revenue trend last quarter by region?': {
+      'zh-CN': '上季度各地区收入趋势如何？',
+      'zh-TW': '上季各地區營收趨勢如何？',
+    },
+    'Main navigation': { 'zh-CN': '主导航', 'zh-TW': '主導覽' },
+    'Marketing Sites': { 'zh-CN': '营销网站', 'zh-TW': '行銷網站' },
+    'Navigation menu': { 'zh-CN': '导航菜单', 'zh-TW': '導覽選單' },
+    'Open Brand Guidelines in New Tab': {
+      'zh-CN': '在新标签页打开品牌指南',
+      'zh-TW': '在新分頁開啟品牌指南',
+    },
+    'Open menu': { 'zh-CN': '打开菜单', 'zh-TW': '開啟選單' },
+    'Platform capabilities': { 'zh-CN': '平台能力', 'zh-TW': '平台功能' },
+    'Platform Engineers': { 'zh-CN': '平台工程师', 'zh-TW': '平台工程師' },
+    'Preview URLs': { 'zh-CN': '预览 URL', 'zh-TW': '預覽 URL' },
+    'Pulled Q3 revenue from the warehouse. EMEA grew 18%, ahead of plan.': {
+      'zh-CN': '从数据仓库提取第三季度营收，EMEA 增长 18%，高于计划。',
+      'zh-TW': '從資料倉庫提取第三季營收，EMEA 成長 18%，高於計畫。',
+    },
+    'Queue': { 'zh-CN': '队列', 'zh-TW': '佇列' },
+    'Read the report': { 'zh-CN': '阅读报告', 'zh-TW': '閱讀報告' },
+    'Recently shipped': { 'zh-CN': '最近上线', 'zh-TW': '最近上線' },
+    'Run Python backends, queues, and daemons on Vercel, alongside your frontend.': {
+      'zh-CN': '在 Vercel 上与前端一起运行 Python 后端、队列与守护进程。',
+      'zh-TW': '在 Vercel 上與前端一併執行 Python 後端、佇列與精靈程式。',
+    },
+    'Sandboxed Environments': { 'zh-CN': '沙箱环境', 'zh-TW': '沙箱環境' },
+    'Ship apps that scale from zero to millions instantly': {
+      'zh-CN': '交付可从零瞬间扩展至数百万规模的应用',
+      'zh-TW': '交付可從零瞬間擴充至數百萬規模的應用程式',
+    },
+    'Shipped on Vercel': { 'zh-CN': '部署于 Vercel', 'zh-TW': '部署於 Vercel' },
+    'The safest way to run code you didn\'t write.': {
+      'zh-CN': '运行非本人编写代码的最安全方式。',
+      'zh-TW': '執行非本人編寫程式碼的最安全方式。',
+    },
+    'The State of Production AI in 2026': {
+      'zh-CN': '2026 年生产环境 AI 现状',
+      'zh-TW': '2026 年正式環境 AI 現況',
+    },
+    'Tenant Isolation': { 'zh-CN': '租户隔离', 'zh-TW': '租戶隔離' },
+    'View as AI agent': { 'zh-CN': '以 AI 智能体视角查看', 'zh-TW': '以 AI 智慧代理視角檢視' },
+    'Web Apps': { 'zh-CN': 'Web 应用', 'zh-TW': 'Web 應用程式' },
+    'vercel ci': { 'zh-CN': 'Vercel CI', 'zh-TW': 'Vercel CI' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'A compact vulnerabilities dashboard with search and filters above a list of open and resolved vulnerability findings.': {
+      'zh-CN': '紧凑的漏洞仪表板，上方为搜索与筛选，下方列出未解决与已解决的漏洞发现。',
+      'zh-TW': '精簡的弱點儀表板，上方為搜尋與篩選，下方列出未解決與已解決的弱點發現。',
+    },
+    'A new era of building. A new era of risk.': {
+      'zh-CN': '构建的新时代，也是风险的新时代。',
+      'zh-TW': '建置的新時代，也是風險的新時代。',
+    },
+    'Assessment ID:': { 'zh-CN': '评估 ID：', 'zh-TW': '評量 ID：' },
+    'Automatic mitigation for every deployment': {
+      'zh-CN': '为每次部署自动缓解',
+      'zh-TW': '為每次部署自動緩解',
+    },
+    'Blocks compromised dependencies before build': {
+      'zh-CN': '在构建前拦截受感染的依赖',
+      'zh-TW': '在建置前封鎖受感染的相依套件',
+    },
+    'Book a demo': { 'zh-CN': '预约演示', 'zh-TW': '預約展示' },
+    'Churn dashboard': { 'zh-CN': '流失率仪表板', 'zh-TW': '流失率儀表板' },
+    'Custom rules and managed protections': {
+      'zh-CN': '自定义规则与托管保护',
+      'zh-TW': '自訂規則與代管保護',
+    },
+    'DDoS protection': { 'zh-CN': 'DDoS 防护', 'zh-TW': 'DDoS 防護' },
+    'Deeper observability and bot intelligence': {
+      'zh-CN': '更深入的可观测性与机器人情报',
+      'zh-TW': '更深入的可觀測性與機器人情報',
+    },
+    'Defend against malicious traffic, DDoS attacks, and unwanted bots with security tailored to how your applications and agents behave': {
+      'zh-CN': '根据应用与智能体行为定制的安全防护，抵御恶意流量、DDoS 攻击与垃圾机器人',
+      'zh-TW': '根據應用程式與智慧代理行為客製的安全防護，抵禦惡意流量、DDoS 攻擊與垃圾機器人',
+    },
+    'Does Vercel backup the data on its platform?': {
+      'zh-CN': 'Vercel 会备份其平台上的数据吗？',
+      'zh-TW': 'Vercel 會備份其平台上的資料嗎？',
+    },
+    'Does Vercel conduct regular penetration testing and vulnerability scans?': {
+      'zh-CN': 'Vercel 是否定期进行渗透测试与漏洞扫描？',
+      'zh-TW': 'Vercel 是否定期進行滲透測試與弱點掃描？',
+    },
+    'Does Vercel have a bug bounty program?': {
+      'zh-CN': 'Vercel 是否有漏洞悬赏计划？',
+      'zh-TW': 'Vercel 是否有弱點賞金計畫？',
+    },
+    'Does Vercel protect against OWASP Top 10?': {
+      'zh-CN': 'Vercel 是否防范 OWASP Top 10？',
+      'zh-TW': 'Vercel 是否防範 OWASP Top 10？',
+    },
+    'Done. Here’s the analysis and dashboard.': {
+      'zh-CN': '完成。以下是分析与仪表板。',
+      'zh-TW': '完成。以下是分析與儀表板。',
+    },
+    'Exports not scoped to the organization': {
+      'zh-CN': '未限定到组织的导出',
+      'zh-TW': '未限定到組織的匯出',
+    },
+    'Fits right into your security stack': {
+      'zh-CN': '无缝融入你的安全技术栈',
+      'zh-TW': '無縫融入你的安全技術棧',
+    },
+    'Give agents the autonomy to execute code and interact with external systems, backed by Vercel’s integrated infrastructure for isolated execution, secure connectivity, and scoped access': {
+      'zh-CN': '赋予智能体执行代码与与外部系统交互的自主权，并由 Vercel 集成基础设施提供隔离执行、安全连接与限定范围访问',
+      'zh-TW': '賦予智慧代理執行程式碼與外部系統互動的自主權，並由 Vercel 整合基礎設施提供隔離執行、安全連線與限定範圍存取',
+    },
+    'Investigates issues and proposes secure fixes': {
+      'zh-CN': '调查问题并提出安全修复建议',
+      'zh-TW': '調查問題並提出安全修正建議',
+    },
+    'Invisible bot detection for sensitive routes': {
+      'zh-CN': '针对敏感路由的隐形机器人检测',
+      'zh-TW': '針對敏感路由的隱形機器人偵測',
+    },
+    'Is Vercel certified under the Data Privacy Framework (DPF)?': {
+      'zh-CN': 'Vercel 是否通过数据隐私框架 (DPF) 认证？',
+      'zh-TW': 'Vercel 是否通過資料隱私框架 (DPF) 認證？',
+    },
+    'Isolated microVMs for untrusted code': {
+      'zh-CN': '为不可信代码提供隔离 microVM',
+      'zh-TW': '為不可信任程式碼提供隔離 microVM',
+    },
+    'Medium': { 'zh-CN': '中危', 'zh-TW': '中風險' },
+    'Missing authorization on invoice downloads': {
+      'zh-CN': '发票下载缺少授权校验',
+      'zh-TW': '發票下載缺少授權檢查',
+    },
+    'One view across every account and project': {
+      'zh-CN': '跨所有账户与项目的统一视图',
+      'zh-TW': '跨所有帳戶與專案的單一視圖',
+    },
+    'Private networks for protected backends': {
+      'zh-CN': '为受保护后端提供私有网络',
+      'zh-TW': '為受保護後端提供私有網路',
+    },
+    'Prototype pollution in config parser': {
+      'zh-CN': '配置解析器中的原型污染',
+      'zh-TW': '設定解析器中的原型污染',
+    },
+    'Read about secure team access': { 'zh-CN': '了解安全的团队访问', 'zh-TW': '瞭解安全的團隊存取' },
+    'Reduce risk, right in your workflow': {
+      'zh-CN': '在工作流中直接降低风险',
+      'zh-TW': '在工作流程中直接降低風險',
+    },
+    'Remote code execution in file upload handler': {
+      'zh-CN': '文件上传处理程序中的远程代码执行',
+      'zh-TW': '檔案上傳處理程序中的遠端程式碼執行',
+    },
+    'Right access. Right roles.': { 'zh-CN': '恰当权限，恰当角色。', 'zh-TW': '恰當權限，恰當角色。' },
+    'Runtime defenses which ship with every app and agent': {
+      'zh-CN': '随每个应用与智能体内置的运行时防护',
+      'zh-TW': '隨每個應用程式與智慧代理內建的執行階段防護',
+    },
+    'Scans every pull request for vulnerabilities': {
+      'zh-CN': '扫描每个拉取请求中的漏洞',
+      'zh-TW': '掃描每個拉取請求中的弱點',
+    },
+    'Scope ID:': { 'zh-CN': '范围 ID：', 'zh-TW': '範圍 ID：' },
+    'Scoped access to external systems': {
+      'zh-CN': '对外部系统的限定范围访问',
+      'zh-TW': '對外部系統的限定範圍存取',
+    },
+    'Search vulnerabilities…': { 'zh-CN': '搜索漏洞…', 'zh-TW': '搜尋弱點…' },
+    'Secure execution for every agent': {
+      'zh-CN': '为每个智能体提供安全执行',
+      'zh-TW': '為每個智慧代理提供安全執行',
+    },
+    'Security certifications': { 'zh-CN': '安全认证', 'zh-TW': '安全認證' },
+    'Server-side request forgery in webhook proxy': {
+      'zh-CN': 'Webhook 代理中的服务端请求伪造',
+      'zh-TW': 'Webhook 代理中的伺服器端請求偽造',
+    },
+    'Severity': { 'zh-CN': '严重程度', 'zh-TW': '嚴重程度' },
+    'Ship fast, securely': { 'zh-CN': '快速且安全地交付', 'zh-TW': '快速且安全地交付' },
+    'Short-lived credentials for cloud resources': {
+      'zh-CN': '云资源短期凭证',
+      'zh-TW': '雲端資源短期憑證',
+    },
+    'SQL injection:': { 'zh-CN': 'SQL 注入：', 'zh-TW': 'SQL 注入：' },
+    'Supply Chain Risk Mitigation': { 'zh-CN': '供应链风险缓解', 'zh-TW': '供應鏈風險緩解' },
+    'Test daemons in staging or QA before deploying to production.': {
+      'zh-CN': '在部署到生产前，先在预发或 QA 环境测试守护进程。',
+      'zh-TW': '在部署到正式環境前，先在預備或 QA 環境測試精靈程式。',
+    },
+    'Three bot requests and one user request reach Vercel Firewall. Each bot request is blocked individually at the firewall, while the user request passes through to the protected app.': {
+      'zh-CN': '三个机器人请求与一个用户请求到达 Vercel 防火墙。每个机器人请求都在防火墙被单独拦截，用户请求则放行至受保护应用。',
+      'zh-TW': '三個機器人請求與一個使用者請求抵達 Vercel 防火牆。每個機器人請求都在防火牆被個別封鎖，使用者請求則放行至受保護應用程式。',
+    },
+    'Visibility and controls for automated traffic': {
+      'zh-CN': '自动化流量的可见性与控制',
+      'zh-TW': '自動化流量的可見性與控制',
+    },
+    'Vulnerability detected': { 'zh-CN': '检测到漏洞', 'zh-TW': '偵測到弱點' },
+    'Your entire security posture, in one view': {
+      'zh-CN': '一屏掌握整体安全态势',
+      'zh-TW': '一頁掌握整體安全態勢',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    "Access Perplexity's cutting edge LLMs": {
+      'zh-CN': '访问 Perplexity 的前沿大语言模型',
+      'zh-TW': '存取 Perplexity 的前沿大型語言模型',
+    },
+    'Batch processing now available in beta on AI Gateway': {
+      'zh-CN': 'AI Gateway 现已推出批量处理公测版',
+      'zh-TW': 'AI Gateway 現已推出批次處理公開測試版',
+    },
+    'Choose a file to deploy': { 'zh-CN': '选择要部署的文件', 'zh-TW': '選擇要部署的檔案' },
+    'Choose a folder to deploy': { 'zh-CN': '选择要部署的文件夹', 'zh-TW': '選擇要部署的資料夾' },
+    'Continue with': { 'zh-CN': '继续使用', 'zh-TW': '繼續使用' },
+    'Dedicated services that run in your team, with your own configuration.': {
+      'zh-CN': '在团队中运行、使用自有配置的专用服务。',
+      'zh-TW': '在團隊中執行、使用自有設定的專用服務。',
+    },
+    'Deploy a Managed Project': { 'zh-CN': '部署托管项目', 'zh-TW': '部署代管專案' },
+    'Discuss your requirements, learn about custom pricing, or request a demonstration.': {
+      'zh-CN': '讨论你的需求、了解定制定价或预约演示。',
+      'zh-TW': '討論你的需求、瞭解客製定價或預約展示。',
+    },
+    'Enable Persistent Memory for your Agents and AI Applications': {
+      'zh-CN': '为智能体与 AI 应用启用持久记忆',
+      'zh-TW': '為智慧代理與 AI 應用程式啟用持久記憶',
+    },
+    'Experimentation': { 'zh-CN': '实验', 'zh-TW': '實驗' },
+    'Fast text-to-speech & voice cloning': {
+      'zh-CN': '快速文本转语音与声音克隆',
+      'zh-TW': '快速文字轉語音與聲音複製',
+    },
+    'Feature flags, experimentation, and AI AgentControl to ship with confidence.': {
+      'zh-CN': '功能开关、实验与 AI AgentControl，助你安心交付。',
+      'zh-TW': '功能開關、實驗與 AI AgentControl，助你安心交付。',
+    },
+    'Featured integrations': { 'zh-CN': '精选集成', 'zh-TW': '精選整合' },
+    'Find an Expert': { 'zh-CN': '寻找专家', 'zh-TW': '尋找專家' },
+    'Follow us on X. Get Vercel news, company information, and media resources.': {
+      'zh-CN': '在 X 上关注我们，获取 Vercel 动态、公司资讯与媒体资源。',
+      'zh-TW': '在 X 上追蹤我們，取得 Vercel 動態、公司資訊與媒體資源。',
+    },
+    'Follow Vercel': { 'zh-CN': '关注 Vercel', 'zh-TW': '追蹤 Vercel' },
+    'For new teams created on or after December 22, Observability Plus will no longer include 10 Vercel Agent Investigations per billing cycle.': {
+      'zh-CN': '对于 12 月 22 日及之后创建的新团队，Observability Plus 将不再包含每计费周期 10 次 Vercel Agent 调查。',
+      'zh-TW': '對於 12 月 22 日及之後建立的新團隊，Observability Plus 將不再包含每計費週期 10 次 Vercel Agent 調查。',
+    },
+    'Generative media platform for developers': {
+      'zh-CN': '面向开发者的生成式媒体平台',
+      'zh-TW': '面向開發人員的生成式媒體平台',
+    },
+    "Get help from the community. If you're on a paid plan, submit a ticket to our support team.": {
+      'zh-CN': '从社区获取帮助。若使用付费套餐，可向支持团队提交工单。',
+      'zh-TW': '從社群取得協助。若使用付費方案，可向支援團隊提交工單。',
+    },
+    'Get Support': { 'zh-CN': '获取支持', 'zh-TW': '取得支援' },
+    'HackerOne page': { 'zh-CN': 'HackerOne 页面', 'zh-TW': 'HackerOne 頁面' },
+    'Headless CMS with Page Management.': { 'zh-CN': '带页面管理的无头 CMS。', 'zh-TW': '具頁面管理的無頭 CMS。' },
+    'Hire a Vercel and Next.js expert. Adopt best practices, remove blockers, and ship on time.': {
+      'zh-CN': '聘请 Vercel 与 Next.js 专家，采用最佳实践、排除阻碍、按时交付。',
+      'zh-TW': '聘請 Vercel 與 Next.js 專家，採用最佳實務、排除阻礙、按時交付。',
+    },
+    'Hire Experts': { 'zh-CN': '聘请专家', 'zh-TW': '聘請專家' },
+    'If you don’t have a Vercel account, one will be created for you.': {
+      'zh-CN': '如果你还没有 Vercel 账户，将为你自动创建一个。',
+      'zh-TW': '如果你還沒有 Vercel 帳戶，將為你自動建立一個。',
+    },
+    'Join Community': { 'zh-CN': '加入社区', 'zh-TW': '加入社群' },
+    'Join our community. For code related discussions, join our community forum.': {
+      'zh-CN': '加入我们的社区。代码相关讨论请前往社区论坛。',
+      'zh-TW': '加入我們的社群。程式碼相關討論請前往社群論壇。',
+    },
+    'Loading status...': { 'zh-CN': '正在加载状态…', 'zh-TW': '正在載入狀態…' },
+    'Login – Vercel': { 'zh-CN': '登录 – Vercel', 'zh-TW': '登入 – Vercel' },
+    'MCP Observability now shows response sizes for each tool and method.': {
+      'zh-CN': 'MCP 可观测性现可显示每个工具与方法的响应大小。',
+      'zh-TW': 'MCP 可觀測性現可顯示每個工具與方法的回應大小。',
+    },
+    'Messaging': { 'zh-CN': '消息', 'zh-TW': '訊息' },
+    'Monitor, understand, and improve the agents you build with Vercel.': {
+      'zh-CN': '监控、理解并改进你在 Vercel 上构建的智能体。',
+      'zh-TW': '監控、瞭解並改進你在 Vercel 上建置的智慧代理。',
+    },
+    'Next featured integrations': { 'zh-CN': '下一组精选集成', 'zh-TW': '下一組精選整合' },
+    'No latency feature flags made easy': {
+      'zh-CN': '轻松实现零延迟功能开关',
+      'zh-TW': '輕鬆實現零延遲功能開關',
+    },
+    'Not seeing the Integration you need? Request an integration.': {
+      'zh-CN': '没找到需要的集成？可申请集成。',
+      'zh-TW': '沒找到需要的整合？可申請整合。',
+    },
+    'Official Redis Cloud — managed by the creators of Redis': {
+      'zh-CN': '官方 Redis Cloud — 由 Redis 原班团队托管',
+      'zh-TW': '官方 Redis Cloud — 由 Redis 原班團隊代管',
+    },
+    'Open blog search menu': { 'zh-CN': '打开博客搜索菜单', 'zh-TW': '開啟部落格搜尋選單' },
+    'Open category filter menu': { 'zh-CN': '打开分类筛选菜单', 'zh-TW': '開啟分類篩選選單' },
+    'Open-source Postgres development platform that scales to millions.': {
+      'zh-CN': '可扩展至数百万规模的开源 Postgres 开发平台。',
+      'zh-TW': '可擴充至數百萬規模的開源 Postgres 開發平台。',
+    },
+    'Performant Feature Flags, Experiments, Analytics, and Log Drains': {
+      'zh-CN': '高性能功能开关、实验、分析与日志导出',
+      'zh-TW': '高效能功能開關、實驗、分析與日誌匯出',
+    },
+    'Previous featured integrations': { 'zh-CN': '上一组精选集成', 'zh-TW': '上一組精選整合' },
+    'Primary contact options': { 'zh-CN': '主要联系方式', 'zh-TW': '主要聯絡方式' },
+    'Privacy-friendly, first-party analytics': {
+      'zh-CN': '注重隐私的第一方分析',
+      'zh-TW': '注重隱私的第一方分析',
+    },
+    'Product support': { 'zh-CN': '产品支持', 'zh-TW': '產品支援' },
+    'Push Kameleoon config to Edge Config': {
+      'zh-CN': '将 Kameleoon 配置推送到 Edge Config',
+      'zh-TW': '將 Kameleoon 設定推送到 Edge Config',
+    },
+    'RSS feed': { 'zh-CN': 'RSS 订阅', 'zh-TW': 'RSS 訂閱' },
+    'Run AI with an API.': { 'zh-CN': '通过 API 运行 AI。', 'zh-TW': '透過 API 執行 AI。' },
+    'Sales team': { 'zh-CN': '销售团队', 'zh-TW': '銷售團隊' },
+    'Search integrations': { 'zh-CN': '搜索集成', 'zh-TW': '搜尋整合' },
+    'Serverless DB (Redis, Vector, Queue, Search, Blob)': {
+      'zh-CN': '无服务器数据库（Redis、向量、队列、搜索、Blob）',
+      'zh-TW': '無伺服器資料庫（Redis、向量、佇列、搜尋、Blob）',
+    },
+    'Serverless, reliable, secure AWS Services.': {
+      'zh-CN': '无服务器、可靠、安全的 AWS 服务。',
+      'zh-TW': '無伺服器、可靠、安全的 AWS 服務。',
+    },
+    'Test & monitor with Playwright. Reliability built for modern engineering teams.': {
+      'zh-CN': '使用 Playwright 测试与监控，为现代工程团队打造可靠性。',
+      'zh-TW': '使用 Playwright 測試與監控，為現代工程團隊打造可靠性。',
+    },
+    'The backend for apps and agents, built to scale on Lakebase Postgres.': {
+      'zh-CN': '面向应用与智能体的后端，基于 Lakebase Postgres 构建可扩展。',
+      'zh-TW': '面向應用程式與智慧代理的後端，基於 Lakebase Postgres 建置可擴充。',
+    },
+    'The cloud platform for generative AI': {
+      'zh-CN': '生成式 AI 云平台',
+      'zh-TW': '生成式 AI 雲端平台',
+    },
+    'The most powerful AI text to speech API': {
+      'zh-CN': '强大的 AI 文本转语音 API',
+      'zh-TW': '強大的 AI 文字轉語音 API',
+    },
+    'Understand your users - analytics, session replay, errors, flags, & more': {
+      'zh-CN': '了解用户：分析、会话回放、错误、功能开关等',
+      'zh-TW': '瞭解使用者：分析、工作階段回放、錯誤、功能開關等',
+    },
+    'Unified error and performance monitoring': {
+      'zh-CN': '统一的错误与性能监控',
+      'zh-TW': '統一的錯誤與效能監控',
+    },
+    'Upload files to a drive before an agent runs and download the results after its sandbox stops.': {
+      'zh-CN': '在智能体运行前将文件上传到 Drive，沙箱停止后下载结果。',
+      'zh-TW': '在智慧代理執行前將檔案上傳到 Drive，沙箱停止後下載結果。',
+    },
+    'View our Community forum': { 'zh-CN': '查看我们的社区论坛', 'zh-TW': '檢視我們的社群論壇' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Add domains, manage DNS records, and provision SSL certificates.': {
+      'zh-CN': '添加域名、管理 DNS 记录并配置 SSL 证书。',
+      'zh-TW': '新增網域、管理 DNS 紀錄並佈建 SSL 憑證。',
+    },
+    'Agent Harnesses': { 'zh-CN': '智能体框架', 'zh-TW': '智慧代理框架' },
+    'Agent Resources': { 'zh-CN': '智能体资源', 'zh-TW': '智慧代理資源' },
+    'APIs & SDKs': { 'zh-CN': 'API 与 SDK', 'zh-TW': 'API 與 SDK' },
+    'Ask AI about this page': { 'zh-CN': '向 AI 询问此页面', 'zh-TW': '向 AI 詢問此頁面' },
+    'Back to all documentation sections': {
+      'zh-CN': '返回全部文档章节',
+      'zh-TW': '返回全部文件章節',
+    },
+    'Block attacks and unwanted traffic with managed and custom rules.': {
+      'zh-CN': '使用托管与自定义规则拦截攻击与垃圾流量。',
+      'zh-TW': '使用代管與自訂規則封鎖攻擊與垃圾流量。',
+    },
+    'Call 400+ AI models through one endpoint with budgets and fallbacks.': {
+      'zh-CN': '通过一个端点调用 400 多种 AI 模型，支持预算与回退。',
+      'zh-TW': '透過一個端點呼叫 400 多種 AI 模型，支援預算與備援。',
+    },
+    'Changelog Item': { 'zh-CN': '更新日志条目', 'zh-TW': '變更日誌項目' },
+    'Configure Alerts': { 'zh-CN': '配置告警', 'zh-TW': '設定警示' },
+    'Configuring Tracing': { 'zh-CN': '配置追踪', 'zh-TW': '設定追蹤' },
+    'Copy for LLM': { 'zh-CN': '复制供 LLM 使用', 'zh-TW': '複製供 LLM 使用' },
+    'Copy page': { 'zh-CN': '复制页面', 'zh-TW': '複製頁面' },
+    'Copy to clipboard': { 'zh-CN': '复制到剪贴板', 'zh-TW': '複製到剪貼簿' },
+    'Date added': { 'zh-CN': '添加日期', 'zh-TW': '新增日期' },
+    'Debug 500 Errors': { 'zh-CN': '调试 500 错误', 'zh-TW': '偵錯 500 錯誤' },
+    'Deploy & scale': { 'zh-CN': '部署与扩展', 'zh-TW': '部署與擴充' },
+    'Deploy every push from GitHub, GitLab, or Bitbucket with branch previews.': {
+      'zh-CN': '每次推送到 GitHub、GitLab 或 Bitbucket 都会部署，并提供分支预览。',
+      'zh-TW': '每次推送到 GitHub、GitLab 或 Bitbucket 都會部署，並提供分支預覽。',
+    },
+    'Deploy Next.js or any of 40+ supported frameworks.': {
+      'zh-CN': '部署 Next.js 或 40 多种受支持框架中的任意一种。',
+      'zh-TW': '部署 Next.js 或 40 多種支援框架中的任一種。',
+    },
+    'Deploy your first app, set up your coding agent to build and deploy on Vercel, or call any AI model through AI Gateway.': {
+      'zh-CN': '部署你的首个应用、配置编码智能体在 Vercel 上构建与部署，或通过 AI Gateway 调用任意 AI 模型。',
+      'zh-TW': '部署你的首個應用程式、設定編碼智慧代理在 Vercel 上建置與部署，或透過 AI Gateway 呼叫任意 AI 模型。',
+    },
+    'Drain Audit Logs to Datadog': {
+      'zh-CN': '将审计日志导出到 Datadog',
+      'zh-TW': '將稽核日誌匯出到 Datadog',
+    },
+    'Drain Audit Logs to Panther': {
+      'zh-CN': '将审计日志导出到 Panther',
+      'zh-TW': '將稽核日誌匯出到 Panther',
+    },
+    'Drain Audit Logs to Splunk': {
+      'zh-CN': '将审计日志导出到 Splunk',
+      'zh-TW': '將稽核日誌匯出到 Splunk',
+    },
+    'Drain Data to Amazon S3': {
+      'zh-CN': '将数据导出到 Amazon S3',
+      'zh-TW': '將資料匯出到 Amazon S3',
+    },
+    'Filtering': { 'zh-CN': '筛选', 'zh-TW': '篩選' },
+    'Gradually send traffic to a new deployment, then promote or roll back.': {
+      'zh-CN': '逐步将流量导向新部署，然后提升或回滚。',
+      'zh-TW': '逐步將流量導向新部署，然後提升或回滾。',
+    },
+    'Insights': { 'zh-CN': '洞察', 'zh-TW': '洞察' },
+    'Install Vercel Plugin': { 'zh-CN': '安装 Vercel 插件', 'zh-TW': '安裝 Vercel 外掛程式' },
+    'Instrumentation': { 'zh-CN': '插桩', 'zh-TW': '插樁' },
+    'Knowledge Base guides': { 'zh-CN': '知识库指南', 'zh-TW': '知識庫指南' },
+    'Latest Vercel changelog entries': {
+      'zh-CN': '最新 Vercel 更新日志条目',
+      'zh-TW': '最新 Vercel 變更日誌項目',
+    },
+    'Limits and Pricing': { 'zh-CN': '限额与定价', 'zh-TW': '限額與定價' },
+    'Manage & Optimize': { 'zh-CN': '管理与优化', 'zh-TW': '管理與最佳化' },
+    'Manage variables across local, preview, production, and custom environments.': {
+      'zh-CN': '跨本地、预览、生产与自定义环境管理变量。',
+      'zh-TW': '跨本機、預覽、正式與自訂環境管理變數。',
+    },
+    'Managing Usage & Costs': { 'zh-CN': '管理用量与成本', 'zh-TW': '管理用量與成本' },
+    'MCP Observability': { 'zh-CN': 'MCP 可观测性', 'zh-TW': 'MCP 可觀測性' },
+    'MCP Servers': { 'zh-CN': 'MCP 服务器', 'zh-TW': 'MCP 伺服器' },
+    'Menu': { 'zh-CN': '菜单', 'zh-TW': '選單' },
+    'Metrics': { 'zh-CN': '指标', 'zh-TW': '指標' },
+    'Migrate to Vercel': { 'zh-CN': '迁移到 Vercel', 'zh-TW': '遷移至 Vercel' },
+    'Migrating from Legacy': { 'zh-CN': '从旧版迁移', 'zh-TW': '從舊版遷移' },
+    'Monitor delivery health for Vercel Drains': {
+      'zh-CN': '监控 Vercel Drains 的传输健康状态',
+      'zh-TW': '監控 Vercel Drains 的傳輸健康狀態',
+    },
+    'Monitor traffic, function performance, and errors across your apps.': {
+      'zh-CN': '跨应用监控流量、函数性能与错误。',
+      'zh-TW': '跨應用程式監控流量、函式效能與錯誤。',
+    },
+    'Operate & protect': { 'zh-CN': '运维与保护', 'zh-TW': '維運與保護' },
+    'Page actions': { 'zh-CN': '页面操作', 'zh-TW': '頁面操作' },
+    'Page navigation': { 'zh-CN': '页面导航', 'zh-TW': '頁面導覽' },
+    'Previous': { 'zh-CN': '上一页', 'zh-TW': '上一頁' },
+    'Privacy': { 'zh-CN': '隐私', 'zh-TW': '隱私' },
+    'Public Beta': { 'zh-CN': '公开测试版', 'zh-TW': '公開測試版' },
+    'Query Reference': { 'zh-CN': '查询参考', 'zh-TW': '查詢參考' },
+    'Redacting Sensitive Data': { 'zh-CN': '脱敏敏感数据', 'zh-TW': '遮罩敏感資料' },
+    'Regenerate static pages on a schedule or on demand.': {
+      'zh-CN': '按计划或按需重新生成静态页面。',
+      'zh-TW': '依排程或按需重新產生靜態頁面。',
+    },
+    'Resize, convert, and serve images from the CDN on demand.': {
+      'zh-CN': '按需从 CDN 调整、转换并提供图片。',
+      'zh-TW': '按需從 CDN 調整、轉換並提供圖片。',
+    },
+    'Restore a previous production deployment without rebuilding.': {
+      'zh-CN': '无需重新构建即可恢复先前的生产部署。',
+      'zh-TW': '無需重新建置即可還原先前的正式部署。',
+    },
+    'Rewrite, redirect, or personalize responses before a request completes.': {
+      'zh-CN': '在请求完成前重写、重定向或个性化响应。',
+      'zh-TW': '在要求完成前重寫、重新導向或個人化回應。',
+    },
+    'Roll out a feature to a percentage of users, then turn it on or off.': {
+      'zh-CN': '向一定比例的用户推出功能，再按需开启或关闭。',
+      'zh-TW': '向一定比例的使用者推出功能，再按需開啟或關閉。',
+    },
+    'Run CI tasks like lint, typecheck, and tests on every GitHub push with caching and parallel execution.': {
+      'zh-CN': '每次推送到 GitHub 时运行 lint、类型检查与测试等 CI 任务，支持缓存与并行执行。',
+      'zh-TW': '每次推送到 GitHub 時執行 lint、型別檢查與測試等 CI 工作，支援快取與平行執行。',
+    },
+    'Run server-side code with concurrency that scales for AI workloads.': {
+      'zh-CN': '运行服务端代码，并发能力可随 AI 工作负载扩展。',
+      'zh-TW': '執行伺服器端程式碼，並行能力可隨 AI 工作負載擴充。',
+    },
+    'Run untrusted code in isolated, ephemeral environments.': {
+      'zh-CN': '在隔离的临时环境中运行不可信代码。',
+      'zh-TW': '在隔離的暫時環境中執行不可信任程式碼。',
+    },
+    'Search docs and guides from your terminal': {
+      'zh-CN': '在终端中搜索文档与指南',
+      'zh-TW': '在終端機中搜尋文件與指南',
+    },
+    'Secrets scoped': { 'zh-CN': '密钥范围', 'zh-TW': '金鑰範圍' },
+    'Secure networking': { 'zh-CN': '安全网络', 'zh-TW': '安全網路' },
+    'Server-side patterns, API routes, database connections, and compute.': {
+      'zh-CN': '服务端模式、API 路由、数据库连接与计算。',
+      'zh-TW': '伺服器端模式、API 路由、資料庫連線與運算。',
+    },
+    'Session Tracing': { 'zh-CN': '会话追踪', 'zh-TW': '工作階段追蹤' },
+    'Start': { 'zh-CN': '开始', 'zh-TW': '開始' },
+    'Table of contents': { 'zh-CN': '目录', 'zh-TW': '目錄' },
+    'Toolbar': { 'zh-CN': '工具栏', 'zh-TW': '工具列' },
+    'Topic': { 'zh-CN': '主题', 'zh-TW': '主題' },
+    'Updates to Vercel Agent Investigations in Observability Plus': {
+      'zh-CN': 'Observability Plus 中 Vercel Agent 调查的更新',
+      'zh-TW': 'Observability Plus 中 Vercel Agent 調查的更新',
+    },
+    'User': { 'zh-CN': '用户', 'zh-TW': '使用者' },
+    'Using Drains': { 'zh-CN': '使用 Drains', 'zh-TW': '使用 Drains' },
+    'Using Speed Insights': { 'zh-CN': '使用 Speed Insights', 'zh-TW': '使用 Speed Insights' },
+    'Using Web Analytics': { 'zh-CN': '使用 Web Analytics', 'zh-TW': '使用 Web Analytics' },
+    'Using with CLI': { 'zh-CN': '配合 CLI 使用', 'zh-TW': '配合 CLI 使用' },
+    'View Markdown': { 'zh-CN': '查看 Markdown', 'zh-TW': '檢視 Markdown' },
+    'Where the modern web and AI run': {
+      'zh-CN': '现代 Web 与 AI 的运行之地',
+      'zh-TW': '現代 Web 與 AI 的執行之地',
+    },
+    'Weekly token limit': { 'zh-CN': '每周令牌上限', 'zh-TW': '每週權杖上限' },
+    'Work Email': { 'zh-CN': '工作邮箱', 'zh-TW': '工作電子郵件' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Access Group': { 'zh-CN': '访问组', 'zh-TW': '存取群組' },
+    'Access Vercel engineers for code audits, implementation guidance, and hands-on support when your team needs it most.': {
+      'zh-CN': '在团队最需要时，获取 Vercel 工程师的代码审计、实施指导与实操支持。',
+      'zh-TW': '在團隊最需要時，取得 Vercel 工程師的程式碼稽核、實作指導與實作支援。',
+    },
+    'All data and every connection secured by default': {
+      'zh-CN': '所有数据与每条连接默认受保护',
+      'zh-TW': '所有資料與每條連線預設受保護',
+    },
+    'Audit logged': { 'zh-CN': '已记录审计日志', 'zh-TW': '已記錄稽核日誌' },
+    'Audit trails': { 'zh-CN': '审计追踪', 'zh-TW': '稽核軌跡' },
+    'Bring every Vercel account into a single Enterprise with automated provisioning, enforced 2FA, and lifecycle management.': {
+      'zh-CN': '通过自动化开通、强制双重身份验证与生命周期管理，将所有 Vercel 账户整合至单一 Enterprise。',
+      'zh-TW': '透過自動化佈建、強制雙重身分驗證與生命週期管理，將所有 Vercel 帳戶整合至單一 Enterprise。',
+    },
+    'Bring Your Own Cloud (BYOC)': { 'zh-CN': '自带云 (BYOC)', 'zh-TW': '自備雲 (BYOC)' },
+    'Centralized spend, access controls': {
+      'zh-CN': '集中支出与访问控制',
+      'zh-TW': '集中支出與存取控制',
+    },
+    'Collaboration': { 'zh-CN': '协作', 'zh-TW': '協作' },
+    'Company Size': { 'zh-CN': '公司规模', 'zh-TW': '公司規模' },
+    'Company Website': { 'zh-CN': '公司网站', 'zh-TW': '公司網站' },
+    'Control every account': { 'zh-CN': '管控每个账户', 'zh-TW': '管控每個帳戶' },
+    'Deployments every day': { 'zh-CN': '每日部署量', 'zh-TW': '每日部署量' },
+    'Discover the value of Vercel for your organization.': {
+      'zh-CN': '了解 Vercel 为你的组织带来的价值。',
+      'zh-TW': '瞭解 Vercel 為你的組織帶來的價值。',
+    },
+    'Every app, agent, and workflow managed, monitored, and governed from a single enterprise control plane built for scale.': {
+      'zh-CN': '通过面向规模设计的单一企业控制平面，统一管理、监控与治理所有应用、智能体与工作流。',
+      'zh-TW': '透過面向規模設計的單一企業控制平面，統一管理、監控與治理所有應用程式、智慧代理與工作流程。',
+    },
+    'Explore enterprise control': { 'zh-CN': '探索企业级管控', 'zh-TW': '探索企業級管控' },
+    'Explore the product': { 'zh-CN': '探索产品', 'zh-TW': '探索產品' },
+    'Firewall applied': { 'zh-CN': '已应用防火墙', 'zh-TW': '已套用防火牆' },
+    'Internal only': { 'zh-CN': '仅内部', 'zh-TW': '僅內部' },
+    'Meet the standards your auditors expect: SOC 2 Type 2, PCI DSS, ISO 27001, EU-U.S. DPF, HIPAA BAA, TISAX.': {
+      'zh-CN': '满足审计人员期望的标准：SOC 2 Type 2、PCI DSS、ISO 27001、EU-U.S. DPF、HIPAA BAA、TISAX。',
+      'zh-TW': '滿足稽核人員期望的標準：SOC 2 Type 2、PCI DSS、ISO 27001、EU-U.S. DPF、HIPAA BAA、TISAX。',
+    },
+    'Move as fast as your business demands, with over 10M deployments going live across the platform daily.': {
+      'zh-CN': '按业务所需速度快速推进，平台每日上线超过 1000 万次部署。',
+      'zh-TW': '依業務所需速度快速推進，平台每日上線超過 1000 萬次部署。',
+    },
+    'Our developers are happier, we get to market faster. Vercel lets us move with confidence.': {
+      'zh-CN': '开发人员更舒心，上市速度更快。Vercel 让我们安心推进。',
+      'zh-TW': '開發人員更滿意，上市速度更快。Vercel 讓我們安心推進。',
+    },
+    'Open private connections with VPC peering and pin traffic to dedicated static IPs through Secure Compute.': {
+      'zh-CN': '通过 VPC 对等连接建立私有连接，并通过 Secure Compute 将流量固定到专用静态 IP。',
+      'zh-TW': '透過 VPC 對等連線建立私有連線，並透過 Secure Compute 將流量固定至專用靜態 IP。',
+    },
+    'Premium support for when downtime isn’t an option': {
+      'zh-CN': '停机不可接受时的高级支持',
+      'zh-TW': '停機不可接受時的進階支援',
+    },
+    'Professional Services': { 'zh-CN': '专业服务', 'zh-TW': '專業服務' },
+    'Protected deployments': { 'zh-CN': '受保护部署', 'zh-TW': '受保護部署' },
+    'Requests every day': { 'zh-CN': '每日请求量', 'zh-TW': '每日請求量' },
+    'Scrolling performance graph showing traffic and application metrics': {
+      'zh-CN': '显示流量与应用指标的滚动性能图表',
+      'zh-TW': '顯示流量與應用程式指標的捲動效能圖表',
+    },
+    'See exactly what happened: every action, every tool call, who initiated it, and what it returned is inspectable in Audit Logs.': {
+      'zh-CN': '清晰掌握每一件事：每个操作、每次工具调用、发起者及返回值均可在审计日志中查看。',
+      'zh-TW': '清晰掌握每一件事：每個操作、每次工具呼叫、發起者及回傳值均可在稽核日誌中檢視。',
+    },
+    'SSO enforced': { 'zh-CN': '已强制 SSO', 'zh-TW': '已強制 SSO' },
+    'Start with an Enterprise trial': { 'zh-CN': '开始 Enterprise 试用', 'zh-TW': '開始 Enterprise 試用' },
+    'Submit form': { 'zh-CN': '提交表单', 'zh-TW': '提交表單' },
+    'Technical Account Manager': { 'zh-CN': '技术客户经理', 'zh-TW': '技術客戶經理' },
+    'The enterprise platform for shipping agents and apps': {
+      'zh-CN': '交付智能体与应用的企业级平台',
+      'zh-TW': '交付智慧代理與應用程式的企業級平台',
+    },
+    'Threats mitigated daily': { 'zh-CN': '每日缓解威胁数', 'zh-TW': '每日緩解威脅數' },
+    'We’ll give you a product trial and discuss your requirements.': {
+      'zh-CN': '我们将提供产品试用并讨论你的需求。',
+      'zh-TW': '我們將提供產品試用並討論你的需求。',
+    },
+    'An inbound lead qualification and research agent built with Next.js, AI SDK, Workflow SDK, and the Vercel Slack Adapter.': {
+      'zh-CN': '使用 Next.js、AI SDK、Workflow SDK 与 Vercel Slack Adapter 构建的入站线索筛选与研究智能体。',
+      'zh-TW': '使用 Next.js、AI SDK、Workflow SDK 與 Vercel Slack Adapter 建置的入站線索篩選與研究智慧代理。',
+    },
+    'Deploy Express backends using the Bun runtime.': {
+      'zh-CN': '使用 Bun 运行时部署 Express 后端。',
+      'zh-TW': '使用 Bun 執行階段部署 Express 後端。',
+    },
+    'Deploy Hono backends using the Bun runtime.': {
+      'zh-CN': '使用 Bun 运行时部署 Hono 后端。',
+      'zh-TW': '使用 Bun 執行階段部署 Hono 後端。',
+    },
+    'Easily create a portfolio with Next.js and Markdown.': {
+      'zh-CN': '使用 Next.js 与 Markdown 轻松创建作品集。',
+      'zh-TW': '使用 Next.js 與 Markdown 輕鬆建立作品集。',
+    },
+    'Jumpstart your app development process with pre-built solutions from Vercel and our community.': {
+      'zh-CN': '使用 Vercel 与社区提供的预置方案，快速启动应用开发。',
+      'zh-TW': '使用 Vercel 與社群提供的預設方案，快速啟動應用程式開發。',
+    },
+    'Portfolio Starter Kit': { 'zh-CN': '作品集入门套件', 'zh-TW': '作品集入門套件' },
+    'Production-ready Shopify storefront on Next.js': {
+      'zh-CN': '基于 Next.js 的可直接上线的 Shopify 店面',
+      'zh-TW': '基於 Next.js 可直接上線的 Shopify 店面',
+    },
+    'Simple, powerful and flexible markdown-powered docs site. Built with Next.js.': {
+      'zh-CN': '简洁、强大且灵活的 Markdown 驱动文档站点，基于 Next.js 构建。',
+      'zh-TW': '簡潔、強大且彈性的 Markdown 驅動文件網站，基於 Next.js 建置。',
+    },
+    'Templates Gallery': { 'zh-CN': '模板库', 'zh-TW': '範本庫' },
+    'This template creates a voice chat using Hume AI\'s Empathic Voice Interface.': {
+      'zh-CN': '此模板使用 Hume AI 的 Empathic Voice Interface 创建语音聊天。',
+      'zh-TW': '此範本使用 Hume AI 的 Empathic Voice Interface 建立語音聊天。',
+    },
+    'Three forms use Jev and AI SDK to route submissions by context.': {
+      'zh-CN': '三个表单使用 Jev 与 AI SDK 按上下文路由提交内容。',
+      'zh-TW': '三個表單使用 Jev 與 AI SDK 依上下文路由提交內容。',
+    },
+  });
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
   'use strict';

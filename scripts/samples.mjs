@@ -1,9 +1,9 @@
 /**
  * 翻译抽样用例聚合器：对 check.mjs 保持 SAMPLES 契约不变
  * path: scripts/samples.mjs
- * version: 0.45.15
+ * version: 0.45.27
  *
- * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights / samples-activity / samples-tracing / samples-project-members / samples-sandbox-regions / samples-deployment-protection。
+ * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights / samples-activity / samples-tracing / samples-project-members / samples-sandbox-regions / samples-deployment-protection / samples-coverage。
  * 注：≤200 行的子模块上限只约束 src/ 词典文件（项目规范 §6），抽样脚本按用例规模增长，不受该门禁限制。
  */
 import { SAMPLES_CORE } from './samples-core.mjs';
@@ -16,8 +16,9 @@ import { SAMPLES_TRACING } from './samples-tracing.mjs';
 import { SAMPLES_PROJECT_MEMBERS } from './samples-project-members.mjs';
 import { SAMPLES_SANDBOX_REGIONS } from './samples-sandbox-regions.mjs';
 import { SAMPLES_DEPLOYMENT_PROTECTION } from './samples-deployment-protection.mjs';
+import { SAMPLES_COVERAGE } from './samples-coverage.mjs';
 
-export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ...SAMPLES_ROUTING, ...SAMPLES_SPEED_INSIGHTS, ...SAMPLES_ACTIVITY, ...SAMPLES_TRACING, ...SAMPLES_PROJECT_MEMBERS, ...SAMPLES_SANDBOX_REGIONS, ...SAMPLES_DEPLOYMENT_PROTECTION];
+export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ...SAMPLES_ROUTING, ...SAMPLES_SPEED_INSIGHTS, ...SAMPLES_ACTIVITY, ...SAMPLES_TRACING, ...SAMPLES_PROJECT_MEMBERS, ...SAMPLES_SANDBOX_REGIONS, ...SAMPLES_DEPLOYMENT_PROTECTION, ...SAMPLES_COVERAGE];
 
 /**
  * 动态规则首字符索引回归（对应 src/core/translator.js 的 firstCharOf）。
