@@ -629,3 +629,10 @@
 - [x] `scripts/modules.mjs` 在 `dict/deploy` 后登记 `dict/deployment-protection`；`scripts/samples-deployment-protection.mjs` 新增 29 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
 - [x] 版本与全链路同步：`VERSION` 0.45.25 → 0.45.26，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 2019 条 / 78 规则 / 38 子模块，`docs/CHANGELOG.md` 补 0.45.26 小节，`docs/项目规范.md` 升 V1.55（目录树补 `deployment-protection.js` 与 `samples-deployment-protection.mjs`）
 - [x] 门禁：`check`（2019 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；按用户选择仅本地提交，暂不推送 main、不打标签
+
+## 阶段一百一十七：首轮公开页词典覆盖率回补（v0.45.27，2026-12-26）
+
+- [x] T-160 依据 `npm run coverage` 与 `npm run collect -- --public` 的公开页抓取取证（13 页、采集 1280 条、待补候选 841 条），按规范 §9「公开页面抓取」口径过滤价格 / 日期 / 品牌与专有名词 / 代码资源名 / 人名 / 链接拆分残片，保留 522 条可译候选并按页面分组；新建 7 个词典子模块（第 39~45 个、均为业务域模块）：`src/dict/coverage-pricing-1.js`、`coverage-pricing-2.js`、`coverage-home.js`、`coverage-security.js`、`coverage-integrations.js`、`coverage-docs.js`、`coverage-enterprise.js`，共补 359 条简繁词条；`Loading status...` 繁中统一为既有「正在載入狀態…」口径，避免与 `dict/patterns.js` 动态规则冲突
+- [x] `scripts/modules.mjs` 登记 7 个 `coverage-*` 模块；`scripts/samples-coverage.mjs` 从每个模块长句优先抽样 10 条、简繁双用例共 140 条并接入 `scripts/samples.mjs`
+- [x] 版本与全链路同步：`VERSION` 0.45.26 → 0.45.27，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 2378 条 / 78 规则 / 45 子模块，`docs/CHANGELOG.md` 补 0.45.27 小节，`docs/项目规范.md` 升 V1.56（目录树补 7 个 `coverage-*.js` 与 `samples-coverage.mjs`），`docs/覆盖率巡检.md` 由 `npm run coverage -- --save` 重生成（待补 841 条、全站通用 25 条）
+- [x] 门禁：`check`（2378 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；按用户选择仅本地提交，暂不推送 main、不打标签

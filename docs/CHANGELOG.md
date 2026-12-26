@@ -25,6 +25,12 @@
 
 - `docs/发布流程.md` §5.4 记录 GreasyFork webhook 实测结论：GitHub `ping` / `push` 投递与直接 POST 均返回 403（用户 ID 与代理已排除），该自动同步方式当前不可用，测试 webhook 已删除；改用管理页「更新设置并立即同步」或手动更新后以 `npm run check:channels` 回验。纯文档改动，版本保持 0.45.23
 
+## [0.45.27] - 2026-12-26
+
+- 首轮公开页词典覆盖率回补（T-160）：依据 `npm run coverage` 与 `npm run collect -- --public` 的公开页抓取取证，按规范 §9「公开页面抓取」口径过滤价格 / 日期 / 品牌专有名词 / 代码资源名 / 人名 / 链接拆分残片，从 522 条可译候选中按页面分组补入 359 条简繁词条；新建 `src/dict/coverage-pricing-1.js`、`coverage-pricing-2.js`、`coverage-home.js`、`coverage-security.js`、`coverage-integrations.js`、`coverage-docs.js`、`coverage-enterprise.js`（第 39~45 个词典子模块、均为业务域模块）；`Loading status...` 繁中统一为既有「正在載入狀態…」口径
+- `scripts/modules.mjs` 登记 7 个 `coverage-*` 模块；`scripts/samples-coverage.mjs` 新增 140 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`；`docs/覆盖率巡检.md` 由 `npm run coverage -- --save` 重生成（待补 1233 → 841 条，全站通用 25 条）
+- 全链路版本与计数同步：`VERSION` 0.45.26 → 0.45.27，`version:sync` 派生锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步为 2378 条 / 78 规则 / 45 个词典子模块；`docs/项目规范.md` 升 V1.56
+
 ## [0.45.26] - 2026-12-26
 
 - 依据用户登录态截图（`/sut/github-cn/settings/deployment-protection`）补齐部署保护页漏译：根因是 Vercel 将 `OIDC tokens` / `IP addresses` / `CORS preflight` / `x-vercel-protection-bypass` / `VERCEL_AUTOMATION_BYPASS_SECRET` / `pre-production domains` 渲染为内联链接或代码元素，导致文本节点被拆分、`deploy.js` 与 `project-settings.js` 中的整句词条失配；另有 3 处文案微调（`CI, or local tooling` → `CLI, or local testing`、URL 后加逗号、`Preview deployment` → `Preview Deployment`）。因两模块已 195 / 200 行满额，新建 `src/dict/deployment-protection.js`（第 38 个词典子模块、第 35 个业务域模块）承接新变体与链接拆分片段共 21 条简繁词条，旧词条保留以兼容旧页面
