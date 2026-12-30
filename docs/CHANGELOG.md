@@ -25,6 +25,14 @@
 
 - `docs/发布流程.md` §5.4 记录 GreasyFork webhook 实测结论：GitHub `ping` / `push` 投递与直接 POST 均返回 403（用户 ID 与代理已排除），该自动同步方式当前不可用，测试 webhook 已删除；改用管理页「更新设置并立即同步」或手动更新后以 `npm run check:channels` 回验。纯文档改动，版本保持 0.45.23
 
+### 文档体系梳理（不升版，2026-12-26，T-161）
+
+- 新增 `docs/README.md` 文档总索引：按「规范与门禁 / 任务与进度 / 发布与巡检 / 方案档案 / 社区与协作 / 机器可读与公开落地页」分类列出全部文档与职责，给出新用户 / 贡献者 / 发布者三条阅读路径，明确本文件与 GitHub Pages 公开落地页 `docs/index.html` 的职责区分；`README.md`、`docs/项目规范.md` §2 与 `llms.txt` 三处互指
+- 全量校准现行实现口径：`README.md` 与 `PROMPT.md` 的 `src/site/` 源码 / `site/` 产物 / `build:site` 与 CI 门禁步骤；`docs/发布流程.md` 的单一 `check` job、示例版本占位化与派生 / 人工同步槽位划分；`docs/项目规范.md` 升 V1.57（§2 文档体系表补全、§7 规则顺序、§10.1 13 槽位精确归属、§10.3 CI 顺序、抽样用例归属 `scripts/samples-*.mjs`）；`docs/seo-geo.md` 与 `docs/nextjs-migration.md` 标注历史快照定位并统一仓库现名 `sutchan/Vercel-CN`；`.github/` 社区文件同步项目全名与自检项
+- `scripts/glossary.mjs` 术语机械门禁由 5 条扩至 30 条（繁体 15 条 + 简体 15 条，逐条对应 `docs/术语表.md` 口径），繁「項目」条目义等同形合法用法不进机械门禁，覆盖范围与人工约定边界写入 `docs/术语表.md`；既有 2378 词条 / 78 规则实测零误伤
+- `docs/tasks.md` §4 登记「GitHub 仓库 About 需人工更新为 2378 条词条 / 78 条规则」待办；T-161 已归档至 `docs/tasks-done.md` 阶段一百一十八
+- 纯文档治理与术语门禁扩展，词条 / 界面 / 产物无变化，版本保持 0.45.27
+
 ## [0.45.27] - 2026-12-26
 
 - 首轮公开页词典覆盖率回补（T-160）：依据 `npm run coverage` 与 `npm run collect -- --public` 的公开页抓取取证，按规范 §9「公开页面抓取」口径过滤价格 / 日期 / 品牌专有名词 / 代码资源名 / 人名 / 链接拆分残片，从 522 条可译候选中按页面分组补入 359 条简繁词条；新建 `src/dict/coverage-pricing-1.js`、`coverage-pricing-2.js`、`coverage-home.js`、`coverage-security.js`、`coverage-integrations.js`、`coverage-docs.js`、`coverage-enterprise.js`（第 39~45 个词典子模块、均为业务域模块）；`Loading status...` 繁中统一为既有「正在載入狀態…」口径
