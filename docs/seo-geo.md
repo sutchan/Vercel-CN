@@ -1,7 +1,9 @@
 # 仓库页 SEO / GEO 优化方案（Vercel-cn）
 
 > 适用范围：`https://github.com/sutchan/Vercel-CN` 仓库页与其对外可索引内容（README、Releases、Wiki、GitHub Pages 落地页）。
-> 更新时间：2026-12-08（文档同步复核；线上配置与 2026-12-07 一致）｜ 对应版本：0.29.3（历史基线快照，仅代表本文撰写时的对照状态；当前版本以仓库根目录 `VERSION` 为准。本文为文档改动，不升版本号）
+> 更新时间：2026-12-26（文档口径复核；线上配置与采集仍以 2026-12-07 为准，未重新抓取）｜ 对应版本：0.29.3（**历史基线快照**，仅代表本文撰写时的对照状态）。
+>
+> **本文定位**：§2 / §6.5 的「优化前 / 优化后」对照与文中出现的词条数、标题数是 2026-12-07 撰写时的快照，不代表当前规模；**当前口径一律以仓库根目录 `VERSION` 与 `npm run check` 实测为准（本次复核时 0.45.27 / 2378 条词条 / 78 条动态规则）**。本文为文档改动，不升版本号。
 
 ## 1. 目标与定位
 
@@ -52,9 +54,9 @@
 
 ### 4.1 仓库名称
 
-保留 `Vercel-cn`，不改名。理由：
+保留仓库名 **`Vercel-CN`**，不改名（原方案写作 `Vercel-cn`；T-150 已按 `github.io` 与 raw 路径的大小写实际可用性统一为现名 `sutchan/Vercel-CN`，旧写法会 404）。理由：
 
-- 名称已含核心关键词 `Vercel`，后缀 `cn` 对应「中文」语义，URL 与安装链接（`raw.githubusercontent.com/.../Vercel-cn/...`）稳定；
+- 名称已含核心关键词 `Vercel`，后缀 `CN` 对应「中文」语义，URL 与安装链接（`raw.githubusercontent.com/sutchan/Vercel-CN/main/dist/vercel-cn.user.js`）稳定；
 - 改名会让所有外链、Wiki、Issue 引用与已有 fork 指向旧路径（GitHub 虽重定向，但历史外链权重与锚文本会丢失）；
 - 关键词缺口（汉化、油猴脚本、界面翻译）由 About 描述与 Topics 补齐，比塞进仓库名更可控。
 
@@ -63,10 +65,12 @@
 采用双语、前置中文关键词、后置英文术语：
 
 ```
-把 vercel.com 界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本 · 1529 条离线词典，零请求、可一键还原 | Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese, offline dictionary, fully reversible.
+把 vercel.com 界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本 · 2378 条离线词典与 78 条动态规则，零请求、可一键还原 | Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese, offline dictionary, fully reversible.
 ```
 
 要点：中文在前（覆盖中文检索与 AI 摘要），英文在后（覆盖英文检索与 GitHub 自身分类），包含三个具体事实（词典条数、零请求、可逆）以便被引用。
+
+> 口径维护：上面的条数按复核时的 `npm run check` 实测值（2378 条词条 / 78 条规则）书写。**GitHub 仓库 About 是线上人工设置，改仓库文档不会同步生效**，需在仓库页 About 区手动更新；本次未更新，已登记为 `docs/tasks.md` §4 的待办「GitHub 仓库 About 需人工更新为 2378 条词条 / 78 规则」。
 
 ### 4.3 Topics（选择 15 个）
 
@@ -118,9 +122,11 @@
 
 ### 4.8 Release 说明
 
-现状只有 `v0.6.0` 且说明为默认 Full Changelog，与当前 `0.29.2` 严重脱节。方案：
+> 以下为 2026-12-07 撰写时的**历史方案**（当时最新 Release 只有 `v0.6.0`，说明为默认 Full Changelog，与当时的 `0.29.2` 脱节）。发布链路此后已自动化：Release 由 `.github/workflows/release.yml` 在打 `v*` 标签时创建，正文由 `scripts/release-notes.mjs` 从 `docs/CHANGELOG.md` 抽取；操作规程见 [`docs/发布流程.md`](./发布流程.md)，各版本实际内容见 [`docs/CHANGELOG.md`](./CHANGELOG.md)。
 
-- 为当前版本 `v0.29.2` 建立 Release，标题 `v0.29.2`，正文按「新增 / 修正 / 词典规模 / 产物校验」四段写，并在末尾附安装链接与完整 Changelog 链接；
+方案（已按此落地，沿用至今）：
+
+- 为当前版本建 Release，标题 `vX.Y.Z`（该方案当时写的是 `v0.29.2`），正文按「新增 / 修正 / 词典规模 / 产物校验」四段写，并在末尾附安装链接与完整 Changelog 链接；
 - 历史版本不回填（避免与 tag 不一致），仅在 README「相关链接」指向 Releases 页；
 - 后续每次升版沿用同一模板，保证 Release 正文可被搜索与 AI 抽取。
 
@@ -148,8 +154,8 @@ GitHub 仓库页的 `<title>` 由「仓库名 + About 描述」拼成，无法�
 | `docs/index.html` | 新增 Pages 落地页（meta / OG / JSON-LD / FAQ） |
 | `docs/assets/social-preview.png` | 新增 1280×640 社交预览图 |
 | `docs/seo-geo.md` | 本方案文档 |
-| GitHub 仓库设置 | About 描述、Topics、Website、Social preview |
-| Releases | 发布 `v0.29.2` 说明 |
+| GitHub 仓库设置 | About 描述、Topics、Website、Social preview（人工在仓库页操作，口径变更见下方备注） |
+| Releases | 发布结构化正文的 Release（历史动作：为当时的 `v0.29.2` 建首个结构化说明；此后实际发布记录见 `docs/CHANGELOG.md` 与 `/releases`） |
 | Wiki | 启用并创建 5 个页面 |
 
 ## 6. 效果评估（可验证）
@@ -183,7 +189,7 @@ file docs/assets/social-preview.png   # macOS/Linux
 | Website | 指向 Pages 落地页 | About 区外链 |
 | Social preview | 图片为自制 1280×640 卡片 | Settings → Social preview 预览 |
 | Wiki | 5 个页面可访问 | `/wiki` |
-| Releases | 最新 Release 为 v0.29.2 且正文非默认 | `/releases` |
+| Releases | 最新 Release 正文非默认 Full Changelog（历史核验口径为「最新 Release 为 v0.29.2」，当前版本号以 `/releases/latest` 与 `npm run check:channels` 为准） | `/releases` |
 
 ### 6.3 流量与排名（需 7–30 天观察窗口）
 
@@ -210,11 +216,11 @@ file docs/assets/social-preview.png   # macOS/Linux
 | 指标 | 优化前 | 优化后 | 采集日期 |
 |---|---|---|---|
 | 页面 title | 纯英文描述 | 中英双语描述（`GitHub - sutchan/Vercel-CN: 把 vercel.com 界面… · GitHub`） | 2026-12-07 |
-| About 描述 | 纯英文 | 中英双语，中文关键词前置（含「中文翻译 / 油猴脚本 / 1529 条离线词典」） | 2026-12-07（词条数已增长，线上 About 数值待按当前口径复核，见 `docs/tasks.md` backlog） |
+| About 描述 | 纯英文 | 中英双语，中文关键词前置（2026-12-07 快照为「中文翻译 / 油猴脚本 / 1529 条离线词典」） | 2026-12-07（其中 1529 条的口径已按 0.45.19 复核关闭，后续随版本人工核对；2026-12-26 复核时线上数值仍待人工更新为 2378 条词条 / 78 条规则，见 `docs/tasks.md` §4 待办） |
 | Topics 数量 | 0 | 15 | 2026-12-07 |
 | Website 字段 | 空 | https://sutchan.github.io/Vercel-CN/ | 2026-12-07 |
 | Social preview | 默认 | 自制 1280×640 卡片（Settings 预览已生效） | 2026-12-07 |
-| README 二级标题数 | 11 | 14（另有 5 个三级标题） | 2026-12-07 |
+| README 二级标题数 | 11 | 14（2026-12-07 快照，另有 5 个三级标题；当前计数以 `grep -c '^## ' README.md` 实测为准） | 2026-12-07 |
 | 治理文件数量 | 1（LICENSE） | 6（+CONTRIBUTING/CoC/SECURITY/CITATION/llms.txt） | 2026-12-07 |
 | Releases 数 | 1（v0.6.0） | 2（v0.6.0 + v0.29.2 结构化正文） | 2026-12-07 |
 | Wiki 页面数 | 0（未启用） | 5（Home / 安装与使用 / 常见问题 / 术语速查 / 开发与门禁） | 2026-12-07 |
