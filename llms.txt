@@ -10,7 +10,7 @@
 - 作用域：`https://vercel.com/*`、`https://*.vercel.com/*`
 - 支持语言：简体中文（默认）、繁體中文、English
 - 词典：45 个子模块，2378 条词条 + 78 条规则
-- 展示页：仓库 `site/` 目录（可部署到 Vercel），展示功能、截图、安装步骤与安装下载量
+- 展示页：源码在仓库 `src/site/`（Next.js 静态导出工程），产物在 `site/`（`npm run build:site` 生成，可部署到 Vercel，禁止手改），展示功能、截图、安装步骤与安装下载量；另有一份独立的 GitHub Pages 落地页 `docs/index.html`
 - 可逆性：关闭开关即逐字还原原文与展示属性
 - 许可证：MIT
 - 当前版本：0.45.27（唯一权威为仓库根目录 `VERSION`）
@@ -18,10 +18,13 @@
 ## Docs
 
 - [README](https://github.com/sutchan/Vercel-CN/blob/main/README.md)：项目简介、功能、安装、使用与常见问题
+- [文档总索引](https://github.com/sutchan/Vercel-CN/blob/main/docs/README.md)：全部文档的分类索引、推荐阅读路径与 `docs/index.html` 落地页职责区分
 - [安装脚本](https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js)：Tampermonkey 一键安装地址（计入下载统计；`raw.githubusercontent.com` 仅作镜像，不计入统计）
 - [变更日志](https://github.com/sutchan/Vercel-CN/blob/main/docs/CHANGELOG.md)：按版本记录功能与词条规模
 - [项目规范](https://github.com/sutchan/Vercel-CN/blob/main/docs/项目规范.md)：模块契约、质量门禁与版本流程
 - [术语表](https://github.com/sutchan/Vercel-CN/blob/main/docs/术语表.md)：权威译名口径与不译清单
+- [发布流程](https://github.com/sutchan/Vercel-CN/blob/main/docs/发布流程.md)：发版操作手册（门禁、版本槽位、Release 工作流、GreasyFork 同步、回滚）
+- [覆盖率巡检](https://github.com/sutchan/Vercel-CN/blob/main/docs/覆盖率巡检.md)：公开页待补缺口巡检快照（`npm run coverage -- --save` 生成）
 - [贡献指南](https://github.com/sutchan/Vercel-CN/blob/main/.github/CONTRIBUTING.md)
 - [行为准则](https://github.com/sutchan/Vercel-CN/blob/main/.github/CODE_OF_CONDUCT.md)
 - [安全策略](https://github.com/sutchan/Vercel-CN/blob/main/.github/SECURITY.md)

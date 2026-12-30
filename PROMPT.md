@@ -24,7 +24,7 @@
 - 改代码前先读现有实现，沿用项目既有风格与命名；非必要不引入新依赖；模块清单唯一来源为 `scripts/modules.mjs`，源文件 ≤ 200 行。
 - 改源码或词典后按 `docs/项目规范.md` §10 同步版本槽位并运行 `npm run build` 重建 `dist/`，确认无产物漂移。
 - 新增词条至少补一条 `scripts/samples-*.mjs` 用例；修 bug 必须补回归用例。
-- 工作区里来源不明的未跟踪文件/目录（如并行会话在做的 `src/site/`、`scripts/build-site.mjs`）一律不动、不删、不提交，先确认归属再继续。
+- 工作区里来源不明的未跟踪文件/目录（并行会话正在写的文件，可能出现在仓库任意位置）一律不动、不删、不提交，先确认归属再继续；`src/site/` 与 `scripts/build-site.mjs` 已是正式入库的展示页源码与构建脚本，不属于「来源不明」文件，按普通源码对待。
 
 ## 每轮结束前
 
@@ -52,8 +52,12 @@ npm run version:check
 npm run test:dom
 npm run check:landing
 npm run build
-git diff --exit-code
+npm ci --prefix src/site
+npm run build:site
+git diff --exit-code -- . ':!site'
 ```
+
+`site/` 因 Next 的 RSC flight 载荷在 Windows / Linux 间存在模块引用顺序差异，不纳入字节级比对（故用 `git diff --exit-code -- . ':!site'`），其语义一致性由 `check:landing` 与 `version:check` 保证；只改文档时可不跑 `npm ci --prefix src/site` / `build:site`，但不得手改 `site/`。
 
 快捷等价：`npm test` = `npm run check && npm run test:dom`。
 

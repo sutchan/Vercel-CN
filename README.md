@@ -104,11 +104,11 @@ npm run build
 
 ### 展示页与下载量
 
-展示页在 `site/`（单文件 HTML + 本地图片，零构建、零外部依赖）：功能卡片、面板截图、三步安装、运行约束、FAQ，以及**安装下载量 / GitHub Stars** 实时统计。
+展示页源码在 `src/site/`（Next.js 静态导出工程，独立依赖 `src/site/package.json`），`npm run build:site` 生成 `site/` 产物（静态 HTML + 本地图片，可直接部署）——**`site/` 是构建产物，禁止手改**。页面含功能卡片、面板截图、三步安装、运行约束、FAQ，以及**安装下载量 / GitHub Stars** 实时统计。另有一份独立的 GitHub Pages 落地页 `docs/index.html`（单文件静态页，零构建、零外部依赖），面向搜索引擎与 AI 引用，两者部署口径互不影响。
 
 - 统计口径：GitHub Release 中 `vercel-cn.user.js` 附件的累计下载次数（GitHub API 读取，页面本地缓存 10 分钟，离线或限流时保留上次值）。
 - 部署到 Vercel：`New Project → Import sutchan/Vercel-CN → Framework Preset: Other`，根目录 `vercel.json` 已设 `"outputDirectory": "site"`，无需构建命令；若把 Root Directory 设为 `site`，则由 `site/vercel.json` 提供 clean URLs 与静态资源缓存头。
-- 部署完成后把正式域名回填到本文件、`site/index.html`（`og:url` / JSON-LD）与 `docs/seo-geo.md` §6.5，保证三处一致。
+- 部署完成后把正式域名回填到本文件、`src/site/`（`og:url` 与 JSON-LD `url`，改完跑 `npm run build:site` 重建 `site/`）、`docs/index.html` 的 `canonical` / `og:url` 与 `docs/seo-geo.md` §6.5，保证各处一致；`site/index.html` 是构建产物，不直接手改。
 
 ## 使用
 
@@ -187,6 +187,8 @@ npm run build
 ```bash
 npm ci                 # 仅 test:dom 需要 jsdom
 npm run build          # 合并 src/ → dist/vercel-cn.user.js（注入 @version）
+npm ci --prefix src/site  # 展示页 Next 工程独立依赖（仅 build:site 需要）
+npm run build:site     # 静态导出展示页：src/site/ → site/（版本与计数从 VERSION / 词典实测派生）
 npm run check          # 语法 / 行数 / 跨模块重复 / 术语 / 版本 / 抽样
 npm run test:dom       # jsdom 回归：动态重译、还原、语言切换、面板隔离
 npm test               # check + test:dom
@@ -198,8 +200,8 @@ npm run version:check  # 校验全部版本展示位与 VERSION 一致
 npm run release:notes  # 从 CHANGELOG 生成 Release 正文（release.yml 同用）
 ```
 
-- 版本唯一权威：根目录 `VERSION`，构建时写入脚本头；README、`llms.txt`、`CITATION.cff` 与两个落地页为人工维护槽位。
-- 单个源文件 ≤ 200 行；`dist/` 为构建产物，请勿直接编辑。
+- 版本唯一权威：根目录 `VERSION`，构建时写入脚本头。**自动派生槽位**：`package.json` 与锁文件（`npm run version:sync`）、`dist/vercel-cn.user.js` 的 `@version`（`npm run build`）、`site/index.html` 的 JSON-LD `softwareVersion` / `#site-eyebrow` / `#stat-version`（`npm run build:site` 从 `VERSION` 与词典实测派生、**禁止手改**）；**人工同步槽位**：README、`docs/tasks.md`、`CITATION.cff`、`docs/index.html`、`llms.txt`。全部 13 个槽位由 `npm run version:check` 校验。
+- 单个源文件 ≤ 200 行；`dist/` 与 `site/` 均为构建产物，请勿直接编辑。
 - CI（GitHub Actions）依次执行 `check → version:check → test:dom → check:landing → build → npm ci --prefix src/site → build:site → git diff --exit-code -- . ':!site'`，产物与源码不一致会直接失败（`site/` 因 RSC flight 载荷跨平台顺序差异排除字节级比对，语义一致性由 `check:landing` 与 `version:check` 保证）。
 - `coverage` 与 `check:channels` 依赖外网抓取，**不进 CI**，按需手动跑：前者的报告默认只落 `.tmp/coverage/`（`--save` 才写 `docs/覆盖率巡检.md`）；后者在 Windows 会自动借用系统代理访问 greasyfork.org，其它平台需先设 `HTTPS_PROXY`，退出码 1 = 有分叉、2 = 网络不可达（不能当成通过）。
 
@@ -227,7 +229,7 @@ npm run release:notes  # 从 CHANGELOG 生成 Release 正文（release.yml 同�
 VERSION                   版本号唯一来源（SemVer）
 vercel.json               根级 Vercel 部署配置（outputDirectory: site）
 src/site/                 展示页 Next.js 源码（静态导出，npm run build:site 产出 site/）
-site/                     展示页构建产物（静态 HTML + 本地图片）
+site/                     展示页构建产物（npm run build:site 生成，禁止手改）
 src/main.js               主入口编排
 src/core/                 配置、词典聚合器、翻译引擎
 src/dict/                 45 个词典子模块（42 业务域 + 3 动态规则）
@@ -240,14 +242,16 @@ dist/vercel-cn.user.js    构建产物（入库，Release 附件分发）
 
 ## 文档
 
-完整台账见 [docs/tasks.md](docs/tasks.md)。建议阅读顺序：
+完整台账见 [docs/tasks.md](docs/tasks.md)，全部文档的分类索引与阅读路径见 [docs/README.md](docs/README.md)。建议阅读顺序：
 
 1. [docs/项目规范.md](docs/项目规范.md) — 约束性纲领：模块契约、词典写法、门禁、版本流程
 2. [docs/发布流程.md](docs/发布流程.md) — 发版操作手册：门禁、版本槽位、Release 工作流、GreasyFork 同步、发布检查清单与回滚
 3. [docs/术语表.md](docs/术语表.md) — 权威译名与不译清单
 4. [docs/CHANGELOG.md](docs/CHANGELOG.md) — 按版本记录功能、修复与词条规模
 5. [docs/seo-geo.md](docs/seo-geo.md) — 仓库与落地页的 SEO / GEO 口径
-6. [docs/tasks-done.md](docs/tasks-done.md) — 已完成任务归档
+6. [docs/覆盖率巡检.md](docs/覆盖率巡检.md) — 公开页待补缺口巡检快照（`npm run coverage -- --save` 生成）
+7. [docs/nextjs-migration.md](docs/nextjs-migration.md) — 展示页 Next.js 迁移方案与 Blob 选型档案（已实施）
+8. [docs/tasks-done.md](docs/tasks-done.md) — 已完成任务归档
 
 其他入口：[llms.txt](llms.txt)（机器可读索引）、[Releases](https://github.com/sutchan/Vercel-CN/releases)、[Wiki](https://github.com/sutchan/Vercel-CN/wiki)、[项目主页](https://sutchan.github.io/Vercel-CN/)。
 
