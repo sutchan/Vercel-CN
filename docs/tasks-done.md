@@ -723,7 +723,7 @@
 ## 阶段一百二十七：渠道巡检转无人值守（不升版，T-170，2027-01-01）
 
 - [x] 判据：`check:channels` 是唯一能发现「GitHub 与 GreasyFork 两条发布链分叉」的检查（历史教训 v0.45.7 ~ v0.45.18 连续 12 个版本未打标签、`latest` 停在 v0.45.6），但它需要公网、本机到不了 greasyfork.org（恒 exit 2），`check.yml` 里也没有这一步——等于从未在任何地方真正执行过，只能靠人记得手动跑
-- [x] `.github/workflows/channels.yml`：每日 09:00（UTC+8）`schedule` + `workflow_dispatch`，`npm ci` → `npm run build` → `npm run check:channels -- --ci`；与 `check.yml` 分开，避免外网抖动把主门禁带红
+- [x] `.github/workflows/channels.yml`：每次推送与每日 09:00（UTC+8）`schedule` + `workflow_dispatch`，`npm ci` → `npm run build` → `npm run check:channels -- --ci`；与 `check.yml` 分开，避免外网抖动把主门禁带红
 - [x] `scripts/channels-check.mjs` 新增 `--ci`：本地版本同时领先两个渠道＝「已提交未发布」的合法中间态 → 打印告警、exit 0；两渠道已跟上却仍不一致、或 GreasyFork `namespace` 不再指向本仓库 → exit 1；`exit 2`（不可达）由 workflow 降级为 `::warning::` 不判失败
 - [x] 新增 `cmpVersion`（只比 `x.y.z` 数字段、缺失段按 0、去 `v` 前缀、不可解析视为最小）与 `--self-test` 的 7 组不触网用例（含 `0.47.10 > 0.47.9`、`v` 前缀、空字符串）；`check.yml` 增一步 `check:channels -- --self-test`，本机实测输出「✓ cmpVersion 自检通过：7 组」
 - [x] 文档：规范 §9 人工触发门禁段补 `--ci` / `--self-test` 语义并把 CI 顺序写进 §9 第 9 条与 §10.3，§10.4 增「真实比对固定在每日巡检」，升 V1.66；`docs/发布流程.md` §4.E 增「无人值守的三方巡检」、§5 说明本机 exit 2 时以 CI 结论为准；CHANGELOG `[Unreleased]` 记录

@@ -6,6 +6,8 @@ name: channels
 # 由 --ci 模式降级为告警（见 scripts/channels-check.mjs 头注释）。
 
 on:
+  push:
+    branches: [main] # 每次推送也跑一次：既做发布后即时核对，也让 workflow 自身改动当轮就被验证，不必等第二天定时
   schedule:
     - cron: '0 1 * * *' # 每天 09:00（UTC+8）
   workflow_dispatch:
