@@ -3,6 +3,7 @@ src/site/.next/
 src/site/out/
 .tmp/
 .workbuddy/
+.codebuddy/automations/
 *.log
 /reports/ci-loop/
 .env
