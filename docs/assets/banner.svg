@@ -1,39 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Vercel 中文翻译 · Tampermonkey 用户脚本">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Vercel 中文翻译 · Tampermonkey 用户脚本 · 离线词典">
   <defs>
     <linearGradient id="vcBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#111111"/>
-      <stop offset="0.55" stop-color="#000000"/>
-      <stop offset="1" stop-color="#0a0a0a"/>
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="0.62" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E293B"/>
     </linearGradient>
     <radialGradient id="vcGlow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
-      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.05"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#22C55E" stop-opacity="0.14"/>
+      <stop offset="0.6" stop-color="#22C55E" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
     </radialGradient>
     <pattern id="vcGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+      <path d="M40 0H0V40" fill="none" stroke="#1E293B" stroke-opacity="0.85" stroke-width="1"/>
     </pattern>
     <style>
-      .vcTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:46px;font-weight:700;fill:#ffffff;letter-spacing:0.5px}
-      .vcSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:20px;fill:#a3a3a3}
-      .vcTag{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:17px;fill:#6b6b6b;letter-spacing:0.3px}
-      .vcMark{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;fill:#525252;letter-spacing:1px}
+      .vcTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:70px;font-weight:700;fill:#F8FAFC;letter-spacing:0.5px}
+      .vcSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:26px;font-weight:500;fill:#CBD5E1}
+      .vcTag{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:22px;fill:#94A3B8;letter-spacing:0.3px}
+      .vcPill{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:18px;font-weight:700;fill:#0F172A}
+      .vcMark{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;fill:#94A3B8;letter-spacing:1px}
     </style>
   </defs>
 
   <rect width="1200" height="300" rx="18" fill="url(#vcBg)"/>
   <rect width="1200" height="300" rx="18" fill="url(#vcGrid)"/>
-  <rect x="0.5" y="0.5" width="1199" height="299" rx="17.5" fill="none" stroke="#262626"/>
-  <circle cx="1070" cy="10" r="250" fill="url(#vcGlow)"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="17.5" fill="none" stroke="#334155"/>
+  <circle cx="1080" cy="24" r="240" fill="url(#vcGlow)"/>
+  <rect x="32" y="96" width="4" height="92" rx="2" fill="#22C55E"/>
 
-  <g transform="translate(72,96)">
-    <rect width="68" height="68" rx="15" fill="#ffffff"/>
-    <path d="M34 18 L50 47 L18 47 Z" fill="#000000"/>
+  <g transform="translate(64,96)">
+    <rect width="92" height="92" rx="20" fill="#FFFFFF"/>
+    <path d="M46 20 L72 68 L20 68 Z" fill="#000000"/>
   </g>
 
-  <text class="vcTitle" x="168" y="128">Vercel 中文翻译</text>
-  <text class="vcSub" x="170" y="172">Tampermonkey 用户脚本 · 简体 / 繁體 / English</text>
-  <text class="vcTag" x="170" y="210">本地词典 · 零网络请求 · 动态页面跟随 · 一键还原</text>
+  <text class="vcTitle" x="186" y="142">Vercel 中文翻译</text>
+  <text class="vcSub" x="188" y="194">Tampermonkey 用户脚本 · 简体 / 繁體 / English</text>
+  <text class="vcTag" x="188" y="236">本地词典 · 零网络请求 · 动态页面跟随 · 一键还原</text>
 
-  <text class="vcMark" x="1128" y="262" text-anchor="end">vercel-cn · MIT</text>
+  <rect x="960" y="52" width="180" height="40" rx="20" fill="#22C55E"/>
+  <text class="vcPill" x="1050" y="79" text-anchor="middle">离线 · 零请求</text>
+  <circle cx="1140" cy="132" r="7" fill="#22C55E"/>
+  <rect x="1108" y="152" width="32" height="8" rx="4" fill="#22C55E" fill-opacity="0.65"/>
+
+  <text class="vcMark" x="1136" y="270" text-anchor="end">vercel-cn · MIT</text>
 </svg>

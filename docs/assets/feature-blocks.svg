@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 160" width="1000" height="160" role="img" aria-label="Vercel-cn 三大特性：2388 条离线词典、零网络请求、逐字还原">
+  <defs>
+    <style>
+      .fbTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:34px;font-weight:700;fill:#F8FAFC}
+      .fbSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:19px;font-weight:500;fill:#E2E8F0}
+      .fbDarkTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:34px;font-weight:700;fill:#0F172A}
+      .fbDarkSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:19px;font-weight:600;fill:#0F172A}
+    </style>
+  </defs>
+
+  <rect width="1000" height="160" rx="14" fill="#0F172A" stroke="#334155"/>
+
+  <g>
+    <rect x="20" y="24" width="304" height="112" rx="12" fill="#1E293B" stroke="#334155"/>
+    <rect x="20" y="24" width="304" height="6" rx="3" fill="#22C55E"/>
+    <text class="fbTitle" x="172" y="82" text-anchor="middle">2388 条</text>
+    <text class="fbSub" x="172" y="116" text-anchor="middle">离线词典 · 人工校对</text>
+  </g>
+
+  <g>
+    <rect x="348" y="24" width="304" height="112" rx="12" fill="#334155" stroke="#475569"/>
+    <rect x="348" y="24" width="304" height="6" rx="3" fill="#22C55E"/>
+    <text class="fbTitle" x="500" y="82" text-anchor="middle">零网络请求</text>
+    <text class="fbSub" x="500" y="116" text-anchor="middle">@grant none · 全部离线</text>
+  </g>
+
+  <g>
+    <rect x="676" y="24" width="304" height="112" rx="12" fill="#22C55E" stroke="#15803D"/>
+    <text class="fbDarkTitle" x="828" y="82" text-anchor="middle">逐字还原</text>
+    <text class="fbDarkSub" x="828" y="116" text-anchor="middle">一个开关立即恢复原文</text>
+  </g>
+</svg>
