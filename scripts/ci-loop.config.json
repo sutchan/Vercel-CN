@@ -1,0 +1,38 @@
+{
+  "owner": "sutchan",
+  "repo": "Vercel-CN",
+  "branch": "main",
+  "workflow": "check",
+  "githubApiBase": "https://api.github.com",
+  "vercelApiBase": "https://api.vercel.com",
+  "reportsDir": "reports/ci-loop",
+  "pollIntervalMs": 30000,
+  "timeoutMs": 3600000,
+  "deploymentGraceMs": 600000,
+  "maxFixRounds": 3,
+  "maxApiRetries": 2,
+  "apiRetryBaseMs": 1000,
+  "apiTimeoutMs": 20000,
+  "identicalFailureStopCount": 2,
+  "trigger": {
+    "enabled": true,
+    "skipMerge": true,
+    "skipRebase": true,
+    "skipToken": "[ci-loop skip]",
+    "allowForcePush": false,
+    "requireCleanWorktree": true
+  },
+  "notify": {
+    "webhookEnabled": true,
+    "webhookEnv": "CI_LOOP_WEBHOOK_URL",
+    "webhookSwitchEnv": "CI_LOOP_WEBHOOK_ENABLED",
+    "daemonLog": "daemon.log"
+  },
+  "safety": {
+    "autoTag": false,
+    "autoRelease": false,
+    "autoEditWorkflow": false,
+    "autoEditHooks": false,
+    "autoUpgradeDependencies": false
+  }
+}

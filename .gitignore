@@ -4,3 +4,6 @@ src/site/out/
 .tmp/
 .workbuddy/
 *.log
+/reports/ci-loop/
+.env
+.env.local

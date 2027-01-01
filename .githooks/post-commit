@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# path: .githooks/post-commit
+# version: 0.45.27
+# 提交后触发 CI 循环：跳过 merge/rebase、[ci-loop skip] 与 CI_LOOP_ENABLED=0；
+# 后台启动 scripts/ci-loop.mjs start（由其负责推送 origin main 与持续监控），不阻塞 shell。
+
+set -u
+
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+cd "$ROOT" || exit 0
+GIT_DIR_PATH="$(git rev-parse --git-dir)"
+
+# merge / rebase / cherry-pick 中不做自动推送
+if [ -d "$GIT_DIR_PATH/rebase-merge" ] || [ -d "$GIT_DIR_PATH/rebase-apply" ]; then exit 0; fi
+if [ -f "$GIT_DIR_PATH/MERGE_HEAD" ] || [ -f "$GIT_DIR_PATH/CHERRY_PICK_HEAD" ]; then exit 0; fi
+if [ "${CI_LOOP_ENABLED:-1}" = "0" ]; then exit 0; fi
+
+MSG="$(git log -1 --pretty=%B)"
+case "$MSG" in
+  *"[ci-loop skip]"*) exit 0 ;;
+esac
+
+BRANCH="$(git branch --show-current)"
+[ "$BRANCH" = "main" ] || exit 0
+
+# 清除 git hook 注入的环境变量，避免子进程 git 命令作用域错乱
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE 2>/dev/null || true
+
+mkdir -p "$ROOT/reports/ci-loop"
+LOG="$ROOT/reports/ci-loop/daemon.log"
+
+# Windows Git Bash 兼容：nohup + 重定向全部标准流 + disown，脱离提交进程
+if command -v nohup >/dev/null 2>&1; then
+  nohup node "$ROOT/scripts/ci-loop.mjs" start >>"$LOG" 2>&1 </dev/null &
+else
+  node "$ROOT/scripts/ci-loop.mjs" start >>"$LOG" 2>&1 </dev/null &
+fi
+disown "$!" 2>/dev/null || true
+exit 0
