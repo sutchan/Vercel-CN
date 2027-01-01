@@ -26,11 +26,13 @@ jobs:
       - name: 三方版本一致性（GitHub Release / GreasyFork / 本地产物）
         run: |
           set +e
-          npm run check:channels -- --ci
+          out=$(npm run check:channels -- --ci 2>&1)
           code=$?
           set -e
+          echo "$out"
           if [ "$code" = "2" ]; then
-            echo "::warning::GreasyFork 或 GitHub 不可达（exit 2），本次无法判定一致性，不判失败"
+            reason=$(printf '%s\n' "$out" | grep -m1 '✗ 渠道查询失败' | cut -c1-200)
+            echo "::warning::exit 2，本次无法判定一致性（不判失败）：${reason:-原因未识别}"
             exit 0
           fi
           exit "$code"

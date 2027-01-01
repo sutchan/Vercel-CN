@@ -64,7 +64,12 @@ function reexecWithSystemProxy() {
 
 reexecWithSystemProxy();
 
-const UA = { 'User-Agent': 'vercel-cn-channels-check', Accept: 'application/json' };
+const UA = {
+  // greasyfork.org 前置 Cloudflare：默认 UA（node / 自定义）容易被判为自动化并返回 403，用真实浏览器 UA
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+  Accept: 'application/json, text/plain, */*',
+  'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+};
 
 /** 版本比较：只比较 x.y.z 的数字段，缺失段按 0 处理；不可解析一律视为最小 */
 function cmpVersion(a, b) {
@@ -77,10 +82,19 @@ function cmpVersion(a, b) {
   return 0;
 }
 
-async function getJson(url) {
-  const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+async function getJson(url, label) {
+  let res;
+  try {
+    res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
+  } catch (e) {
+    throw new Error(`${label} 连接失败：${e.cause?.code || e.name || e.message}`);
+  }
+  if (!res.ok) throw new Error(`${label} HTTP ${res.status}`);
+  try {
+    return await res.json();
+  } catch {
+    throw new Error(`${label} 返回非 JSON（可能被 Cloudflare 挑战页拦截）`);
+  }
 }
 
 async function main() {
@@ -124,12 +138,12 @@ async function main() {
   let fork;
   try {
     [release, fork] = await Promise.all([
-      getJson(`https://api.github.com/repos/${REPO}/releases/latest`),
-      getJson(`https://greasyfork.org/scripts/${SCRIPT_ID}.json`),
+      getJson(`https://api.github.com/repos/${REPO}/releases/latest`, 'GitHub API'),
+      getJson(`https://greasyfork.org/scripts/${SCRIPT_ID}.json`, 'GreasyFork'),
     ]);
   } catch (e) {
     console.error(`✗ 渠道查询失败：${e.message}`);
-    console.error('  网络不可达时无法判定一致性，不能当成一致处理。国内网络可先设代理：');
+    console.error('  网络不可达 / 被拦截时无法判定一致性，不能当成一致处理。国内网络可先设代理：');
     console.error('  $env:HTTPS_PROXY="http://<host>:<port>"; npm run check:channels');
     process.exit(2);
   }
