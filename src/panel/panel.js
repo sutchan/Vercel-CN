@@ -84,6 +84,7 @@
     });
 
     ns.panel._buildLangButtons(langGroup);
+    ns.panelDict.mount(host);
     ns.panelMove.applyPos(host, state.pos);
     ns.panelMove.attach(host, head);
     return host;
@@ -146,6 +147,7 @@
       ui.collapse.title = label;
       ui.collapse.setAttribute('aria-label', label);
       ui.host.style.width = collapsed ? 'auto' : ''; // 展开时回落到 CSS 宽度，避免与样式表重复写死 244px
+      ns.panelDict.setCollapsed(collapsed);
       ns.panelMove.clamp(ui.host);
 
       ns.panel._renderLangButtons(s.lang);

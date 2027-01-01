@@ -1,7 +1,7 @@
 /**
  * 展示页一致性校验：docs/index.html（GitHub Pages）与 site/index.html（Vercel）
  * path: scripts/landing-check.mjs
- * version: 0.45.19
+ * version: 0.45.28
  *
  * 两个落地页是同源的两个实现，版本号与词典规模都是手写槽位，最容易漂移。
  * 本脚本以 VERSION 与 src/ 词典实测值为唯一口径，校验：
@@ -67,7 +67,7 @@ async function main() {
 
     // 3) 仓库链接现名
     if (/sutchan\/Vercel-cn|sutchan\.github\.io\/Vercel-cn/.test(html)) {
-      fail(`${page} 仍含旧仓名 sutchan/Vercel-CN（github.io 路径会 404）`);
+      fail(`${page} 仍含旧仓名 sutchan/Vercel-cn（github.io 路径会 404）`);
     }
     if (!html.includes('sutchan/Vercel-CN')) {
       fail(`${page} 未出现 sutchan/Vercel-CN 仓库链接`);

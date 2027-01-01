@@ -100,6 +100,8 @@ export function extractStrings(html, url) {
   const dom = new JSDOM(html, { url, runScripts: 'outside-only' });
   const doc = dom.window.document;
   const map = new Map();
+  // 空文档 / 片段（无 body）时直接返回空表，避免 createTreeWalker(null) 抛错中断整轮采集
+  if (!doc.body) return map;
 
   const walker = doc.createTreeWalker(doc.body, dom.window.NodeFilter.SHOW_TEXT);
   let node = walker.nextNode();

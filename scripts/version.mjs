@@ -1,16 +1,17 @@
 /**
  * 版本号统一来源工具：根目录 VERSION 为唯一 SemVer 来源
  * path: scripts/version.mjs
- * version: 0.45.15
+ * version: 0.45.28
  *
  * 下游槽位由 VERSION 派生：package.json、package-lock.json、构建产物 @version、README/tasks 当前版本、
  * README 事实表、CITATION.cff、两个落地页的 JSON-LD softwareVersion 与事实表、展示页 eyebrow / stat-version 版本位。
- * check 会校验全部受管槽位一致；sync 只负责可安全自动改写的 package.json 与锁文件，
+ * check 会校验全部受管槽位一致，并禁止 scripts/ 下硬编码 `const VERSION = 'x.y.z'`（曾导致巡检报告停在旧版本）；
+ * sync 只负责可安全自动改写的 package.json 与锁文件，
  * README/tasks/CITATION/展示页属人工维护槽位，由发布流程同步。历史 CHANGELOG、范围表述（如 0.45.x）与归档任务不纳入精确槽位、不回填版本。
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION_FILE = join(root, 'VERSION');
@@ -120,30 +121,77 @@ async function checkVersionConsistency() {
       errors.push(`${name} = ${actual || '(缺失)'} 与 VERSION ${version} 不一致`);
     }
   }
+  for (const error of await scanHardcodedVersionConstants()) errors.push(error);
   return errors;
 }
 
-const command = process.argv[2];
-if (command === 'sync') {
-  syncVersion()
-    .then((version) => console.log(`[version] 已同步下游版本槽位：v${version}`))
-    .catch((e) => {
-      console.error('[version] 失败:', e.message);
-      process.exit(1);
-    });
-} else if (command === 'check') {
-  checkVersionConsistency()
-    .then((errors) => {
-      if (errors.length > 0) {
-        errors.forEach((e) => console.error(`✗ ${e}`));
-        process.exit(1);
-      }
-      console.log('✓ 版本槽位一致');
-    })
-    .catch((e) => {
-      console.error('[version] 失败:', e.message);
-      process.exit(1);
-    });
+// 硬编码版本常量守卫：scripts/ci-loop/config.mjs 曾写死 `VERSION = '0.45.27'`，
+// 升版到 0.45.28 后巡检报告 stopped.json / latest.md 与 API User-Agent 一直停在旧版本，
+// 且槽位校验扫不到 scripts/，无人发现。这里改为「脚本内不得出现字面量版本常量」。
+const HARDCODED_VERSION_RE = /^\s*(?:export\s+)?const\s+VERSION\s*=\s*['"`]\d+\.\d+\.\d+/m;
+
+async function listScriptFiles(dir) {
+  const out = [];
+  let entries = [];
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await listScriptFiles(full)));
+    else if (entry.name.endsWith('.mjs')) out.push(full);
+  }
+  return out;
 }
 
-export { readVersionFile, syncVersion, checkVersionConsistency, collectVersionSlots };
+async function scanHardcodedVersionConstants() {
+  const errors = [];
+  for (const file of await listScriptFiles(join(root, 'scripts'))) {
+    const code = await readFile(file, 'utf8').catch(() => '');
+    if (HARDCODED_VERSION_RE.test(code)) {
+      const rel = file.slice(root.length + 1).replace(/\\/g, '/');
+      errors.push(`${rel} 硬编码版本常量：应 import/read 根目录 VERSION，不写字面量`);
+    }
+  }
+  return errors;
+}
+
+const USAGE = '用法：node scripts/version.mjs <sync|check>（sync 同步 package.json 与锁文件，check 校验全部受管槽位）';
+
+function runCli(command) {
+  if (command === 'sync') {
+    return syncVersion()
+      .then((version) => console.log(`[version] 已同步下游版本槽位：v${version}`))
+      .catch((e) => {
+        console.error('[version] 失败:', e.message);
+        process.exit(1);
+      });
+  }
+  if (command === 'check') {
+    return checkVersionConsistency()
+      .then((errors) => {
+        if (errors.length > 0) {
+          errors.forEach((e) => console.error(`✗ ${e}`));
+          process.exit(1);
+        }
+        console.log('✓ 版本槽位一致');
+      })
+      .catch((e) => {
+        console.error('[version] 失败:', e.message);
+        process.exit(1);
+      });
+  }
+  // 缺命令或命令拼错时不能静默成功：退出码 0 会让「忘记带 check/sync」的调用被当成已校验
+  console.error(`[version] 未知命令：${command || '(空)'}`);
+  console.error(USAGE);
+  process.exit(2);
+  return undefined;
+}
+
+// 只在直接执行时走 CLI：check.mjs 等模块会 import 本文件，导入时不能读 argv 更不能 exit
+const invokedDirectly = Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (invokedDirectly) runCli(process.argv[2]);
+
+export { readVersionFile, syncVersion, checkVersionConsistency, collectVersionSlots, runCli };

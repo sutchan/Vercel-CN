@@ -11,7 +11,60 @@
 
 词条数 / 规则数为该版本发布时 `npm run check` 实测值。
 
+## [0.47.0] - 2027-01-01
+
+### 未命中原文收集与待补模板导出
+
+- **新增模块** `src/core/miss-log.js`：记录本页「词典未命中」的原文（首次出现顺序、同原文只记一次），仅存内存、随页面刷新清空、不落盘、不发请求；上限 300 条，只收含字母且长度 ≤ 200 的片段（纯数字 / 纯符号 / 单字符不收集）
+- **接线**：`src/core/translator.js` 在规则也未命中时 `missLog.add(src)`；`scripts/modules.mjs` 在 `core/user-dict` 之后登记
+- **面板**：「自定义词典」一行增加 `待补` 按钮，导出 `vercel-cn-todo.json`——`{"v":1,"entries":{"原文":{"zh-CN":"","zh-TW":""}}}`，译文留空，填好后直接走同一行的 `导入`；无待补时提示「本页没有待补文案」
+- **为什么做**：公开页剩余待补 815 条以价格数字、额度、第三方名与拆句为主（T-165 结论），维护侧边际收益已很低；把「你常看的页面漏了什么」交给用户自助采集，比继续堆词条更有效，且完全不触碰单文件离线契约
+- **回归**：`scripts/dom-test.mjs` 新增未命中段——落库 1 条、`a` / `12345` / 超长串被过滤、同原文不重复、模板结构与空译占位、`list()` 与 `count()` 一致、`clear()` 归零
+- **文档**：README「功能」行与「自定义词典」小节补 `待补` 说明（含内存态与 300 条上限）；规范升 V1.63（§3 新增未命中收集口径、§4 目录树补文件）
+- **版本**：新增用户可见能力 → minor，`VERSION` 0.46.0 → 0.47.0；词条规模不变（2429 条 / 78 规则 / 47 子模块）
+
+## [0.46.0] - 2027-01-01
+
+### 自定义词典（离线导入 / 导出）
+
+- **新增能力**：面板底部新增「自定义词典 · N 条」一行与 `导入` / `导出` / `清空` 三个按钮，用户可用本地 JSON 补自己需要的译文，不必等上游发版
+- **新模块**：`src/core/user-dict.js`（localStorage 读回、JSON 校验与合并、用户词条小写索引、导出、清空）与 `src/panel/panel-dict.js`（面板一行 UI、`FileReader` 导入、`Blob` 导出、`confirm` 清空、3 秒提示）；`scripts/modules.mjs` 按 `core/dictionary` 与 `panel/panel-move` 之后登记
+- **查询顺序**：`src/core/translator.js` 改为「用户词条 > 内置词条 > 日期本地化 > 动态规则」，用户词条覆盖内置但不改动内置数据；导入后 `clearCache()` 并按当前状态重译整页
+- **格式与限额**（已写进规范 §3）：`{"v":1,"entries":{"原文":{"zh-CN":"…","zh-TW":"…"}}}`，独立键 `vercel-cn:user-dict`；总条数 ≤ 2000、落盘 ≤ 512 KB、单条原文 ≤ 200 字符；非法条目跳过并计数，不中断导入
+- **还原不受影响**：还原依赖 scanner 记录的页面原文快照，用户词条命中的节点同样能逐字还原（`test:dom` 已断言）
+- **回归**：`scripts/dom-test.mjs` 新增自定义词典段——用户词条覆盖内置、繁体命中、关闭还原、导出往返一致、非法 JSON / 缺 `entries` / 空文件被拒且不影响已有词条、清空后回退内置译文
+- **文档**：README 增「功能」行与「自定义词典（本地导入 / 导出）」小节（含格式示例与限额）、目录树补两个新模块；`docs/index.html` 事实表补一行；`llms.txt` 关键事实补一条；规范升 V1.62
+- **版本**：新增用户可见能力 → minor，`VERSION` 0.45.29 → 0.46.0；词条规模不变（2429 条 / 78 规则 / 47 子模块）
+
+## [0.45.29] - 2027-01-01
+
+### 公开页词典覆盖率回补第二轮
+
+- **新增 `src/dict/coverage-round2.js`**（第 47 个词典子模块、第 44 个业务域模块）承接 41 条简繁词条：定价页套餐对比句与计费项（`Flat Rate CDN` 说明长句、`Included in Flat Rate CDN`、`Vercel Container Registry Image Storage`、`Blob Advanced Operations`、`Scale your app,` / `control your costs` 内联拆片段、`About DeepSeek peak hours`）、FAQ 问句（`How does Vercel calculate usage?`、`Do you offer custom invoicing?`），以及安全页标题句与 FAQ 问句（`AI and agents are creating new ways in ...`、`Does Vercel use subprocessors?`、`Is Vercel TISAX Compliant?`、`flagged a vulnerability:`、`recursion protection`）
+- **取证口径**：先用 `npm run coverage` 按「专属待补」排序，再用 `npm run collect -- --url /pricing` / `--url /security` 取逐条入选候选原文；价格数字、`Up to N` 额度、第三方认证名与被内联元素切断的半句一律不收（规范 §9）
+- **术语一致性**：`應用程式` / `快取` / `遞迴` / `智慧代理` 按 `docs/术语表.md` 与 `scripts/glossary.mjs` 机械门禁书写；`A new era of building. A new era of risk.` 已由 `coverage-security` 收录，本轮复用既有译文不重复落词条（`check` 的跨模块重复检测拦截过一次重复）
+- **抽样用例**：新增 `scripts/samples-coverage-round2.mjs`（36 条，18 组简繁），覆盖长句整段、内联拆片段、aria-label 展示属性与简繁术语一致性，由 `scripts/samples.mjs` 聚合后对 `check` 暴露
+- **覆盖率巡检重生成**：`docs/覆盖率巡检.md` 更新为 2027-01-01 实测，13 页待补 815 条（全站通用 24 条），`/pricing` 99/448、`/security` 79/242、`/integrations` 103/214
+- **全链路版本与计数同步**：`VERSION` 0.45.28 → 0.45.29，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/项目规范.md` / `docs/tasks.md` 槽位同步为 2429 条 / 78 规则 / 47 个词典子模块（44 业务域 + 3 动态规则）
+- 本次发布同时带上 `[Unreleased]` 中尚未随版本发出的治理修复：T-164（导出产物 localhost 与构建 ID 注释、社交预览图绝对地址、`version:check` 缺命令退出码、`landing-check` / `extract` 防护、`release.yml` 排除 `site/`）与 T-163（`ci-loop` 版本硬编码、硬编码守卫、产物 LF 归一）；`dist/` 与 `site/` 已按这些修复后的脚本重新生成
+
 ## [Unreleased]
+
+### 站点产物与工具链修复（不升版，2027-01-01，T-164）
+
+- **修复导出产物残留 `localhost:3000`**：`scripts/build-site.mjs` 的后处理只作用于 `index.html`，`404.html` 与 RSC 载荷 `index.txt` 仍带 Next 构建 ID 注释与 `http://localhost:3000/assets/social-preview.png`（线上 404 页与分享卡片因此指向本机地址）。现改为遍历导出目录全部 HTML / TXT 统一处理，并在构建末尾断言目录内不残留 `localhost:3000`，残留即失败
+- **修复社交预览图地址**：`src/site/app/layout.jsx` 的 OG / Twitter 图改为 `src/site/lib/site-constants.mjs` 新增的 `SOCIAL_IMAGE_URL`（`raw.githubusercontent.com` 仓库绝对地址，与 `docs/index.html` 同口径）。根因是静态导出未设 `metadataBase`，相对路径一经 Next 解析就变成 localhost；改绝对地址后不再依赖部署域名，`twitter:image` 也不再从 OG 派生
+- **修复 `version:check` 静默成功**：`node scripts/version.mjs` 缺命令或命令拼错时原先直接走到文件末尾、`exit 0`，`npm run` 里漏写 `check` 会被当成已校验。现仅直接执行时解析命令，未知命令打印用法并 `exit 2`；同时把 CLI 收进 `runCli()`，`check.mjs` 导入本模块不再触发退出
+- **修正两处诊断与防护**：`scripts/landing-check.mjs` 的旧仓名报错文案原写「仍含旧仓名 sutchan/Vercel-CN」（写成现名，自相矛盾）改为 `Vercel-cn`；`scripts/extract.mjs` 对无 `body` 的空文档 / 片段先返回空表，避免 `createTreeWalker(null)` 中断整轮采集
+- **发布门禁与 `site/` 口径对齐**：`release.yml` 的 `git diff --exit-code` 原未排除 `site/`，而 `check.yml` 已声明 Next 静态导出（RSC flight 载荷分段在 Windows / Linux 间不稳定）无法字节级复现，打标签发布时会因 `site/` 抖动误判失败；现与 `check.yml` 同口径排除。同源口径写进规范 §14：`site/` 不承诺字节级可复现，语义一致性由 `check:landing` 与 `version:check` 保证
+- 只有 `src/site/` 与治理脚本变化，油猴脚本源码与词典未动，`dist/` 无漂移，版本保持 0.45.28
+
+### 更新链路脚本审查修复（不升版，2027-01-01，T-163）
+
+- **修复 `scripts/ci-loop/config.mjs` 版本号硬编码**：`VERSION` 原为字面量 `'0.45.27'`，`VERSION` 升到 0.45.28 后 `reports/ci-loop/stopped.json` / `latest.md` 一直写旧版本，请求 GitHub / Vercel 的 `User-Agent` 也停在旧版，而槽位校验只扫仓库内的 13 个展示槽位、扫不到 `scripts/`，属静默漂移。现改为读取根目录 `VERSION`（非法或缺文件回退 `unknown`），并把「禁止脚本内硬编码 `const VERSION = 'x.y.z'`」做成 `version:check` 的机械守卫
+- **修复 Windows 检出导致 `check:channels` 假红**：`dist/vercel-cn.user.js` 无 `.gitattributes` 属性，`core.autocrlf=true` 的本机会把它检出成 CRLF，本地字节 352480 B 与仓库内（LF）的 Release 附件 347154 B 差 5326 B，三方比对恒报「产物字节 ≠ 本地」。现把该产物钉为 `text eol=lf`，并让 `channels-check.mjs` 统计本地字节前先做 CRLF→LF 归一，已存在的 CRLF 旧克隆也不会误报
+- **修正 `docs/发布流程.md` 的自检路径**：`cd E:\Github\Vercel-cn` 与实际仓库目录 `E:\Github\vercel-cn` 大小写不符，已改；§4.E 补一句「本地字节按 LF 归一统计」
+- 只动治理脚本与文档，`src/`、词典、`dist/` 与 `site/` 均无变化，版本保持 0.45.28
 
 ### 巡检自动化（不升版，治理）
 

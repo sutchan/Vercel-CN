@@ -654,3 +654,50 @@
 - [x] `scripts/modules.mjs` 在 `dict/project-settings` 后登记 `dict/project-general`；`scripts/samples-project-general.mjs` 新增 20 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
 - [x] 版本与全链路同步：`VERSION` 0.45.27 → 0.45.28，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 2388 条 / 78 规则 / 46 子模块，`docs/CHANGELOG.md` 补 0.45.28 小节，`docs/项目规范.md` 升 V1.58（目录树补 `project-general.js` 与 `samples-project-general.mjs`）
 - [x] 门禁：`check`（2388 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿
+
+## 阶段一百二十一：站点产物与工具链修复（不升版，2027-01-01）
+
+- [x] T-164 导出产物残留本机地址（实测确认）：`grep localhost:3000 site/` 命中 `site/404.html` 与 `site/index.txt`，404 页首行还带 Next 构建 ID 注释 `<!--vercel_cn_site-->`；`scripts/build-site.mjs` 的后处理只喂 `index.html`，404 与 RSC 载荷被整体放过。改为遍历导出目录全部 `.html` / `.txt`，统一去构建 ID 注释、去 generator meta、`http://localhost:3000/assets/` 归一为 `assets/`，末尾断言残留即非零退出
+- [x] 社交预览图地址（根因）：`src/site/app/layout.jsx` 的 `openGraph.images` 写相对路径 `assets/social-preview.png`，静态导出未设 `metadataBase` → Next 解析为 `http://localhost:3000/assets/social-preview.png`，`twitter:image` 再由 OG 派生同样污染。新增 `src/site/lib/site-constants.mjs` 的 `SOCIAL_IMAGE_URL`（`raw.githubusercontent.com/sutchan/Vercel-CN/main/site/assets/social-preview.png`，与 `docs/index.html` 同口径），OG 与 Twitter 显式引用；重导出后 `site/index.html` 的 `og:image` / `twitter:image` 均为该绝对地址
+- [x] `version:check` 静默成功：`node scripts/version.mjs` 无参数原先把 `command` 当 undefined，两个分支都不进、直接走到文件末尾 `exit 0`；`npm run` 里漏写 `check` 会被当成已校验。改为 `runCli()` + `invokedDirectly` 判定，未知命令打印用法并 `exit 2`；顺带修掉「导入即执行 CLI」（`check.mjs` import 本模块会被 usage 分支 `exit 2` 打断）的副作用
+- [x] 两处诊断与防护：`scripts/landing-check.mjs` 旧仓名检查的报错文案原写「仍含旧仓名 sutchan/Vercel-CN」（写成现名，自相矛盾）→ `Vercel-cn`；`scripts/extract.mjs` 增加 `doc.body` 为空时的空表返回，避免 `createTreeWalker(null)` 抛错中断整轮采集
+- [x] 台账与门禁：`docs/tasks.md` 的 T-163 / T-164 行按新→旧排序（原先 T-163 落在 T-161 之后），第 2 / 3 节汇总更新到 `T-01 ~ T-164`；`docs/项目规范.md` 升 V1.60 并在 §14 补「导出产物不得残留 localhost」「社交预览图用仓库绝对地址」两条；`docs/CHANGELOG.md` 在 `[Unreleased]` 顶部补本节
+- [x] 发布门禁与 `site/` 口径对齐：`release.yml` 的 `git diff --exit-code` 未排除 `site/`，与 `check.yml`「RSC flight 载荷在 Windows / Linux 间不可字节级复现」的既有结论矛盾，打标签发布会因 `site/` 抖动误判失败 → 改为 `git diff --exit-code -- . ':!site'`；实测同一提交连续两次 `build:site` 的 `index.html` 差 2 行、`404.html` 差 4 行（`self.__next_f.push` 分段边界漂移，43 字节），据此把 `site/` 不承诺字节可复现的口径写进规范 §14，并修正 `build-site.mjs` 里「保证导出字节级可复现」的过度声明
+- [x] 门禁：`check`（2388 词条 / 78 规则 / 0.45.28）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿；`site/` 重新导出后 404.html 首行无构建 ID 注释、三份导出文件均无 `localhost:3000`；版本保持 0.45.28，未升版
+
+## 阶段一百二十：更新链路脚本审查修复（不升版，2027-01-01）
+
+- [x] T-163 版本号漂移（实测确认）：`scripts/ci-loop/config.mjs` 里 `export const VERSION = '0.45.27'` 是字面量，根 `VERSION` 已到 0.45.28，于是 `reports/ci-loop/stopped.json` 的 `version`、`latest.md` 的「版本」行与请求 GitHub / Vercel 的 `User-Agent` 全部停在 0.45.27；`version:check` 只校验仓库内 13 个展示槽位，扫不到 `scripts/`，属静默漂移。改为 `readFileSync(根 VERSION)` + SemVer 校验，非法或缺失回退 `unknown`，不再需要人工同步
+- [x] 机械守卫：`scripts/version.mjs` 新增 `scanHardcodedVersionConstants()`，递归扫 `scripts/**/*.mjs`，命中 `const VERSION = 'x.y.z'` 即报错并计入 `version:check` 与 `npm run check`；正则以 `^\s*(?:export\s+)?const\s+VERSION\s*=` 锚定声明，不误伤文件头 `* version: 0.45.28` 注释与 `import { VERSION }`（5 条正反用例探针通过）
+- [x] 产物换行假红（实测确认）：`dist/vercel-cn.user.js` 在 `.gitattributes` 无属性，`core.autocrlf=true` 的本机会检出 CRLF，实测字节 352480 B vs 仓库内 LF 347154 B，差 5326 B，`npm run check:channels` 恒报「GreasyFork / GitHub 产物字节 ≠ 本地」。`.gitattributes` 补 `dist/vercel-cn.user.js text eol=lf`（`git check-attr` 已生效），`scripts/channels-check.mjs` 改为先读取再 CRLF→LF 归一后计字节，旧 CRLF 克隆也不误报
+- [x] 文档校准：`docs/发布流程.md` §3.1 自检路径 `E:\Github\Vercel-cn` → `E:\Github\vercel-cn`，§4.E 的 `check:channels` 条目补「本地字节按 LF 归一统计」；`docs/项目规范.md` 升 V1.59，§10.1 补「硬编码守卫」与「产物换行」两条；`docs/CHANGELOG.md` 在 `[Unreleased]` 顶部补本节
+- [x] 门禁：`check`（2388 词条 / 78 规则 / 0.45.28）、`version:check`（13 槽位一致 + 守卫 0 命中）、`test:dom`、`check:landing`、`build`（产物字节不变、无漂移）全绿；`check:channels` 退出码 2（本机 GitHub / GreasyFork 不可达，按约定**不算通过**，三方可比性待联网复核）；版本保持 0.45.28，未升版
+
+## 阶段一百二十二：公开页词典覆盖率回补第二轮（v0.45.29，2027-01-01）
+
+- [x] T-165 取证：`npm run coverage` 按「专属待补」排序（`/pricing` 118/448、`/integrations` 103/214、`/security` 81/242、`/docs` 65/264），再用 `npm run collect -- --url /pricing`（448 采 / 118 待补）与 `--url /security`（242 采 / 83 待补）取逐条候选原文；按规范 §9 排除价格数字、`Up to N` 额度、第三方产品 / 认证名与被内联元素切断的半句，仅保留可整段落词条的整数条目
+- [x] 新增 `src/dict/coverage-round2.js`（第 47 个词典子模块、第 44 个业务域模块）41 条简繁词条：定价页 `Flat Rate CDN` 说明长句与 `Included in Flat Rate CDN`、`Vercel Container Registry Image Storage`、`Blob Advanced Operations`、`Scale your app,` / `control your costs` 内联拆片段、`About DeepSeek peak hours`、`How does Vercel calculate usage?`、`Do you offer custom invoicing?`，安全页 `AI and agents are creating new ways in ...`、`Does Vercel use subprocessors?`、`Is Vercel TISAX Compliant?`、`flagged a vulnerability:`、`recursion protection`
+- [x] 术语与重复：`應用程式` / `快取` / `遞迴` / `智慧代理` 按 `docs/术语表.md` 与 `scripts/glossary.mjs` 书写；`A new era of building. A new era of risk.` 已由 `dict/coverage-security` 收录，本轮复用既有译文（`check` 的跨模块重复检测先拦下一次重复落词，随即删除本地重定义）
+- [x] `scripts/modules.mjs` 在 `dict/coverage-enterprise` 后登记 `dict/coverage-round2`；新增 `scripts/samples-coverage-round2.mjs`（36 条 / 18 组简繁）并由 `scripts/samples.mjs` 聚合成 `SAMPLES`；首轮抽样写成「构建的新时代，风险的新时代。」与既有译文不符，按实际译文（`构建的新时代，也是风险的新时代。`）校正后才过 `check`
+- [x] `docs/覆盖率巡检.md` 重新生成：2027-01-01 实测 13 页待补 815 条（全站通用 24 条），`/integrations` 103/214、`/pricing` 99/448、`/security` 79/242、`/docs` 65/264
+- [x] 版本与全链路同步：`VERSION` 0.45.28 → 0.45.29，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、`docs/index.html`、`docs/README.md`、`docs/seo-geo.md`、`docs/assets/feature-blocks.svg`（含 `aria-label`）与 `docs/tasks.md` 槽位同步为 2429 条 / 78 规则 / 47 个词典子模块（44 业务域 + 3 动态规则）；`docs/CHANGELOG.md` 补 0.45.29 小节，`docs/项目规范.md` 升 V1.61
+- [x] 门禁：`check`（2429 词条 / 78 规则 / 0.45.29）、`version:check`（13 槽位一致）、`test:dom`、`check:landing`、`build`、`build:site` 全绿；`check:channels` 退出码 2（本机 GreasyFork 不可达，GitHub 侧可比，按约定不算通过）
+
+## 阶段一百二十三：自定义词典 MVP（v0.46.0，2027-01-01）
+
+- [x] T-166 立项与拍板：backlog P2「用户自定义词典」三项待决一次定死——① 存储格式 `{"v":1,"entries":{"原文":{"zh-CN":"…","zh-TW":"…"}}}`，独立键 `vercel-cn:user-dict`（与 `vercel-cn:settings` 分开，面板设置坏数据不会连坐词条）；② 冲突合并为「用户词条 > 内置 > 日期本地化 > 动态规则」，导入按原文合并覆盖、其余保留；③ 原文还原沿用既有 scanner 原文快照，词典不参与还原，所以用户词条命中的节点照样能逐字还原
+- [x] 新增 `src/core/user-dict.js`（约 190 行）：`ensure()` 首次读 localStorage、`normalizeTable()` 逐条校验（原文长度、至少一种语言、丢弃未知语言键、屏蔽 `__proto__` / `constructor` / `prototype`）、`lookup()` 小写索引、`importText()` 合并后校验序列化体积再落盘、`exportJson()` 2 空格缩进、`clear()` 双清；限额按规范 §3 读 `config`（2000 条 / 512 KB / 单条原文 200 字符）
+- [x] 新增 `src/panel/panel-dict.js`：面板底部「自定义词典 · N 条」+ `导入` / `导出` / `清空`；导入走隐藏 `<input type=file>` + `FileReader`（只读本地文件），导出走 `Blob` + `a[download]`，清空走 `window.confirm`；成功 / 失败用 3 秒提示（失败橙、成功绿），收起面板时随语言组一并隐藏
+- [x] 接线：`scripts/modules.mjs` 在 `core/dictionary` 后登记 `core/user-dict`、在 `panel/panel-move` 后登记 `panel/panel-dict`（须早于 `panel/panel`）；`src/core/translator.js` 把用户词条查询提到最前，并压掉 4 行注释让文件回到 200 行内（首版 202 行被 `check` 拦下）；`src/panel/panel.js` 调 `panelDict.mount()` 与 `setCollapsed()`
+- [x] 回归：`scripts/dom-test.mjs` 新增 9 条断言——词典区 5 个语义化 ID、用户词条覆盖 `Production` →「正式环境」、非法条目 `added=1 / skipped=2`、繁体「正式環境」、关闭开关逐字还原、导出 JSON 往返一致、非法 JSON / 缺 `entries` / 空文件三种拒绝路径、清空后回到内置译文「正式」
+- [x] 文档：README 增「功能」行与「自定义词典（本地导入 / 导出）」小节（格式示例、优先级、限额、导入导出行为）、目录树补两个新模块；`docs/index.html` 事实表补「自定义词典」行；`llms.txt` 关键事实补一条；`docs/项目规范.md` 升 V1.62（§3 新增「自定义词典是唯一允许的用户数据入口」+ 限额，§4 目录树补两文件）；`docs/tasks.md` §4 把该 P2 标记为「已交付 MVP」并把两条 P3 架构红线项改为「决定不做」+ 决策理由
+- [x] 版本与门禁：`VERSION` 0.45.29 → 0.46.0（新增用户可见能力 → minor），`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/`（v0.46.0），`build:site` 重导出 `site/`；`check`（2429 / 78 / 0.46.0）、`version:check`、`test:dom`、`check:landing` 全绿
+
+## 阶段一百二十四：未命中原文收集与待补模板（v0.47.0，2027-01-01）
+
+- [x] T-167 决策依据：先实测 `/integrations` 待补 110 条（`npm run collect -- --url /integrations`，214 采 / 104 已收录），逐条判读后发现构成为第三方产品名、`Open <产品名>` aria-label、被内联元素切成的单字片段（`the` / `to` / `with` / `for`）与 3 条整句 → 单字片段入词典会误伤正文、产品名不进词典，「按页扫缺口」的维护侧收益已归零。据此把 backlog 该 P1 标记为「已收敛」并把缺口改由用户侧自助
+- [x] 新增 `src/core/miss-log.js`：`add()` 只收含字母、长度 2–200 的原文，同原文按首次出现去重并计数，上限 300 条后停止新增（先到的更可能是首屏核心文案）；`list()` / `count()` / `clear()` / `template()`（导出空译占位的自定义词典模板）；仅内存，刷新即清空，不落盘、不联网
+- [x] 接线：`src/core/translator.js` 在用户词条 / 内置词条 / 日期 / 规则全部未命中时 `ns.missLog.add(src)`；`scripts/modules.mjs` 在 `core/user-dict` 之后登记 `core/miss-log`；`src/panel/panel-dict.js` 加 `待补` 按钮（沿用抽出的 `download()` 本地下载），无待补时提示「本页没有待补文案」
+- [x] 回归：`scripts/dom-test.mjs` 补 8 条断言——注入 `Never translated sentence.` 后 `clearCache` + `applyState` 应记 1 条且页面保持原文、`a` / `12345` / 201 字符被过滤、同原文不重复、模板里是 `{'zh-CN':'','zh-TW':''}` 空占位、`list()` 与 `count()` 一致、`clear()` 归零；`待补` 按钮的语义化 ID 纳入面板 ID 断言
+- [x] 文档：README「功能」行与「自定义词典」小节补 `待补` 说明（内存态、300 条上限、纯数字不收集）；规范升 V1.63（§3 新增「未命中收集」口径并与 `npm run coverage` 分工，§4 目录树补 `core/miss-log.js`）；`docs/tasks.md` 把「公开页覆盖率回补」改为「已收敛（不再排期）」并写清实测构成
+- [x] 版本与门禁：`VERSION` 0.46.0 → 0.47.0，`version:sync` 派生，`build` / `build:site` 重建；`check`（2429 / 78 / 0.47.0）、`version:check`、`test:dom`、`check:landing` 全绿

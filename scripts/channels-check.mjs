@@ -1,20 +1,20 @@
 /**
  * 双渠道版本一致性校验：GitHub Release / GreasyFork / 本地产物三方对齐
  * path: scripts/channels-check.mjs
- * version: 0.45.19
+ * version: 0.45.28
  *
  * 背景：一键安装与油猴自动更新都走 releases/latest，GreasyFork 走自己的同步链，
  * 两条链彼此独立。2026-12-09 发到 v0.45.6 后连续 12 个版本只提交未打标签，
  * latest 一直停在 v0.45.6，而 GreasyFork 有更新——两渠道分叉且无人发现。
  *
- * 校验项：版本号（三方一致）、产物字节数（三方一致）、GreasyFork namespace 指向本仓库。
+ * 校验项：版本号（三方一致）、产物字节数（三方一致，本地按 LF 归一后统计）、GreasyFork namespace 指向本仓库。
  * 用法：npm run check:channels ｜ npm run check:channels -- --json
  * 退出码：0 一致｜1 不一致（需发版或补同步）｜2 网络不可达（无法判定，别当成一致）
  *
  * 需要外网，**不进 CI**：任一站点抖动都会让门禁随机失败。
  * 定位是发布后验证与日常巡检，见 docs/发布流程.md §4.E。
  */
-import { readFile, stat } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -75,9 +75,12 @@ async function main() {
   const wantJson = process.argv.includes('--json');
   const version = (await readFile(join(root, 'VERSION'), 'utf8')).trim();
 
+  // 本地字节数按 LF 归一统计：受 core.autocrlf 影响的检出会把这份文件写成 CRLF，
+  // 直接用文件系统大小比对会与仓库内（LF）的 Release 附件差出 N 个换行字节，恒报「产物字节不一致」。
   let localSize;
   try {
-    localSize = (await stat(join(root, 'dist', ASSET))).size;
+    const text = await readFile(join(root, 'dist', ASSET), 'utf8');
+    localSize = Buffer.byteLength(text.replace(/\r\n?/g, '\n'), 'utf8');
   } catch {
     console.error(`✗ 找不到 dist/${ASSET}，先跑 npm run build`);
     process.exit(2);

@@ -146,6 +146,84 @@ try {
   ns.panelStore.save = originalSave;
 }
 
+// 自定义词典区：自定义词典行与三个按钮存在
+for (const id of [
+  'vercel-cn-panel-dict',
+  'vercel-cn-panel-dict-count',
+  'vercel-cn-panel-dict-import',
+  'vercel-cn-panel-dict-export',
+  'vercel-cn-panel-dict-clear',
+  'vercel-cn-panel-dict-todo',
+]) {
+  assert.ok(window.document.getElementById(id), '缺少自定义词典节点: ' + id);
+}
+
+// 自定义词典：用户词条覆盖内置译文，非法条目跳过且不中断导入
+const imported = ns.userDict.importText(JSON.stringify({
+  v: 1,
+  entries: {
+    Production: { 'zh-CN': '正式环境', 'zh-TW': '正式環境' },
+    '': { 'zh-CN': '空原文应被丢弃' },
+    Bad: { 'zh-CN': 123 },
+  },
+}));
+assert.equal(imported.ok, true);
+assert.equal(imported.added, 1);
+assert.equal(imported.skipped, 2);
+assert.equal(ns.userDict.count(), 1);
+ns.panelDict.renderCount();
+assert.equal(window.document.getElementById('vercel-cn-panel-dict-count').textContent, '自定义词典 · 1 条');
+ns.translator.clearCache();
+ns.scanner.applyState({ enabled: true, lang: 'zh-CN' });
+assert.equal(opt.textContent, '正式环境');
+// 用户词条命中的节点关闭后仍能逐字还原原文
+ns.scanner.applyState({ enabled: false, lang: 'zh-CN' });
+assert.equal(opt.textContent, 'Production');
+// 繁体同样走用户词条
+ns.scanner.applyState({ enabled: true, lang: 'zh-TW' });
+assert.equal(opt.textContent, '正式環境');
+
+// 导出结构可再次导入（往返一致）
+const exported = JSON.parse(ns.userDict.exportJson());
+assert.equal(exported.entries.Production['zh-TW'], '正式環境');
+
+// 非法 JSON / 结构缺失 / 空文件均被拒绝，且不影响已有词条
+assert.equal(ns.userDict.importText('{oops').ok, false);
+assert.equal(ns.userDict.importText('{"v":1}').ok, false);
+assert.equal(ns.userDict.importText('').ok, false);
+assert.equal(ns.userDict.count(), 1);
+
+// 清空后回到内置译文
+ns.userDict.clear();
+assert.equal(ns.userDict.count(), 0);
+assert.equal(window.localStorage.getItem('vercel-cn:user-dict'), null);
+ns.translator.clearCache();
+ns.scanner.applyState({ enabled: true, lang: 'zh-TW' });
+assert.equal(opt.textContent, '正式');
+
+// 待补清单：只收含字母且长度合法的原文，按首次出现去重，导出为可填空模板
+const missProbe = window.document.createElement('p');
+missProbe.id = 'probe-miss';
+missProbe.textContent = 'Never translated sentence.';
+window.document.body.appendChild(missProbe);
+ns.missLog.clear();
+ns.translator.clearCache();
+ns.scanner.applyState({ enabled: true, lang: 'zh-CN' });
+assert.equal(ns.missLog.count(), 1, '未命中文案应被收集');
+assert.equal(ns.missLog.list()[0], 'Never translated sentence.');
+assert.equal(missProbe.textContent, 'Never translated sentence.', '未命中时保持原文');
+ns.missLog.add('a');            // 过短，丢弃
+ns.missLog.add('12345');        // 无字母，丢弃
+ns.missLog.add('x'.repeat(201)); // 超长，丢弃
+assert.equal(ns.missLog.count(), 1);
+ns.missLog.add('Never translated sentence.');
+assert.equal(ns.missLog.count(), 1, '同原文只记一次');
+const tpl = JSON.parse(ns.missLog.template());
+assert.deepEqual(tpl.entries['Never translated sentence.'], { 'zh-CN': '', 'zh-TW': '' });
+assert.equal(ns.missLog.list().length, ns.missLog.count());
+ns.missLog.clear();
+assert.equal(ns.missLog.count(), 0);
+
 ns.scanner.stop();
 window.close();
-console.log('✓ DOM 回归通过：动态文本 / 属性重译（含首尾空白保真）、还原、语言切换、select 选项翻译、面板语义化 ID、翻译隔离与拖动把手光标/幂等');
+console.log('✓ DOM 回归通过：动态文本 / 属性重译（含首尾空白保真）、还原、语言切换、select 选项翻译、面板语义化 ID、翻译隔离与拖动把手光标/幂等、自定义词典（用户词条优先 / 非法项跳过 / 导入导出往返 / 清空回退）、待补清单（未命中收集 / 过滤 / 去重 / 模板结构）');

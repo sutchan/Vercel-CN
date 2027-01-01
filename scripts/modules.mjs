@@ -13,6 +13,8 @@
 export const MODULES = [
   'core/config',
   'core/dictionary',
+  'core/user-dict',
+  'core/miss-log',
   'dict/nav',
   'dict/project',
   'dict/project-settings',
@@ -60,12 +62,14 @@ export const MODULES = [
   'dict/coverage-integrations',
   'dict/coverage-docs',
   'dict/coverage-enterprise',
+  'dict/coverage-round2',
   'core/translator',
   'scan/scanner',
   'scan/scanner-attrs',
   'panel/panel-store',
   'panel/panel-style',
   'panel/panel-move',
+  'panel/panel-dict',
   'panel/panel',
   'main',
 ];

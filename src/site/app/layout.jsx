@@ -1,11 +1,11 @@
 /**
  * 展示页全局布局：metadata、双主题防闪烁、JSON-LD 与 GA4
  * path: src/site/app/layout.jsx
- * version: 0.45.26
+ * version: 0.45.28
  */
 import './globals.css';
 import { getSiteFacts } from '../lib/site-facts.mjs';
-import { INSTALL_URL, REPO_URL } from '../lib/site-constants.mjs';
+import { INSTALL_URL, REPO_URL, SOCIAL_IMAGE_URL } from '../lib/site-constants.mjs';
 
 const GA_ID = 'G-6ZZP0MDG2R';
 const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath d='M32 14 50 44H14z' fill='%23fff'/%3E%3C/svg%3E";
@@ -41,10 +41,11 @@ export async function generateMetadata() {
       siteName: 'Vercel-cn',
       title: `Vercel 汉化脚本（离线词典·简繁英切换）（Vercel-cn）`,
       description: `实时把 Vercel 控制台翻译成中文：${entries} 条离线词条、零请求、可一键还原。`,
-      images: [{ url: 'assets/social-preview.png', width: 1280, height: 640 }],
+      images: [{ url: SOCIAL_IMAGE_URL, width: 1280, height: 640 }],
     },
     twitter: {
       card: 'summary_large_image',
+      images: [SOCIAL_IMAGE_URL],
       description: `实时把 Vercel 控制台翻译成中文：${entries} 条离线词条、零请求、可一键还原。`,
     },
   };

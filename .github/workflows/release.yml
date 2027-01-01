@@ -61,7 +61,9 @@ jobs:
           npm run test:dom
           npm run check:landing
           npm run build
-          git diff --exit-code
+          # site/ 由 Next 静态导出，RSC flight 载荷在 Windows / Linux 间存在模块引用顺序差异，
+          # 不保证字节级可复现（与 check.yml 同口径排除）；site/ 的语义一致性由 check:landing 与 version:check 保证
+          git diff --exit-code -- . ':!site'
 
       - name: 提取发布说明
         env:

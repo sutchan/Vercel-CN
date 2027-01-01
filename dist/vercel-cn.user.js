@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.45.28
+// @version      0.47.0
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -37,6 +37,11 @@
     ],
     DEFAULT_LANG: 'zh-CN',
     STORAGE_KEY: 'vercel-cn:settings',
+    USER_DICT_KEY: 'vercel-cn:user-dict',
+    USER_DICT_MAX_ENTRIES: 2000, // 总条数上限
+    USER_DICT_MAX_BYTES: 512 * 1024, // 导入文件 / 落盘体积上限
+    USER_DICT_MAX_SOURCE: 200, // 单条原文长度上限（字符）
+    MISS_LOG_MAX_ENTRIES: 300,
     OBSERVE_DEBOUNCE_MS: 200,
     SKIP_SELECTORS: [
       'script',
@@ -105,6 +110,182 @@
       if (patterns && patterns.length) {
         ns.dictionary.patterns.push(...patterns);
       }
+    },
+  };
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  const LANGS = ['zh-CN', 'zh-TW'];
+  const UNSAFE = ['__proto__', 'constructor', 'prototype'];
+  const isStr = (v) => typeof v === 'string' && v.length > 0;
+  function normalizeEntry(src, value) {
+    if (!isStr(src) || src.length > ns.config.USER_DICT_MAX_SOURCE) return null;
+    if (!value || typeof value !== 'object') return null;
+    const out = {};
+    for (const lang of LANGS) {
+      if (isStr(value[lang])) out[lang] = value[lang];
+    }
+    return Object.keys(out).length ? out : null;
+  }
+  function normalizeTable(raw) {
+    const entries = raw && typeof raw === 'object' ? raw.entries || raw : null;
+    if (!entries || typeof entries !== 'object') return null;
+    const table = {};
+    let skipped = 0;
+    let kept = 0;
+    for (const src of Object.keys(entries)) {
+      if (UNSAFE.indexOf(src) !== -1) {
+        skipped += 1;
+        continue;
+      }
+      const entry = normalizeEntry(src, entries[src]);
+      if (!entry || kept >= ns.config.USER_DICT_MAX_ENTRIES) {
+        skipped += 1;
+        continue;
+      }
+      Object.defineProperty(table, src, {
+        value: entry,
+        enumerable: true,
+        configurable: true,
+        writable: true,
+      });
+      kept += 1;
+    }
+    return { entries: table, skipped };
+  }
+  ns.userDict = {
+    _entries: {},
+    _index: null, // 小写原文 -> 词条
+    _loaded: false,
+    _apply(entries) {
+      ns.userDict._entries = entries || {};
+      ns.userDict._index = null;
+      ns.userDict._loaded = true;
+    },
+    ensure() {
+      if (ns.userDict._loaded) return;
+      let table = {};
+      try {
+        const raw = localStorage.getItem(ns.config.USER_DICT_KEY);
+        if (raw) {
+          const parsed = normalizeTable(JSON.parse(raw));
+          if (parsed) table = parsed.entries;
+        }
+      } catch (e) {
+        table = {};
+      }
+      ns.userDict._apply(table);
+    },
+    count() {
+      ns.userDict.ensure();
+      return Object.keys(ns.userDict._entries).length;
+    },
+    lookup(key, lang) {
+      ns.userDict.ensure();
+      if (!ns.userDict._index) {
+        const index = new Map();
+        const entries = ns.userDict._entries;
+        for (const src of Object.keys(entries)) index.set(src.toLowerCase(), entries[src]);
+        ns.userDict._index = index;
+      }
+      const entry = ns.userDict._index.get(key);
+      return entry && entry[lang] ? entry[lang] : null;
+    },
+    importText(text) {
+      const raw = typeof text === 'string' ? text : '';
+      if (!raw) return { ok: false, added: 0, skipped: 0, error: '文件为空' };
+      if (raw.length > ns.config.USER_DICT_MAX_BYTES) {
+        return { ok: false, added: 0, skipped: 0, error: '文件超过 512 KB' };
+      }
+      let parsed = null;
+      try {
+        parsed = normalizeTable(JSON.parse(raw));
+      } catch (e) {
+        return { ok: false, added: 0, skipped: 0, error: '不是合法 JSON' };
+      }
+      if (!parsed) return { ok: false, added: 0, skipped: 0, error: '缺少 entries 对象' };
+      const added = Object.keys(parsed.entries).length;
+      if (!added) return { ok: false, added: 0, skipped: parsed.skipped, error: '没有可用词条' };
+      ns.userDict.ensure();
+      const merged = {};
+      const push = (table) => {
+        for (const src of Object.keys(table)) {
+          if (Object.keys(merged).length >= ns.config.USER_DICT_MAX_ENTRIES) return;
+          Object.defineProperty(merged, src, {
+            value: table[src],
+            enumerable: true,
+            configurable: true,
+            writable: true,
+          });
+        }
+      };
+      push(ns.userDict._entries);
+      push(parsed.entries);
+      let serialized = '';
+      try {
+        serialized = JSON.stringify({ v: 1, entries: merged });
+      } catch (e) {
+        return { ok: false, added: 0, skipped: parsed.skipped, error: '序列化失败' };
+      }
+      if (serialized.length > ns.config.USER_DICT_MAX_BYTES) {
+        return { ok: false, added: 0, skipped: parsed.skipped, error: '合并后超过 512 KB' };
+      }
+      try {
+        localStorage.setItem(ns.config.USER_DICT_KEY, serialized);
+      } catch (e) {
+        return { ok: false, added: 0, skipped: parsed.skipped, error: '本地存储写入失败' };
+      }
+      ns.userDict._apply(merged);
+      return { ok: true, added, skipped: parsed.skipped };
+    },
+    exportJson() {
+      ns.userDict.ensure();
+      return JSON.stringify({ v: 1, entries: ns.userDict._entries }, null, 2) + '\n';
+    },
+    clear() {
+      ns.userDict._apply({});
+      try {
+        localStorage.removeItem(ns.config.USER_DICT_KEY);
+      } catch (e) {
+      }
+    },
+  };
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  const MAX = ns.config.MISS_LOG_MAX_ENTRIES;
+  const state = new Map(); // 原文 -> 出现次数，保持首次出现顺序
+  function usable(src) {
+    if (typeof src !== 'string' || src.length < 2) return false;
+    if (src.length > ns.config.USER_DICT_MAX_SOURCE) return false;
+    return /[A-Za-z]/.test(src);
+  }
+  ns.missLog = {
+    add(src) {
+      if (!usable(src) || state.size >= MAX) return false;
+      state.set(src, (state.get(src) || 0) + 1);
+      return true;
+    },
+    count() {
+      return state.size;
+    },
+    list() {
+      return Array.from(state.keys());
+    },
+    clear() {
+      state.clear();
+    },
+    template() {
+      const entries = {};
+      for (const src of state.keys()) {
+        Object.defineProperty(entries, src, {
+          value: { 'zh-CN': '', 'zh-TW': '' },
+          enumerable: true,
+          configurable: true,
+          writable: true,
+        });
+      }
+      return JSON.stringify({ v: 1, entries }, null, 2) + '\n';
     },
   };
 })((window.VercelCN = window.VercelCN || {}));
@@ -4687,6 +4868,67 @@
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
   'use strict';
+  ns.dictionary.add({
+    'All Hobby features, plus:': { 'zh-CN': '包含全部 Hobby 功能，另有：', 'zh-TW': '包含全部 Hobby 功能，另有：' },
+    'All Pro features, plus:': { 'zh-CN': '包含全部 Pro 功能，另有：', 'zh-TW': '包含全部 Pro 功能，另有：' },
+    'Can I buy additional usage?': { 'zh-CN': '可以购买额外用量吗？', 'zh-TW': '可以購買額外用量嗎？' },
+    'Can’t decide?': { 'zh-CN': '拿不定主意？', 'zh-TW': '拿不定主意？' },
+    'Do cached responses affect usage?': { 'zh-CN': '缓存响应会影响用量吗？', 'zh-TW': '快取回應會影響用量嗎？' },
+    'Do you offer custom invoicing?': { 'zh-CN': '是否提供自定义发票？', 'zh-TW': '是否提供自訂發票？' },
+    'How does Vercel calculate usage?': { 'zh-CN': 'Vercel 如何计算用量？', 'zh-TW': 'Vercel 如何計算用量？' },
+    'What is Flat Rate CDN?': { 'zh-CN': '什么是固定费率 CDN？', 'zh-TW': '什麼是固定費率 CDN？' },
+    'Included in Flat Rate CDN': { 'zh-CN': '固定费率 CDN 已包含', 'zh-TW': '固定費率 CDN 已包含' },
+    'Included usage at list price': { 'zh-CN': '按标价计入的用量', 'zh-TW': '按標價計入的用量' },
+    'Peak hours': { 'zh-CN': '高峰时段', 'zh-TW': '尖峰時段' },
+    'Recursion protection': { 'zh-CN': '递归防护', 'zh-TW': '遞迴防護' },
+    'Hard spend limits': { 'zh-CN': '硬性支出上限', 'zh-TW': '硬性支出上限' },
+    'TLS/SSL Encryption': { 'zh-CN': 'TLS/SSL 加密', 'zh-TW': 'TLS/SSL 加密' },
+    'Build & Deploy': { 'zh-CN': '构建与部署', 'zh-TW': '建置與部署' },
+    'The perfect starting place for your web app.': { 'zh-CN': '适合你的 Web 应用起步的完美起点。', 'zh-TW': '適合你的 Web 應用程式起步的完美起點。' },
+    'Build, deploy, and scale AI features with secure inference, durable workflows, and intelligent assistance.': {
+      'zh-CN': '借助安全推理、持久工作流与智能辅助，构建、部署并扩展 AI 功能。',
+      'zh-TW': '藉由安全推論、持久工作流程與智慧輔助，建置、部署並擴展 AI 功能。',
+    },
+    'Full-stack and AI observability on Vercel to help monitor, trace, and debug.': {
+      'zh-CN': 'Vercel 上的全栈与 AI 可观测性，帮你监控、追踪与调试。',
+      'zh-TW': 'Vercel 上的全端與 AI 可觀測性，協助你監控、追蹤與偵錯。',
+    },
+    'Flat Rate CDN is an alternative to usage-based CDN billing available on Pro that provides teams with a predictable monthly bill and traffic spike protection. There are several advantages:': {
+      'zh-CN': '固定费率 CDN 是 Pro 上按用量计费 CDN 的替代方案，为团队提供可预期的月度账单与流量尖峰防护。它有这些优势：',
+      'zh-TW': '固定費率 CDN 是 Pro 上按用量計費 CDN 的替代方案，為團隊提供可預期的每月帳單與流量尖峰防護。它有這些優勢：',
+    },
+    "Over the past year, we've added features to the platform based on your feedback to help automatically prevent runaway spend, including": {
+      'zh-CN': '过去一年，我们根据你的反馈为平台新增了多项功能，用于自动防止支出失控，包括',
+      'zh-TW': '過去一年，我們根據你的回饋為平台新增了多項功能，用於自動防止支出失控，包括',
+    },
+    'Vercel Container Registry Image Storage': { 'zh-CN': 'Vercel 容器注册表镜像存储', 'zh-TW': 'Vercel 容器登錄檔映像儲存' },
+    'Blob Storage Size': { 'zh-CN': 'Blob 存储容量', 'zh-TW': 'Blob 儲存容量' },
+    'Blob Data Transfer': { 'zh-CN': 'Blob 数据传输', 'zh-TW': 'Blob 資料傳輸' },
+    'Blob Simple Operations': { 'zh-CN': 'Blob 简单操作', 'zh-TW': 'Blob 簡易操作' },
+    'Blob Advanced Operations': { 'zh-CN': 'Blob 高级操作', 'zh-TW': 'Blob 進階操作' },
+    'Scale your app,': { 'zh-CN': '扩展你的应用，', 'zh-TW': '擴展你的應用程式，' },
+    'control your costs': { 'zh-CN': '掌控你的成本', 'zh-TW': '掌控你的成本' },
+    'first month': { 'zh-CN': '首月', 'zh-TW': '首月' },
+    'About DeepSeek peak hours': { 'zh-CN': '关于 DeepSeek 高峰时段', 'zh-TW': '關於 DeepSeek 尖峰時段' },
+    'Pro plan option': { 'zh-CN': 'Pro 套餐选项', 'zh-TW': 'Pro 方案選項' },
+    'Token Pass tier': { 'zh-CN': 'Token Pass 档位', 'zh-TW': 'Token Pass 等級' },
+    'Pro Holiday Bundle': { 'zh-CN': 'Pro 节日礼包', 'zh-TW': 'Pro 節日禮包' },
+    'Vercel Directory': { 'zh-CN': 'Vercel 目录', 'zh-TW': 'Vercel 目錄' },
+    'AI and agents are creating new ways in and making vulnerabilities easier to exploit. Shipping faster shouldn’t mean taking on more risk': {
+      'zh-CN': 'AI 与智能体正在开辟新的入侵途径，也让漏洞更易被利用。更快的交付不该意味着承担更多风险',
+      'zh-TW': 'AI 與智慧代理正在開闢新的入侵途徑，也讓漏洞更易被利用。更快的交付不該意味著承擔更多風險',
+    },
+    'Can I protect my deployments?': { 'zh-CN': '我可以保护自己的部署吗？', 'zh-TW': '我可以保護自己的部署嗎？' },
+    'Does Vercel encrypt data?': { 'zh-CN': 'Vercel 会加密数据吗？', 'zh-TW': 'Vercel 會加密資料嗎？' },
+    'Does Vercel provide infrastructure segregation?': { 'zh-CN': 'Vercel 是否提供基础设施隔离？', 'zh-TW': 'Vercel 是否提供基礎設施隔離？' },
+    'Does Vercel use subprocessors?': { 'zh-CN': 'Vercel 是否使用子处理者？', 'zh-TW': 'Vercel 是否使用子處理者？' },
+    'Is Vercel TISAX Compliant?': { 'zh-CN': 'Vercel 符合 TISAX 要求吗？', 'zh-TW': 'Vercel 符合 TISAX 要求嗎？' },
+    'flagged a vulnerability:': { 'zh-CN': '标记了一处漏洞：', 'zh-TW': '標記了一處漏洞：' },
+    'just fixed this': { 'zh-CN': '刚刚修复', 'zh-TW': '剛剛修復' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
   const cache = new Map(); // "源文本\0lang" -> 译文（仅缓存命中项）
   const CACHE_MAX = 5000; // 缓存上限，防止长时间浏览后无限增长
   let lowerEntries = null; // 小写 -> 词条对象（大小写不敏感查找）
@@ -4765,10 +5007,12 @@
       const key = src.toLowerCase();
       const cacheKey = src + '\u0000' + lang;
       if (cache.has(cacheKey)) return cache.get(cacheKey);
-      let result = null;
-      ensureLowerEntries();
-      const entry = lowerEntries.get(key);
-      if (entry && entry[lang]) result = entry[lang];
+      let result = ns.userDict ? ns.userDict.lookup(key, lang) : null;
+      if (result === null) {
+        ensureLowerEntries();
+        const entry = lowerEntries.get(key);
+        if (entry && entry[lang]) result = entry[lang];
+      }
       if (result === null) result = localizeDate(src, lang);
       if (result === null) {
         ensureRuleFirst();
@@ -4786,6 +5030,7 @@
           }
         }
       }
+      if (result === null && ns.missLog) ns.missLog.add(src);
       if (result !== null) {
         if (cache.size >= CACHE_MAX) {
           let drop = Math.floor(CACHE_MAX * 0.2);
@@ -5065,12 +5310,20 @@
     toggle: 'position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer',
     langGroup: 'display:flex;gap:2px;padding:2px;background:#151515;border:1px solid #262626;border-radius:8px',
     langBtn: 'flex:1 1 0;min-width:0;padding:6px 4px;border:0;border-radius:6px;background:transparent;color:#a3a3a3;font-family:inherit;font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .16s ease,color .16s ease',
+    dictRow: 'display:flex;align-items:center;gap:6px;padding-top:8px;border-top:1px solid #222',
+    dictCount: 'flex:1 1 auto;min-width:0;font-size:11px;color:#8f8f8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+    dictBtn: 'flex:0 0 auto;padding:4px 7px;border:1px solid #2f2f2f;border-radius:6px;background:#151515;color:#c7c7c7;font-family:inherit;font-size:11px;line-height:1.2;cursor:pointer',
+    dictFile: 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none',
   };
   ns.panelIds = {
     head: 'vercel-cn-panel-head', title: 'vercel-cn-panel-title', controls: 'vercel-cn-panel-controls',
     collapse: 'vercel-cn-panel-collapse', status: 'vercel-cn-panel-status', switch: 'vercel-cn-panel-switch',
     toggle: 'vercel-cn-panel-toggle', track: 'vercel-cn-panel-track', knob: 'vercel-cn-panel-knob',
     langGroup: 'vercel-cn-panel-lang-group', langOption: 'vercel-cn-panel-lang-',
+    dict: 'vercel-cn-panel-dict', dictCount: 'vercel-cn-panel-dict-count',
+    dictImport: 'vercel-cn-panel-dict-import', dictExport: 'vercel-cn-panel-dict-export',
+    dictClear: 'vercel-cn-panel-dict-clear', dictFile: 'vercel-cn-panel-dict-file',
+    dictTodo: 'vercel-cn-panel-dict-todo',
   };
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
@@ -5155,6 +5408,162 @@
   'use strict';
   const ID = ns.panelIds;
   const CSS = ns.panelStyle;
+  const FILE_NAME = 'vercel-cn-user-dict.json';
+  const TODO_NAME = 'vercel-cn-todo.json';
+  function download(text, name) {
+    const blob = new Blob([text], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+  function el(tag, css, attrs) {
+    const node = document.createElement(tag);
+    if (css) node.style.cssText = css;
+    if (attrs) {
+      for (const key of Object.keys(attrs)) {
+        if (key === 'text') node.textContent = attrs[key];
+        else node.setAttribute(key, attrs[key]);
+      }
+    }
+    return node;
+  }
+  function refreshPage() {
+    ns.translator.clearCache();
+    const state = ns.panel.getState();
+    if (state) ns.scanner.applyState(state);
+    ns.panelDict.renderCount();
+  }
+  ns.panelDict = {
+    _ui: null,
+    _timer: null,
+    mount(host) {
+      const row = el('div', CSS.dictRow, { id: ID.dict, 'data-vc-role': 'user-dict' });
+      const count = el('span', CSS.dictCount, { id: ID.dictCount, text: '自定义词典 · 0 条' });
+      const importBtn = el('button', CSS.dictBtn, {
+        id: ID.dictImport,
+        type: 'button',
+        title: '导入 JSON 自定义词典',
+        'aria-label': '导入自定义词典',
+        text: '导入',
+      });
+      const exportBtn = el('button', CSS.dictBtn, {
+        id: ID.dictExport,
+        type: 'button',
+        title: '导出当前自定义词典为 JSON',
+        'aria-label': '导出自定义词典',
+        text: '导出',
+      });
+      const clearBtn = el('button', CSS.dictBtn, {
+        id: ID.dictClear,
+        type: 'button',
+        title: '清空自定义词典',
+        'aria-label': '清空自定义词典',
+        text: '清空',
+      });
+      const todoBtn = el('button', CSS.dictBtn, {
+        id: ID.dictTodo,
+        type: 'button',
+        title: '导出本页未翻译文案为待补模板',
+        'aria-label': '导出待补模板',
+        text: '待补',
+      });
+      const file = el('input', CSS.dictFile, {
+        id: ID.dictFile,
+        type: 'file',
+        accept: '.json,application/json',
+        'aria-hidden': 'true',
+        tabindex: '-1',
+      });
+      row.append(count, importBtn, exportBtn, todoBtn, clearBtn, file);
+      host.appendChild(row);
+      importBtn.addEventListener('click', () => file.click());
+      file.addEventListener('change', () => {
+        const picked = file.files && file.files[0];
+        if (!picked) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = ns.userDict.importText(String(reader.result || ''));
+          if (res.ok) {
+            ns.panelDict.flash(`已导入 ${res.added} 条` + (res.skipped ? `（跳过 ${res.skipped}）` : ''));
+            refreshPage();
+          } else {
+            ns.panelDict.flash('导入失败：' + res.error);
+          }
+          file.value = '';
+        };
+        reader.onerror = () => {
+          ns.panelDict.flash('导入失败：读取文件出错');
+          file.value = '';
+        };
+        reader.readAsText(picked);
+      });
+      exportBtn.addEventListener('click', () => {
+        const text = ns.userDict.exportJson();
+        try {
+          download(text, FILE_NAME);
+          ns.panelDict.flash('已导出 ' + ns.userDict.count() + ' 条');
+        } catch (e) {
+          ns.panelDict.flash('导出失败：' + e.message);
+        }
+      });
+      todoBtn.addEventListener('click', () => {
+        const miss = ns.missLog;
+        if (!miss || !miss.count()) {
+          ns.panelDict.flash('本页没有待补文案');
+          return;
+        }
+        try {
+          download(miss.template(), TODO_NAME);
+          ns.panelDict.flash('已导出 ' + miss.count() + ' 条待补');
+        } catch (e) {
+          ns.panelDict.flash('导出失败：' + e.message);
+        }
+      });
+      clearBtn.addEventListener('click', () => {
+        if (!ns.userDict.count()) return;
+        const ok = typeof window.confirm === 'function' ? window.confirm('清空自定义词典？清空后这些词条立即失效。') : true;
+        if (!ok) return;
+        ns.userDict.clear();
+        ns.panelDict.flash('已清空');
+        refreshPage();
+      });
+      ns.panelDict._ui = { row, count };
+      ns.panelDict.renderCount();
+      return row;
+    },
+    renderCount() {
+      const ui = ns.panelDict._ui;
+      if (!ui || ns.panelDict._timer) return;
+      ui.count.textContent = `自定义词典 · ${ns.userDict.count()} 条`;
+      ui.count.style.color = '#8f8f8f';
+    },
+    flash(msg) {
+      const ui = ns.panelDict._ui;
+      if (!ui) return;
+      if (ns.panelDict._timer) clearTimeout(ns.panelDict._timer);
+      ui.count.textContent = msg;
+      ui.count.style.color = /失败/.test(msg) ? '#f5a623' : '#50a14f';
+      ns.panelDict._timer = setTimeout(() => {
+        ns.panelDict._timer = null;
+        ns.panelDict.renderCount();
+      }, 3000);
+    },
+    setCollapsed(collapsed) {
+      const ui = ns.panelDict._ui;
+      if (ui) ui.row.style.display = collapsed ? 'none' : 'flex';
+    },
+  };
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  const ID = ns.panelIds;
+  const CSS = ns.panelStyle;
   function el(tag, css, attrs) {
     const node = document.createElement(tag);
     if (css) node.style.cssText = css;
@@ -5217,6 +5626,7 @@
       ns.panel.setPrefs({ collapsed: !ns.panel.getState().collapsed });
     });
     ns.panel._buildLangButtons(langGroup);
+    ns.panelDict.mount(host);
     ns.panelMove.applyPos(host, state.pos);
     ns.panelMove.attach(host, head);
     return host;
@@ -5266,6 +5676,7 @@
       ui.collapse.title = label;
       ui.collapse.setAttribute('aria-label', label);
       ui.host.style.width = collapsed ? 'auto' : ''; // 展开时回落到 CSS 宽度，避免与样式表重复写死 244px
+      ns.panelDict.setCollapsed(collapsed);
       ns.panelMove.clamp(ui.host);
       ns.panel._renderLangButtons(s.lang);
     },

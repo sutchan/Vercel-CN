@@ -21,6 +21,10 @@
     toggle: 'position:absolute;top:0;left:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer',
     langGroup: 'display:flex;gap:2px;padding:2px;background:#151515;border:1px solid #262626;border-radius:8px',
     langBtn: 'flex:1 1 0;min-width:0;padding:6px 4px;border:0;border-radius:6px;background:transparent;color:#a3a3a3;font-family:inherit;font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .16s ease,color .16s ease',
+    dictRow: 'display:flex;align-items:center;gap:6px;padding-top:8px;border-top:1px solid #222',
+    dictCount: 'flex:1 1 auto;min-width:0;font-size:11px;color:#8f8f8f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+    dictBtn: 'flex:0 0 auto;padding:4px 7px;border:1px solid #2f2f2f;border-radius:6px;background:#151515;color:#c7c7c7;font-family:inherit;font-size:11px;line-height:1.2;cursor:pointer',
+    dictFile: 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none',
   };
 
   // 面板语义化 ID：所有节点统一 vercel-cn-panel-* 前缀，便于调试与自动化定位
@@ -29,5 +33,9 @@
     collapse: 'vercel-cn-panel-collapse', status: 'vercel-cn-panel-status', switch: 'vercel-cn-panel-switch',
     toggle: 'vercel-cn-panel-toggle', track: 'vercel-cn-panel-track', knob: 'vercel-cn-panel-knob',
     langGroup: 'vercel-cn-panel-lang-group', langOption: 'vercel-cn-panel-lang-',
+    dict: 'vercel-cn-panel-dict', dictCount: 'vercel-cn-panel-dict-count',
+    dictImport: 'vercel-cn-panel-dict-import', dictExport: 'vercel-cn-panel-dict-export',
+    dictClear: 'vercel-cn-panel-dict-clear', dictFile: 'vercel-cn-panel-dict-file',
+    dictTodo: 'vercel-cn-panel-dict-todo',
   };
 })((window.VercelCN = window.VercelCN || {}));

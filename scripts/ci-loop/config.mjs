@@ -4,11 +4,25 @@
  * version: 0.45.28
  */
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative, resolve } from 'node:path';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-export const VERSION = '0.45.27';
+
+const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+
+/** 版本唯一权威是根目录 VERSION：此处只读取，绝不硬编码，否则升版后巡检报告与 UA 会停在旧版本 */
+function readRootVersion() {
+  try {
+    const raw = readFileSync(join(ROOT, 'VERSION'), 'utf8').trim();
+    return SEMVER_RE.test(raw) ? raw : 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+export const VERSION = readRootVersion();
 const DEFAULT_CONFIG_FILE = join(ROOT, 'scripts', 'ci-loop.config.json');
 
 // 外部阻塞分类：均须写 stopped.json 并停止，不伪造结果

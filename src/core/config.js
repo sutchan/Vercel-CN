@@ -20,6 +20,15 @@
     // localStorage 键
     STORAGE_KEY: 'vercel-cn:settings',
 
+    // 自定义词典（离线 JSON 导入 / 导出）：独立键，避免与面板设置互相污染
+    USER_DICT_KEY: 'vercel-cn:user-dict',
+    USER_DICT_MAX_ENTRIES: 2000, // 总条数上限
+    USER_DICT_MAX_BYTES: 512 * 1024, // 导入文件 / 落盘体积上限
+    USER_DICT_MAX_SOURCE: 200, // 单条原文长度上限（字符）
+
+    // 未命中原文收集（仅内存，随页面刷新清空，用于导出待补模板）
+    MISS_LOG_MAX_ENTRIES: 300,
+
     // 动态监听防抖（毫秒）
     OBSERVE_DEBOUNCE_MS: 200,
 

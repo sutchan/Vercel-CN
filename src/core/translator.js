@@ -109,10 +109,7 @@
     apiProvider: null,
 
     /**
-     * 同步查询词典/规则。
-     * @param {string} text 待翻译文本
-     * @param {string} lang 目标语言（en 表示原文，直接返回 null）
-     * @returns {string|null} 命中返回译文，未命中返回 null
+     * 同步查询词典/规则。lang 为 en 时直接返回 null。
      */
     translate(text, lang) {
       if (!text || lang === 'en') return null;
@@ -128,14 +125,13 @@
       const cacheKey = src + '\u0000' + lang;
       if (cache.has(cacheKey)) return cache.get(cacheKey);
 
-      let result = null;
-
-      // 1) 精确 / 大小写不敏感词条
-      ensureLowerEntries();
-      const entry = lowerEntries.get(key);
-      if (entry && entry[lang]) result = entry[lang];
-
-      // 2) 日期本地化（整串匹配）
+      // 0) 用户自定义词条优先（本地导入，覆盖内置但不动内置数据）→ 1) 词条 → 2) 日期 → 3) 规则
+      let result = ns.userDict ? ns.userDict.lookup(key, lang) : null;
+      if (result === null) {
+        ensureLowerEntries();
+        const entry = lowerEntries.get(key);
+        if (entry && entry[lang]) result = entry[lang];
+      }
       if (result === null) result = localizeDate(src, lang);
 
       // 3) 动态规则（带变量，如时间/数量）；按首字符跳过不可能命中的规则，顺序不变
@@ -155,6 +151,9 @@
           }
         }
       }
+
+      // 未命中：记入待补清单（面板可导出模板），供用户自助补词
+      if (result === null && ns.missLog) ns.missLog.add(src);
 
       if (result !== null) {
         // 近似 LRU：达到上限时淘汰最早插入的 20%，避免全清造成的热缓存抖动
