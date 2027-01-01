@@ -21,7 +21,7 @@
 
 </div>
 
-当前版本 **0.47.0**（词典 2429 条 / 动态规则 78 条 · 47 个词典子模块：44 个业务域 + 3 个动态规则）
+当前版本 **0.47.1**（词典 2429 条 / 动态规则 78 条 · 47 个词典子模块：44 个业务域 + 3 个动态规则）
 
 人工校对的离线界面词典：在 DOM 层精确替换稳定 UI 文案，代码、表单值与用户内容不动，关掉开关即逐字还原。
 
@@ -302,7 +302,7 @@ dist/vercel-cn.user.js    构建产物（入库，Release 附件分发）
 
 - 统计口径：GitHub Release 中 `vercel-cn.user.js` 附件的累计下载次数（GitHub API 读取，页面本地缓存 10 分钟，离线或限流时保留上次值）。
 - 部署到 Vercel：`New Project → Import sutchan/Vercel-CN → Framework Preset: Other`，根目录 `vercel.json` 已设 `"outputDirectory": "site"`，无需构建命令；若把 Root Directory 设为 `site`，则由 `site/vercel.json` 提供 clean URLs 与静态资源缓存头。
-- 部署完成后把正式域名回填到本文件、`src/site/`（`og:url` 与 JSON-LD `url`，改完跑 `npm run build:site` 重建 `site/`）、`docs/index.html` 的 `canonical` / `og:url` 与 `docs/seo-geo.md` §6.5，保证各处一致；`site/index.html` 是构建产物，不直接手改。
+- 部署完成后把正式域名回填到本文件、`src/site/`（`SITE_URL` 常量驱动 `metadataBase`、`canonical`、`og:url` 与 JSON-LD `url`，改完跑 `npm run build:site` 重建 `site/`）、`docs/index.html` 的 `canonical` / `og:url` 与 `docs/seo-geo.md` §6.5，保证各处一致；`site/index.html` 是构建产物，不直接手改。当前正式域名：`https://vercel.appti.cn`（Vercel），Pages 落地页为 `https://sutchan.github.io/Vercel-CN/`。
 
 </details>
 
@@ -392,7 +392,7 @@ dist/vercel-cn.user.js    构建产物（入库，Release 附件分发）
 | 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
 | 安装方式 | Tampermonkey 打开 Release 脚本附件链接，或本地 `npm run build` 后导入 |
 | 许可证 | MIT |
-| 版本 | 0.47.0（见 `VERSION`） |
+| 版本 | 0.47.1（见 `VERSION`） |
 | 维护者 | sutchan |
 | 与 Vercel 关系 | 非官方，无隶属关系，仅做界面中文化 |
 

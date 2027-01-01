@@ -701,3 +701,12 @@
 - [x] 回归：`scripts/dom-test.mjs` 补 8 条断言——注入 `Never translated sentence.` 后 `clearCache` + `applyState` 应记 1 条且页面保持原文、`a` / `12345` / 201 字符被过滤、同原文不重复、模板里是 `{'zh-CN':'','zh-TW':''}` 空占位、`list()` 与 `count()` 一致、`clear()` 归零；`待补` 按钮的语义化 ID 纳入面板 ID 断言
 - [x] 文档：README「功能」行与「自定义词典」小节补 `待补` 说明（内存态、300 条上限、纯数字不收集）；规范升 V1.63（§3 新增「未命中收集」口径并与 `npm run coverage` 分工，§4 目录树补 `core/miss-log.js`）；`docs/tasks.md` 把「公开页覆盖率回补」改为「已收敛（不再排期）」并写清实测构成
 - [x] 版本与门禁：`VERSION` 0.46.0 → 0.47.0，`version:sync` 派生，`build` / `build:site` 重建；`check`（2429 / 78 / 0.47.0）、`version:check`、`test:dom`、`check:landing` 全绿
+
+## 阶段一百二十五：展示页回填正式域名（v0.47.1，2027-01-01）
+
+- [x] T-168 取证：内置浏览器访问 github.com 持续 `snapshot_failed`（连根页都加载不出、URL 停在上一页），About 页面改不动 → 改用只读 GitHub API 读 `homepage` 与 `description`，取到线上域名 `https://vercel.appti.cn`；`Invoke-WebRequest` 实测该域名 HTTP 200、返回 0.47.x 产物，确认就是 `site/` 的 Vercel 生产站点
+- [x] 同时取到线上 About 当前值「内置离线词典 1952 条 / 规则 71 条」→ 与 0.47.1 的 2429 / 78 差 477 条，Backlog 该 P1 的阻塞说明与实测值、两条可行路径（手改 / 给 PAT）写进 `docs/tasks.md` §4，并把现成文案落到同节供直接粘贴
+- [x] 代码：`src/site/lib/site-constants.mjs` 新增 `SITE_URL`；`src/site/app/layout.jsx` 加 `metadataBase`（=`SITE_URL`，这是 T-164 社交预览图被解析成 localhost 的根因收敛）、`alternates.canonical`、`openGraph.url`、JSON-LD `SoftwareApplication.url`，`featureList` 补自定义词典条目
+- [x] 导出实测（`npm run build:site`）：`site/index.html` 含 `og:url` ×2、`rel="canonical"` ×1、正式域名 ×6、`localhost:3000` 0 处；`build-site` 的 localhost 断言继续通过
+- [x] 文档：README 部署段写明当前正式域名与 `SITE_URL` 驱动关系；`llms.txt` 展示页条目给出在线地址；`docs/seo-geo.md` §6.5 刷 Website 字段（Pages 与 Vercel 并存）与 About 复核值；规范 §14 改为「`SITE_URL` 单点维护 + 同步 README / seo-geo §6.5」，作废原「不设 metadataBase」结论，升 V1.64
+- [x] 版本与门禁：`VERSION` 0.47.0 → 0.47.1（metadata 与文档修正 → patch），`version:sync` + `build` + `build:site`；`check`（2429 / 78 / 0.47.1）、`version:check`、`test:dom`、`check:landing` 全绿

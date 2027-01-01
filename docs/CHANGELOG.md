@@ -11,6 +11,16 @@
 
 词条数 / 规则数为该版本发布时 `npm run check` 实测值。
 
+## [0.47.1] - 2027-01-01
+
+### 展示页回填正式域名与社交元信息
+
+- **正式域名** `https://vercel.appti.cn`（Vercel 生产站点，与仓库 About 的 homepage 同口径，2027-01-01 实测 HTTP 200、已在服务 0.47.x 产物）回填到 `src/site/lib/site-constants.mjs` 的新常量 `SITE_URL`
+- `src/site/app/layout.jsx`：加 `metadataBase: new URL(SITE_URL)`（这是 T-164「社交预览图被解析成 localhost」的根因收敛）、`alternates.canonical`、`openGraph.url` 与 JSON-LD `SoftwareApplication.url`，全部指向正式域名；`featureList` 补「支持导入本地自定义词典与导出本页待补模板」
+- 导出结果实测：`site/index.html` 含 `og:url` ×2、`rel="canonical"` ×1、正式域名 ×6，`localhost:3000` 0 处；`build-site` 的「不得残留 localhost」断言保持通过
+- **文档**：README 部署段落写明当前正式域名与 `SITE_URL` 驱动关系；`llms.txt` 展示页条目给出在线地址；`docs/seo-geo.md` §6.5 的 Website 字段与 About 复核记录刷新（线上 About 仍为「1952 条 / 71 条」）；`docs/项目规范.md` 升 V1.64（§14 待人工项中「site 域名」关闭，新增 `SITE_URL` 单点口径）
+- **版本**：metadata 与文档修正 → patch，`VERSION` 0.47.0 → 0.47.1；词条规模不变（2429 条 / 78 规则 / 47 子模块）
+
 ## [0.47.0] - 2027-01-01
 
 ### 未命中原文收集与待补模板导出
