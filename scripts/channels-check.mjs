@@ -1,18 +1,19 @@
 /**
  * 双渠道版本一致性校验：GitHub Release / GreasyFork / 本地产物三方对齐
  * path: scripts/channels-check.mjs
- * version: 0.45.28
+ * version: 0.47.2
  *
  * 背景：一键安装与油猴自动更新都走 releases/latest，GreasyFork 走自己的同步链，
  * 两条链彼此独立。2026-12-09 发到 v0.45.6 后连续 12 个版本只提交未打标签，
  * latest 一直停在 v0.45.6，而 GreasyFork 有更新——两渠道分叉且无人发现。
  *
  * 校验项：版本号（三方一致）、产物字节数（三方一致，本地按 LF 归一后统计）、GreasyFork namespace 指向本仓库。
- * 用法：npm run check:channels ｜ npm run check:channels -- --json
+ * 用法：npm run check:channels ｜ npm run check:channels -- --json ｜ npm run check:channels -- --ci ｜ npm run check:channels -- --self-test
  * 退出码：0 一致｜1 不一致（需发版或补同步）｜2 网络不可达（无法判定，别当成一致）
  *
- * 需要外网，**不进 CI**：任一站点抖动都会让门禁随机失败。
- * 定位是发布后验证与日常巡检，见 docs/发布流程.md §4.E。
+ * `--ci` 供 `.github/workflows/channels.yml` 每日巡检使用：本地版本领先两个渠道属「已提交未发布」的正常中间态
+ * （先改 VERSION 提交、后打标签），此时只告警不判失败；两个渠道都跟上后仍不一致才判失败。
+ * 手动执行仍是不带 --ci 的严格比对，供发布后验证与日常巡检，见 docs/发布流程.md §4.E。
  */
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -65,6 +66,17 @@ reexecWithSystemProxy();
 
 const UA = { 'User-Agent': 'vercel-cn-channels-check', Accept: 'application/json' };
 
+/** 版本比较：只比较 x.y.z 的数字段，缺失段按 0 处理；不可解析一律视为最小 */
+function cmpVersion(a, b) {
+  const parse = (v) => String(v || '').trim().replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  const [x, y] = [parse(a), parse(b)];
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
+
 async function getJson(url) {
   const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -73,6 +85,28 @@ async function getJson(url) {
 
 async function main() {
   const wantJson = process.argv.includes('--json');
+  const ci = process.argv.includes('--ci');
+
+  // 自检不触网：check.yml 每轮跑它，保证 --ci 的「本地领先」判定口径没被改坏
+  if (process.argv.includes('--self-test')) {
+    const cases = [
+      ['0.47.2', '0.47.2', 0],
+      ['v0.47.2', '0.47.2', 0],
+      ['0.47.10', '0.47.9', 1],
+      ['0.48.0', '0.47.9', 1],
+      ['0.47.2', '0.48.0', -1],
+      ['0.47.2', '', 1],
+      ['1.0.0', '1.0.1', -1],
+    ];
+    const bad = cases.filter(([a, b, want]) => cmpVersion(a, b) !== want);
+    if (bad.length) {
+      for (const [a, b, want] of bad) console.error(`✗ cmpVersion(${a}, ${b}) = ${cmpVersion(a, b)}，期望 ${want}`);
+      process.exit(1);
+    }
+    console.log(`✓ cmpVersion 自检通过：${cases.length} 组`);
+    return;
+  }
+
   const version = (await readFile(join(root, 'VERSION'), 'utf8')).trim();
 
   // 本地字节数按 LF 归一统计：受 core.autocrlf 影响的检出会把这份文件写成 CRLF，
@@ -127,12 +161,39 @@ async function main() {
     process.exit(problems.length ? 1 : 0);
   }
 
+  // CI 巡检模式：本地版本领先两个渠道＝「已提交未发布」的合法中间态，只告警不判失败
   const pad = (v) => String(v ?? '(缺失)');
-  console.log('渠道          版本号                 产物字节');
-  console.log(`本地          ${pad(version).padEnd(22)} ${pad(localSize)}`);
-  console.log(`GitHub        ${pad(ghTag).padEnd(22)} ${pad(ghSize)}`);
-  console.log(`GreasyFork    ${pad(gfVersion).padEnd(22)} ${pad(gfSize)}`);
-  console.log('');
+  const printTable = () => {
+    console.log('渠道          版本号                 产物字节');
+    console.log(`本地          ${pad(version).padEnd(22)} ${pad(localSize)}`);
+    console.log(`GitHub        ${pad(ghTag).padEnd(22)} ${pad(ghSize)}`);
+    console.log(`GreasyFork    ${pad(gfVersion).padEnd(22)} ${pad(gfSize)}`);
+    console.log('');
+  };
+
+  if (ci) {
+    // namespace 指向错误与「本地领先」无关，任何时候都判失败
+    if (gfNamespace !== `https://github.com/${REPO}`) {
+      printTable();
+      console.error('✗', `GreasyFork namespace 为 ${gfNamespace || '(空)'}，应指向 https://github.com/${REPO}`);
+      process.exit(1);
+    }
+    if (cmpVersion(version, ghTag) > 0 && cmpVersion(version, gfVersion) > 0) {
+      printTable();
+      console.log(`⚠ 本地 v${version} 领先 GitHub v${pad(ghTag)} / GreasyFork v${pad(gfVersion)}：已提交未发布，本次不判失败`);
+      console.log('  发布后重跑 npm run check:channels 做严格比对（见 docs/发布流程.md §4.E）');
+      process.exit(0);
+    }
+    if (!problems.length) {
+      printTable();
+      console.log(`✓ 双渠道一致：v${version} · ${localSize} B · GreasyFork namespace 指向本仓库`);
+      return;
+    }
+    printTable();
+    for (const p of problems) console.error('✗', p);
+    console.error(`✗ 双渠道不一致 ${problems.length} 处：GitHub 走标签触发 release.yml，GreasyFork 见 docs/发布流程.md §5`);
+    process.exit(1);
+  }
 
   if (problems.length) {
     for (const p of problems) console.error('✗', p);

@@ -19,6 +19,8 @@ jobs:
       - run: npm run version:check
       - run: npm run test:dom
       - run: npm run check:landing
+      # 渠道比对的版本领先判定只跑自检（不触网）；真实三方比对在 channels.yml 每日巡检
+      - run: npm run check:channels -- --self-test
       - run: npm run build
       - run: npm ci --prefix src/site
       - run: npm run build:site

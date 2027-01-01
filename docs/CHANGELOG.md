@@ -69,6 +69,15 @@
 
 ## [Unreleased]
 
+### 渠道巡检转无人值守（不升版，2027-01-01，T-170）
+
+- **问题**：`check:channels` 是唯一能发现「GitHub 与 GreasyFork 两条发布链分叉」的检查，但它需要公网、本机到不了 `greasyfork.org`（恒 exit 2），`check.yml` 里也没有这一步——结果是这项检查从未在任何地方真正执行过，2026-12-09 那次「连续 12 个版本只提交未打标签」的历史教训仍然只能靠人记得手动跑
+- **修复（把门禁搬到有公网的地方）**：新增 `.github/workflows/channels.yml`，每天 09:00（UTC+8）在 Actions 里跑 `check:channels -- --ci`，并支持 `workflow_dispatch` 手动触发。与 `check.yml` 分开的原因：需要外网，站点抖动不应把主门禁带红
+- **`--ci` 模式区分「已提交未发布」与「真分叉」**：先改 `VERSION` 提交、后打标签是正常中间态，此时本地版本同时领先 GitHub 与 GreasyFork → 只输出告警、退出码 0；两渠道已跟上却仍不一致，或 GreasyFork `namespace` 不再指向本仓库 → 退出码 1；任一站点不可达（exit 2）在 workflow 里降级为 `::warning::`，不判失败
+- **`--self-test` 防口径被改坏**：抽出 `cmpVersion`（只比 `x.y.z` 数字段、缺失段按 0、去 `v` 前缀）并加 7 组不触网用例，`check.yml` 增一步 `check:channels -- --self-test`，本机与 CI 均可跑
+- **文档对齐**：规范 §9 门禁与人工触发段、§10.3 CI 顺序、§10.4 渠道约束升 **V1.66**；`docs/发布流程.md` §4.E 增「无人值守的三方巡检」、§5 说明本机 exit 2 时以 CI 结论为准
+- 只有治理脚本、workflow 与文档变化，`src/`、词典、`dist/`、`site/` 均未动，版本保持 0.47.2
+
 ### 站点产物与工具链修复（不升版，2027-01-01，T-164）
 
 - **修复导出产物残留 `localhost:3000`**：`scripts/build-site.mjs` 的后处理只作用于 `index.html`，`404.html` 与 RSC 载荷 `index.txt` 仍带 Next 构建 ID 注释与 `http://localhost:3000/assets/social-preview.png`（线上 404 页与分享卡片因此指向本机地址）。现改为遍历导出目录全部 HTML / TXT 统一处理，并在构建末尾断言目录内不残留 `localhost:3000`，残留即失败

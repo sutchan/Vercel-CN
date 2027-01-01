@@ -14,7 +14,7 @@
 | [`docs/术语表.md`](./术语表.md) | **权威译名口径**：核心术语简繁对照、不译清单、繁体用词约定；文末写明 `scripts/glossary.mjs` 机械门禁 30 条规则与人工约定边界 |
 | [`PROMPT.md`](../PROMPT.md) | 接力执行指令：AI 协作会话每轮的开始 / 执行 / 收尾规程、`docs/tasks.md` 唯一任务源铁律与验收命令 |
 
-配套代码级口径：[`scripts/modules.mjs`](../scripts/modules.mjs)（模块清单唯一来源）、[`scripts/glossary.mjs`](../scripts/glossary.mjs)（术语机械门禁）、[`scripts/version.mjs`](../scripts/version.mjs)（13 个受管版本槽位）、[`.github/workflows/check.yml`](../.github/workflows/check.yml)（CI 门禁）。
+配套代码级口径：[`scripts/modules.mjs`](../scripts/modules.mjs)（模块清单唯一来源）、[`scripts/glossary.mjs`](../scripts/glossary.mjs)（术语机械门禁）、[`scripts/version.mjs`](../scripts/version.mjs)（13 个受管版本槽位）、[`.github/workflows/check.yml`](../.github/workflows/check.yml)（CI 门禁）、[`.github/workflows/channels.yml`](../.github/workflows/channels.yml)（每日渠道巡检）。
 
 ## 2. 任务与进度
 
