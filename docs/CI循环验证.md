@@ -60,7 +60,7 @@ CI_LOOP_WEBHOOK_ENABLED=0       # 可选：显式关闭 webhook（即使已设�
 
 ## 4. 监控、失败诊断与重试上限
 
-- 默认每 **30 秒**（`pollIntervalMs`）查询当前 HEAD SHA 的 GitHub `check` workflow run（`GET /repos/{owner}/{repo}/actions/runs?head_sha=...`）与 Vercel 同 commit 部署（`GET /v2/deployments?projectId=...`）。`scripts/ci-loop/vercel.mjs` 中的 `getDeployment`（`GET /v13/deployments/{id}`）为保留工具函数，轮询流程不调用，仅供人工复核单个部署状态。
+- 默认每 **30 秒**（`pollIntervalMs`）查询当前 HEAD SHA 的 GitHub `check` workflow run（`GET /repos/{owner}/{repo}/actions/runs?head_sha=...`）与 Vercel 同 commit 部署（`GET /v2/deployments?projectId=...`）。
 - **仅当** GitHub `conclusion === 'success'` 且 Vercel `state === 'READY'` 时写 `green.json`；GitHub 已绿但 `deploymentGraceMs`（默认 10 分钟）内无对应部署，判 `PROJECT_NOT_LINKED` 外部阻塞。
 - 失败时采集 GitHub `/actions/runs/{id}/jobs` 与 `/actions/jobs/{id}/logs`、Vercel `/v2/deployments/{id}/events`（回退 `build-logs`），写入：
   - `reports/ci-loop/<sha>/failure.json`：含 `source`（`github` | `vercel`）、`failedJobs`、`failedSteps`、`log_excerpt`、`root_cause_hint`、`failures[]`（双链路均失败时逐条保留）、`fixRoundFile`；

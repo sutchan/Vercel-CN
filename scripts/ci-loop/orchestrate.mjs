@@ -1,16 +1,14 @@
 /**
  * CI 循环编排入口：start 推送并持续监控，status 提供机读状态
  * path: scripts/ci-loop/orchestrate.mjs
- * version: 0.45.27
+ * version: 0.45.28
  */
-import { checkCredentials, validateConfig, relPath } from './config.mjs';
+import { checkCredentials, validateConfig, relPath, sleep } from './config.mjs';
 import { readActive, writeActive, appendEvent, writeLatest, recordStop, nowIso } from './state.mjs';
 import { readFailureReport } from './report.mjs';
 import { headSha, currentBranch, isCleanWorktree, pushBranch } from './git.mjs';
 import { triggerDeployHook } from './vercel.mjs';
 import { pollOnce } from './poll.mjs';
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** start：校验环境 → 推送 origin main → 显式部署钩子 → 持续轮询 */
 export async function startLoop(config, shaArg = '') {

@@ -1,9 +1,9 @@
 /**
  * Vercel REST 客户端：查询 commit 对应部署、部署事件/构建日志与显式部署钩子
  * path: scripts/ci-loop/vercel.mjs
- * version: 0.45.27
+ * version: 0.45.28
  */
-import { fetchWithRetry, BLOCKER_CODES, ExternalBlocker } from './config.mjs';
+import { fetchWithRetry, ExternalBlocker } from './config.mjs';
 
 const READY_STATES = new Set(['READY']);
 const FAIL_STATES = new Set(['ERROR', 'CANCELED']);
@@ -57,18 +57,8 @@ export async function findDeployment(config, sha) {
   return matched[0] || null;
 }
 
-/** 通过 /v13/deployments/{id} 复核单个部署的实时状态 */
-export async function getDeployment(config, id) {
-  const url = `${config.vercelApiBase}/v13/deployments/${encodeURIComponent(id)}`;
-  const res = await fetchWithRetry(url, {
-    ...requestOpts(config, 'Vercel deployment'),
-    headers: headers(config),
-  });
-  return normalize(await res.json());
-}
-
 /** 读取部署事件/构建日志：优先 /v2/deployments/{id}/events，回退 build-logs */
-export async function getDeploymentLogs(config, id) {
+async function getDeploymentLogs(config, id) {
   const base = `${config.vercelApiBase}/v2/deployments/${encodeURIComponent(id)}`;
   for (const suffix of ['/events', '/build-logs']) {
     try {
@@ -94,7 +84,7 @@ export async function getDeploymentLogs(config, id) {
 }
 
 /** 从事件文本中提取错误相关片段 */
-export function extractVercelExcerpt(text, maxLines = 60) {
+function extractVercelExcerpt(text, maxLines = 60) {
   const lines = String(text || '').split(/\r?\n/);
   const hit = lines.filter((l) => /error|failed|✗|fatal|build failed|exceeded|not found/i.test(l));
   const pool = hit.length > 0 ? hit : lines;
@@ -102,7 +92,7 @@ export function extractVercelExcerpt(text, maxLines = 60) {
 }
 
 /** 根据部署状态与构建日志给出中文根因提示 */
-export function hintFromVercelLogs(state, excerpt) {
+function hintFromVercelLogs(state, excerpt) {
   const text = `${state}\n${excerpt}`;
   const rules = [
     [/ERESOLVE|npm ci|peer dep/i, '依赖安装冲突，涉及升级依赖，需用户拍板，禁止自动修正。', true],

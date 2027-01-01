@@ -1,26 +1,12 @@
 /**
  * 失败诊断报告：failure.json 与 summary.md 读写（供 CodeBuddy 代理消费）
  * path: scripts/ci-loop/report.mjs
- * version: 0.45.27
+ * version: 0.45.28
  */
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { relPath } from './config.mjs';
 import { nowIso } from './state.mjs';
-
-const writeJson = async (file, data) => {
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-};
-
-const readJsonOrNull = async (file) => {
-  try {
-    return JSON.parse(await readFile(file, 'utf8'));
-  } catch (e) {
-    if (e.code === 'ENOENT') return null;
-    throw e;
-  }
-};
+import { writeJson, readJsonOrNull } from './json.mjs';
 
 /** 将单条失败诊断归一为报告字段（含 log_excerpt / root_cause_hint） */
 function slimmer(f) {

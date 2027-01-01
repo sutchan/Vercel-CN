@@ -1,7 +1,7 @@
 /**
  * CI 循环配置、环境变量 / .env 读取与带重试的 HTTP 客户端
  * path: scripts/ci-loop/config.mjs
- * version: 0.45.27
+ * version: 0.45.28
  */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const VERSION = '0.45.27';
-export const DEFAULT_CONFIG_FILE = join(ROOT, 'scripts', 'ci-loop.config.json');
+const DEFAULT_CONFIG_FILE = join(ROOT, 'scripts', 'ci-loop.config.json');
 
 // 外部阻塞分类：均须写 stopped.json 并停止，不伪造结果
 export const BLOCKER_CODES = Object.freeze({
@@ -35,7 +35,7 @@ export class ExternalBlocker extends Error {
 }
 
 /** 解析 .env 文本：忽略空行与 # 注释，支持 KEY=VALUE 及成对引号 */
-export function parseEnvFile(text) {
+function parseEnvFile(text) {
   const result = {};
   for (const rawLine of String(text || '').split(/\r?\n/)) {
     const line = rawLine.trim();
@@ -53,7 +53,7 @@ export function parseEnvFile(text) {
 }
 
 /** 读取 .env 与 .env.local（均 gitignored）；优先级：process.env > .env.local > .env */
-export async function loadEnv(root = ROOT) {
+async function loadEnv(root = ROOT) {
   const readOptional = async (name) => readFile(join(root, name), 'utf8').catch(() => '');
   const base = parseEnvFile(await readOptional('.env'));
   const local = parseEnvFile(await readOptional('.env.local'));
@@ -61,7 +61,7 @@ export async function loadEnv(root = ROOT) {
 }
 
 /** 将环境变量或配置值解析为正整数，非法值回退默认值 */
-export function toPositiveInt(value, fallback) {
+function toPositiveInt(value, fallback) {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
 }
@@ -132,10 +132,11 @@ export function validateConfig(config) {
   return errors;
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/** 异步等待；供 HTTP 退避重试与轮询主循环共用 */
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** 将 HTTP 状态码映射为外部阻塞码；5xx 与网络错误按 maxApiRetries 退避重试 */
-export function classifyHttpError(status, headers = {}) {
+function classifyHttpError(status, headers = {}) {
   if (status === 401) return BLOCKER_CODES.AUTH_INVALID;
   if (status === 403) return headers['x-ratelimit-remaining'] === '0' ? BLOCKER_CODES.RATE_LIMIT : BLOCKER_CODES.FORBIDDEN;
   if (status === 429) return BLOCKER_CODES.RATE_LIMIT;

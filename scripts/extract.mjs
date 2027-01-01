@@ -1,7 +1,7 @@
 /**
  * 页面字符串提取：从 HTML 中抽取可翻译的文本节点与展示属性文案
  * path: scripts/extract.mjs
- * version: 0.45.2
+ * version: 0.45.28
  *
  * 与运行时 scanner 边界保持一致：跳过代码 / 输入 / 富文本宿主，不改表单 value。
  * 提取结果供采集工具与词典已有词条比对，候选仍需人工取证后入词典。
@@ -62,7 +62,7 @@ function normalize(text) {
  * @param {string} raw
  * @returns {boolean}
  */
-export function collectible(raw) {
+function collectible(raw) {
   const text = normalize(raw);
   if (!text || text.length < 2 || text.length > 200) return false;
   if (!/[A-Za-z]/.test(text)) return false;

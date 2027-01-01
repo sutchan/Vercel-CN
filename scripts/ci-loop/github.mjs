@@ -1,7 +1,7 @@
 /**
  * GitHub Actions REST 客户端：查询指定 SHA 的 check run、失败 job/step 与日志片段
  * path: scripts/ci-loop/github.mjs
- * version: 0.45.27
+ * version: 0.45.28
  */
 import { fetchWithRetry, BLOCKER_CODES, ExternalBlocker } from './config.mjs';
 
@@ -42,7 +42,7 @@ export async function findCheckRun(config, sha) {
 }
 
 /** 拉取 run 的全部 job（含 steps）并筛选失败项 */
-export async function getRunJobs(config, runId) {
+async function getRunJobs(config, runId) {
   const url = `${config.githubApiBase}/repos/${config.owner}/${config.repo}/actions/runs/${runId}/jobs?per_page=100`;
   const res = await fetchWithRetry(url, {
     headers: headers(config),
@@ -71,7 +71,7 @@ export async function getRunJobs(config, runId) {
 }
 
 /** 拉取失败 job 的纯文本日志，截取含错误行的片段 */
-export async function getJobLogs(config, jobId) {
+async function getJobLogs(config, jobId) {
   const url = `${config.githubApiBase}/repos/${config.owner}/${config.repo}/actions/jobs/${jobId}/logs`;
   const res = await fetchWithRetry(url, {
     headers: { ...headers(config), Accept: 'text/plain' },
@@ -84,7 +84,7 @@ export async function getJobLogs(config, jobId) {
 }
 
 /** 从日志中优先抽取错误行及其上下文，控制片段长度 */
-export function extractLogExcerpt(text, maxLines = 60) {
+function extractLogExcerpt(text, maxLines = 60) {
   const lines = String(text || '').split(/\r?\n/);
   const hit = lines.map((line, i) => ({ line, i }))
     .filter(({ line }) => /error|failed|✗|fatal|ERESOLVE|npm ERR|AssertionError|not equal|mismatch/i.test(line));
@@ -100,7 +100,7 @@ export function extractLogExcerpt(text, maxLines = 60) {
 }
 
 /** 基于失败步骤名与日志关键词给出中文根因提示与是否需要用户拍板 */
-export function hintFromFailure(failedSteps, excerpt) {
+function hintFromFailure(failedSteps, excerpt) {
   const text = `${failedSteps.map((s) => s.name).join(' ')}\n${excerpt}`;
   const rules = [
     // 依赖冲突属需用户拍板的决策，优先于步骤名启发式判定

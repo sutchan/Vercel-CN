@@ -1,7 +1,7 @@
 /**
  * Vercel 已知页面 URL 清单（词库采集工具的内置数据源）
  * path: scripts/urls.mjs
- * version: 0.45.2
+ * version: 0.45.28
  *
  * 字段说明：
  * - group: 页面分组（public 可匿名抓取；console / account 为登录态，仅列入清单供截图取证）
@@ -14,7 +14,7 @@
  * 取证边界见 docs/项目规范.md §11：登录态内页不做爬取式补词。
  */
 
-export const SITE_URLS = [
+const SITE_URLS = [
   // ── 公开站点（可匿名抓取） ──
   { group: 'public', path: '/', title: '首页', auth: false, scope: 'dict/site / dict/longtext' },
   { group: 'public', path: '/pricing', title: '定价与套餐', auth: false, scope: 'dict/billing / dict/longtext' },

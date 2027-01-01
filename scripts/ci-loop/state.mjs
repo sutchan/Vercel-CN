@@ -1,29 +1,15 @@
 /**
  * CI 循环状态机：active / stopped / green / events.ndjson / latest.md / webhook
  * path: scripts/ci-loop/state.mjs
- * version: 0.45.27
+ * version: 0.45.28
  */
 import { mkdir, readFile, writeFile, appendFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
 import { relPath, VERSION } from './config.mjs';
+import { writeJson, readJsonOrNull } from './json.mjs';
 
 export const nowIso = () => new Date().toISOString();
 
-const writeJson = async (file, data) => {
-  await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
-};
-
-const readJsonOrNull = async (file) => {
-  try {
-    return JSON.parse(await readFile(file, 'utf8'));
-  } catch (e) {
-    if (e.code === 'ENOENT') return null;
-    throw e;
-  }
-};
-
-export async function ensureReports(config) {
+async function ensureReports(config) {
   await mkdir(config.reportsDir, { recursive: true });
 }
 
@@ -69,7 +55,7 @@ export async function appendEvent(config, entry) {
   return record;
 }
 
-export async function readEvents(config) {
+async function readEvents(config) {
   const text = await readFile(config.paths.events, 'utf8').catch(() => '');
   return text.split(/\r?\n/).filter(Boolean).map((line) => {
     try {
@@ -150,7 +136,7 @@ export async function recordGreen(config, { sha, round, github, vercel }) {
 }
 
 /** 可选 webhook 通知：POST JSON；未配置则跳过，失败不影响状态机 */
-export async function notifyWebhook(config, payload) {
+async function notifyWebhook(config, payload) {
   const url = config.credentials.webhookUrl;
   if (!url || !config.notify?.webhookEnabled) return false;
   try {
