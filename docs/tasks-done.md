@@ -710,3 +710,12 @@
 - [x] 导出实测（`npm run build:site`）：`site/index.html` 含 `og:url` ×2、`rel="canonical"` ×1、正式域名 ×6、`localhost:3000` 0 处；`build-site` 的 localhost 断言继续通过
 - [x] 文档：README 部署段写明当前正式域名与 `SITE_URL` 驱动关系；`llms.txt` 展示页条目给出在线地址；`docs/seo-geo.md` §6.5 刷 Website 字段（Pages 与 Vercel 并存）与 About 复核值；规范 §14 改为「`SITE_URL` 单点维护 + 同步 README / seo-geo §6.5」，作废原「不设 metadataBase」结论，升 V1.64
 - [x] 版本与门禁：`VERSION` 0.47.0 → 0.47.1（metadata 与文档修正 → patch），`version:sync` + `build` + `build:site`；`check`（2429 / 78 / 0.47.1）、`version:check`、`test:dom`、`check:landing` 全绿
+
+## 阶段一百二十六：展示页抓取入口（v0.47.2，2027-01-01）
+
+- [x] T-169 判据：0.47.1 已把正式域名写进 canonical / `og:url` / JSON-LD `url`，但 `site/` 与 `docs/` 两个可索引页面都没有 `robots.txt` 与 `sitemap.xml`，搜索引擎只能靠外链发现——补抓取入口比继续堆词条更能改变「能否被找到」
+- [x] `scripts/build-site.mjs`：导入 `SITE_URL`，在 localhost 断言之后生成 `site/robots.txt`（`User-agent: *` / `Allow: /` / `Sitemap: ${SITE_URL}/sitemap.xml`）与 `site/sitemap.xml`（`<loc>${SITE_URL}/</loc>`、`changefreq=weekly`、`priority=1.0`）；域名继续单点维护，换域名不用改脚本
+- [x] `docs/` 补 Pages 版 `robots.txt` 与 `sitemap.xml`，指向 `https://sutchan.github.io/Vercel-CN/`（`priority=0.8`）
+- [x] 实测：重建后 `site/robots.txt` / `site/sitemap.xml` 内容与 `SITE_URL` 一致，`site/index.html` 仍无 `localhost:3000`
+- [x] 文档：规范 §14 新增「抓取入口」条款、升 V1.65；CHANGELOG 补 0.47.2；`docs/tasks.md` 记 T-169 并修正被批量替换误改的 T-168 版本号
+- [x] 版本与门禁：`VERSION` 0.47.1 → 0.47.2，`version:sync` + `build` + `build:site`；`check` / `version:check` / `test:dom` / `check:landing` 全绿

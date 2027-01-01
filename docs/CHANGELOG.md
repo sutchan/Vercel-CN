@@ -11,6 +11,15 @@
 
 词条数 / 规则数为该版本发布时 `npm run check` 实测值。
 
+## [0.47.2] - 2027-01-01
+
+### 展示页补抓取入口：robots.txt 与 sitemap.xml
+
+- `scripts/build-site.mjs` 末尾按 `SITE_URL` 生成 `site/robots.txt`（`Allow: /` + `Sitemap:` 声明）与 `site/sitemap.xml`（单页站点，仅列首页，`changefreq=weekly` / `priority=1.0`）；域名继续单点取自 `src/site/lib/site-constants.mjs`，换域名无需改脚本
+- `docs/`（GitHub Pages 落地页）补同口径的 `robots.txt` 与 `sitemap.xml`，指向 `https://sutchan.github.io/Vercel-CN/`
+- 动机：0.47.1 已把正式域名写进 canonical / OG / JSON-LD，但两个可索引页面此前都没有抓取入口与站点地图，搜索引擎只能靠外链发现
+- **版本**：抓取入口补充 → patch，`VERSION` 0.47.1 → 0.47.2；词条规模不变（2429 条 / 78 规则 / 47 子模块）
+
 ## [0.47.1] - 2027-01-01
 
 ### 展示页回填正式域名与社交元信息

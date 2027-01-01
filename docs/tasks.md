@@ -4,7 +4,7 @@
 > 已完成任务按阶段与版本归档于 [`docs/tasks-done.md`](./tasks-done.md)，两文档不重复维护同一条目。
 > 项目约束与契约见 [`docs/项目规范.md`](./项目规范.md)；版本号唯一权威为根目录 `VERSION`。
 > 数据口径：词条数 / 规则数取自 `npm run check` 实测值（2027-01-01 核对）。
-> 本文件最近整理：2027-01-01（T-168 展示页回填正式域名 `https://vercel.appti.cn`：`SITE_URL` 单点驱动 metadataBase / canonical / og:url / JSON-LD url，v0.47.1；T-167 未命中原文收集与待补模板导出：面板 `待补` 导出本页漏译模板，覆盖率缺口转向用户侧自助，v0.47.0；T-166 自定义词典 MVP 交付：P2「用户自定义词典」立项并落地 `core/user-dict.js` + `panel/panel-dict.js`，面板内本地 JSON 导入 / 导出 / 清空，查询顺序改为「用户 > 内置 > 日期 > 规则」，v0.46.0 全链路同步；T-165 公开页词典覆盖率回补第二轮：新建 `dict/coverage-round2.js` 承接 `/pricing` 与 `/security` 的 41 条简繁词条，`scripts/samples-coverage-round2.mjs` 补 36 条回归用例，v0.45.29 全链路同步；T-164 站点产物与工具链修复（不升版）：导出产物残留 `localhost:3000` 与构建 ID 注释（`404.html` / `index.txt`）清除、社交预览图改仓库绝对地址、`version.mjs` 缺命令不再静默 exit 0、`landing-check` 旧仓名报错文案与 `extract` 空文档防护；T-163 更新链路脚本审查修复（不升版）：`scripts/ci-loop/config.mjs` 的 `VERSION` 由硬编码改为读取根目录 `VERSION`，`version:check` 增「脚本内禁止硬编码 `const VERSION`」守卫，`.gitattributes` 钉 `dist/vercel-cn.user.js text eol=lf` 且 `channels-check` 本地字节按 LF 归一；T-162 补齐项目设置通用页 `/settings/general` 内联元素拆分与文案变化导致的 10 条漏译，新增 `dict/project-general.js` 与 `samples-project-general.mjs`，v0.45.28 全链路同步；T-161 文档体系梳理（不升版）：新增 `docs/README.md` 文档总索引并在 README / 规范 §2 / `llms.txt` 三处互指，全量校准 README、PROMPT、规范、发布流程、seo-geo、nextjs-migration 与社区文件口径，`scripts/glossary.mjs` 术语门禁由 5 条扩至 30 条；T-160 首轮公开页词典覆盖率回补，v0.45.27 全链路同步；T-159 补齐部署保护页文案新变体与内联链接拆分片段，v0.45.26 全链路同步；T-158 补齐沙箱区域页新版文案变体与回归用例，v0.45.25 全链路同步；T-157 补齐项目设置项目成员页词条与回归用例，v0.45.24 全链路同步；T-156 补齐项目设置 Tracing 页词条与回归用例，v0.45.23 全链路同步；T-155 补齐项目活动页动态规则与回归用例，v0.45.22 全链路同步；T-129 展示页 Next.js 静态导出迁移实施完成并归档；T-154 补齐项目设置 Git 页词条，v0.45.21 全链路同步；T-153 补 Tips「网站分析」引导卡漏译长句，v0.45.20；编号 T-151 已在阶段一百零六被 README 关键词任务占用，历史未单列）。
+> 本文件最近整理：2027-01-01（T-169 展示页补 robots.txt / sitemap.xml 抓取入口，v0.47.2；T-168 展示页回填正式域名 `https://vercel.appti.cn`：`SITE_URL` 单点驱动 metadataBase / canonical / og:url / JSON-LD url，v0.47.2；T-167 未命中原文收集与待补模板导出：面板 `待补` 导出本页漏译模板，覆盖率缺口转向用户侧自助，v0.47.0；T-166 自定义词典 MVP 交付：P2「用户自定义词典」立项并落地 `core/user-dict.js` + `panel/panel-dict.js`，面板内本地 JSON 导入 / 导出 / 清空，查询顺序改为「用户 > 内置 > 日期 > 规则」，v0.46.0 全链路同步；T-165 公开页词典覆盖率回补第二轮：新建 `dict/coverage-round2.js` 承接 `/pricing` 与 `/security` 的 41 条简繁词条，`scripts/samples-coverage-round2.mjs` 补 36 条回归用例，v0.45.29 全链路同步；T-164 站点产物与工具链修复（不升版）：导出产物残留 `localhost:3000` 与构建 ID 注释（`404.html` / `index.txt`）清除、社交预览图改仓库绝对地址、`version.mjs` 缺命令不再静默 exit 0、`landing-check` 旧仓名报错文案与 `extract` 空文档防护；T-163 更新链路脚本审查修复（不升版）：`scripts/ci-loop/config.mjs` 的 `VERSION` 由硬编码改为读取根目录 `VERSION`，`version:check` 增「脚本内禁止硬编码 `const VERSION`」守卫，`.gitattributes` 钉 `dist/vercel-cn.user.js text eol=lf` 且 `channels-check` 本地字节按 LF 归一；T-162 补齐项目设置通用页 `/settings/general` 内联元素拆分与文案变化导致的 10 条漏译，新增 `dict/project-general.js` 与 `samples-project-general.mjs`，v0.45.28 全链路同步；T-161 文档体系梳理（不升版）：新增 `docs/README.md` 文档总索引并在 README / 规范 §2 / `llms.txt` 三处互指，全量校准 README、PROMPT、规范、发布流程、seo-geo、nextjs-migration 与社区文件口径，`scripts/glossary.mjs` 术语门禁由 5 条扩至 30 条；T-160 首轮公开页词典覆盖率回补，v0.45.27 全链路同步；T-159 补齐部署保护页文案新变体与内联链接拆分片段，v0.45.26 全链路同步；T-158 补齐沙箱区域页新版文案变体与回归用例，v0.45.25 全链路同步；T-157 补齐项目设置项目成员页词条与回归用例，v0.45.24 全链路同步；T-156 补齐项目设置 Tracing 页词条与回归用例，v0.45.23 全链路同步；T-155 补齐项目活动页动态规则与回归用例，v0.45.22 全链路同步；T-129 展示页 Next.js 静态导出迁移实施完成并归档；T-154 补齐项目设置 Git 页词条，v0.45.21 全链路同步；T-153 补 Tips「网站分析」引导卡漏译长句，v0.45.20；编号 T-151 已在阶段一百零六被 README 关键词任务占用，历史未单列）。
 
 ## 1. 项目概览
 
@@ -12,15 +12,15 @@
 - **语言**：简体中文（默认）→ 繁体中文 → 英文。
 - **交付形态**：单文件 `dist/vercel-cn.user.js`，`@grant none`，离线、零外部依赖。
 - **翻译来源**：内置词典 + 日期本地化。词典由 47 个词典子模块组成（44 个业务域 + 3 个动态规则模块），共 2429 词条 / 78 规则。
-- 当前版本：0.47.1（与 `VERSION` 一致，由 `version:check` 校验）。
+- 当前版本：0.47.2（与 `VERSION` 一致，由 `version:check` 校验）。
 
 ## 2. 当前任务
 
-进行中：0 项；待办：0 项（`T-01 ~ T-168` 均已归档；`T-151` 为历史重号，未单列）。下一轮候选与未立项事项统一在第 4 节按优先级评估，评估后仍不满足立项条件的保持原状态，不虚报完成。
+进行中：0 项；待办：0 项（`T-01 ~ T-169` 均已归档；`T-151` 为历史重号，未单列）。下一轮候选与未立项事项统一在第 4 节按优先级评估，评估后仍不满足立项条件的保持原状态，不虚报完成。
 
 ## 3. 进度汇总
 
-T-01 ~ T-168 均已实施并归档（`T-151` 为历史重号，未单列），累计 2429 词条 / 78 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
+T-01 ~ T-169 均已实施并归档（`T-151` 为历史重号，未单列），累计 2429 词条 / 78 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
 
 | 任务区间 | 版本区间 | 阶段主题 | 收尾规模（词条 / 规则） |
 |---------|---------|---------|----------------------|
@@ -57,6 +57,7 @@ T-01 ~ T-168 均已实施并归档（`T-151` 为历史重号，未单列），�
 | T-158 | 0.45.25 | 沙箱区域页新版文案补词：`product.js` 原「沙箱区域」段迁至 `dict/sandbox-regions.js`（第 37 个词典子模块、第 34 个业务域模块）并补 `Sandboxes can only use ...` / `Follower regions` / `Failover regions ...` 等 8 条简繁词条与链接拆分片段，`scripts/samples-sandbox-regions.mjs` 补 20 条回归用例；全链路版本与计数槽位同步 | 1998 / 78 |
 | T-159 | 0.45.26 | 部署保护页补词：新建 `dict/deployment-protection.js`（第 38 个词典子模块、第 35 个业务域模块）承接 3 处文案新变体与内联链接 / 代码元素拆分片段共 21 条简繁词条，`scripts/samples-deployment-protection.mjs` 补 29 条回归用例；全链路版本与计数槽位同步 | 2019 / 78 |
 | T-160 | 0.45.27 | 首轮公开页词典覆盖率回补：依据 `npm run collect -- --public` 与 `docs/覆盖率巡检.md` 缺口排序，按规范 §9 公开页抓取口径筛选 522 条可译候选，新建 7 个 `coverage-*` 业务域词典子模块（第 39~45 个）补入 359 条简繁词条，`scripts/samples-coverage.mjs` 补 140 条回归用例；全链路版本与计数槽位同步 | 2378 / 78 |
+| T-169 | 0.47.2 | 展示页抓取入口：`scripts/build-site.mjs` 末尾按 `SITE_URL` 生成 `site/robots.txt`（`Allow: /` + `Sitemap:` 声明）与 `site/sitemap.xml`（单页只列首页），`docs/` 补 Pages 版同名文件（指向 `https://sutchan.github.io/Vercel-CN/`）；动机是 0.47.1 已有 canonical / OG / JSON-LD，但两个可索引页面此前都没有抓取入口与站点地图 | 2429 / 78 |
 | T-168 | 0.47.1 | 展示页回填正式域名：从仓库 About 的 homepage 取到线上域名 `https://vercel.appti.cn`（实测 HTTP 200、已在服务 0.47.x 产物），新增 `SITE_URL` 常量，`layout.jsx` 加 `metadataBase` / `alternates.canonical` / `openGraph.url` / JSON-LD `url`，导出实测 `og:url` ×2、`canonical` ×1、域名 ×6、`localhost:3000` 0 处；README / `llms.txt` / `seo-geo.md` §6.5 同步，规范 §14 改为「`SITE_URL` 单点维护」，升 V1.64 | 2429 / 78 |
 | T-167 | 0.47.0 | 未命中原文收集与待补模板导出：新增 `src/core/miss-log.js`（仅内存、300 条上限、只收含字母原文、同原文去重），`core/translator.js` 规则也未命中时记入，面板「自定义词典」行加 `待补` 按钮导出 `vercel-cn-todo.json`（译文留空，填后走同一行导入）；动机是 `npm run coverage` 显示剩余 815 条以待补词价值低的类别为主，改由用户自助采集自己常看的页面；`scripts/dom-test.mjs` 补 8 条断言；规范升 V1.63 | 2429 / 78 |
 | T-166 | 0.46.0 | 自定义词典 MVP（P2 立项落地）：拍板存储格式 `{"v":1,"entries":{"原文":{"zh-CN","zh-TW"}}}` 与独立键 `vercel-cn:user-dict`、合并规则「用户 > 内置 > 日期 > 规则」、还原沿用 scanner 原文快照；新增 `src/core/user-dict.js`（校验 / 合并 / 小写索引 / 导出 / 清空，限额 2000 条 / 512 KB / 单条原文 200 字符）与 `src/panel/panel-dict.js`（面板一行 + 导入导出清空 + 3 秒提示），`core/translator.js` 前置用户词条查询，`scripts/dom-test.mjs` 补 9 条断言；规范升 V1.62 | 2429 / 78 |
@@ -72,7 +73,7 @@ T-01 ~ T-168 均已实施并归档（`T-151` 为历史重号，未单列），�
 
 | 事项 | 优先级 | 状态 | 阻塞原因与下一步 |
 |------|-------|------|----------------|
-| GitHub 仓库 About 需人工更新为 2429 条词条 / 78 条规则 | P1 | 待人工操作 | 2027-01-01 经 API 复核，线上 About 仍为「内置离线词典 1952 条 / 规则 71 条」，与 0.47.1 的 2429 / 78 差 477 条；About 是仓库页人工设置，改仓库内文档不同步。内置浏览器实测无法完成（github.com 在该浏览器连根页都加载不出、快照持续失败），且需登录态，`gh` 未安装。两条可行路径：① 你在 GitHub 仓库页 30 秒手改（文案见 §4 下方）；② 给我一个有 `repo` 权限的 PAT，我用 API 改 |
+| GitHub 仓库 About 需人工更新为 2429 条词条 / 78 条规则 | P1 | 待人工操作 | 2027-01-01 经 API 复核，线上 About 仍为「内置离线词典 1952 条 / 规则 71 条」，与 0.47.2 的 2429 / 78 差 477 条；About 是仓库页人工设置，改仓库内文档不同步。内置浏览器实测无法完成（github.com 在该浏览器连根页都加载不出、快照持续失败），且需登录态，`gh` 未安装。两条可行路径：① 你在 GitHub 仓库页 30 秒手改（文案见 §4 下方）；② 给我一个有 `repo` 权限的 PAT，我用 API 改 |
 | 控制台其他内页补词（项目设置 / 集成详情 / 团队成员） | P1 | 待素材 | 需登录态截图；规范 §9 要求截图优先取证，无截图不得凭印象补词 |
 | 登录态团队设置页（成员 / 角色 / 权限）补词 | P1 | 待素材 | 同上 |
 | 公开页词典覆盖率回补（后续轮次） | P1 | 已收敛（不再排期） | 三轮（T-160 / T-165 / 2027-01-01 复核）后剩余 815 条，`/integrations` 110 条待补实测构成为第三方产品名（`Sentry` / `Supabase` / `Neon`…）、`Open <产品名>` aria-label、被内联元素切成的单字片段（`the` / `to` / `with`）与 3 条整句；单字片段入词典会误伤正文，产品名不进词典，可整段落词条已基本清零。产品决定：维护侧停止按页扫缺口，改由面板 `待补` 把漏译交给用户自助（T-167），确有整句再单条补 |

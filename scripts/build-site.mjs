@@ -7,11 +7,13 @@
  * 对全部导出 HTML / RSC 载荷统一后处理：抹去 Next 注入的 generator meta 与构建 ID 注释
  * （避免展示页一致性门禁误判），并把 http://localhost:3000 绝对地址归一为相对路径；
  * 处理完断言导出目录内不残留 localhost:3000，残留即失败退出，防止线上 404 / 分享卡片指向本机。
+ * 末尾按 SITE_URL 生成 robots.txt 与 sitemap.xml（域名单点在 src/site/lib/site-constants.mjs）。
  */
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { SITE_URL } from '../src/site/lib/site-constants.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const siteSrc = join(root, 'src', 'site');
@@ -107,4 +109,18 @@ if (leftovers.length) {
   process.exit(1);
 }
 
-console.log(`[build-site] 已导出 site/（${htmlBytes} 字节 HTML）`);
+// 抓取入口：robots.txt 声明站点地图，sitemap.xml 只列首页（展示页是单页）
+const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SITE_URL}/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+`;
+writeFileSync(join(destDir, 'robots.txt'), robots);
+writeFileSync(join(destDir, 'sitemap.xml'), sitemap);
+
+console.log(`[build-site] 已导出 site/（${htmlBytes} 字节 HTML，robots.txt + sitemap.xml 指向 ${SITE_URL}）`);
