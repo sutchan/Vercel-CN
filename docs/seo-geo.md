@@ -1,9 +1,9 @@
 # 仓库页 SEO / GEO 优化方案（Vercel-cn）
 
 > 适用范围：`https://github.com/sutchan/Vercel-CN` 仓库页与其对外可索引内容（README、Releases、Wiki、GitHub Pages 落地页）。
-> 更新时间：2026-12-26（文档口径复核；线上配置与采集仍以 2026-12-07 为准，未重新抓取）｜ 对应版本：0.29.3（**历史基线快照**，仅代表本文撰写时的对照状态）。
+> 更新时间：2027-01-01（文档口径复核；线上配置与采集仍以 2026-12-07 为准，未重新抓取）｜ 对应版本：0.29.3（**历史基线快照**，仅代表本文撰写时的对照状态）。
 >
-> **本文定位**：§2 / §6.5 的「优化前 / 优化后」对照与文中出现的词条数、标题数是 2026-12-07 撰写时的快照，不代表当前规模；**当前口径一律以仓库根目录 `VERSION` 与 `npm run check` 实测为准（本次复核时 0.45.27 / 2378 条词条 / 78 条动态规则）**。本文为文档改动，不升版本号。
+> **本文定位**：§2 / §6.5 的「优化前 / 优化后」对照与文中出现的词条数、标题数是 2026-12-07 撰写时的快照，不代表当前规模；**当前口径一律以仓库根目录 `VERSION` 与 `npm run check` 实测为准（本次复核时 0.45.28 / 2388 条词条 / 78 条动态规则）**。本文为文档改动，不升版本号。
 
 ## 1. 目标与定位
 
@@ -65,12 +65,12 @@
 采用双语、前置中文关键词、后置英文术语：
 
 ```
-把 vercel.com 界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本 · 2378 条离线词典与 78 条动态规则，零请求、可一键还原 | Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese, offline dictionary, fully reversible.
+把 vercel.com 界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本 · 2388 条离线词典与 78 条动态规则，零请求、可一键还原 | Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese, offline dictionary, fully reversible.
 ```
 
 要点：中文在前（覆盖中文检索与 AI 摘要），英文在后（覆盖英文检索与 GitHub 自身分类），包含三个具体事实（词典条数、零请求、可逆）以便被引用。
 
-> 口径维护：上面的条数按复核时的 `npm run check` 实测值（2378 条词条 / 78 条规则）书写。**GitHub 仓库 About 是线上人工设置，改仓库文档不会同步生效**，需在仓库页 About 区手动更新；本次未更新，已登记为 `docs/tasks.md` §4 的待办「GitHub 仓库 About 需人工更新为 2378 条词条 / 78 规则」。
+> 口径维护：上面的条数按复核时的 `npm run check` 实测值（2388 条词条 / 78 条规则）书写。**GitHub 仓库 About 是线上人工设置，改仓库文档不会同步生效**，需在仓库页 About 区手动更新；本次未更新，已登记为 `docs/tasks.md` §4 的待办「GitHub 仓库 About 需人工更新为 2388 条词条 / 78 规则」。
 
 ### 4.3 Topics（选择 15 个）
 
@@ -216,7 +216,7 @@ file docs/assets/social-preview.png   # macOS/Linux
 | 指标 | 优化前 | 优化后 | 采集日期 |
 |---|---|---|---|
 | 页面 title | 纯英文描述 | 中英双语描述（`GitHub - sutchan/Vercel-CN: 把 vercel.com 界面… · GitHub`） | 2026-12-07 |
-| About 描述 | 纯英文 | 中英双语，中文关键词前置（2026-12-07 快照为「中文翻译 / 油猴脚本 / 1529 条离线词典」） | 2026-12-07（其中 1529 条的口径已按 0.45.19 复核关闭，后续随版本人工核对；2026-12-26 复核时线上数值仍待人工更新为 2378 条词条 / 78 条规则，见 `docs/tasks.md` §4 待办） |
+| About 描述 | 纯英文 | 中英双语，中文关键词前置（2026-12-07 快照为「中文翻译 / 油猴脚本 / 1529 条离线词典」） | 2026-12-07（其中 1529 条的口径已按 0.45.19 复核关闭，后续随版本人工核对；2026-12-26 复核时线上数值仍待人工更新为 2388 条词条 / 78 条规则，见 `docs/tasks.md` §4 待办） |
 | Topics 数量 | 0 | 15 | 2026-12-07 |
 | Website 字段 | 空 | https://sutchan.github.io/Vercel-CN/ | 2026-12-07 |
 | Social preview | 默认 | 自制 1280×640 卡片（Settings 预览已生效） | 2026-12-07 |

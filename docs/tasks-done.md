@@ -647,3 +647,10 @@
 - [x] 社区与对外文件同步：`.github/CONTRIBUTING.md` 统一项目全名、文档表补 `docs/README.md`、动态规则模块补 `patterns-domain.js` / `patterns-activity.js`、用例改 `samples-*.mjs`、槽位表述区分产物派生与人工同步；`.github/PULL_REQUEST_TEMPLATE.md` 自检补 `version:check`、`check:landing`、术语表与发布流程同步项；`.github/SECURITY.md` 支持范围注明当前 0.45.27 及「随发布人工核对」
 - [x] 台账与变更日志：`docs/tasks.md` §4 登记「GitHub 仓库 About 需人工更新为 2378 条词条 / 78 条规则」待办，§2 / §3 汇总更新至 `T-01 ~ T-161`；`docs/CHANGELOG.md` 在 `[Unreleased]` 末尾追加本次文档治理小节，历史 `## [X.Y.Z]` 小节未改
 - [x] 门禁：`check`（2378 词条 / 78 规则，新增 25 条术语规则在既有词典上零误伤）、`version:check`（13 槽位一致）、`test:dom`、`check:landing`、`build` 全绿；纯文档治理，版本保持 0.45.27，未改动 `dist/` 与 `site/`；按用户选择仅本地提交，暂不推送 main、不打标签
+
+## 阶段一百一十九：项目设置通用页补词（v0.45.28，2027-01-01）
+
+- [x] T-162 依据用户登录态截图（`/sut/rust-fancyzones/settings/general`）补齐项目设置通用页漏译：根因是 Vercel 将 `team` / `Chrome extension` / `toolbar in production` / `Vercel Toolbar` / `.vercel.app` / `Pro plan` / `per month` / `Team Settings` 渲染为独立文本节点或内联元素导致整句词条失配，另有 `team-level custom domain suffix` 文案变化与 `project’s` 弯引号变体；因 `project-settings.js` 已 200 行满额，新建 `src/dict/project-general.js`（第 46 个词典子模块、第 43 个业务域模块）承接 10 条简繁词条（`Default (controlled at the` / `level)`、工具栏提示长句合并片段、`Learn more about the`、自定义域名后缀标题 / 说明合并句 / 优先说明、`for $100`、`Improve models with this project’s data`、`Disabled globally at Team level. To manage, open`），旧词条保留兼容旧页面
+- [x] `scripts/modules.mjs` 在 `dict/project-settings` 后登记 `dict/project-general`；`scripts/samples-project-general.mjs` 新增 20 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
+- [x] 版本与全链路同步：`VERSION` 0.45.27 → 0.45.28，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README、`llms.txt`、`CITATION.cff`、两落地页与 `docs/tasks.md` 槽位同步为 2388 条 / 78 规则 / 46 子模块，`docs/CHANGELOG.md` 补 0.45.28 小节，`docs/项目规范.md` 升 V1.58（目录树补 `project-general.js` 与 `samples-project-general.mjs`）
+- [x] 门禁：`check`（2388 词条 / 78 规则）、`version:check`、`test:dom`、`check:landing`、`build`、`build:site` 全绿

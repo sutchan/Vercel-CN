@@ -33,6 +33,12 @@
 - `docs/tasks.md` §4 登记「GitHub 仓库 About 需人工更新为 2378 条词条 / 78 条规则」待办；T-161 已归档至 `docs/tasks-done.md` 阶段一百一十八
 - 纯文档治理与术语门禁扩展，词条 / 界面 / 产物无变化，版本保持 0.45.27
 
+## [0.45.28] - 2027-01-01
+
+- 依据用户登录态截图（`/sut/rust-fancyzones/settings/general`）补齐项目设置通用页漏译：根因是 Vercel 将 `team`、`Chrome extension`、`toolbar in production`、`Vercel Toolbar`、`.vercel.app`、`Pro plan`、`per month`、`Team Settings` 渲染为独立文本节点或内联元素，导致 `nav.js` / `project-settings.js` 的整句词条失配；另有 `team-level custom domain suffix` 文案变化与 `project’s` 弯引号变体。因 `project-settings.js` 已 200 行满额，新建 `src/dict/project-general.js`（第 46 个词典子模块、第 43 个业务域模块）承接 10 条简繁词条：工具栏下拉拆分片段、工具栏提示长句合并片段、`Learn more about the`、自定义域名后缀标题 / 说明合并句 / 优先说明、`for $100`、弯引号开关标签与团队层级禁用前缀；旧词条保留以兼容旧页面
+- `scripts/modules.mjs` 在 `dict/project-settings` 后登记 `dict/project-general`；`scripts/samples-project-general.mjs` 新增 20 条简中 / 繁中回归用例并接入 `scripts/samples.mjs`
+- 全链路版本与计数同步：`VERSION` 0.45.27 → 0.45.28，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/tasks.md` 槽位同步为 2388 条 / 78 规则 / 46 个词典子模块；`docs/项目规范.md` 升 V1.58（目录树补 `project-general.js` 与 `samples-project-general.mjs`）
+
 ## [0.45.27] - 2026-12-26
 
 - 首轮公开页词典覆盖率回补（T-160）：依据 `npm run coverage` 与 `npm run collect -- --public` 的公开页抓取取证，按规范 §9「公开页面抓取」口径过滤价格 / 日期 / 品牌专有名词 / 代码资源名 / 人名 / 链接拆分残片，从 522 条可译候选中按页面分组补入 359 条简繁词条；新建 `src/dict/coverage-pricing-1.js`、`coverage-pricing-2.js`、`coverage-home.js`、`coverage-security.js`、`coverage-integrations.js`、`coverage-docs.js`、`coverage-enterprise.js`（第 39~45 个词典子模块、均为业务域模块）；`Loading status...` 繁中统一为既有「正在載入狀態…」口径
