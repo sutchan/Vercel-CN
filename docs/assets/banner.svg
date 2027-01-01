@@ -15,10 +15,10 @@
     </pattern>
     <style>
       .vcTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:70px;font-weight:700;fill:#F8FAFC;letter-spacing:0.5px}
-      .vcSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:26px;font-weight:500;fill:#CBD5E1}
-      .vcTag{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:22px;fill:#94A3B8;letter-spacing:0.3px}
-      .vcPill{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:18px;font-weight:700;fill:#0F172A}
-      .vcMark{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;fill:#94A3B8;letter-spacing:1px}
+      .vcSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:30px;font-weight:500;fill:#CBD5E1}
+      .vcTag{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:26px;fill:#94A3B8;letter-spacing:0.3px}
+      .vcPill{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:22px;font-weight:700;fill:#0F172A}
+      .vcMark{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px;fill:#94A3B8;letter-spacing:1px}
     </style>
   </defs>
 

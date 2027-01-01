@@ -2,9 +2,9 @@
   <defs>
     <style>
       .fbTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:34px;font-weight:700;fill:#F8FAFC}
-      .fbSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:19px;font-weight:500;fill:#E2E8F0}
+      .fbSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:23px;font-weight:500;fill:#E2E8F0}
       .fbDarkTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:34px;font-weight:700;fill:#0F172A}
-      .fbDarkSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:19px;font-weight:600;fill:#0F172A}
+      .fbDarkSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:23px;font-weight:600;fill:#0F172A}
     </style>
   </defs>
 

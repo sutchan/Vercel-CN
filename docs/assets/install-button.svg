@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 108" width="680" height="108" role="img" aria-label="一键安装 vercel-cn.user.js">
   <defs>
     <style>
-      .btnTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:44px;font-weight:700;fill:#0F172A;letter-spacing:-0.3px}
+      .btnTitle{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:40px;font-weight:700;fill:#0F172A;letter-spacing:-0.3px}
       .btnSub{font-family:Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:22px;font-weight:600;fill:#0F172A}
     </style>
   </defs>
