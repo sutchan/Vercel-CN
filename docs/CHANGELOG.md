@@ -635,6 +635,8 @@ Speed Insights 接入引导页：
 
 ### 变更
 
+- 渠道巡检（T-174）：`check:channels -- --ci` 对「GitHub 已发同版本、GreasyFork 仅落后」按 24 h 镜像宽限放行（只挂 `::warning::`），超时才判失败，并给出手动同步出口；`channels.yml` 把放行时的 `⚠` 也挂成注释。起因是 v0.47.3 发布后 `channels` 变红，唯一差异为 `GreasyFork 版本号 0.47.2 ≠ 本地 0.47.3`。
+
 - `scanner` 拆出 `scanner-attrs.js`（属性翻译通道）；新增 `scripts/modules.mjs` 作为 build / check 共用的模块清单单一来源
 - 门禁补强：`check` 校验源文件 ≤ 200 行、`dist @version` 与 `package.json` 一致
 - 新增 `scripts/dom-test.mjs`（jsdom）DOM 回归：动态重译 / 还原 / 语言切换

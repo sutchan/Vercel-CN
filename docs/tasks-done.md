@@ -755,3 +755,11 @@
 - [x] 阈值刻意留两个数量级余量（冷 ≤ 6000 ms、热 ≤ 1500 ms）：只拦算法退化到 O(n²) 这类量级问题，不做毫秒级门禁，避免 CI 机器差异随机红
 - [x] 接入：`check.yml` 在 `check:landing` 之后加 `npm run perf`；规范 §9 第 9 条与 §10.3 的 CI 顺序、README 开发命令同步；CHANGELOG `[Unreleased]` 记录
 - [x] 范围：只动治理脚本、workflow 与文档，版本保持 0.47.3；`check` / `version:check` / `test:dom` / `check:landing` / `perf` 全绿
+
+## 阶段一百三十一：渠道巡检的「镜像滞后」宽限（不升版，T-174，2027-01-02）
+
+- [x] 首次真正吃到自建门禁的报警：`3abeff6`（T-173）后 `channels` 判 failure，注解只有一条实质结论 `✗ GreasyFork 版本号 0.47.2 ≠ 本地 0.47.3`——GitHub 已发 v0.47.3，GreasyFork 自动同步还没轮到
+- [x] 定位：这不是缺陷而是镜像同步周期；但门禁把它当硬失败，会让 main 在每次发布后红 1 天，报警就失去信噪比
+- [x] 改：`--ci` 增「镜像宽限」分支——GitHub 已与本地同版本、唯一差异是 GreasyFork 版本落后、且 release 发布不足 24 h（`FORK_GRACE_HOURS`）→ exit 0 + `⚠`；超 24 h → exit 1 并给出手动同步出口（GreasyFork「更新设置并立即同步」/ 上传产物）
+- [x] `channels.yml` 把 exit 0 情形下的 `⚠` 也挂 `::warning::`，避免「绿了但没人看」；人工本机跑不带 `--ci` 仍严格比对
+- [x] 文档：规范升 V1.69、`docs/发布流程.md` 新增 §5.3、CHANGELOG `[Unreleased]`；`node --check` 与 `--self-test`（7 组）通过，实际行为由下一次 `channels` 运行（当前正好处于宽限窗口内）验证

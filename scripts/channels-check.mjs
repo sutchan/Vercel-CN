@@ -12,7 +12,8 @@
  * 退出码：0 一致｜1 不一致（需发版或补同步）｜2 网络不可达（无法判定，别当成一致）
  *
  * `--ci` 供 `.github/workflows/channels.yml` 每日巡检使用：本地版本领先两个渠道属「已提交未发布」的正常中间态
- * （先改 VERSION 提交、后打标签），此时只告警不判失败；两个渠道都跟上后仍不一致才判失败。
+ * （先改 VERSION 提交、后打标签），此时只告警不判失败；GitHub 已发同一版本、只有 GreasyFork 落后且发布不足
+ * FORK_GRACE_HOURS（24 h）时也按「镜像同步周期」告警放行；两个渠道都跟上后仍不一致才判失败。
  * 手动执行仍是不带 --ci 的严格比对，供发布后验证与日常巡检，见 docs/发布流程.md §4.E。
  */
 import { readFile } from 'node:fs/promises';
@@ -25,6 +26,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'sutchan/Vercel-CN';
 const SCRIPT_ID = '610969';
 const ASSET = 'vercel-cn.user.js';
+// GreasyFork 靠「源代码同步」周期性拉取 raw main，发布后短时间版本滞后属正常；超过该宽限才算真该人工同步
+const FORK_GRACE_HOURS = 24;
 const FORK_UPDATE_URL = `https://update.greasyfork.org/scripts/${SCRIPT_ID}/Vercel%20%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91.user.js`;
 const SELF = fileURLToPath(import.meta.url);
 
@@ -272,6 +275,27 @@ async function main() {
       console.log(`⚠ 本地 v${version} 领先 GitHub v${pad(ghTag)} / GreasyFork v${pad(gfVersion)}：已提交未发布，本次不判失败`);
       console.log('  发布后重跑 npm run check:channels 做严格比对（见 docs/发布流程.md §4.E）');
       process.exit(0);
+    }
+    // GitHub 已发同一版本、只有 GreasyFork 落后：镜像靠「源代码同步」周期性拉取，发布后短时间滞后属正常
+    const forkLagOnly =
+      ghTag === version &&
+      cmpVersion(gfVersion, version) < 0 &&
+      problems.length === 1 &&
+      problems[0].startsWith('GreasyFork 版本号');
+    if (forkLagOnly) {
+      const publishedAt = Date.parse(release.published_at || release.created_at || '');
+      const hours = Number.isFinite(publishedAt) ? (Date.now() - publishedAt) / 36e5 : Infinity;
+      printTable();
+      if (hours <= FORK_GRACE_HOURS) {
+        console.log(
+          `⚠ GreasyFork 仍为 v${pad(gfVersion)}：GitHub 已于 ${hours.toFixed(1)} h 前发布 v${version}，` +
+            `镜像宽限 ${FORK_GRACE_HOURS} h 内不判失败（自动同步周期）`
+        );
+        process.exit(0);
+      }
+      console.error(`✗ GreasyFork 仍为 v${pad(gfVersion)}：GitHub 发布 v${version} 已 ${hours.toFixed(1)} h，超出 ${FORK_GRACE_HOURS} h 宽限`);
+      console.error('  到 GreasyFork 脚本页手动「更新设置并立即同步」，或按 docs/发布流程.md §5.2 上传产物');
+      process.exit(1);
     }
     if (!problems.length) {
       printTable();

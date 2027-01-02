@@ -30,6 +30,13 @@ jobs:
           code=$?
           set -e
           echo "$out"
+          if [ "$code" = "0" ]; then
+            # 放行但仍有告警（已提交未发布 / GreasyFork 镜像宽限）时也挂成注释，免得「绿了但没人看」
+            printf '%s\n' "$out" | grep '⚠' | head -2 | while IFS= read -r line; do
+              echo "::warning::${line}"
+            done
+            exit 0
+          fi
           if [ "$code" = "2" ]; then
             reason=$(printf '%s\n' "$out" | grep -m1 '✗ 渠道查询失败' | cut -c1-200)
             echo "::warning::exit 2，本次无法判定一致性（不判失败）：${reason:-原因未识别}"
