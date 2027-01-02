@@ -30,5 +30,11 @@
       'zh-CN': '$$$1/月',
       'zh-TW': '$$$1/月',
     },
+    // Analytics 文档：`$20 trial credit`，金额随套餐调整
+    {
+      test: /^\$([\d.,]+) trial credit$/,
+      'zh-CN': '$$$1 试用额度',
+      'zh-TW': '$$$1 試用額度',
+    },
   ]);
 })((window.VercelCN = window.VercelCN || {}));

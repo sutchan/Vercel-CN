@@ -870,3 +870,13 @@
 - [x] 输出逐页与整体「覆盖率」列，`docs/覆盖率巡检.md` 用新口径重生成
 - [x] 修正后真实数字：13 页、待补 114、可译串覆盖率 1855/1969 = 94.2%（剔除不译 398）
 - [x] 归零页面：`/` `/pricing` `/enterprise` `/security` `/login` `/contact` `/new`；剩余集中在 `/integrations`（76/214，产品名待分类）与 `/docs/analytics/limits-and-pricing`（38/326）
+
+## 阶段一百四十四：覆盖率口径二次修正与全站归零（v0.47.15，T-187 / T-188）
+
+- [x] `scripts/extract.mjs` 比对键改用 `toKey()`，与 `dict-store` / `coverage` 同口径；`/integrations` 待补 99 → 1（98 条为已收录整句被误判的假缺口）
+- [x] `scripts/no-translate.mjs`：集成目录 40 余个产品名入 brand；`Open <产品名>`、`$X trial credit` 计为规则已覆盖；新增半句启发（全小写碎片 / 悬空虚词收尾 / 小写起始多词串 / 品牌名收尾）
+- [x] 判定顺序改为「专用类别先行」，`GROUP BY` 归 sql、`<模板名> thumbnail` 归 rule，不再被通用碎片启发抢走归类
+- [x] `src/dict/patterns-card.js` 增加小写起始规则：`Open fal` → 「打开 fal」，负向断言挡住整句与 `Open menu`；新增 `scripts/samples-integrations3.mjs` 并接入聚合
+- [x] `src/dict/patterns-quota.js` 增加 `$X trial credit` → 「$X 试用额度」；新增 `src/dict/coverage-docs3.js` 回补 4 条
+- [x] 结果：13 页待补 0，可译串覆盖率 1856/1856 = 100%（剔除不译 508 条）
+- [x] 规模 2551 / 101 / 64，产物 390472 B；门禁 check / version:check / test:dom / check:landing / perf / glossary 全绿

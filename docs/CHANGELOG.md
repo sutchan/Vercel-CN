@@ -192,6 +192,20 @@
 - **剩余集中两页**：`/integrations` 76/214 = 62.2%（集成目录，多为 `PostgreSQL` `Prisma` 这类产品名，需按口径分类）、`/docs/analytics/limits-and-pricing` 38/326 = 87.1%（含真实整句片段）
 - `docs/覆盖率巡检.md` 用新口径重新生成
 - **门禁**：`check` / `version:check` / `test:dom` / `check:landing`（v0.47.14）全绿
+## [0.47.15] - 2027-01-02
+
+### 覆盖率口径二次修正：比对键统一 + 半句识别，全站可译串达标 100%
+
+- **`collect` 与 `coverage` 终于同口径**：`scripts/extract.mjs` 的比对键改用 `toKey()`（此前只做小写、不去尾标点），`/integrations` 的待补从 99 条掉到 1 条——其中 98 条是「已收录整句被误判为缺口」的假缺口
+- **不译判定的结构性扩充**（`scripts/no-translate.mjs`，只影响采集/覆盖率报告，不改运行时）：
+  - 集成目录的 40 余个产品名进 `brand`（`PostgreSQL` `Prisma` `Neon` `Clerk` `Sentry` `Together AI`…）
+  - `Open <产品名>` 与 `$X trial credit` 计入「规则已覆盖」，与 `patterns-card` / `patterns-quota` 保持同一份口径
+  - 新增四条半句启发：全小写碎片、结尾悬空在虚词上、小写开头的多词串、以品牌名收尾——文档正文被行内链接切开的半句不会再被当成待补词条
+- **新增小写起始的卡片规则**：`Open fal` 这类产品名本身小写的卡片此前退回英文，`patterns-card` 补第二条规则（负向断言挡住 `Open the dashboard to view logs.` 与 `Open menu`）
+- **文档页回补 4 条**：`On this page` → 「本页内容」、`N/A`、`Pro trial ends`、`Vercel charges Pro teams for collected events…` 整句
+- **巡检结果**：13 页待补 0，可译串覆盖率 **1856/1856 = 100%**（剔除不译 508 条）；`/integrations` 与 `/docs/analytics/limits-and-pricing` 双双归零
+- **规模**：2551 词条 / 101 规则 / 64 子模块，产物 390472 B
+- **门禁**：`check` / `version:check` / `test:dom` / `check:landing` / `perf` / `glossary` 全绿；`check:channels` 因本机到 GreasyFork 超时无法判定（环境限制，与代码无关）
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

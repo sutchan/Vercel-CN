@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.14
+// @version      0.47.15
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -4121,6 +4121,11 @@
       'zh-CN': '打开 $1',
       'zh-TW': '開啟 $1',
     },
+    {
+      test: /^Open (?!the\b|a\b|an\b|menu\b|this\b|your\b)([a-z][\w .+-]{1,39})$/,
+      'zh-CN': '打开 $1',
+      'zh-TW': '開啟 $1',
+    },
   ]);
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
@@ -4150,6 +4155,11 @@
       test: /^\$([\d.,]+)\/mo$/,
       'zh-CN': '$$$1/月',
       'zh-TW': '$$$1/月',
+    },
+    {
+      test: /^\$([\d.,]+) trial credit$/,
+      'zh-CN': '$$$1 试用额度',
+      'zh-TW': '$$$1 試用額度',
     },
   ]);
 })((window.VercelCN = window.VercelCN || {}));
@@ -5022,6 +5032,18 @@
     'Protect routes from sophisticated bots without a CAPTCHA.': {
       'zh-CN': '无需 CAPTCHA 即可防止高级机器人攻击路由。',
       'zh-TW': '無需 CAPTCHA 即可防止進階機器人攻擊路由。',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'On this page': { 'zh-CN': '本页内容', 'zh-TW': '本頁內容' },
+    'N/A': { 'zh-CN': '不适用', 'zh-TW': '不適用' },
+    'Pro trial ends': { 'zh-CN': 'Pro 试用结束', 'zh-TW': 'Pro 試用結束' },
+    'Vercel charges Pro teams for collected events based on usage, subject to the Pro monthly usage credit.': {
+      'zh-CN': 'Vercel 按用量向 Pro 团队收取已采集事件的费用，并计入 Pro 的每月用量额度。',
+      'zh-TW': 'Vercel 按用量向 Pro 團隊收取已採集事件的費用，並計入 Pro 的每月用量額度。',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

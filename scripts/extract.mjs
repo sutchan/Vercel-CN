@@ -7,6 +7,7 @@
  * 提取结果供采集工具与词典已有词条比对，候选仍需人工取证后入词典。
  */
 import { JSDOM } from 'jsdom';
+import { toKey } from './text-key.mjs';
 
 const SKIP_TAGS = new Set([
   'script', 'style', 'noscript', 'template', 'textarea', 'input', 'select',
@@ -84,7 +85,9 @@ function collectible(raw) {
 
 function addCandidate(map, text, attr) {
   if (!collectible(text)) return;
-  const key = normalize(text).toLowerCase();
+  // 比对键必须与 dict-store 同口径（小写 + 折叠空白 + 去尾标点），
+  // 否则页面上的 `companies on Vercel.` 与词典键 `companies on Vercel` 永远对不上
+  const key = toKey(normalize(text));
   const entry = map.get(key) || { text: normalize(text), attrs: [] };
   if (attr && !entry.attrs.includes(attr)) entry.attrs.push(attr);
   map.set(key, entry);

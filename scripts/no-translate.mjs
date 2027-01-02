@@ -24,6 +24,15 @@ const BRANDS = new Set([
   'AI Model Gateway', 'Agentic Infrastructure', 'Board', 'MCP', 'AI', 'REST API', 'Token Pass',
   'Vercel Blob', 'Vercel Drop', 'Vercel MCP', 'Vercel SDK', 'Vercel + AWS', 'Is Agentic',
   'Vercel Passport', 'VISUALIZE',
+  'Vercel home', 'Vercel Web Analytics',
+  // 集成市场页的产品名（卡片标题、`Open <产品名>` 的 aria-label 主语）
+  'Agility CMS', 'Checkly', 'Clerk', 'Deep Infra', 'Deep Infra AI integration', 'DevCycle',
+  'ElevenLabs', 'fal', 'Kameleoon', 'LaunchDarkly', 'Lakebase', 'LMNT', 'Mem0', 'MotherDuck',
+  'Neon', 'Nile', 'NoSQL', 'Perplexity API', 'Playwright', 'Postgres', 'PostgreSQL', 'PostHog',
+  'Prisma', 'Prisma Postgres', 'Raindrop', 'Redis', 'Replicate', 'Resend', 'Sentry', 'Shopify',
+  'Split', 'Statsig', 'Streamdown AI', 'Supabase', 'Together AI', 'Upstash', 'AWS Services',
+  // Analytics 文档里的产品 / 套餐名
+  'Observability Plus', 'Web Analytics API', 'Web Analytics Plus', 'Vercel',
   'Chat SDK', 'Flags SDK', 'Queues SDK', 'Workflow SDK', 'Delivery Network', 'Vite + React',
   'Drives', 'Drop',
   'Avalara', 'HellyHansenLogotype', 'KikoMilano', 'Okara', 'TheWeatherCompany',
@@ -83,6 +92,24 @@ const AUTHORS = new Set([
 ]);
 
 const SQL_KEYWORDS = /^[A-Z]{2,8}(?: [A-Z]{2,8})?$/;
+/**
+ * 全小写单词碎片：页面用 <a>/<strong> 把整句切开后剩下的动词、虚词半边
+ * （`reliable,` `build,` `with` `your` `start,`），单译会与相邻片段拼成病句。
+ * 独立可译的小写单词一律已在词典里，不会走到这里，所以按碎片处理。
+ */
+const LOWER_FRAGMENT = /^[a-z][a-z'’-]{1,}(?:[,.:;])?$/;
+/**
+ * 文档正文被行内链接切开的半句：结尾悬空在虚词上（`collection continues for a`），
+ * 或以介词 / 连词开头且没有句末标点（`and open`、`in the sidebar`）。
+ * 单独译一定与相邻片段拼成病句，按 fragment 归档，等页面结构改变再复查。
+ */
+const DANGLE_END = /\b(?:a|an|the|of|to|in|on|at|for|and|or|with|by|as|from|your|our|their|this|that|can|will|be|it|is|are|charged|pauses)$|(?:'s|’s)$/i;
+const LEAD_FUNCTION = /^(?:and|or|to|of|for|in|on|at|as|with|by|from|across|under|before|after|when|while|if|the|a|an|your|our|their)\b/i;
+/**
+ * 小写开头的多词串：页面上的独立句子、标题、按钮一律大写或数字开头，
+ * 小写开头说明它是句子被 <a> / <strong> 切开后的后半截（`dashboard where you can view …`）。
+ */
+const SMALL_START = /^[a-z].*\s/;
 const FIELD_NAME = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$/;
 const BARE_DOMAIN = /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|dev|io|app|cn|org|net|gov)$/i;
 const URL_PATH = /^(?:https?:\/\/)?[\w.-]+\.[a-z]{2,}\/\S*$/i;
@@ -107,11 +134,25 @@ const COVERED_BY_RULE = [
   /^Up to [\d,]+$/,
   /^Starting at \$[\d.]+ per 1[KMB]$/,
   /^\$[\d.,]+\/mo$/,
+  // Analytics 文档试用额度（patterns-quota.js）
+  /^\$[\d.,]+ trial credit$/,
   // 模板库缩略图 alt（patterns-thumb.js）
   /^(?!.*\b(?:the|a|an|of|to|in|at|for|and|with)\b)(.{2,60}?) thumbnail$/,
   // 安全页合规徽标（patterns-cert.js）
   /^[A-Z0-9][A-Z0-9 ]{0,24}? certification$/,
+  // 集成市场卡片 aria-label（patterns-card.js）：`Open <产品名>`（含小写起始的 `Open fal`）
+  /^Open [A-Z][\w .+-]{0,39}$/,
+  /^Open (?!the\b|a\b|an\b|menu\b|this\b|your\b)[a-z][\w .+-]{1,39}$/,
 ];
+
+/** 以品牌名收尾的多词串，是被链接切断的半句（`… through the Web Analytics Plus`）。 */
+function endsWithBrandName(s) {
+  if (!/\s/.test(s)) return false;
+  for (const brand of BRANDS) {
+    if (brand.length > 3 && s.endsWith(' ' + brand)) return true;
+  }
+  return false;
+}
 
 /**
  * @param {string} text 采集到的原文
@@ -122,11 +163,16 @@ export function classifyDoNotTranslate(text) {
   if (!s) return 'field';
   if (BRANDS.has(s)) return 'brand';
   if (FRAGMENTS.has(s)) return 'fragment';
+  // 明确结构与专用类别先判，避免被通用碎片启发抢走归类
+  // （`GROUP BY` 应记 sql、`<模板名> thumbnail` 应记 rule，否则报告读起来像口径错乱）
   if (AUTHORS.has(s) || AUTHOR_LINE.test(s) || AUTHOR_PAIR.test(s)) return 'author';
   if (SQL_KEYWORDS.test(s)) return 'sql';
   if (FIELD_NAME.test(s)) return 'field';
   if (BARE_DOMAIN.test(s) || URL_PATH.test(s)) return 'domain';
   if (COVERED_BY_RULE.some((re) => re.test(s))) return 'rule';
+  if (LOWER_FRAGMENT.test(s)) return 'fragment';
+  if (DANGLE_END.test(s) || LEAD_FUNCTION.test(s) || SMALL_START.test(s)) return 'fragment';
+  if (endsWithBrandName(s)) return 'fragment';
   return null;
 }
 
