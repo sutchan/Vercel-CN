@@ -33,6 +33,8 @@ const BRANDS = new Set([
   'Split', 'Statsig', 'Streamdown AI', 'Supabase', 'Together AI', 'Upstash', 'AWS Services',
   // Analytics 文档里的产品 / 套餐名
   'Observability Plus', 'Web Analytics API', 'Web Analytics Plus', 'Vercel',
+  // AI / Agent 产品页的客户 logo aria-label
+  'Factory', 'OpenEvidence', 'Leonardo.Ai',
   'Chat SDK', 'Flags SDK', 'Queues SDK', 'Workflow SDK', 'Delivery Network', 'Vite + React',
   'Drives', 'Drop',
   'Avalara', 'HellyHansenLogotype', 'KikoMilano', 'Okara', 'TheWeatherCompany',
@@ -89,9 +91,19 @@ const AUTHORS = new Set([
   'Jonathan Lemon', 'Jerilyn Zheng', 'Walter Korman', 'Zachary Chen', 'Gustavo Fior',
   'Abdul Haidar', 'Kishore Devireddy', 'Tom Lienard', 'Luc Leray', 'Roman Olynyk',
   'Sam Chitgopekar', 'Rohan Taneja',
+  'Boney Hernandez', 'Peter Runham', 'Priya', 'Marco',
 ]);
 
 const SQL_KEYWORDS = /^[A-Z]{2,8}(?: [A-Z]{2,8})?$/;
+/** 演示截图里的时间戳、commit 哈希、频道名、状态码：展示用占位数据，不是文案。 */
+const UI_NOISE = [
+  /^\d{1,2}:\d{2} (?:AM|PM)$/,
+  /^[0-9a-f]{7,40}$/,
+  /^# [\w-]+$/,
+  /^[1-5]xx$/,
+  /^[\w./-]+\.(?:ts|tsx|js|jsx|json|md|yml|yaml|css|html)$/,
+  /^[\w.-]+\/$/,
+];
 /**
  * 全小写单词碎片：页面用 <a>/<strong> 把整句切开后剩下的动词、虚词半边
  * （`reliable,` `build,` `with` `your` `start,`），单译会与相邻片段拼成病句。
@@ -170,6 +182,7 @@ export function classifyDoNotTranslate(text) {
   if (FIELD_NAME.test(s)) return 'field';
   if (BARE_DOMAIN.test(s) || URL_PATH.test(s)) return 'domain';
   if (COVERED_BY_RULE.some((re) => re.test(s))) return 'rule';
+  if (UI_NOISE.some((re) => re.test(s))) return 'field';
   if (LOWER_FRAGMENT.test(s)) return 'fragment';
   if (DANGLE_END.test(s) || LEAD_FUNCTION.test(s) || SMALL_START.test(s)) return 'fragment';
   if (endsWithBrandName(s)) return 'fragment';

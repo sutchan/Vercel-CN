@@ -880,3 +880,12 @@
 - [x] `src/dict/patterns-quota.js` 增加 `$X trial credit` → 「$X 试用额度」；新增 `src/dict/coverage-docs3.js` 回补 4 条
 - [x] 结果：13 页待补 0，可译串覆盖率 1856/1856 = 100%（剔除不译 508 条）
 - [x] 规模 2551 / 101 / 64，产物 390472 B；门禁 check / version:check / test:dom / check:landing / perf / glossary 全绿
+
+## 阶段一百四十五：公开页扩容与营销页补词（v0.47.16，T-189）
+
+- [x] `scripts/urls.mjs` 新增 12 个实测 200 的公开页，巡检面从 13 页扩到 25 页
+- [x] 新增 `dict/coverage-ai.js`（53 条）、`dict/coverage-agent2.js`（73 条）、`dict/coverage-agent3.js`（弯引号变体），均登记 `scripts/modules.mjs`
+- [x] `scripts/no-translate.mjs` 新增演示噪声判定（时间戳 / commit 哈希 / 频道名 / 状态码 / 文件名 / 目录）与客户 logo 品牌
+- [x] `/ai`、`/agent` 两页待补归零；新增 `scripts/samples-ai.mjs` 并接入聚合，覆盖营销页文案与小写 `Open <产品名>` 规则
+- [x] 规模 2685 / 101 / 67（58 业务域 + 9 动态规则），产物 414203 B
+- [x] 门禁 check / version:check / test:dom / check:landing / perf / glossary 全绿

@@ -29,6 +29,19 @@ const SITE_URLS = [
   { group: 'public', path: '/login', title: '登录', auth: false, scope: 'dict/site' },
   { group: 'public', path: '/signup', title: '注册', auth: false, scope: 'dict/site' },
   { group: 'public', path: '/contact', title: '联系销售', auth: false, scope: 'dict/longtext' },
+  // 2027-01-02 扩容：营销页与文档子站点，均实测 200 可匿名抓取
+  { group: 'public', path: '/contact/sales', title: '联系销售（表单）', auth: false, scope: 'dict/longtext' },
+  { group: 'public', path: '/customers', title: '客户案例', auth: false, scope: 'dict/site' },
+  { group: 'public', path: '/blog', title: '博客列表', auth: false, scope: 'dict/site' },
+  { group: 'public', path: '/frameworks', title: '框架与模板', auth: false, scope: 'dict/docs' },
+  { group: 'public', path: '/ai', title: 'AI 产品页', auth: false, scope: 'dict/longtext' },
+  { group: 'public', path: '/agent', title: '智能体产品页', auth: false, scope: 'dict/agent' },
+  { group: 'public', path: '/v0', title: 'v0 产品页', auth: false, scope: 'dict/longtext' },
+  { group: 'public', path: '/docs/cli', title: 'CLI 文档', auth: false, scope: 'dict/docs' },
+  { group: 'public', path: '/docs/rest-api', title: 'REST API 文档', auth: false, scope: 'dict/docs' },
+  { group: 'public', path: '/docs/storage', title: '存储文档', auth: false, scope: 'dict/docs' },
+  { group: 'public', path: '/domains', title: '域名产品页', auth: false, scope: 'dict/domain' },
+  { group: 'public', path: '/deployments', title: '部署产品页', auth: false, scope: 'dict/deploy' },
 
   // ── 控制台（登录态，仅清单；路径为占位） ──
   { group: 'console', path: '/dashboard', title: '项目列表', auth: true, scope: 'dict/project' },

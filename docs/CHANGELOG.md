@@ -206,6 +206,19 @@
 - **巡检结果**：13 页待补 0，可译串覆盖率 **1856/1856 = 100%**（剔除不译 508 条）；`/integrations` 与 `/docs/analytics/limits-and-pricing` 双双归零
 - **规模**：2551 词条 / 101 规则 / 64 子模块，产物 390472 B
 - **门禁**：`check` / `version:check` / `test:dom` / `check:landing` / `perf` / `glossary` 全绿；`check:channels` 因本机到 GreasyFork 超时无法判定（环境限制，与代码无关）
+## [0.47.16] - 2027-01-02
+
+### 公开页扩容：巡检从 13 页扩到 25 页，AI / 智能体营销页补词归零
+
+- **`scripts/urls.mjs` 新增 12 个公开页**（均实测 HTTP 200 可匿名抓取）：`/ai` `/agent` `/v0` `/customers` `/blog` `/frameworks` `/docs/cli` `/docs/rest-api` `/docs/storage` `/domains` `/deployments` `/contact/sales`
+- **新增三个词条子模块**：
+  - `dict/coverage-ai.js`：AI 产品页 53 条（首屏标语、四段式能力、场景描述、按钮、无障碍标签、客户证言署名、首屏插画 alt）
+  - `dict/coverage-agent2.js`：智能体产品页 73 条（首屏、能力细节、演示对话、操作按钮、完整 FAQ）
+  - `dict/coverage-agent3.js`：页面用排版弯引号（`I’ll`），直引号键收录后仍会漏，补弯引号变体
+- **`no-translate` 补演示噪声分类**：时间戳（`6:51 PM`）、commit 哈希、频道名（`# eng-alerts`）、状态码（`5xx`）、文件名与目录（`agent.ts` / `schedules/`）、演示人名，以及客户 logo 的 aria-label 品牌
+- **结果**：`/ai` 与 `/agent` 待补全部归零（`/ai` 163 条已收录、`/agent` 177 条）；其余新增页缺口已进入报告，按页分批推进
+- **规模**：2685 词条 / 101 规则 / 67 子模块（58 业务域 + 9 动态规则），产物 414203 B
+- **门禁**：`check` / `version:check` / `test:dom` / `check:landing` / `perf` / `glossary` 全绿
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）
