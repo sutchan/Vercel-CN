@@ -746,3 +746,12 @@
 - [x] 回归：`scripts/dom-test.mjs` 补 3 组断言（空模板提示不含笼统文案、汉字 `byteLen`=3、字节统计边界），汇总行标出「空模板提示 / UTF-8 字节限额」，`test:dom` 通过
 - [x] 文档：README 限额说明补「按 UTF-8 字节计」；CHANGELOG 补 0.47.3；`docs/tasks.md` 记 T-172；规范自定义词典条款同步字节口径
 - [x] 版本与门禁：`VERSION` 0.47.2 → 0.47.3，`version:sync` 派生 package.json / 锁文件，手工同步 README（当前版本 + 事实表）/ `docs/tasks.md` 当前版本 / `CITATION.cff` / `llms.txt` / `docs/index.html`（JSON-LD + 事实表），`build` + `build:site`；`check`（2429 / 78 / 0.47.3）、`version:check`、`test:dom`、`check:landing` 全绿
+
+## 阶段一百三十：性能基线进 CI（不升版，T-173，2027-01-02）
+
+- [x] 判据：词典已 2429 条 / 78 规则 / 47 子模块，但全仓没有任何手段回答「这一轮补词后翻译变慢了吗」——没有基线就没有回归
+- [x] `scripts/perf.mjs`（`npm run perf`）：`vm` 沙箱加载核心模块（不挂 MutationObserver、不用 jsdom），1200 次查询工作集（抽样命中句 : 未命中长句 = 2:1），分别测索引构建 / 冷缓存 / 热缓存，`--json` 出机读结果
+- [x] 实测：冷缓存 39.4 ms（0.033 ms/次，命中 800）、热缓存 30.0 ms（0.025 ms/次）、索引构建约 2 ms → 现有规模下纯翻译链路不是瓶颈，此前的「规则首字符索引」「缓存 LRU」优化已足够
+- [x] 阈值刻意留两个数量级余量（冷 ≤ 6000 ms、热 ≤ 1500 ms）：只拦算法退化到 O(n²) 这类量级问题，不做毫秒级门禁，避免 CI 机器差异随机红
+- [x] 接入：`check.yml` 在 `check:landing` 之后加 `npm run perf`；规范 §9 第 9 条与 §10.3 的 CI 顺序、README 开发命令同步；CHANGELOG `[Unreleased]` 记录
+- [x] 范围：只动治理脚本、workflow 与文档，版本保持 0.47.3；`check` / `version:check` / `test:dom` / `check:landing` / `perf` 全绿

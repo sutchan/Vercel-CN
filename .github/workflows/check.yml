@@ -19,6 +19,8 @@ jobs:
       - run: npm run version:check
       - run: npm run test:dom
       - run: npm run check:landing
+      # 性能基线只用宽松阈值拦量级退化（1200 次查询约 40 ms，阈值 6 s / 1.5 s）
+      - run: npm run perf
       # 渠道比对的版本领先判定只跑自检（不触网）；真实三方比对在 channels.yml 每日巡检
       - run: npm run check:channels -- --self-test
       - run: npm run build

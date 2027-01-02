@@ -239,6 +239,7 @@ npm run build:site     # 静态导出展示页：src/site/ → site/（版本与
 npm run check          # 语法 / 行数 / 跨模块重复 / 术语 / 版本 / 抽样
 npm run test:dom       # jsdom 回归：动态重译、还原、语言切换、面板隔离
 npm test               # check + test:dom
+npm run perf           # 性能基线：1200 次查询的冷/热缓存耗时（宽松阈值，拦量级退化）
 npm run collect        # 按内置 URL 清单采集公开页文案，未收录候选写入 .tmp/collected/
 npm run coverage       # 覆盖率巡检：按页排出待补缺口（含全站通用），报告写 .tmp/coverage/
 npm run check:channels # 三方一致性：本地 VERSION·dist / GitHub latest / GreasyFork 版本与字节

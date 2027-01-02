@@ -16,11 +16,11 @@
 
 ## 2. 当前任务
 
-进行中：0 项；待办：0 项（`T-01 ~ T-172` 均已归档；`T-151` 为历史重号，未单列）。下一轮候选与未立项事项统一在第 4 节按优先级评估，评估后仍不满足立项条件的保持原状态，不虚报完成。
+进行中：0 项；待办：0 项（`T-01 ~ T-173` 均已归档；`T-151` 为历史重号，未单列）。下一轮候选与未立项事项统一在第 4 节按优先级评估，评估后仍不满足立项条件的保持原状态，不虚报完成。
 
 ## 3. 进度汇总
 
-T-01 ~ T-172 均已实施并归档（`T-151` 为历史重号，未单列），累计 2429 词条 / 78 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
+T-01 ~ T-173 均已实施并归档（`T-151` 为历史重号，未单列），累计 2429 词条 / 78 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
 
 | 任务区间 | 版本区间 | 阶段主题 | 收尾规模（词条 / 规则） |
 |---------|---------|---------|----------------------|
@@ -57,6 +57,7 @@ T-01 ~ T-172 均已实施并归档（`T-151` 为历史重号，未单列），�
 | T-158 | 0.45.25 | 沙箱区域页新版文案补词：`product.js` 原「沙箱区域」段迁至 `dict/sandbox-regions.js`（第 37 个词典子模块、第 34 个业务域模块）并补 `Sandboxes can only use ...` / `Follower regions` / `Failover regions ...` 等 8 条简繁词条与链接拆分片段，`scripts/samples-sandbox-regions.mjs` 补 20 条回归用例；全链路版本与计数槽位同步 | 1998 / 78 |
 | T-159 | 0.45.26 | 部署保护页补词：新建 `dict/deployment-protection.js`（第 38 个词典子模块、第 35 个业务域模块）承接 3 处文案新变体与内联链接 / 代码元素拆分片段共 21 条简繁词条，`scripts/samples-deployment-protection.mjs` 补 29 条回归用例；全链路版本与计数槽位同步 | 2019 / 78 |
 | T-160 | 0.45.27 | 首轮公开页词典覆盖率回补：依据 `npm run collect -- --public` 与 `docs/覆盖率巡检.md` 缺口排序，按规范 §9 公开页抓取口径筛选 522 条可译候选，新建 7 个 `coverage-*` 业务域词典子模块（第 39~45 个）补入 359 条简繁词条，`scripts/samples-coverage.mjs` 补 140 条回归用例；全链路版本与计数槽位同步 | 2378 / 78 |
+| T-173 | 不升版（治理） | 性能基线进 CI：新增 `scripts/perf.mjs`（`npm run perf`），`vm` 沙箱加载核心模块并跑 1200 次查询工作集，测索引构建 / 冷缓存 / 热缓存，实测冷 39.4 ms（0.033 ms/次）、热 30.0 ms、索引约 2 ms；阈值冷 ≤ 6000 ms、热 ≤ 1500 ms，只拦量级退化；`check.yml` 增一步，规范 §9 / §10.3 与 README 命令同步 | 2429 / 78 |
 | T-172 | 0.47.3 | 自定义词典限额改按 UTF-8 字节 + 空译模板提示：`src/core/user-dict.js` 的 512 KB 判断由 `String.length`（UTF-16 字符数，中文实际放宽到约 1.5 MB）改为 `TextEncoder` 统计 UTF-8 字节（无该 API 退回字符数），暴露 `userDict.byteLen()`；待补模板（译文本空）导入的报错由「没有可用词条」改为「译文还是空的：先填 zh-CN 或 zh-TW 再导入」；`scripts/dom-test.mjs` 补 3 组断言；全链路版本与计数槽位同步 | 2429 / 78 |
 | T-171 | 0.47.2 | 渠道巡检真跑通（纯工具链治理，不升版）：把 `check:channels` 搬进 CI 后发现 Actions 也被 Cloudflare 挡（`610969.json` HTTP 403，换浏览器 UA 无效），新增 `getText` / `parseUserJs` 在 JSON 被拦时改拉 `update.greasyfork.org` 脚本文本解析 `@version` / `@namespace`；实测结论是 **GreasyFork 版本一直同步**，唯一差异是托管副本 365886 B ≠ 仓库产物 365642 B（+244 B，GreasyFork 改写文件），故字节口径收紧为「统计 JSON 可用时才比」，更新地址路径只比版本与 `namespace`；workflow 在 exit 1 时把差异逐条挂成 `::error::` 注解，`--json` 增 `forkVia`，`--self-test` 增 `parseUserJs` 样例；规范升 V1.67 | 2429 / 78 |
 | T-170 | 0.47.2 | 渠道巡检转无人值守（纯工具链治理，不升版）：`check:channels` 需公网、本机恒 exit 2、`check.yml` 里也没有，等于从未真正执行过；`scripts/channels-check.mjs` 新增 `--ci`（本地版本同时领先两渠道＝已提交未发布只告警，两渠道已跟上却仍不一致或 `namespace` 漂移才判失败）与 `--self-test`（`cmpVersion` 7 组不触网用例），新增 `.github/workflows/channels.yml` 每次推送与每日 09:00 巡检（exit 2 降级告警），`check.yml` 增 `--self-test` 一步；规范升 V1.66，`发布流程.md` §4.E / §5 同步 | 2429 / 78 |
