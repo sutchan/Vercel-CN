@@ -811,3 +811,11 @@
 - [x] **抽样用例抓出模板转义缺陷**：译文写成 `$$1`，`String.replace` 解析为「字面 `$` + 字符 `1`」，金额退化成 `$1`；正确写法 `$$$1`。两条用例（1K / 1M）同时红才暴露，已写进 `dict/patterns-quota.js` 文件头，避免后续规则重复踩
 - [x] 不收：4 类模型名、SDK / 产品名、6 个认证名、文档锚点与纯价格碎片
 - [x] 门禁：`check`（2498 / 82 / 54）、`version:check`、`test:dom`、`check:landing`（v0.47.7）、`glossary` 全绿；产物 378902 B
+
+## 阶段一百三十七：企业方案页与模板库覆盖率回补（v0.47.8，T-180）
+
+- [x] 两页合并一轮发布，避免为 10 来条词条各发一次版：`/enterprise` 58 条候选、`/templates` 48 条候选
+- [x] 新增 `src/dict/coverage-enterprise2.js`（11 条）：企业能力分组 4 条、SLA 1 条、描述片段 4 条、场景句 2 条；客户名 / 产品名 / SQL 关键字 / 示例域名 / 人名全部不收
+- [x] 新增 `src/dict/coverage-templates.js`（4 条整句）与 `src/dict/patterns-thumb.js`（缩略图 alt 规则）
+- [x] **规则边界两次被抽样用例推着改**：① 首版要求首字母大写 → `eve Web Chat thumbnail` 漏掉；② 放开后 `open the thumbnail` 会译成「open the 缩略图」。最终口径「前缀不含 the/a/an/of/to/in/on/at/for/and/with」，两条边界用例（小写名字命中、整句不命中）同时守住
+- [x] 门禁：`check`（2513 / 83 / 57）、`version:check`、`test:dom`、`check:landing`（v0.47.8）、`glossary` 全绿；产物 382007 B

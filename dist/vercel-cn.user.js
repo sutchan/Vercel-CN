@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.7
+// @version      0.47.8
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -4113,6 +4113,16 @@
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
   'use strict';
+  ns.dictionary.add(null, [
+    {
+      test: /^(?!.*\b(?:the|a|an|of|to|in|on|at|for|and|with)\b)(.{2,60}?) thumbnail$/,
+      'zh-CN': '$1 缩略图',
+      'zh-TW': '$1 縮圖',
+    },
+  ]);
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
   ns.dictionary.add({
     'Access & Deployment Security': { 'zh-CN': '访问与部署安全', 'zh-TW': '存取與部署安全' },
     'Active CPU pricing': { 'zh-CN': 'Active CPU 定价', 'zh-TW': 'Active CPU 定價' },
@@ -4972,6 +4982,27 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
+    'Build a Slack knowledge assistant with eve. Connect company sources, get cited answers, save notes, and schedule recurring work.': {
+      'zh-CN': '用 eve 构建 Slack 知识助手：接入公司内部资料、给出带引用的回答、保存笔记并安排周期性任务。',
+      'zh-TW': '用 eve 建置 Slack 知識助理：接入公司內部資料、給出附引用的回答、儲存筆記並安排週期性任務。',
+    },
+    'Build an eve chat app with Next.js, browser-saved conversations, and password access. Add individual accounts when needed.': {
+      'zh-CN': '用 Next.js 构建 eve 聊天应用，对话保存在浏览器本地，并支持密码访问；需要时可再增加独立账号。',
+      'zh-TW': '用 Next.js 建置 eve 聊天應用程式，對話儲存在瀏覽器本機，並支援密碼存取；需要時可再加入獨立帳號。',
+    },
+    'Build an eve coding agent for Slack and GitHub that investigates bugs, edits code in Vercel Sandbox, and opens pull requests.': {
+      'zh-CN': '构建面向 Slack 与 GitHub 的 eve 编码智能体：排查缺陷、在 Vercel Sandbox 中修改代码并提交拉取请求。',
+      'zh-TW': '建置面向 Slack 與 GitHub 的 eve 編碼智慧代理：排查缺陷、在 Vercel Sandbox 中修改程式碼並提出提取請求。',
+    },
+    'Next.js template for building multi-tenant applications with the App Router and Redis.': {
+      'zh-CN': '用 App Router 与 Redis 构建多租户应用的 Next.js 模板。',
+      'zh-TW': '用 App Router 與 Redis 建置多租戶應用程式的 Next.js 範本。',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
     'Access Group': { 'zh-CN': '访问组', 'zh-TW': '存取群組' },
     'Access Vercel engineers for code audits, implementation guidance, and hands-on support when your team needs it most.': {
       'zh-CN': '在团队最需要时，获取 Vercel 工程师的代码审计、实施指导与实操支持。',
@@ -5091,6 +5122,22 @@
       'zh-CN': '三个表单使用 Jev 与 AI SDK 按上下文路由提交内容。',
       'zh-TW': '三個表單使用 Jev 與 AI SDK 依上下文路由提交內容。',
     },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Enterprise Governance': { 'zh-CN': '企业级治理', 'zh-TW': '企業級治理' },
+    'Enterprise Performance': { 'zh-CN': '企业级性能', 'zh-TW': '企業級效能' },
+    'Enterprise Support': { 'zh-CN': '企业级支持', 'zh-TW': '企業級支援' },
+    'Enterprise-grade compliance': { 'zh-CN': '企业级合规', 'zh-TW': '企業級合規' },
+    '24/7/365 SLA response times': { 'zh-CN': '7×24×365 的 SLA 响应时限', 'zh-TW': '7×24×365 的 SLA 回應時限' },
+    'built into every deployment': { 'zh-CN': '内置在每次部署中', 'zh-TW': '內建在每次部署中' },
+    'Enterprise control,': { 'zh-CN': '企业级管控，', 'zh-TW': '企業級控管，' },
+    'guardrails': { 'zh-CN': '护栏', 'zh-TW': '護欄' },
+    'inherited': { 'zh-CN': '继承自', 'zh-TW': '繼承自' },
+    'How can we help?': { 'zh-CN': '我们能帮你什么？', 'zh-TW': '我們能幫你什麼？' },
+    'Software Engineering Manager': { 'zh-CN': '软件工程经理', 'zh-TW': '軟體工程經理' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {

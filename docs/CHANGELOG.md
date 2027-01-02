@@ -118,6 +118,16 @@
 - **不收**：模型名（DeepSeek V4.1 Flash、GLM 5.3 / 5.4、Kimi 3.1、Ergo 1.0）、SDK / 产品名、6 个认证与合规名、文档锚点路径与纯价格碎片（`$5/mo`、`here`、`up to`、`if all spent off-peak or $`）
 - **规模与产物**：2498 条词条 / 82 规则 / 54 子模块（48 业务域 + 6 动态规则），`dist/vercel-cn.user.js` 374851 → 378902 B
 - **版本全链路**：`VERSION` 0.47.6 → 0.47.7，`version:sync` / `build` / `build:site` 重建，README / `llms.txt` / `CITATION.cff` / 两页事实表 / `docs/seo-geo.md` / `docs/tasks.md` 全部对齐
+## [0.47.8] - 2027-01-02
+
+### 企业方案页与模板库覆盖率回补
+
+- **企业方案页（58 条候选）**：新增 `src/dict/coverage-enterprise2.js`（11 条）——企业版能力分组标题（`Enterprise Governance` / `Enterprise Performance` / `Enterprise Support` / `Enterprise-grade compliance`）、`24/7/365 SLA response times`、描述片段（`built into every deployment`、`Enterprise control,`、`guardrails`、`inherited`）、`How can we help?` 与 `Software Engineering Manager`。客户 logo 名、产品名、SQL 关键字与字段名（`GROUP BY` / `SUM` / `WHERE` / `MAX` / `AVG` / `source_path`）、示例域名与真实人名一律不收
+- **模板库（48 条候选）**：其中 42 条是模板名与 `<模板名> thumbnail` 的 alt——模板名是产品名不译，只译后缀。新增 `src/dict/coverage-templates.js`（4 条整句描述：Slack 知识助手、eve 聊天应用、eve 编码智能体、多租户 Next.js 模板）
+- **新增 `src/dict/patterns-thumb.js`**：一条规则覆盖全部缩略图 alt，模板新增时无需再补词条
+- **规则边界被抽样用例逼着收紧**：首版要求「首字母大写」，`eve Web Chat thumbnail`（小写开头）直接漏掉；改成无条件匹配又会把 `open the thumbnail` 译成「open the 缩略图」。最终口径是「前缀不含 the/a/an/of/to/in/on/at/for/and/with」——既能覆盖 `eve …` / `Hume AI - …` 这类名字，也不命中普通句子
+- **规模与产物**：2513 条词条 / 83 规则 / 57 子模块（50 业务域 + 7 动态规则），`dist/vercel-cn.user.js` 378902 → 382007 B
+- **版本全链路**：`VERSION` 0.47.7 → 0.47.8，`version:sync` / `build` / `build:site` 重建，README / `llms.txt` / `CITATION.cff` / 两页事实表 / `docs/seo-geo.md` / `docs/tasks.md` 全部对齐
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

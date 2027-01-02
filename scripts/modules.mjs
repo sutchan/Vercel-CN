@@ -58,6 +58,7 @@ export const MODULES = [
   'dict/patterns-card',
   'dict/patterns-cert',
   'dict/patterns-quota',
+  'dict/patterns-thumb',
   // 公开页覆盖率回补（取证来源：npm run collect -- --public，见 docs/覆盖率巡检.md）
   'dict/coverage-pricing-1',
   'dict/coverage-pricing-2',
@@ -68,7 +69,9 @@ export const MODULES = [
   'dict/coverage-integrations',
   'dict/coverage-docs',
   'dict/coverage-docs2',
+  'dict/coverage-templates',
   'dict/coverage-enterprise',
+  'dict/coverage-enterprise2',
   'dict/coverage-round2',
   'core/translator',
   'scan/scanner',

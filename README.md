@@ -21,7 +21,7 @@
 
 </div>
 
-当前版本 **0.47.7**（词典 2498 条 / 动态规则 82 条 · 54 个词典子模块：48 个业务域 + 6 个动态规则）
+当前版本 **0.47.8**（词典 2513 条 / 动态规则 83 条 · 57 个词典子模块：50 个业务域 + 7 个动态规则）
 
 人工校对的离线界面词典：在 DOM 层精确替换稳定 UI 文案，代码、表单值与用户内容不动，关掉开关即逐字还原。
 
@@ -47,7 +47,7 @@
 
 ## 为什么用它
 
-<p align="center"><img src="docs/assets/feature-blocks.svg" alt="Vercel-cn 三大特性：2498 条离线词典、零网络请求、逐字还原" width="100%"></p>
+<p align="center"><img src="docs/assets/feature-blocks.svg" alt="Vercel-cn 三大特性：2513 条离线词典、零网络请求、逐字还原" width="100%"></p>
 
 - **只翻界面，不动内容**：按钮、菜单、表头、空态说明、设置项说明照译；项目名、提交信息、日志输出、代码块保持原文。
 - **不联网**：`@grant none`，无 `fetch` / `XHR` / WebSocket，页面内容不出浏览器。
@@ -388,12 +388,12 @@ dist/vercel-cn.user.js    构建产物（入库，Release 附件分发）
 | 类型 | Tampermonkey 用户脚本（userscript） |
 | 用途 | 将 vercel.com 与 Vercel 控制台界面实时本地化为简体 / 繁体中文 |
 | 支持语言 | 简体中文（默认）、繁體中文、English |
-| 词典规模 | 2498 条词条 + 82 条动态规则，含 54 个词典子模块 |
+| 词典规模 | 2513 条词条 + 83 条动态规则，含 57 个词典子模块 |
 | 运行方式 | 纯前端 DOM 改写，`@grant none`，无外部依赖、无网络请求 |
 | 是否可逆 | 是，关闭开关或切回 English 即逐字还原 |
 | 安装方式 | Tampermonkey 打开 Release 脚本附件链接，或本地 `npm run build` 后导入 |
 | 许可证 | MIT |
-| 版本 | 0.47.7（见 `VERSION`） |
+| 版本 | 0.47.8（见 `VERSION`） |
 | 维护者 | sutchan |
 | 与 Vercel 关系 | 非官方，无隶属关系，仅做界面中文化 |
 
