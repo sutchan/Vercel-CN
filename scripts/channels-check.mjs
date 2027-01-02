@@ -25,6 +25,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'sutchan/Vercel-CN';
 const SCRIPT_ID = '610969';
 const ASSET = 'vercel-cn.user.js';
+const FORK_UPDATE_URL = `https://update.greasyfork.org/scripts/${SCRIPT_ID}/Vercel%20%E4%B8%AD%E6%96%87%E7%BF%BB%E8%AF%91.user.js`;
 const SELF = fileURLToPath(import.meta.url);
 
 /**
@@ -97,6 +98,54 @@ async function getJson(url, label) {
   }
 }
 
+async function getText(url, label) {
+  let res;
+  try {
+    res = await fetch(url, { headers: { ...UA, Accept: 'text/plain, */*' }, signal: AbortSignal.timeout(30000) });
+  } catch (e) {
+    throw new Error(`${label} 连接失败：${e.cause?.code || e.name || e.message}`);
+  }
+  if (!res.ok) throw new Error(`${label} HTTP ${res.status}`);
+  const text = await res.text();
+  if (!text.includes('@version')) throw new Error(`${label} 返回内容不含 @version（疑似挑战页）`);
+  return text;
+}
+
+/** 从 GreasyFork 托管的油猴脚本文本取 @version / @namespace，字节数按 LF 归一后统计 */
+function parseUserJs(text, label) {
+  const v = (/^[^\S\r\n]*\/\/[^\S\r\n]*@version[^\S\r\n]+(\S+)/m.exec(text) || [])[1];
+  const ns = (/^[^\S\r\n]*\/\/[^\S\r\n]*@namespace[^\S\r\n]+(\S+)/m.exec(text) || [])[1];
+  if (!v) throw new Error(`${label} 未解析到 @version`);
+  return { version: v, namespace: ns || '', size: Buffer.byteLength(text.replace(/\r\n?/g, '\n'), 'utf8') };
+}
+
+/**
+ * GreasyFork 侧数据：优先统计 JSON（含 code_size / namespace），
+ * 机房 IP 被 Cloudflare 挡（403）时退到 update.greasyfork.org 的脚本文本——那是脚本管理器真正拉取的地址，
+ * 从文件头的 @version / @namespace 与 LF 归一字节数得到同一组判据。两条都失败才算「不可达」。
+ */
+async function fetchFork() {
+  const notes = [];
+  try {
+    const j = await getJson(`https://greasyfork.org/scripts/${SCRIPT_ID}.json`, 'GreasyFork 统计 JSON');
+    return {
+      version: j.version || '',
+      size: typeof j.code_size === 'number' ? j.code_size : null,
+      namespace: j.namespace || '',
+      via: '统计 JSON',
+    };
+  } catch (e) {
+    notes.push(e.message);
+  }
+  try {
+    const p = parseUserJs(await getText(FORK_UPDATE_URL, 'GreasyFork 更新地址'), 'GreasyFork 更新地址');
+    return { ...p, via: '更新地址' };
+  } catch (e) {
+    notes.push(e.message);
+  }
+  throw new Error(notes.join('；'));
+}
+
 async function main() {
   const wantJson = process.argv.includes('--json');
   const ci = process.argv.includes('--ci');
@@ -117,7 +166,16 @@ async function main() {
       for (const [a, b, want] of bad) console.error(`✗ cmpVersion(${a}, ${b}) = ${cmpVersion(a, b)}，期望 ${want}`);
       process.exit(1);
     }
-    console.log(`✓ cmpVersion 自检通过：${cases.length} 组`);
+    const sample = ['// ==UserScript==', '// @name         测试', '// @version      1.2.3', '// @namespace    https://github.com/x/y', '// ==/UserScript=='].join('\r\n');
+    const parsed = parseUserJs(sample, '样例');
+    const wantSize = Buffer.byteLength(sample.replace(/\r\n?/g, '\n'), 'utf8');
+    const okParsed =
+      parsed.version === '1.2.3' && parsed.namespace === 'https://github.com/x/y' && parsed.size === wantSize;
+    if (!okParsed) {
+      console.error(`✗ parseUserJs 样例不符：${JSON.stringify(parsed)}，期望 version=1.2.3 / size=${wantSize}`);
+      process.exit(1);
+    }
+    console.log(`✓ cmpVersion 自检通过：${cases.length} 组；parseUserJs 样例通过（${wantSize} B，CRLF 归一到 LF）`);
     return;
   }
 
@@ -137,14 +195,18 @@ async function main() {
   let release;
   let fork;
   try {
-    [release, fork] = await Promise.all([
-      getJson(`https://api.github.com/repos/${REPO}/releases/latest`, 'GitHub API'),
-      getJson(`https://greasyfork.org/scripts/${SCRIPT_ID}.json`, 'GreasyFork'),
-    ]);
+    release = await getJson(`https://api.github.com/repos/${REPO}/releases/latest`, 'GitHub API');
   } catch (e) {
     console.error(`✗ 渠道查询失败：${e.message}`);
     console.error('  网络不可达 / 被拦截时无法判定一致性，不能当成一致处理。国内网络可先设代理：');
     console.error('  $env:HTTPS_PROXY="http://<host>:<port>"; npm run check:channels');
+    process.exit(2);
+  }
+  try {
+    fork = await fetchFork();
+  } catch (e) {
+    console.error(`✗ 渠道查询失败：${e.message}`);
+    console.error('  GreasyFork 被 Cloudflare 拦截（Actions 的机房 IP 常返回 403）时同样无法判定，不能当成一致处理。');
     process.exit(2);
   }
 
@@ -152,7 +214,7 @@ async function main() {
   const ghTag = (release.tag_name || '').replace(/^v/, '');
   const ghSize = asset ? asset.size : null;
   const gfVersion = fork.version || '';
-  const gfSize = typeof fork.code_size === 'number' ? fork.code_size : null;
+  const gfSize = typeof fork.size === 'number' ? fork.size : null;
   const gfNamespace = fork.namespace || '';
 
   const rows = [
@@ -163,7 +225,10 @@ async function main() {
   const problems = [];
   for (const r of rows) {
     if (r.github !== r.local) problems.push(`GitHub ${r.item} ${r.github ?? '(缺失)'} ≠ 本地 ${r.local}`);
-    if (r.fork !== r.local) problems.push(`GreasyFork ${r.item} ${r.fork ?? '(缺失)'} ≠ 本地 ${r.local}`);
+    // GreasyFork 侧字节数只在拿到时比对（JSON 被拦后走的更新地址可能不带字节口径）
+    if (r.fork != null && r.fork !== r.local) {
+      problems.push(`GreasyFork ${r.item} ${r.fork} ≠ 本地 ${r.local}`);
+    }
   }
   if (!asset) problems.push(`GitHub Release ${release.tag_name} 缺附件 ${ASSET}（latest 下载会是 404）`);
   if (gfNamespace !== `https://github.com/${REPO}`) {
@@ -171,7 +236,13 @@ async function main() {
   }
 
   if (wantJson) {
-    console.log(JSON.stringify({ version, localSize, ghTag, ghSize, gfVersion, gfSize, gfNamespace, problems }, null, 2));
+    console.log(
+      JSON.stringify(
+        { version, localSize, ghTag, ghSize, gfVersion, gfSize, gfNamespace, forkVia: fork.via, problems },
+        null,
+        2
+      )
+    );
     process.exit(problems.length ? 1 : 0);
   }
 
