@@ -96,6 +96,17 @@
 - **回归**：新增 `scripts/samples-docs2.mjs`（27 组），校验简繁术语（建置 / 智慧代理 / 串流 / 快取 / 身分驗證 / 伺服器 / 合規）与四条整句译文
 - **规模与产物**：2460 条词条 / 79 规则 / 50 子模块（46 业务域 + 4 动态规则），`dist/vercel-cn.user.js` 367995 → 370883 B；`/docs` 待补从 64 降到 44，剩余全为产品名与更新日志标题（按设计不译）
 - **版本全链路**：`VERSION` 0.47.4 → 0.47.5，`version:sync` 派生 `package.json` / 锁文件，`build` / `build:site` 重建；README / `llms.txt` / `CITATION.cff` / 两页事实表 / `docs/seo-geo.md` / `docs/tasks.md` 全部对齐
+## [0.47.6] - 2027-01-02
+
+### 安全页覆盖率回补，认证徽标改规则
+
+- **判据**：`/security` 待补 73 / 242；其中 `High` / `Critical` 这类风险等级是安全评审表格里成列出现的界面文案，`X certification` 徽标 alt 有 6 个，都是「补一次管一片」的类型
+- **新增 `src/dict/coverage-security2.js`**（14 条）：风险等级与状态（`High` / `Critical` / `Bot` / `abnormal`）、区块入口（`Vercel Security Review`、`subprocessors page`、`Build a customer portal with sign-in and payments`）、FAQ 问句 1 条与 FAQ 答句 7 条（页面把 `<a>` 内联在句中导致抓取被切成前后两段，逐段独立成立才收）
+- **新增 `src/dict/patterns-cert.js`**：`^([A-Z0-9][A-Z0-9 ]{0,24}?) certification$` → `$1 认证` / `$1 認證`，一次覆盖 SOC 2 / ISO 27001 / ISO 42001 / PCI DSS / HIPAA / GDPR / DPF 六个徽标；认证名限定为「全大写字母与数字」，`We finished the certification` 这类整句不命中
+- **发现并修掉的规则缺陷**：首版规则写成 `^([A-Za-z][\w .+-]{0,30}) certification$`，抽样用例 `We finished the certification` 直接被译成「We finished the 认证」——放宽到任意英文单词开头就会把整句误判成认证名。规则收紧后该用例回到 `null`（不译）
+- **不收**：认证与合规名（SOC 2、ISO 27001、ISO 42001、PCI DSS、HIPAA、GDPR、DPF、OWASP Top 10、OIDC Federation、S3）、厂商名（Datadog、Splunk、Socket、Arcjet、Snyk、Wiz、Panther）、SDK / 框架名、示例域名与文件名（`churn.ipynb`、`churn.vercel.app`、`SYN3TM.`）
+- **规模与产物**：2477 条词条 / 80 规则 / 52 子模块（48 业务域 + 4 动态规则），`dist/vercel-cn.user.js` 370883 → 374851 B
+- **版本全链路**：`VERSION` 0.47.5 → 0.47.6，`version:sync` / `build` / `build:site` 重建，README / `llms.txt` / `CITATION.cff` / 两页事实表 / `docs/seo-geo.md` / `docs/tasks.md` 全部对齐
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

@@ -792,3 +792,13 @@
 - [x] 效果：`npm run coverage -- --url /docs` 待补 64 → 44，剩余全部是产品名与更新日志标题（按设计不译）
 - [x] 门禁：`check`（2460 / 79 / 50）、`version:check`、`test:dom`、`check:landing`（v0.47.5）、`glossary`、`perf`（冷 132.8 ms / 热 11.3 ms）全绿；产物 370883 B
 - [x] 踩坑记录：升版时 `CITATION.cff` 的槽位写作 `version: "0.47.4"`（带引号）、README 事实表的版本行是 `| 版本 | 0.47.4（见 VERSION） |`，两处按裸 `0.47.4` 替换会漏；`version:check` 正是靠这两条拦下来的
+
+## 阶段一百三十五：安全页覆盖率回补与认证徽标规则（v0.47.6，T-178）
+
+- [x] 判据：`/security` 待补 73 / 242；`High` / `Critical` 是安全评审表格成列出现的界面文案，`X certification` 徽标 alt 有 6 个，都是「补一次管一片」
+- [x] 新增 `src/dict/coverage-security2.js`（14 条）：风险等级与状态 4 条、区块入口 3 条、FAQ 问句 1 条、FAQ 答句 7 条（`<a>` 内联导致抓取被切两段，逐段独立成立才收）
+- [x] 新增 `src/dict/patterns-cert.js`：`^([A-Z0-9][A-Z0-9 ]{0,24}?) certification$` → `$1 认证` / `$1 認證`，覆盖 SOC 2 / ISO 27001 / ISO 42001 / PCI DSS / HIPAA / GDPR / DPF
+- [x] **抽样用例抓出一条真缺陷**：首版规则允许任意英文单词开头，`We finished the certification` 被译成「We finished the 认证」。收紧为「全大写字母与数字」后该用例回到不译；这条坑写进 CHANGELOG 与本文，避免下次再放宽
+- [x] 不收：10 个认证与合规名、7 个厂商名、SDK / 框架名、示例域名与文件名
+- [x] 门禁：`check`（2477 / 80 / 52）、`version:check`、`test:dom`、`check:landing`（v0.47.6）、`glossary`、`perf` 全绿；产物 374851 B
+- [x] 升版踩坑：`build` 只重建 `dist/`，`site/index.html` 的 eyebrow 与 `#stat-version` 要跑 `build:site` 才跟上，`version:check` 会先红——已在 `docs/发布流程.md` §3 的槽位清单里体现

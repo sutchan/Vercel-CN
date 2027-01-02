@@ -11,8 +11,8 @@
 - **目标**：为 <https://vercel.com/> 提供实时界面中文化的 Tampermonkey（油猴）脚本。
 - **语言**：简体中文（默认）→ 繁体中文 → 英文。
 - **交付形态**：单文件 `dist/vercel-cn.user.js`，`@grant none`，离线、零外部依赖。
-- **翻译来源**：内置词典 + 日期本地化。词典由 50 个词典子模块组成（46 个业务域 + 4 个动态规则模块），共 2460 词条 / 79 规则。
-- 当前版本：0.47.5（与 `VERSION` 一致，由 `version:check` 校验）。
+- **翻译来源**：内置词典 + 日期本地化。词典由 52 个词典子模块组成（48 个业务域 + 4 个动态规则模块），共 2477 词条 / 80 规则。
+- 当前版本：0.47.6（与 `VERSION` 一致，由 `version:check` 校验）。
 
 ## 2. 当前任务
 
@@ -20,7 +20,7 @@
 
 ## 3. 进度汇总
 
-T-01 ~ T-177 均已实施并归档（`T-151` 为历史重号，未单列），累计 2460 词条 / 79 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
+T-01 ~ T-178 均已实施并归档（`T-151` 为历史重号，未单列），累计 2477 词条 / 80 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
 
 | 任务区间 | 版本区间 | 阶段主题 | 收尾规模（词条 / 规则） |
 |---------|---------|---------|----------------------|
@@ -57,6 +57,7 @@ T-01 ~ T-177 均已实施并归档（`T-151` 为历史重号，未单列），�
 | T-158 | 0.45.25 | 沙箱区域页新版文案补词：`product.js` 原「沙箱区域」段迁至 `dict/sandbox-regions.js`（第 37 个词典子模块、第 34 个业务域模块）并补 `Sandboxes can only use ...` / `Follower regions` / `Failover regions ...` 等 8 条简繁词条与链接拆分片段，`scripts/samples-sandbox-regions.mjs` 补 20 条回归用例；全链路版本与计数槽位同步 | 1998 / 78 |
 | T-159 | 0.45.26 | 部署保护页补词：新建 `dict/deployment-protection.js`（第 38 个词典子模块、第 35 个业务域模块）承接 3 处文案新变体与内联链接 / 代码元素拆分片段共 21 条简繁词条，`scripts/samples-deployment-protection.mjs` 补 29 条回归用例；全链路版本与计数槽位同步 | 2019 / 78 |
 | T-160 | 0.45.27 | 首轮公开页词典覆盖率回补：依据 `npm run collect -- --public` 与 `docs/覆盖率巡检.md` 缺口排序，按规范 §9 公开页抓取口径筛选 522 条可译候选，新建 7 个 `coverage-*` 业务域词典子模块（第 39~45 个）补入 359 条简繁词条，`scripts/samples-coverage.mjs` 补 140 条回归用例；全链路版本与计数槽位同步 | 2378 / 78 |
+| T-178 | 0.47.6 | 安全页覆盖率回补：`/security` 待补 73/242，新增 `dict/coverage-security2.js`（14 条：4 个风险等级、3 个入口、8 条 FAQ 片段）与 `dict/patterns-cert.js`（`^([A-Z0-9][A-Z0-9 ]{0,24}?) certification$`，覆盖 6 个认证徽标）；首版规则把 `We finished the certification` 误译成「We finished the 认证」，被抽样用例拦下后收紧为全大写认证名；`samples-security2.mjs` 25 组用例；规模 2477 / 80 / 52，产物 374851 B | 2477 / 80 |
 | T-177 | 0.47.5 | 文档首页覆盖率回补：`/docs` 待补 64/265 且被全部子页复用，新增 `dict/coverage-docs2.js`（15 条：6 条导航与 aria-label、5 条 AI 分组描述、4 条基础设施描述），剔除 27 条 SDK/框架/社媒名、日期与更新日志标题；`samples-docs2.mjs` 27 组用例；待补降到 44（剩余皆为产品名）；规模 2460 / 79 / 50，产物 370883 B | 2460 / 79 |
 | T-176 | 0.47.4 | 集成市场页覆盖率回补第二轮：`npm run coverage` 显示 `/integrations` 待补 111/214（缺口最大页），`collect` 出 110 条候选，剔除 78 条产品名 / 品牌缩写 / 拆碎单词后新增 `dict/coverage-integrations2.js`（20 条：3 条 aria-label、8 个分类词、4 条整句描述）与 `dict/patterns-card.js`（`^Open ([A-Z][\w .+-]{0,39})$` 一条规则覆盖 26 个卡片 aria-label，整句不误译）；`samples-integrations2.mjs` 24 组用例；规模 2445 / 79 / 49，产物 367995 B | 2445 / 79 |
 | T-175 | 不升版（治理） | 双落地页去重：`docs/index.html`（Pages 镜像）canonical / og:url / JSON-LD `url` 统一指向主站 `SITE_URL`，`docs/robots.txt` 与 `docs/sitemap.xml` 改指主站不再自指；`check:landing` 增两条断言；规范 V1.70 | 2429 / 78 |
@@ -81,7 +82,7 @@ T-01 ~ T-177 均已实施并归档（`T-151` 为历史重号，未单列），�
 
 | 事项 | 优先级 | 状态 | 阻塞原因与下一步 |
 |------|-------|------|----------------|
-| GitHub 仓库 About 需人工更新为 2460 条词条 / 79 条规则 | P1 | 待人工操作 | 2027-01-01 经 API 复核，线上 About 仍为「内置离线词典 1952 条 / 规则 71 条」，与 0.47.2 的 2429 / 78 差 477 条；About 是仓库页人工设置，改仓库内文档不同步。内置浏览器实测无法完成（github.com 在该浏览器连根页都加载不出、快照持续失败），且需登录态，`gh` 未安装。两条可行路径：① 你在 GitHub 仓库页 30 秒手改（文案见 §4 下方）；② 给我一个有 `repo` 权限的 PAT，我用 API 改 |
+| GitHub 仓库 About 需人工更新为 2477 条词条 / 80 条规则 | P1 | 待人工操作 | 2027-01-01 经 API 复核，线上 About 仍为「内置离线词典 1952 条 / 规则 71 条」，与 0.47.2 的 2429 / 78 差 477 条；About 是仓库页人工设置，改仓库内文档不同步。内置浏览器实测无法完成（github.com 在该浏览器连根页都加载不出、快照持续失败），且需登录态，`gh` 未安装。两条可行路径：① 你在 GitHub 仓库页 30 秒手改（文案见 §4 下方）；② 给我一个有 `repo` 权限的 PAT，我用 API 改 |
 | 控制台其他内页补词（项目设置 / 集成详情 / 团队成员） | P1 | 待素材 | 需登录态截图；规范 §9 要求截图优先取证，无截图不得凭印象补词 |
 | 登录态团队设置页（成员 / 角色 / 权限）补词 | P1 | 待素材 | 同上 |
 | 公开页词典覆盖率回补（后续轮次） | P1 | 已收敛（不再排期） | 三轮（T-160 / T-165 / 2027-01-01 复核）后剩余 815 条，`/integrations` 110 条待补实测构成为第三方产品名（`Sentry` / `Supabase` / `Neon`…）、`Open <产品名>` aria-label、被内联元素切成的单字片段（`the` / `to` / `with`）与 3 条整句；单字片段入词典会误伤正文，产品名不进词典，可整段落词条已基本清零。产品决定：维护侧停止按页扫缺口，改由面板 `待补` 把漏译交给用户自助（T-167），确有整句再单条补 |
@@ -92,7 +93,7 @@ T-01 ~ T-177 均已实施并归档（`T-151` 为历史重号，未单列），�
 
 **About 待人工更新的现成文案**（复制到仓库页 About 描述框即可）：
 
-> Vercel 汉化脚本（离线词典·简繁英切换）：内置离线词典 2460 条 / 规则 79 条，零网络请求、可一键还原，不翻项目名、提交信息、构建日志与代码，支持导入本地自定义词典。Vercel Chinese Translator — offline-dictionary userscript localizing the Vercel dashboard to Simplified/Traditional Chinese, no network requests, fully reversible.
+> Vercel 汉化脚本（离线词典·简繁英切换）：内置离线词典 2477 条 / 规则 80 条，零网络请求、可一键还原，不翻项目名、提交信息、构建日志与代码，支持导入本地自定义词典。Vercel Chinese Translator — offline-dictionary userscript localizing the Vercel dashboard to Simplified/Traditional Chinese, no network requests, fully reversible.
 
 Website 字段保持 `https://vercel.appti.cn` 不变（与 `SITE_URL` 同口径）。
 
