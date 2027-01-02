@@ -7,16 +7,20 @@
  * 本脚本以 VERSION 与 src/ 词典实测值为唯一口径，校验：
  * 1) 两页内出现的每个 x.y.z 版本号都等于 VERSION；
  * 2) 两页内「词条 / 动态规则 / 子模块」类数字都等于实测值，且两页彼此一致；
- * 3) 两页的仓库链接都用现名 sutchan/Vercel-CN（旧名 github.io 会 404）。
+ * 3) 两页的仓库链接都用现名 sutchan/Vercel-CN（旧名 github.io 会 404）；
+ * 4) 两页的 canonical / og:url 都指向主站 SITE_URL，Pages 侧的 robots.txt 与 sitemap.xml 也不得自指
+ *    （docs/ 是 site/ 的镜像，各自 canonical 指向自己会被判重复内容）。
  */
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadDictionary } from './dict-store.mjs';
 import { MODULES } from './modules.mjs';
+import { SITE_URL } from '../src/site/lib/site-constants.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = ['docs/index.html', 'site/index.html'];
+const bare = (u) => (u || '').replace(/\/+$/, '');
 
 // 词条 / 规则 / 子模块在同一页里可能换着说法出现，逐类收集并按类比对
 const COUNT_RULES = [
@@ -72,6 +76,19 @@ async function main() {
     if (!html.includes('sutchan/Vercel-CN')) {
       fail(`${page} 未出现 sutchan/Vercel-CN 仓库链接`);
     }
+
+    // 4) 主站口径
+    const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    const ogUrl = html.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+    if (bare(canon) !== bare(SITE_URL)) fail(`${page} canonical 为 ${canon || '(缺)'}，应统一为 ${SITE_URL}`);
+    if (bare(ogUrl) !== bare(SITE_URL)) fail(`${page} og:url 为 ${ogUrl || '(缺)'}，应统一为 ${SITE_URL}`);
+  }
+
+  // docs/ 是镜像：抓取声明一律指主站，避免两套 URL 抢同一份内容
+  for (const file of ['docs/robots.txt', 'docs/sitemap.xml']) {
+    const raw = await readFile(join(root, file), 'utf8');
+    if (!raw.includes(SITE_URL)) fail(`${file} 未指向主站 ${SITE_URL}`);
+    if (/sutchan\.github\.io/.test(raw)) fail(`${file} 仍自指 GitHub Pages 地址（与主站 canonical 冲突）`);
   }
 
   if (errors) {

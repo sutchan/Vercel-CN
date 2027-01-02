@@ -763,3 +763,12 @@
 - [x] 改：`--ci` 增「镜像宽限」分支——GitHub 已与本地同版本、唯一差异是 GreasyFork 版本落后、且 release 发布不足 24 h（`FORK_GRACE_HOURS`）→ exit 0 + `⚠`；超 24 h → exit 1 并给出手动同步出口（GreasyFork「更新设置并立即同步」/ 上传产物）
 - [x] `channels.yml` 把 exit 0 情形下的 `⚠` 也挂 `::warning::`，避免「绿了但没人看」；人工本机跑不带 `--ci` 仍严格比对
 - [x] 文档：规范升 V1.69、`docs/发布流程.md` 新增 §5.3、CHANGELOG `[Unreleased]`；`node --check` 与 `--self-test`（7 组）通过，实际行为由下一次 `channels` 运行（当前正好处于宽限窗口内）验证
+
+## 阶段一百三十二：双落地页去重（不升版，T-175，2027-01-02）
+
+- [x] 问题：`site/`（Vercel，`https://vercel.appti.cn`）与 `docs/`（GitHub Pages，`https://sutchan.github.io/Vercel-CN/`）是同一份落地页的两个实现，两边的 canonical / og:url / JSON-LD `url` 各指自己 → 搜索引擎眼里是两份重复内容，权重对半
+- [x] 定位：`SITE_URL` 早已单点在 `src/site/lib/site-constants.mjs`（T-168 回填正式域名时建立），Pages 侧是手写页，没接这个单点
+- [x] 改：`docs/index.html` 的 canonical / og:url / JSON-LD `url` 全部改为 `https://vercel.appti.cn`；`docs/robots.txt` 的 Sitemap 与 `docs/sitemap.xml` 的 `loc` 一并改指主站（镜像保留 `Allow: /`，但不单独提交索引）
+- [x] 加门禁：`check:landing` 新增两条断言——两页 canonical 与 og:url 必须都等于 `SITE_URL`；`docs/robots.txt`、`docs/sitemap.xml` 必须含 `SITE_URL` 且不得出现 `sutchan.github.io` 自指
+- [x] 效果：双站并存但只有主站参与排名；Pages 仍可访问、可分享，只是明确声明为镜像
+- [x] 校验：`check` / `version:check` / `check:landing`（v0.47.3 · 2429 / 78 / 47）全绿；规范升 V1.70

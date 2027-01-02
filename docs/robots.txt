@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sutchan.github.io/Vercel-CN/sitemap.xml
+# 本页是主站 https://vercel.appti.cn 的 GitHub Pages 镜像，canonical 指向主站，不单独提交索引
+Sitemap: https://vercel.appti.cn/sitemap.xml

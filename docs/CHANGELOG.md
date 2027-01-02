@@ -635,6 +635,8 @@ Speed Insights 接入引导页：
 
 ### 变更
 
+- 站点去重（T-175）：`docs/index.html`（GitHub Pages 镜像）的 canonical / og:url / JSON-LD `url` 统一指向主站 `https://vercel.appti.cn`，`docs/robots.txt` 与 `docs/sitemap.xml` 同步改指主站，不再自指 Pages 地址；`check:landing` 增「两页 canonical / og:url 均为 SITE_URL」「docs 抓取声明不得自指」两条断言（规范 V1.70）。
+
 - 渠道巡检（T-174）：`check:channels -- --ci` 对「GitHub 已发同版本、GreasyFork 仅落后」按 24 h 镜像宽限放行（只挂 `::warning::`），超时才判失败，并给出手动同步出口；`channels.yml` 把放行时的 `⚠` 也挂成注释。起因是 v0.47.3 发布后 `channels` 变红，唯一差异为 `GreasyFork 版本号 0.47.2 ≠ 本地 0.47.3`。
 
 - `scanner` 拆出 `scanner-attrs.js`（属性翻译通道）；新增 `scripts/modules.mjs` 作为 build / check 共用的模块清单单一来源
