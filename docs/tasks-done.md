@@ -738,3 +738,11 @@
 - [x] 可观测性：workflow 在 exit 1 时把差异逐条挂成 `::error::` 注解（无需登录即可在 API / PR 界面看到）；`--json` 增 `forkVia`；`--self-test` 增 `parseUserJs` 样例（CRLF→LF）
 - [x] 文档：规范 §9 两处与头部升 V1.67；`发布流程.md` §4.E 清单与巡检段补「为什么有时只比版本」；CHANGELOG `[Unreleased]` 记录
 - [x] 范围：只动治理脚本、workflow 与文档，版本保持 0.47.2；`check` / `version:check` / `test:dom` / `check:landing` / `--self-test` 全绿
+
+## 阶段一百二十九：自定义词典限额口径与空译模板提示（v0.47.3，2027-01-02）
+
+- [x] 缺陷 1（字节口径）：`src/core/user-dict.js` 的 512 KB 判断用 `String.length`（UTF-16 字符数），中文每字 3 字节 → 实际限额被放宽到约 1.5 MB，与「落盘 ≤ 512 KB」说明不符，也易撞 `localStorage` 配额。改用 `TextEncoder` 统计 UTF-8 字节（无该 API 退回字符数），三处判断（原文长度、导入文件、合并后序列化）同口径，并暴露 `userDict.byteLen()`
+- [x] 缺陷 2（死胡同）：面板「待补」导出的模板译文为空串，用户在填空前导入只会看到「没有可用词条」。现明确报「译文还是空的：先填 zh-CN 或 zh-TW 再导入」，并保留 `skipped` 计数
+- [x] 回归：`scripts/dom-test.mjs` 补 3 组断言（空模板提示不含笼统文案、汉字 `byteLen`=3、字节统计边界），汇总行标出「空模板提示 / UTF-8 字节限额」，`test:dom` 通过
+- [x] 文档：README 限额说明补「按 UTF-8 字节计」；CHANGELOG 补 0.47.3；`docs/tasks.md` 记 T-172；规范自定义词典条款同步字节口径
+- [x] 版本与门禁：`VERSION` 0.47.2 → 0.47.3，`version:sync` 派生 package.json / 锁文件，手工同步 README（当前版本 + 事实表）/ `docs/tasks.md` 当前版本 / `CITATION.cff` / `llms.txt` / `docs/index.html`（JSON-LD + 事实表），`build` + `build:site`；`check`（2429 / 78 / 0.47.3）、`version:check`、`test:dom`、`check:landing` 全绿

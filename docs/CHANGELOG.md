@@ -67,6 +67,15 @@
 - **全链路版本与计数同步**：`VERSION` 0.45.28 → 0.45.29，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`，`build:site` 重导出 `site/`；README / `llms.txt` / `CITATION.cff` / 两个落地页 / `docs/项目规范.md` / `docs/tasks.md` 槽位同步为 2429 条 / 78 规则 / 47 个词典子模块（44 业务域 + 3 动态规则）
 - 本次发布同时带上 `[Unreleased]` 中尚未随版本发出的治理修复：T-164（导出产物 localhost 与构建 ID 注释、社交预览图绝对地址、`version:check` 缺命令退出码、`landing-check` / `extract` 防护、`release.yml` 排除 `site/`）与 T-163（`ci-loop` 版本硬编码、硬编码守卫、产物 LF 归一）；`dist/` 与 `site/` 已按这些修复后的脚本重新生成
 
+## [0.47.3] - 2027-01-02
+
+### 自定义词典限额改按 UTF-8 字节，空译模板给出明确提示
+
+- **修复落盘限额口径**：`src/core/user-dict.js` 的 512 KB 判断原先用 `String.length`（UTF-16 字符数），中文每字 3 字节，实际把限额放宽到约 1.5 MB，既与「落盘 ≤ 512 KB」的说明不符，也更容易撞 `localStorage` 配额。现改用 `TextEncoder` 统计 UTF-8 字节（无该 API 时退回字符数），并对外暴露同一口径的 `userDict.byteLen()`
+- **修复「待补」模板导入的死胡同**：面板导出的待补模板译文是空串，用户填之前导入，原先只报笼统的「没有可用词条」，看不出该做什么。现改为「译文还是空的：先填 zh-CN 或 zh-TW 再导入」，把 `skipped` 计入提示
+- **回归用例**：`scripts/dom-test.mjs` 补 3 组断言（空模板提示文案、汉字 3 字节、字节统计边界），汇总行标出「空模板提示 / UTF-8 字节限额」
+- **不影响内置词典与站点**：只动 `user-dict` 与测试，词条规模不变（2429 条 / 78 规则 / 47 子模块）
+
 ## [Unreleased]
 
 ### 渠道巡检真跑通：GreasyFork 403 回退与字节口径修正（不升版，2027-01-02，T-171）

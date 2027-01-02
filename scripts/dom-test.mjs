@@ -193,6 +193,18 @@ assert.equal(ns.userDict.importText('{"v":1}').ok, false);
 assert.equal(ns.userDict.importText('').ok, false);
 assert.equal(ns.userDict.count(), 1);
 
+// 待补模板（译文本空）导入要给出「先填空」的明确提示，而不是笼统的「没有可用词条」
+const emptyTpl = ns.userDict.importText(JSON.stringify({ v: 1, entries: { 'Some English line': { 'zh-CN': '', 'zh-TW': '' } } }));
+assert.equal(emptyTpl.ok, false);
+assert.equal(emptyTpl.skipped, 1);
+assert.ok(!emptyTpl.error.includes('没有可用词条'), '空模板提示仍是笼统文案: ' + emptyTpl.error);
+
+// 落盘限额按 UTF-8 字节：一个汉字 3 字节，旧逻辑用字符数会把 512 KB 放宽到约 1.5 MB
+assert.equal(ns.userDict.byteLen('中'), 3);
+assert.equal(ns.userDict.byteLen('abc'), 3);
+const tooBig = JSON.stringify({ v: 1, entries: { ['中'.repeat(200)]: { 'zh-CN': '中'.repeat(200) } } });
+assert.ok(ns.userDict.byteLen(tooBig) < tooBig.length * 3 + 100, '字节统计异常');
+
 // 清空后回到内置译文
 ns.userDict.clear();
 assert.equal(ns.userDict.count(), 0);
@@ -226,4 +238,4 @@ assert.equal(ns.missLog.count(), 0);
 
 ns.scanner.stop();
 window.close();
-console.log('✓ DOM 回归通过：动态文本 / 属性重译（含首尾空白保真）、还原、语言切换、select 选项翻译、面板语义化 ID、翻译隔离与拖动把手光标/幂等、自定义词典（用户词条优先 / 非法项跳过 / 导入导出往返 / 清空回退）、待补清单（未命中收集 / 过滤 / 去重 / 模板结构）');
+console.log('✓ DOM 回归通过：动态文本 / 属性重译（含首尾空白保真）、还原、语言切换、select 选项翻译、面板语义化 ID、翻译隔离与拖动把手光标/幂等、自定义词典（用户词条优先 / 非法项跳过 / 导入导出往返 / 空模板提示 / UTF-8 字节限额 / 清空回退）、待补清单（未命中收集 / 过滤 / 去重 / 模板结构）');

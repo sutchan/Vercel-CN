@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.2
+// @version      0.47.3
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -118,6 +118,11 @@
   const LANGS = ['zh-CN', 'zh-TW'];
   const UNSAFE = ['__proto__', 'constructor', 'prototype'];
   const isStr = (v) => typeof v === 'string' && v.length > 0;
+  function byteLen(text) {
+    if (typeof text !== 'string' || !text) return 0;
+    if (typeof TextEncoder === 'function') return new TextEncoder().encode(text).length;
+    return text.length;
+  }
   function normalizeEntry(src, value) {
     if (!isStr(src) || src.length > ns.config.USER_DICT_MAX_SOURCE) return null;
     if (!value || typeof value !== 'object') return null;
@@ -157,6 +162,7 @@
     _entries: {},
     _index: null, // 小写原文 -> 词条
     _loaded: false,
+    byteLen, // 供自测与其他模块复用同一字节口径
     _apply(entries) {
       ns.userDict._entries = entries || {};
       ns.userDict._index = null;
@@ -194,8 +200,8 @@
     importText(text) {
       const raw = typeof text === 'string' ? text : '';
       if (!raw) return { ok: false, added: 0, skipped: 0, error: '文件为空' };
-      if (raw.length > ns.config.USER_DICT_MAX_BYTES) {
-        return { ok: false, added: 0, skipped: 0, error: '文件超过 512 KB' };
+      if (byteLen(raw) > ns.config.USER_DICT_MAX_BYTES) {
+        return { ok: false, added: 0, skipped: 0, error: '文件超过 512 KB（按 UTF-8 字节）' };
       }
       let parsed = null;
       try {
@@ -205,7 +211,10 @@
       }
       if (!parsed) return { ok: false, added: 0, skipped: 0, error: '缺少 entries 对象' };
       const added = Object.keys(parsed.entries).length;
-      if (!added) return { ok: false, added: 0, skipped: parsed.skipped, error: '没有可用词条' };
+      if (!added) {
+        const err = parsed.skipped ? '译文还是空的：先填 zh-CN 或 zh-TW 再导入' : '没有可用词条';
+        return { ok: false, added: 0, skipped: parsed.skipped, error: err };
+      }
       ns.userDict.ensure();
       const merged = {};
       const push = (table) => {
@@ -227,8 +236,8 @@
       } catch (e) {
         return { ok: false, added: 0, skipped: parsed.skipped, error: '序列化失败' };
       }
-      if (serialized.length > ns.config.USER_DICT_MAX_BYTES) {
-        return { ok: false, added: 0, skipped: parsed.skipped, error: '合并后超过 512 KB' };
+      if (byteLen(serialized) > ns.config.USER_DICT_MAX_BYTES) {
+        return { ok: false, added: 0, skipped: parsed.skipped, error: '合并后超过 512 KB（按 UTF-8 字节）' };
       }
       try {
         localStorage.setItem(ns.config.USER_DICT_KEY, serialized);
