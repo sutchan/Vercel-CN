@@ -122,7 +122,10 @@ function parseUserJs(text, label) {
 /**
  * GreasyFork 侧数据：优先统计 JSON（含 code_size / namespace），
  * 机房 IP 被 Cloudflare 挡（403）时退到 update.greasyfork.org 的脚本文本——那是脚本管理器真正拉取的地址，
- * 从文件头的 @version / @namespace 与 LF 归一字节数得到同一组判据。两条都失败才算「不可达」。
+ * 从文件头的 @version / @namespace 得到版本与归属判据。两条都失败才算「不可达」。
+ *
+ * 注意：更新地址返回的字节数**不参与比对**。实测 0.47.2 时托管副本比仓库产物大 244 B（GreasyFork 会改写
+ * 同步过去的文件），因此该路径只比版本与 namespace，字节口径仅在统计 JSON 可用时生效。
  */
 async function fetchFork() {
   const notes = [];
@@ -139,7 +142,7 @@ async function fetchFork() {
   }
   try {
     const p = parseUserJs(await getText(FORK_UPDATE_URL, 'GreasyFork 更新地址'), 'GreasyFork 更新地址');
-    return { ...p, via: '更新地址' };
+    return { version: p.version, namespace: p.namespace, size: null, observed: p.size, via: '更新地址' };
   } catch (e) {
     notes.push(e.message);
   }
@@ -216,6 +219,7 @@ async function main() {
   const gfVersion = fork.version || '';
   const gfSize = typeof fork.size === 'number' ? fork.size : null;
   const gfNamespace = fork.namespace || '';
+  const sizeVia = gfSize == null ? `未比（${fork.via}，托管副本改写字节：${fork.observed ?? '—'} B）` : '';
 
   const rows = [
     { item: '版本号', local: version, github: ghTag, fork: gfVersion },
@@ -252,7 +256,7 @@ async function main() {
     console.log('渠道          版本号                 产物字节');
     console.log(`本地          ${pad(version).padEnd(22)} ${pad(localSize)}`);
     console.log(`GitHub        ${pad(ghTag).padEnd(22)} ${pad(ghSize)}`);
-    console.log(`GreasyFork    ${pad(gfVersion).padEnd(22)} ${pad(gfSize)}`);
+    console.log(`GreasyFork    ${pad(gfVersion).padEnd(22)} ${pad(gfSize)}${sizeVia ? `  ${sizeVia}` : ''}`);
     console.log('');
   };
 

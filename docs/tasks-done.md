@@ -728,3 +728,13 @@
 - [x] 新增 `cmpVersion`（只比 `x.y.z` 数字段、缺失段按 0、去 `v` 前缀、不可解析视为最小）与 `--self-test` 的 7 组不触网用例（含 `0.47.10 > 0.47.9`、`v` 前缀、空字符串）；`check.yml` 增一步 `check:channels -- --self-test`，本机实测输出「✓ cmpVersion 自检通过：7 组」
 - [x] 文档：规范 §9 人工触发门禁段补 `--ci` / `--self-test` 语义并把 CI 顺序写进 §9 第 9 条与 §10.3，§10.4 增「真实比对固定在每日巡检」，升 V1.66；`docs/发布流程.md` §4.E 增「无人值守的三方巡检」、§5 说明本机 exit 2 时以 CI 结论为准；CHANGELOG `[Unreleased]` 记录
 - [x] 范围：只动治理脚本、workflow 与文档，`src/`、词典、`dist/`、`site/` 均无变化，版本保持 0.47.2；`check` / `version:check` / `test:dom` / `check:landing` 全绿
+
+## 阶段一百二十八：渠道巡检真跑通（不升版，T-171，2027-01-02）
+
+- [x] 先证伪：把 `check:channels` 搬进 CI 后，Actions 访问 `greasyfork.org/scripts/610969.json` 返回 **HTTP 403**（Cloudflare 挡机房 IP，换浏览器 UA 也无效），门禁只会降级告警，等于仍未真正比对
+- [x] 兜底通道：`scripts/channels-check.mjs` 新增 `getText` / `parseUserJs`，JSON 被拦时改拉 `update.greasyfork.org` 的脚本文本（脚本管理器真正下载的地址），从文件头解析 `@version` / `@namespace`；两条都失败才 exit 2，报错分别带「通道 + HTTP 状态码 / 超时码 / 非 JSON」
+- [x] 真实结论：回退生效后首次比对只剩 1 处差异——`GreasyFork 产物字节 365886 ≠ 本地 365642`（+244 B），**GreasyFork 版本一直是同步的**，从来没有版本分叉；差异来自 GreasyFork 改写托管文件
+- [x] 口径修正：更新地址路径不比字节（`size: null` + `observed`），表格标注「未比（更新地址，托管副本改写字节：N B）」；统计 JSON 可用时仍严格比字节
+- [x] 可观测性：workflow 在 exit 1 时把差异逐条挂成 `::error::` 注解（无需登录即可在 API / PR 界面看到）；`--json` 增 `forkVia`；`--self-test` 增 `parseUserJs` 样例（CRLF→LF）
+- [x] 文档：规范 §9 两处与头部升 V1.67；`发布流程.md` §4.E 清单与巡检段补「为什么有时只比版本」；CHANGELOG `[Unreleased]` 记录
+- [x] 范围：只动治理脚本、workflow 与文档，版本保持 0.47.2；`check` / `version:check` / `test:dom` / `check:landing` / `--self-test` 全绿

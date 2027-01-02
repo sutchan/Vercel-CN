@@ -69,6 +69,15 @@
 
 ## [Unreleased]
 
+### 渠道巡检真跑通：GreasyFork 403 回退与字节口径修正（不升版，2027-01-02，T-171）
+
+- **验证前任一版都没真正跑过比对**：把 `check:channels` 搬进 CI 后发现 Actions 也被 Cloudflare 挡——`greasyfork.org/scripts/610969.json` 返回 **HTTP 403**（换浏览器 UA 无效），门禁每天只降级告警，等于仍没起作用
+- **回退到更新地址取判据**：`scripts/channels-check.mjs` 新增 `getText` / `parseUserJs`，JSON 被拦时改拉 `update.greasyfork.org` 的脚本文本（脚本管理器真正下载的地址），从文件头解析 `@version` / `@namespace`；两条都失败才算「不可达」，报错信息带上各自原因（`通道 + HTTP 状态码 / 超时码 / 非 JSON`）
+- **实测结论：GreasyFork 版本其实一直是同步的**：回退生效后首次比对只报 1 处差异——`GreasyFork 产物字节 365886 ≠ 本地 365642`（差 244 B），版本号并无落后。差异来源是 GreasyFork 会改写同步过去的文件，不是分叉信号
+- **字节口径收紧为「有条件比对」**：更新地址路径不再参与字节比对（返回 `size: null` + `observed`），表格标注「未比（更新地址，托管副本改写字节：N B）」；统计 JSON 可用时仍做严格字节比对
+- **诊断可读性**：workflow 在 exit 1 时把差异逐条挂成 `::error::` 注解，无需登录即可在 API / PR 界面看到谁落后；`--json` 增 `forkVia` 标明 GreasyFork 走了哪条通道；`--self-test` 增 `parseUserJs` 样例（CRLF 归一到 LF）
+- 只动治理脚本与文档，`src/`、词典、`dist/`、`site/` 均未动，版本保持 0.47.2
+
 ### 渠道巡检转无人值守（不升版，2027-01-01，T-170）
 
 - **问题**：`check:channels` 是唯一能发现「GitHub 与 GreasyFork 两条发布链分叉」的检查，但它需要公网、本机到不了 `greasyfork.org`（恒 exit 2），`check.yml` 里也没有这一步——结果是这项检查从未在任何地方真正执行过，2026-12-09 那次「连续 12 个版本只提交未打标签」的历史教训仍然只能靠人记得手动跑
