@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.11
+// @version      0.47.12
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -4033,6 +4033,23 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add(null, [
+    { test: /^January (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年1月$1日', 'zh-TW': '$2年1月$1日' },
+    { test: /^February (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年2月$1日', 'zh-TW': '$2年2月$1日' },
+    { test: /^March (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年3月$1日', 'zh-TW': '$2年3月$1日' },
+    { test: /^April (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年4月$1日', 'zh-TW': '$2年4月$1日' },
+    { test: /^May (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年5月$1日', 'zh-TW': '$2年5月$1日' },
+    { test: /^June (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年6月$1日', 'zh-TW': '$2年6月$1日' },
+    { test: /^July (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年7月$1日', 'zh-TW': '$2年7月$1日' },
+    { test: /^August (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年8月$1日', 'zh-TW': '$2年8月$1日' },
+    { test: /^September (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年9月$1日', 'zh-TW': '$2年9月$1日' },
+    { test: /^October (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年10月$1日', 'zh-TW': '$2年10月$1日' },
+    { test: /^November (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年11月$1日', 'zh-TW': '$2年11月$1日' },
+    { test: /^December (\d{1,2}), (\d{4})$/, 'zh-CN': '$2年12月$1日', 'zh-TW': '$2年12月$1日' },
+  ]);
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add(null, [
     { test: /^Add (\d+) Domains?$/i, 'zh-CN': '添加 $1 个域名', 'zh-TW': '新增 $1 個網域' },
     { test: /^(\d{3}) Temporary Redirect$/i, 'zh-CN': '$1 临时重定向', 'zh-TW': '$1 暫時重新導向' },
     { test: /^(\d{3}) Permanent Redirect$/i, 'zh-CN': '$1 永久重定向', 'zh-TW': '$1 永久重新導向' },
@@ -5003,6 +5020,8 @@
   'use strict';
   ns.dictionary.add({
     'Continue with ChatGPT': { 'zh-CN': '使用 ChatGPT 继续', 'zh-TW': '使用 ChatGPT 繼續' },
+    'Continue with Claude': { 'zh-CN': '使用 Claude 继续', 'zh-TW': '使用 Claude 繼續' },
+    'By': { 'zh-CN': '由', 'zh-TW': '由' },
     'with Passkey': { 'zh-CN': '使用通行密钥', 'zh-TW': '使用通行金鑰' },
     'with SAML SSO': { 'zh-CN': '使用 SAML SSO', 'zh-TW': '使用 SAML SSO' },
     'Vercel logo': { 'zh-CN': 'Vercel 徽标', 'zh-TW': 'Vercel 標誌' },
@@ -5035,6 +5054,7 @@
   'use strict';
   ns.dictionary.add({
     'Drop to deploy': { 'zh-CN': '拖入即部署', 'zh-TW': '拖入即部署' },
+    'Features': { 'zh-CN': '功能', 'zh-TW': '功能' },
     'To ship apps and agents': { 'zh-CN': '用于交付应用与智能体', 'zh-TW': '用於交付應用與智慧代理' },
     'For coding agents to ship apps and agents automated by agents.': {
       'zh-CN': '让编码智能体交付由智能体自动化的应用与智能体。',

@@ -53,6 +53,7 @@ export const MODULES = [
   'dict/security',
   'dict/docs',
   'dict/patterns',
+  'dict/patterns-date-full',
   'dict/patterns-domain',
   'dict/patterns-gateway',
   'dict/patterns-activity',

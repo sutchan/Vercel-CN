@@ -15,6 +15,8 @@
   ns.dictionary.add({
     // ── 登录页 ──
     'Continue with ChatGPT': { 'zh-CN': '使用 ChatGPT 继续', 'zh-TW': '使用 ChatGPT 繼續' },
+    'Continue with Claude': { 'zh-CN': '使用 Claude 继续', 'zh-TW': '使用 Claude 繼續' },
+    'By': { 'zh-CN': '由', 'zh-TW': '由' },
     'with Passkey': { 'zh-CN': '使用通行密钥', 'zh-TW': '使用通行金鑰' },
     'with SAML SSO': { 'zh-CN': '使用 SAML SSO', 'zh-TW': '使用 SAML SSO' },
     'Vercel logo': { 'zh-CN': 'Vercel 徽标', 'zh-TW': 'Vercel 標誌' },

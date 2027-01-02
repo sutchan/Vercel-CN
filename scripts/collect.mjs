@@ -18,6 +18,7 @@ import { dirname, join } from 'node:path';
 import { BASE_URL, filterUrls } from './urls.mjs';
 import { extractStrings } from './extract.mjs';
 import { loadDictionaryKeySet } from './dict-store.mjs';
+import { classifyDoNotTranslate } from './no-translate.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -101,10 +102,22 @@ async function main() {
 
   const pending = [];
   const covered = [];
+  const skipped = [];
   for (const [key, entry] of candidates) {
-    (dictKeys.has(key) ? covered : pending).push(entry);
+    if (dictKeys.has(key)) {
+      covered.push(entry);
+      continue;
+    }
+    const reason = classifyDoNotTranslate(entry.text);
+    if (reason) {
+      entry.reason = reason;
+      skipped.push(entry);
+      continue;
+    }
+    pending.push(entry);
   }
   pending.sort((a, b) => a.text.localeCompare(b.text, 'en'));
+  skipped.sort((a, b) => a.text.localeCompare(b.text, 'en'));
 
   const outDir = args.out || join(root, '.tmp', 'collected');
   await mkdir(outDir, { recursive: true });
@@ -119,12 +132,14 @@ async function main() {
       collected: candidates.size,
       covered: covered.length,
       pending: pending.length,
+      skipped: skipped.length,
       errors: errors.length,
     },
     scanned,
     skippedAuth,
     errors,
     pending,
+    skipped: skipped.map((s) => ({ text: s.text, reason: s.reason, sources: [...new Set(s.sources)] })),
   };
 
   await writeFile(join(outDir, 'strings.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
@@ -135,7 +150,7 @@ async function main() {
     `- 生成时间：${report.generatedAt}`,
     `- 数据源：${BASE_URL}`,
     `- 扫描公开页：${scanned.length}；登录态跳过：${skippedAuth.length}`,
-    `- 采集字符串：${candidates.size}；已收录：${covered.length}；待补候选：${pending.length}`,
+    `- 采集字符串：${candidates.size}；已收录：${covered.length}；待补候选：${pending.length}；已知不译：${skipped.length}`,
     '',
     '## 登录态页面清单（需截图取证，不做爬取式补词）',
     '',
@@ -149,11 +164,17 @@ async function main() {
     '| --- | --- | --- |',
     ...pending.map((p) => `| ${escapeCell(p.text)} | ${escapeCell(p.attrs.join(', '))} | ${escapeCell([...new Set(p.sources)].join(', '))} |`),
     '',
+    '## 已知不译（按既有口径不入词典，仅记录以免重复复核）',
+    '',
+    '| 原文 | 归类 | 来源页面 |',
+    '| --- | --- | --- |',
+    ...skipped.map((s) => `| ${escapeCell(s.text)} | ${s.reason} | ${escapeCell([...new Set(s.sources)].join(', '))} |`),
+    '',
   ].join('\n');
   await writeFile(join(outDir, 'strings.md'), md, 'utf8');
 
   console.log(`[collect] 扫描 ${scanned.length} 页，跳过登录态 ${skippedAuth.length} 页`);
-  console.log(`[collect] 采集 ${candidates.size} 条，已收录 ${covered.length}，待补候选 ${pending.length}`);
+  console.log(`[collect] 采集 ${candidates.size} 条，已收录 ${covered.length}，待补候选 ${pending.length}，已知不译 ${skipped.length}`);
   if (errors.length) console.log(`[collect] ${errors.length} 个页面抓取失败：${errors.map((e) => e.path).join(', ')}`);
   console.log(`[collect] 报告已写入：${outDir}`);
 }

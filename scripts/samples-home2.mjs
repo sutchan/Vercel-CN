@@ -5,6 +5,7 @@
 
 export const SAMPLES_HOME2 = [
   ['Drop to deploy', 'zh-CN', '拖入即部署'],
+  ['Features', 'zh-TW', '功能'],
   ['To ship apps and agents', 'zh-TW', '用於交付應用與智慧代理'],
   ['For coding agents to ship apps and agents automated by agents.', 'zh-CN', '让编码智能体交付由智能体自动化的应用与智能体。'],
   ["to deploy in their native language, with Vercel's API, CLI, MCP, and Skills.", 'zh-CN', '用它们自己的语言部署，借助 Vercel 的 API、CLI、MCP 与 Skills。'],

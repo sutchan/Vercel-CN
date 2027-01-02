@@ -18,6 +18,7 @@
   ns.dictionary.add({
     // ── 首屏 ──
     'Drop to deploy': { 'zh-CN': '拖入即部署', 'zh-TW': '拖入即部署' },
+    'Features': { 'zh-CN': '功能', 'zh-TW': '功能' },
     'To ship apps and agents': { 'zh-CN': '用于交付应用与智能体', 'zh-TW': '用於交付應用與智慧代理' },
     'For coding agents to ship apps and agents automated by agents.': {
       'zh-CN': '让编码智能体交付由智能体自动化的应用与智能体。',

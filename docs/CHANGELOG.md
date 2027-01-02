@@ -157,6 +157,18 @@
 - **术语门禁拦下 4 条**：zh-TW 里「智能體」必须写作「智慧代理」，繁体侧统一后再过检
 - **规模与产物**：2542 条词条 / 86 规则 / 62 子模块（54 业务域 + 8 动态规则），`dist/vercel-cn.user.js` 385161 → 387377 B
 - **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.11）全绿
+## [0.47.12] - 2027-01-02
+
+### 采集报告分层：待补候选从每页 40+ 条收敛到 0
+
+- **问题**：`npm run collect` 每轮都把品牌名、SQL 关键字、示例域名、作者人名、句中片段混进「待补候选」，`/enterprise` 46 条、`/docs` 47 条里真正需要判断的只有个位数，导致每轮都在重复复核同一批不该译的串
+- **新增 `scripts/no-translate.mjs`**：把口径写成可执行判定——品牌 / 产品 / SDK 名（含 logo 的 aria-label）、全大写 SQL 关键字、全小写字段名、示例域名、作者行（`Name, Name, and 1 other`）、句中片段，另加「规则或本地化已覆盖」一类
+- **`scripts/collect.mjs`** 报告拆成两段：`待补候选`（需人工判断）与 `已知不译（附归类与来源）`；摘要与 CLI 输出同步显示两个数字
+- **实测收敛**：`/enterprise` 46 → 0、`/docs` 47 → 0、`/new` 1 → 0、`/login` 0、`/contact` 0、`/changelog` 17 → 3、`/` 27 → 5、`/signup` 13 → 4；剩余待补集中在 `/pricing` 34、`/security` 29、`/templates` 23，下一轮再分类
+- **补掉一个真实缺口**：`December 16, 2026` 这类「全称月份 + 日 + 年」内置日期本地化不认（只认三字母缩写），新增 `src/dict/patterns-date-full.js` 12 条规则；缩写仍归引擎，规则只写全称，避免同一串走出两种译文
+- **补 3 条词条**：`Continue with Claude`、`By`、`Features`
+- **规模与产物**：2545 条词条 / 98 规则 / 63 子模块（54 业务域 + 9 动态规则），`dist/vercel-cn.user.js` 387377 → 388883 B
+- **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.12）全绿
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

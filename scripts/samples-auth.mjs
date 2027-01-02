@@ -6,6 +6,8 @@
 export const SAMPLES_AUTH = [
   // 登录页
   ['Continue with ChatGPT', 'zh-CN', '使用 ChatGPT 继续'],
+  ['Continue with Claude', 'zh-CN', '使用 Claude 继续'],
+  ['By', 'zh-TW', '由'],
   ['with Passkey', 'zh-CN', '使用通行密钥'],
   ['with Passkey', 'zh-TW', '使用通行金鑰'],
   ['with SAML SSO', 'zh-CN', '使用 SAML SSO'],

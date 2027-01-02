@@ -843,3 +843,12 @@
 - [x] 明确不收跨段拼接片段：`Mintlify powers documentation for over 20,000`、`Notion powers millions`、`Zapier serves over 100 million`（数字被 `<span>` 切开，硬译会断句）
 - [x] 术语门禁拦下 4 条 zh-TW「智能體」→「智慧代理」，统一后过检
 - [x] 门禁：`check`（2542 / 86 / 62）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.11）全绿；产物 387377 B
+
+## 阶段一百四十一：采集报告分层 + 全称月份日期（v0.47.12，T-184）
+
+- [x] 新增 `scripts/no-translate.mjs`：品牌 / SQL / 字段名 / 域名 / 作者行 / 句中片段 / 规则已覆盖 七类判定，只影响采集报告，不参与运行时翻译
+- [x] `scripts/collect.mjs` 输出拆「待补候选」与「已知不译（附归类）」两段，摘要与 CLI 同步显示
+- [x] 收敛实测：`/enterprise` 46→0、`/docs` 47→0、`/new` 1→0、`/changelog` 17→3、`/` 27→5、`/signup` 13→4；剩 `/pricing` 34、`/security` 29、`/templates` 23 待下轮分类
+- [x] 新增 `dict/patterns-date-full.js`（12 条：全称月份 + 日 + 年），补上内置日期本地化只认三字母缩写的缺口；缩写仍归引擎，规则只写全称
+- [x] 补词条 3 条：`Continue with Claude`、`By`、`Features`
+- [x] 门禁：`check`（2545 / 98 / 63）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.12）全绿；产物 388883 B
