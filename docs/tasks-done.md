@@ -782,3 +782,13 @@
 - [x] 回归：`scripts/samples-integrations2.mjs` 24 组用例接入聚合，覆盖三条 aria-label、分类词简繁、四条长句、`Open AWS` / `Open Prisma Postgres` / `Open Vercel Web Analytics` 命中，以及「整句不误译」「不与既有 `Open Source` 词条冲突」两条边界
 - [x] 门禁：`check`（2445 / 79 / 49）、`version:check`、`test:dom`、`check:landing`（v0.47.4 · 2445 / 79 / 49）、`glossary`、`perf` 全绿；`dist/vercel-cn.user.js` 367995 B
 - [x] 顺手修：`docs/tasks.md` 里 T-172 行的版本列被批量替换误改成 0.47.4（已知坑，规范 §15），已改回 0.47.3；README / `llms.txt` / `CITATION.cff` / `docs/seo-geo.md` / `docs/tasks.md` 的事实数字同步到 2445 / 79 / 49
+
+## 阶段一百三十四：文档首页覆盖率回补（v0.47.5，T-177）
+
+- [x] 判据：`/docs` 待补 64 / 265，且这些标签在 `/docs` 全部子页复用（`/docs/analytics/limits-and-pricing` 的待补清单与首页高度重合），单位收益高于单页专属文案
+- [x] 新增 `src/dict/coverage-docs2.js`（15 条，第 50 个词典子模块）：6 条导航与无障碍标签、5 条 AI 分组卡片描述、4 条基础设施分组卡片描述
+- [x] 不收：SDK / 产品名 13 个（Workflow SDK、Flags SDK、Vercel Blob、Vercel MCP、Delivery Network、Token Pass、Drives…）、框架名 6 个（Nuxt、SvelteKit、Nitro、FastAPI…）、社媒名 3 个、5 条日期（由 translator 日期本地化处理）、5 条更新日志标题
+- [x] 回归：`scripts/samples-docs2.mjs` 27 组用例接入聚合，含简繁术语（建置 / 智慧代理 / 串流 / 快取 / 身分驗證 / 伺服器 / 合規）
+- [x] 效果：`npm run coverage -- --url /docs` 待补 64 → 44，剩余全部是产品名与更新日志标题（按设计不译）
+- [x] 门禁：`check`（2460 / 79 / 50）、`version:check`、`test:dom`、`check:landing`（v0.47.5）、`glossary`、`perf`（冷 132.8 ms / 热 11.3 ms）全绿；产物 370883 B
+- [x] 踩坑记录：升版时 `CITATION.cff` 的槽位写作 `version: "0.47.4"`（带引号）、README 事实表的版本行是 `| 版本 | 0.47.4（见 VERSION） |`，两处按裸 `0.47.4` 替换会漏；`version:check` 正是靠这两条拦下来的

@@ -63,6 +63,7 @@ export const MODULES = [
   'dict/coverage-security',
   'dict/coverage-integrations',
   'dict/coverage-docs',
+  'dict/coverage-docs2',
   'dict/coverage-enterprise',
   'dict/coverage-round2',
   'core/translator',

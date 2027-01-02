@@ -86,6 +86,16 @@
 - **规模与产物**：`VERSION` 0.47.3 → 0.47.4，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`（366070 → 367995 B），`build:site` 重导出 `site/`；词条 2429 → **2445**，规则 78 → **79**，子模块 47 → **49**（45 业务域 + 4 动态规则）
 - **文档同步**：README（当前版本行、特性图 alt、事实表）、`llms.txt`、`CITATION.cff`、`docs/index.html` 与 `site/` 两页事实表、`docs/seo-geo.md` 口径行、`docs/tasks.md`（新增 T-176、累计数与 About 现成文案）全部对齐到 2445 / 79 / 49
 - **顺手修**：`docs/tasks.md` 的 T-172 行版本列在此前的批量替换中被误改成 0.47.4，已改回 0.47.3（规范 §15 记的已知坑，再次命中）
+## [0.47.5] - 2027-01-02
+
+### 文档首页覆盖率回补
+
+- **判据**：`/docs` 待补 64 / 265，且这些导航标签与卡片描述被 `/docs` 全部子页复用（`/docs/analytics/limits-and-pricing` 的待补清单与首页高度重合），补一次覆盖整片文档区
+- **新增 `src/dict/coverage-docs2.js`**（15 条）：分组导航与无障碍标签（`Build with AI`、`Fundamentals`、`Vercel Documentation`、`Vercel docs`、`Vercel for Platforms`、`install Vercel CLI`），AI 分组卡片描述 5 条（`Build AI agents, integrate language models, and deploy AI-powered apps.`、`Build AI apps with streaming, tool calling, and structured output.`、`Build durable backend agents with the open-source eve framework.`、`Build durable, observable apps and agents with the Workflow SDK.`、`Build MCP servers that let agents call your APIs and tools.`），基础设施分组卡片描述 4 条（缓存 / 认证与防火墙 / 预览与生产的 URL 保护 / 无 CAPTCHA 防机器人）
+- **不收**：SDK 与产品名（Workflow SDK、Flags SDK、Queues SDK、Vercel Blob、Vercel Drop、Vercel MCP、Vercel SDK、Delivery Network、Token Pass、Drives、MCP、Chat SDK、REST API）、语言/框架名（Nuxt、SvelteKit、Nitro、FastAPI、Tanstack Start、Turborepo）、社媒名（LinkedIn、YouTube、Instagram）、日期（`Dec 23, 2026` 由 translator 的日期本地化处理）与更新日志标题 5 条
+- **回归**：新增 `scripts/samples-docs2.mjs`（27 组），校验简繁术语（建置 / 智慧代理 / 串流 / 快取 / 身分驗證 / 伺服器 / 合規）与四条整句译文
+- **规模与产物**：2460 条词条 / 79 规则 / 50 子模块（46 业务域 + 4 动态规则），`dist/vercel-cn.user.js` 367995 → 370883 B；`/docs` 待补从 64 降到 44，剩余全为产品名与更新日志标题（按设计不译）
+- **版本全链路**：`VERSION` 0.47.4 → 0.47.5，`version:sync` 派生 `package.json` / 锁文件，`build` / `build:site` 重建；README / `llms.txt` / `CITATION.cff` / 两页事实表 / `docs/seo-geo.md` / `docs/tasks.md` 全部对齐
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）
