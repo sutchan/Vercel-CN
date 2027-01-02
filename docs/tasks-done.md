@@ -852,3 +852,13 @@
 - [x] 新增 `dict/patterns-date-full.js`（12 条：全称月份 + 日 + 年），补上内置日期本地化只认三字母缩写的缺口；缩写仍归引擎，规则只写全称
 - [x] 补词条 3 条：`Continue with Claude`、`By`、`Features`
 - [x] 门禁：`check`（2545 / 98 / 63）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.12）全绿；产物 388883 B
+
+## 阶段一百四十二：采集待补全站归零（v0.47.13，T-185）
+
+- [x] `/pricing` 34 → 0：把 `Up to N` / `Starting at $X per 1K|1M` 与新增的 `$X/mo` 规则同时写进引擎与采集判定
+- [x] `/security` 29 → 0：`<认证名> certification` 徽标归规则；logo alt 与合规缩写归 brand；补 1 条真实整句（Snowflake 流失分析）
+- [x] `/templates` 23 → 0：`patterns-thumb` 放开介词 `on`——`Express on Bun thumbnail` 是真实模板名，`open the thumbnail` 仍由 `the` 挡住；补 2 条用例
+- [x] 修 `BARE_DOMAIN` 回溯缺陷（`dataprivacyframework.gov` 判不出）并新增 URL 路径判定
+- [x] `/signup` `/changelog` `/` 剩余 12 条逐条归类（logo alt → brand、采集噪声与跨段拼接 → fragment）
+- [x] 结果：13 页采集待补全部为 0，报告只剩「已知不译」清单
+- [x] 门禁：`check`（2547 / 99 / 63）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.13）全绿；产物 389515 B

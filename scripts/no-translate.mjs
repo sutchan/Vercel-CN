@@ -27,6 +27,18 @@ const BRANDS = new Set([
   'Chat SDK', 'Flags SDK', 'Queues SDK', 'Workflow SDK', 'Delivery Network', 'Vite + React',
   'Drives', 'Drop',
   'Avalara', 'HellyHansenLogotype', 'KikoMilano', 'Okara', 'TheWeatherCompany',
+  'VercelLogotype', 'Wpp', 'Zo',
+  // 安全页的厂商 logo 与合规徽标名
+  'Arcjet', 'Corridor', 'Datadog', 'Gen', 'laurentian bank', 'openai', 'PantherLogotype',
+  'snyk', 'Socket', 'Splunk', 'wiz', 'ISO 27001', 'ISO 42001', 'OWASP Top 10', 'S3',
+  'OIDC Federation', 'SYN3TM.', 'EU-U.S. DPF', 'SOC 2 Type 2',
+  // 定价页的产品与模型名
+  'Blob', 'Vercel Daemons', 'Vercel Drives', 'Token Pass Plus', 'Kimi / Kimi 3.1',
+  'GLM 5.3', 'GLM 5.3 Flash', 'GLM 5.4', 'DeepSeek V4.1 Flash 1214', 'Ergo 1.0',
+  // 模板库的模板名（模板名是产品名，只译 `thumbnail` 后缀，由 patterns-thumb 处理）
+  'eve Coding Agent', 'eve Company Brain', 'eve Web Chat', 'Express on Bun', 'Hono on Bun',
+  'Hume AI - Empathic Voice Interface Starter', 'Jev x AI SDK Form Router', 'Lead Agent',
+  'Nextra: Docs Starter Kit', 'Platforms Starter Kit', 'Vercel Shop', 'Portfolio Starter Kit',
 ]);
 
 /**
@@ -41,6 +53,27 @@ const FRAGMENTS = new Set([
   'To read any result as Markdown, pass its URL to',
   'Use the Vercel CLI to search the',
   'without logging in or linking a project. For example, look up the Functions API reference and compare Functions with containers and Daemons:',
+  // 定价页：价格说明被切开，前半句在高亮里，剩下不成句
+  'if all spent off-peak or $',
+  'if all spent on-peak ($',
+  'on Plus).',
+  'cached',
+  'compresses',
+  'here',
+  'up to',
+  // 安全页：Notebook 元信息与 FAQ 半句（后半句是链接）
+  'Notebook · 24 KB',
+  'churn.ipynb',
+  'Yes. Vercel offers managed rulesets, including one specifically designed to protect against the',
+  // 更新日志：采集噪声（引号截断）与被小写化的拼接串
+  'No "',
+  'Kimi 3.2 flash available on Zero Data retention via audited ZDR on Vercel ai gateway that goes beyond provider attested ZDR',
+  // 首页：客户成绩句被数字 <span> 切成两段
+  'Mintlify powers documentation for over 20,000',
+  'monthly website visits on Vercel.',
+  'Notion powers millions',
+  'of agent conversations daily on Vercel.',
+  'Zapier serves over 100 million',
 ]);
 
 const AUTHORS = new Set([
@@ -51,7 +84,8 @@ const AUTHORS = new Set([
 
 const SQL_KEYWORDS = /^[A-Z]{2,8}(?: [A-Z]{2,8})?$/;
 const FIELD_NAME = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$/;
-const BARE_DOMAIN = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+\.?(?:com|dev|io|app|cn|org|net)$/i;
+const BARE_DOMAIN = /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|dev|io|app|cn|org|net|gov)$/i;
+const URL_PATH = /^(?:https?:\/\/)?[\w.-]+\.[a-z]{2,}\/\S*$/i;
 const AUTHOR_LINE = /, and \d+ other$/;
 const AUTHOR_PAIR = /^[A-Z][a-z]+ [A-Z][a-z]+(?:, (?:[A-Z][a-z]+ [A-Z][a-z]+|and \d+ other))+$/;
 
@@ -67,7 +101,16 @@ const COVERED_BY_RULE = [
   /^[A-Za-z]{3}\s+\d{1,2}$/,
   /^[A-Za-z]+ \d{4}$/,
   /^(?!Now )(.+?)(?: (?:is|are))? now available (?:in public beta )?on (?:.+) in AI Gateway\.?$/,
+  /^(?!Now )(.+?)(?: (?:is|are))? now available in public beta on AI Gateway\.?$/,
   /^(?!Now )(.+?)(?: (?:is|are))? now available on AI Gateway\.?$/,
+  // 定价页额度与起价（patterns-quota.js）
+  /^Up to [\d,]+$/,
+  /^Starting at \$[\d.]+ per 1[KMB]$/,
+  /^\$[\d.,]+\/mo$/,
+  // 模板库缩略图 alt（patterns-thumb.js）
+  /^(?!.*\b(?:the|a|an|of|to|in|at|for|and|with)\b)(.{2,60}?) thumbnail$/,
+  // 安全页合规徽标（patterns-cert.js）
+  /^[A-Z0-9][A-Z0-9 ]{0,24}? certification$/,
 ];
 
 /**
@@ -82,7 +125,7 @@ export function classifyDoNotTranslate(text) {
   if (AUTHORS.has(s) || AUTHOR_LINE.test(s) || AUTHOR_PAIR.test(s)) return 'author';
   if (SQL_KEYWORDS.test(s)) return 'sql';
   if (FIELD_NAME.test(s)) return 'field';
-  if (BARE_DOMAIN.test(s)) return 'domain';
+  if (BARE_DOMAIN.test(s) || URL_PATH.test(s)) return 'domain';
   if (COVERED_BY_RULE.some((re) => re.test(s))) return 'rule';
   return null;
 }

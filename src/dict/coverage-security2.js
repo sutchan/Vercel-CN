@@ -13,6 +13,10 @@
   'use strict';
 
   ns.dictionary.add({
+    'pull our latest customer export from Snowflake, install the Python packages you need, run a churn analysis, and build a dashboard.': {
+      'zh-CN': '从 Snowflake 拉取我们最新的客户导出数据，安装你需要的 Python 包，运行流失分析，并构建看板。',
+      'zh-TW': '從 Snowflake 取得我們最新的客戶匯出資料，安裝你需要的 Python 套件，執行流失分析，並建置儀表板。',
+    },
     // ── 风险等级标签（安全评审表格里成列出现）──
     'High': { 'zh-CN': '高', 'zh-TW': '高' },
     'Critical': { 'zh-CN': '严重', 'zh-TW': '嚴重' },

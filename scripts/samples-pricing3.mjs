@@ -36,6 +36,8 @@ export const SAMPLES_PRICING3 = [
   ['Up to 250', 'zh-TW', '最多 250'],
   ['Starting at $0.05 per 1K', 'zh-CN', '每 1K 起价 $0.05'],
   ['Starting at $4.50 per 1M', 'zh-TW', '每 1M 起價 $4.50'],
+  ['$5/mo', 'zh-CN', '$5/月'],
+  ['$20/mo', 'zh-TW', '$20/月'],
   // 边界：整句与其它量词不命中
   ['Up to the team to decide', 'zh-CN', null],
 ];

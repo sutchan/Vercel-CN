@@ -7,6 +7,8 @@
  * dict/patterns-thumb 的 `<模板名> thumbnail` 规则（含整句不命中的边界）。
  */
 export const SAMPLES_ENTERPRISE_TEMPLATES = [
+  ['Express on Bun thumbnail', 'zh-CN', 'Express on Bun 缩略图'],
+  ['Hono on Bun thumbnail', 'zh-TW', 'Hono on Bun 縮圖'],
   ['Enterprise Governance', 'zh-CN', '企业级治理'],
   ['Enterprise Governance', 'zh-TW', '企業級治理'],
   ['Enterprise Performance', 'zh-TW', '企業級效能'],

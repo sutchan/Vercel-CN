@@ -7,6 +7,7 @@
  * dict/patterns-cert 的 `<认证名> certification` 规则（含认证名原样保留的边界）。
  */
 export const SAMPLES_SECURITY2 = [
+  ['pull our latest customer export from Snowflake, install the Python packages you need, run a churn analysis, and build a dashboard.', 'zh-CN', '从 Snowflake 拉取我们最新的客户导出数据，安装你需要的 Python 包，运行流失分析，并构建看板。'],
   ['High', 'zh-CN', '高'],
   ['Critical', 'zh-CN', '严重'],
   ['Critical', 'zh-TW', '嚴重'],

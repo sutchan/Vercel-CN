@@ -16,6 +16,7 @@
     // ── 登录页 ──
     'Continue with ChatGPT': { 'zh-CN': '使用 ChatGPT 继续', 'zh-TW': '使用 ChatGPT 繼續' },
     'Continue with Claude': { 'zh-CN': '使用 Claude 继续', 'zh-TW': '使用 Claude 繼續' },
+    'with Email →': { 'zh-CN': '使用邮箱 →', 'zh-TW': '使用電子郵件 →' },
     'By': { 'zh-CN': '由', 'zh-TW': '由' },
     'with Passkey': { 'zh-CN': '使用通行密钥', 'zh-TW': '使用通行金鑰' },
     'with SAML SSO': { 'zh-CN': '使用 SAML SSO', 'zh-TW': '使用 SAML SSO' },

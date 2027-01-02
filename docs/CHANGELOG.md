@@ -169,6 +169,18 @@
 - **补 3 条词条**：`Continue with Claude`、`By`、`Features`
 - **规模与产物**：2545 条词条 / 98 规则 / 63 子模块（54 业务域 + 9 动态规则），`dist/vercel-cn.user.js` 387377 → 388883 B
 - **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.12）全绿
+## [0.47.13] - 2027-01-02
+
+### 采集待补全站归零：补两条规则、放开一处缩略图口径
+
+- **`/pricing` 34 条待补**：`Up to N` / `Starting at $X per 1K/1M` 早已有规则，是 `collect` 的「已覆盖」判定漏了它们；新增 `$X/mo` 月价规则（模板 `$$$1/月`，`$$` 是字面 `$`）
+- **`/security` 29 条待补**：`<认证名> certification` 这类徽标 alt 早由 `patterns-cert` 覆盖（同样补进判定）；公司 logo alt 与合规缩写（`ISO 27001` / `OWASP Top 10` / `OIDC Federation` / `SOC 2 Type 2`）归 brand；补 1 条真实整句（Snowflake 流失分析那段）
+- **`/templates` 23 条待补**：`<模板名> thumbnail` 由 `patterns-thumb` 覆盖；但 `Express on Bun thumbnail`、`Hono on Bun thumbnail` 暴露了规则口径问题——模板名本身含介词 `on`，被负向断言挡住。**放开 `on`**（`open the thumbnail` 仍靠 `the` 挡住），并补两条抽样用例
+- **`BARE_DOMAIN` 有回溯缺陷**：`(\.[a-z0-9-]+)+` 至少吃一段导致 `dataprivacyframework.gov` 判不出来，改 `*` 并补 URL 路径判定（`vercel.com/docs/plans/...#monthly-credit`）
+- **补 1 条词条**：`with Email →`
+- **结果**：13 页采集待补全部归零（`/pricing` `/security` `/templates` `/docs` `/enterprise` `/new` `/login` `/contact` `/signup` `/changelog` `/` 等），剩余只有「已知不译」清单
+- **规模与产物**：2547 条词条 / 99 规则 / 63 子模块，`dist/vercel-cn.user.js` 388883 → 389515 B
+- **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.13）全绿
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

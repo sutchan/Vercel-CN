@@ -65,12 +65,12 @@
 采用双语、前置中文关键词、后置英文术语：
 
 ```
-把 vercel.com 界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本 · 2545 条离线词典与 98 条动态规则，零请求、可一键还原 | Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese, offline dictionary, fully reversible.
+把 vercel.com 界面实时翻译成简体/繁体中文的 Tampermonkey 油猴脚本 · 2547 条离线词典与 99 条动态规则，零请求、可一键还原 | Userscript that localizes the Vercel dashboard into Simplified/Traditional Chinese, offline dictionary, fully reversible.
 ```
 
 要点：中文在前（覆盖中文检索与 AI 摘要），英文在后（覆盖英文检索与 GitHub 自身分类），包含三个具体事实（词典条数、零请求、可逆）以便被引用。
 
-> 口径维护：上面的条数按复核时的 `npm run check` 实测值（2545 条词条 / 98 条规则）书写。**GitHub 仓库 About 是线上人工设置，改仓库文档不会同步生效**，需在仓库页 About 区手动更新；本次未更新，已登记为 `docs/tasks.md` §4 的待办「GitHub 仓库 About 需人工更新为 2429 条词条 / 78 规则」。
+> 口径维护：上面的条数按复核时的 `npm run check` 实测值（2547 条词条 / 99 条规则）书写。**GitHub 仓库 About 是线上人工设置，改仓库文档不会同步生效**，需在仓库页 About 区手动更新；本次未更新，已登记为 `docs/tasks.md` §4 的待办「GitHub 仓库 About 需人工更新为 2429 条词条 / 78 规则」。
 
 ### 4.3 Topics（选择 15 个）
 

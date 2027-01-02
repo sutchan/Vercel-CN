@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.12
+// @version      0.47.13
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -4146,13 +4146,18 @@
       'zh-CN': '每 $2 起价 $$$1',
       'zh-TW': '每 $2 起價 $$$1',
     },
+    {
+      test: /^\$([\d.,]+)\/mo$/,
+      'zh-CN': '$$$1/月',
+      'zh-TW': '$$$1/月',
+    },
   ]);
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
   'use strict';
   ns.dictionary.add(null, [
     {
-      test: /^(?!.*\b(?:the|a|an|of|to|in|on|at|for|and|with)\b)(.{2,60}?) thumbnail$/,
+      test: /^(?!.*\b(?:the|a|an|of|to|in|at|for|and|with)\b)(.{2,60}?) thumbnail$/,
       'zh-CN': '$1 缩略图',
       'zh-TW': '$1 縮圖',
     },
@@ -4592,6 +4597,10 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
+    'pull our latest customer export from Snowflake, install the Python packages you need, run a churn analysis, and build a dashboard.': {
+      'zh-CN': '从 Snowflake 拉取我们最新的客户导出数据，安装你需要的 Python 包，运行流失分析，并构建看板。',
+      'zh-TW': '從 Snowflake 取得我們最新的客戶匯出資料，安裝你需要的 Python 套件，執行流失分析，並建置儀表板。',
+    },
     'High': { 'zh-CN': '高', 'zh-TW': '高' },
     'Critical': { 'zh-CN': '严重', 'zh-TW': '嚴重' },
     'Bot': { 'zh-CN': '机器人', 'zh-TW': '機器人' },
@@ -5021,6 +5030,7 @@
   ns.dictionary.add({
     'Continue with ChatGPT': { 'zh-CN': '使用 ChatGPT 继续', 'zh-TW': '使用 ChatGPT 繼續' },
     'Continue with Claude': { 'zh-CN': '使用 Claude 继续', 'zh-TW': '使用 Claude 繼續' },
+    'with Email →': { 'zh-CN': '使用邮箱 →', 'zh-TW': '使用電子郵件 →' },
     'By': { 'zh-CN': '由', 'zh-TW': '由' },
     'with Passkey': { 'zh-CN': '使用通行密钥', 'zh-TW': '使用通行金鑰' },
     'with SAML SSO': { 'zh-CN': '使用 SAML SSO', 'zh-TW': '使用 SAML SSO' },
