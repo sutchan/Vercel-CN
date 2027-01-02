@@ -836,3 +836,10 @@
 - [x] 新增 `dict/coverage-changelog.js`（6 条：两条单发标题、两个职位、搜索空态、主题 `system` 选项）
 - [x] 边界用例：无主语句 `Now available on AI Gateway`、缺句号的 public beta 句均不命中（后者 ` now available` 只出现一次，落不到规则，宁可不译）
 - [x] 门禁：`check`（2532 / 86 / 61）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.10）全绿；产物 385161 B
+
+## 阶段一百四十：首页营销文案回补（v0.47.11，T-183）
+
+- [x] 首页 27 条候选：新增 `dict/coverage-home2.js` 10 条（首屏标语 5、智能体专区 3、客户数片段 1、演示台词 1）
+- [x] 明确不收跨段拼接片段：`Mintlify powers documentation for over 20,000`、`Notion powers millions`、`Zapier serves over 100 million`（数字被 `<span>` 切开，硬译会断句）
+- [x] 术语门禁拦下 4 条 zh-TW「智能體」→「智慧代理」，统一后过检
+- [x] 门禁：`check`（2542 / 86 / 62）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.11）全绿；产物 387377 B

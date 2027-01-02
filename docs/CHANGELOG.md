@@ -148,6 +148,15 @@
 - **边界用例**：`Now available on AI Gateway`（无主语）与「少一个句号的 public beta 句」都不命中——后者 ` now available` 只出现一次，落不到任何一条规则，宁可不译
 - **规模与产物**：2532 条词条 / 86 规则 / 61 子模块（53 业务域 + 8 动态规则），`dist/vercel-cn.user.js` 383637 → 385161 B
 - **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.10）全绿
+## [0.47.11] - 2027-01-02
+
+### 首页营销文案回补
+
+- **首页 27 条候选**：新增 `src/dict/coverage-home2.js`（10 条）——首屏标语（`Drop to deploy` / `To ship apps and agents` / `For coding agents to ship apps and agents automated by agents.` / `to deploy in their native language, with Vercel's API, CLI, MCP, and Skills.` / `in Sandboxed VMs, with durable backends, powered by 400+ models.`）、智能体专区（`Build agents and run them on Vercel's agent stack.` / `Build agents on infrastructure that thinks like them` / `who autonomously investigate errors, plan fixes, and open PRs.`）、客户数片段 `companies on Vercel.`、产品演示台词一条
+- **跨段拼接的片段一律不收**：`Mintlify powers documentation for over 20,000`、`Notion powers millions`、`Zapier serves over 100 million` 都是被 `<span>` 把数字切开的半句，硬译会拼出「20,000 家公司运行在」这种断句
+- **术语门禁拦下 4 条**：zh-TW 里「智能體」必须写作「智慧代理」，繁体侧统一后再过检
+- **规模与产物**：2542 条词条 / 86 规则 / 62 子模块（54 业务域 + 8 动态规则），`dist/vercel-cn.user.js` 385161 → 387377 B
+- **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.11）全绿
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

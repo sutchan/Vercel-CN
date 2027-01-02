@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.10
+// @version      0.47.11
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -5029,6 +5029,42 @@
     'Software Engineer': { 'zh-CN': '软件工程师', 'zh-TW': '軟體工程師' },
     'Search results': { 'zh-CN': '搜索结果', 'zh-TW': '搜尋結果' },
     'system': { 'zh-CN': '系统', 'zh-TW': '系統' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Drop to deploy': { 'zh-CN': '拖入即部署', 'zh-TW': '拖入即部署' },
+    'To ship apps and agents': { 'zh-CN': '用于交付应用与智能体', 'zh-TW': '用於交付應用與智慧代理' },
+    'For coding agents to ship apps and agents automated by agents.': {
+      'zh-CN': '让编码智能体交付由智能体自动化的应用与智能体。',
+      'zh-TW': '讓編碼智慧代理交付由智慧代理自動化的應用與智慧代理。',
+    },
+    "to deploy in their native language, with Vercel's API, CLI, MCP, and Skills.": {
+      'zh-CN': '用它们自己的语言部署，借助 Vercel 的 API、CLI、MCP 与 Skills。',
+      'zh-TW': '用它們自己的語言部署，借助 Vercel 的 API、CLI、MCP 與 Skills。',
+    },
+    'in Sandboxed VMs, with durable backends, powered by 400+ models.': {
+      'zh-CN': '运行在沙盒虚拟机中，配有持久化后端，由 400+ 模型驱动。',
+      'zh-TW': '執行在沙盒虛擬機中，配有持久化後端，由 400+ 模型驅動。',
+    },
+    "Build agents and run them on Vercel's agent stack.": {
+      'zh-CN': '构建智能体，并在 Vercel 的智能体栈上运行它们。',
+      'zh-TW': '構建智慧代理，並在 Vercel 的智慧代理堆疊上執行它們。',
+    },
+    'Build agents on infrastructure that thinks like them': {
+      'zh-CN': '在像它们一样思考的基础设施上构建智能体',
+      'zh-TW': '在像它們一樣思考的基礎設施上構建智慧代理',
+    },
+    'who autonomously investigate errors, plan fixes, and open PRs.': {
+      'zh-CN': '它们自主排查错误、规划修复并提交 PR。',
+      'zh-TW': '它們自主排查錯誤、規劃修復並提交 PR。',
+    },
+    'companies on Vercel.': { 'zh-CN': '家公司运行在 Vercel 上。', 'zh-TW': '家公司執行在 Vercel 上。' },
+    'North America dipped 4% in August. I posted the chart in channel #revenue.': {
+      'zh-CN': '北美区 8 月下降 4%。我把图表发在 #revenue 频道了。',
+      'zh-TW': '北美區 8 月下降 4%。我把圖表發在 #revenue 頻道了。',
+    },
   });
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {
