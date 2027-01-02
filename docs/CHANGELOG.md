@@ -107,6 +107,17 @@
 - **不收**：认证与合规名（SOC 2、ISO 27001、ISO 42001、PCI DSS、HIPAA、GDPR、DPF、OWASP Top 10、OIDC Federation、S3）、厂商名（Datadog、Splunk、Socket、Arcjet、Snyk、Wiz、Panther）、SDK / 框架名、示例域名与文件名（`churn.ipynb`、`churn.vercel.app`、`SYN3TM.`）
 - **规模与产物**：2477 条词条 / 80 规则 / 52 子模块（48 业务域 + 4 动态规则），`dist/vercel-cn.user.js` 370883 → 374851 B
 - **版本全链路**：`VERSION` 0.47.5 → 0.47.6，`version:sync` / `build` / `build:site` 重建，README / `llms.txt` / `CITATION.cff` / 两页事实表 / `docs/seo-geo.md` / `docs/tasks.md` 全部对齐
+## [0.47.7] - 2027-01-02
+
+### 定价页覆盖率回补第三轮，额度与起价改规则
+
+- **判据**：`/pricing` 仍是最大缺口（84 条候选），其中 `Up to 10 / 250 / 3 / 40 / 75` 与 `Starting at $X per 1K/1M` 这类额度句成列出现，价格一变就要改词条，属规则而非词条的活
+- **新增 `src/dict/coverage-pricing-3.js`**（21 条）：额度说明（`$20 of included usage credit`、`Plus $20/mo`、`then $250 for unlimited overrides`、`improved function defaults`、`flat-rate CDN pricing docs`、`OWASP Core Ruleset (managed)`）、内联拆片段 9 条（`in our documentation`、`Learn more about usage in our`、`to learn more.` 等）、长句 6 条（缓存与函数用量、Fluid compute、自助扩容、支出可观测、Token Pass 计费）
+- **新增 `src/dict/patterns-quota.js`**：`^Up to ([\d,]+)$` → `最多 $1`；`^Starting at \$([\d.]+) per (1[KMB])$` → `每 $2 起价 $X`，数字与货币原样保留
+- **发现并修掉的模板缺陷**：译文写成 `每 $2 起价 $$1`，`String.replace` 把 `$$` 当字面 `$`、紧跟的 `1` 当普通字符，金额直接退化成「$1」。正确写法是 `$$$1`（`$$` → 字面 `$`，`$1` → 分组一）；两条抽样用例同时红才暴露，已写进规则文件头注释
+- **不收**：模型名（DeepSeek V4.1 Flash、GLM 5.3 / 5.4、Kimi 3.1、Ergo 1.0）、SDK / 产品名、6 个认证与合规名、文档锚点路径与纯价格碎片（`$5/mo`、`here`、`up to`、`if all spent off-peak or $`）
+- **规模与产物**：2498 条词条 / 82 规则 / 54 子模块（48 业务域 + 6 动态规则），`dist/vercel-cn.user.js` 374851 → 378902 B
+- **版本全链路**：`VERSION` 0.47.6 → 0.47.7，`version:sync` / `build` / `build:site` 重建，README / `llms.txt` / `CITATION.cff` / 两页事实表 / `docs/seo-geo.md` / `docs/tasks.md` 全部对齐
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

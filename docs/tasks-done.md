@@ -802,3 +802,12 @@
 - [x] 不收：10 个认证与合规名、7 个厂商名、SDK / 框架名、示例域名与文件名
 - [x] 门禁：`check`（2477 / 80 / 52）、`version:check`、`test:dom`、`check:landing`（v0.47.6）、`glossary`、`perf` 全绿；产物 374851 B
 - [x] 升版踩坑：`build` 只重建 `dist/`，`site/index.html` 的 eyebrow 与 `#stat-version` 要跑 `build:site` 才跟上，`version:check` 会先红——已在 `docs/发布流程.md` §3 的槽位清单里体现
+
+## 阶段一百三十六：定价页覆盖率回补第三轮（v0.47.7，T-179）
+
+- [x] 判据：`/pricing` 84 条候选仍是最大缺口；`Up to N` 与 `Starting at $X per 1K/1M` 成列出现、价格随时变，属规则而非词条
+- [x] 新增 `src/dict/coverage-pricing-3.js`（21 条）：额度说明 6 条、内联拆片段 9 条、长句 6 条
+- [x] 新增 `src/dict/patterns-quota.js`：`^Up to ([\d,]+)$` → `最多 $1`；`^Starting at \$([\d.]+) per (1[KMB])$` → `每 $2 起价 $X`
+- [x] **抽样用例抓出模板转义缺陷**：译文写成 `$$1`，`String.replace` 解析为「字面 `$` + 字符 `1`」，金额退化成 `$1`；正确写法 `$$$1`。两条用例（1K / 1M）同时红才暴露，已写进 `dict/patterns-quota.js` 文件头，避免后续规则重复踩
+- [x] 不收：4 类模型名、SDK / 产品名、6 个认证名、文档锚点与纯价格碎片
+- [x] 门禁：`check`（2498 / 82 / 54）、`version:check`、`test:dom`、`check:landing`（v0.47.7）、`glossary` 全绿；产物 378902 B

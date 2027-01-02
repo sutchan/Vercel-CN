@@ -3,7 +3,7 @@
  * path: scripts/samples.mjs
  * version: 0.45.29
  *
- * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights / samples-activity / samples-tracing / samples-project-general / samples-project-members / samples-sandbox-regions / samples-deployment-protection / samples-coverage / samples-coverage-round2 / samples-integrations2 / samples-docs2 / samples-security2。
+ * 用例按业务域拆分到 samples-core / samples-pages / samples-domain / samples-routing / samples-speed-insights / samples-activity / samples-tracing / samples-project-general / samples-project-members / samples-sandbox-regions / samples-deployment-protection / samples-coverage / samples-coverage-round2 / samples-integrations2 / samples-docs2 / samples-security2 / samples-pricing3。
  * 注：≤200 行的子模块上限只约束 src/ 词典文件（项目规范 §6），抽样脚本按用例规模增长，不受该门禁限制。
  */
 import { SAMPLES_CORE } from './samples-core.mjs';
@@ -22,8 +22,9 @@ import { SAMPLES_COVERAGE_ROUND2 } from './samples-coverage-round2.mjs';
 import { SAMPLES_INTEGRATIONS2 } from './samples-integrations2.mjs';
 import { SAMPLES_DOCS2 } from './samples-docs2.mjs';
 import { SAMPLES_SECURITY2 } from './samples-security2.mjs';
+import { SAMPLES_PRICING3 } from './samples-pricing3.mjs';
 
-export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ...SAMPLES_ROUTING, ...SAMPLES_SPEED_INSIGHTS, ...SAMPLES_ACTIVITY, ...SAMPLES_TRACING, ...SAMPLES_PROJECT_GENERAL, ...SAMPLES_PROJECT_MEMBERS, ...SAMPLES_SANDBOX_REGIONS, ...SAMPLES_DEPLOYMENT_PROTECTION, ...SAMPLES_COVERAGE, ...SAMPLES_COVERAGE_ROUND2, ...SAMPLES_INTEGRATIONS2, ...SAMPLES_DOCS2, ...SAMPLES_SECURITY2];
+export const SAMPLES = [...SAMPLES_CORE, ...SAMPLES_PAGES, ...SAMPLES_DOMAIN, ...SAMPLES_ROUTING, ...SAMPLES_SPEED_INSIGHTS, ...SAMPLES_ACTIVITY, ...SAMPLES_TRACING, ...SAMPLES_PROJECT_GENERAL, ...SAMPLES_PROJECT_MEMBERS, ...SAMPLES_SANDBOX_REGIONS, ...SAMPLES_DEPLOYMENT_PROTECTION, ...SAMPLES_COVERAGE, ...SAMPLES_COVERAGE_ROUND2, ...SAMPLES_INTEGRATIONS2, ...SAMPLES_DOCS2, ...SAMPLES_SECURITY2, ...SAMPLES_PRICING3];
 
 /**
  * 动态规则首字符索引回归（对应 src/core/translator.js 的 firstCharOf）。
