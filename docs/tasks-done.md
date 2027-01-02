@@ -772,3 +772,13 @@
 - [x] 加门禁：`check:landing` 新增两条断言——两页 canonical 与 og:url 必须都等于 `SITE_URL`；`docs/robots.txt`、`docs/sitemap.xml` 必须含 `SITE_URL` 且不得出现 `sutchan.github.io` 自指
 - [x] 效果：双站并存但只有主站参与排名；Pages 仍可访问、可分享，只是明确声明为镜像
 - [x] 校验：`check` / `version:check` / `check:landing`（v0.47.3 · 2429 / 78 / 47）全绿；规范升 V1.70
+
+## 阶段一百三十三：集成市场页覆盖率回补第二轮（v0.47.4，T-176）
+
+- [x] 判据：`npm run coverage` 巡检 13 页，`/integrations`（集成市场）专属待补 111 / 214，是当前缺口最大的一页；`npm run collect -- --url /integrations` 出 110 条候选
+- [x] 筛选：110 条候选里 78 条是集成产品名（Clerk / Neon / Sentry / Supabase / Postgres…）、品牌缩写（CMS / NoSQL / AWS）与被内联元素拆碎的单词（`the` / `to` / `with` / `build,` / `starts.`），全部不收——收这些会把产品名翻成中文，反而降低可读性
+- [x] 新增 `src/dict/coverage-integrations2.js`（20 条）：3 个 aria-label、8 个分类词（`Agents` / `Platforms` / `fullstack` / `marketing` / `transactional` / `secure` / `cold` / `zero`）、4 条整句卡片描述
+- [x] 新增 `src/dict/patterns-card.js`：`^Open ([A-Z][\w .+-]{0,39})$` → `打开 $1` / `開啟 $1`。26 个 `Open <产品名>` 卡片 aria-label 一条规则覆盖；边界收紧为「首字母大写 + 无句末标点 + 长度受限」，`Open the dashboard to view logs.` 这类整句不命中
+- [x] 回归：`scripts/samples-integrations2.mjs` 24 组用例接入聚合，覆盖三条 aria-label、分类词简繁、四条长句、`Open AWS` / `Open Prisma Postgres` / `Open Vercel Web Analytics` 命中，以及「整句不误译」「不与既有 `Open Source` 词条冲突」两条边界
+- [x] 门禁：`check`（2445 / 79 / 49）、`version:check`、`test:dom`、`check:landing`（v0.47.4 · 2445 / 79 / 49）、`glossary`、`perf` 全绿；`dist/vercel-cn.user.js` 367995 B
+- [x] 顺手修：`docs/tasks.md` 里 T-172 行的版本列被批量替换误改成 0.47.4（已知坑，规范 §15），已改回 0.47.3；README / `llms.txt` / `CITATION.cff` / `docs/seo-geo.md` / `docs/tasks.md` 的事实数字同步到 2445 / 79 / 49

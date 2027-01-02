@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.3
+// @version      0.47.4
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -2156,6 +2156,36 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add({
+    'About external integrations': { 'zh-CN': '关于第三方集成', 'zh-TW': '關於第三方整合' },
+    'About native integrations': { 'zh-CN': '关于原生集成', 'zh-TW': '關於原生整合' },
+    'About recently added': { 'zh-CN': '关于最近新增', 'zh-TW': '關於最近新增' },
+    'Agents': { 'zh-CN': '智能体', 'zh-TW': '智慧代理' },
+    'Platforms': { 'zh-CN': '平台', 'zh-TW': '平台' },
+    'platform': { 'zh-CN': '平台', 'zh-TW': '平台' },
+    'fullstack': { 'zh-CN': '全栈', 'zh-TW': '全端' },
+    'marketing': { 'zh-CN': '营销', 'zh-TW': '行銷' },
+    'transactional': { 'zh-CN': '事务型', 'zh-TW': '事務型' },
+    'secure': { 'zh-CN': '安全', 'zh-TW': '安全' },
+    'cold': { 'zh-CN': '冷', 'zh-TW': '冷' },
+    'zero': { 'zh-CN': '零', 'zh-TW': '零' },
+    'The serverless backend for analytics': { 'zh-CN': '面向分析场景的无服务器后端', 'zh-TW': '面向分析場景的無伺服器後端' },
+    'Drop-in authentication and subscription billing that scales with you.': {
+      'zh-CN': '可随业务扩展的即插即用身份认证与订阅计费。',
+      'zh-TW': '可隨業務擴展的即插即用身分驗證與訂閱計費。',
+    },
+    'PostgreSQL re-engineered for B2B apps': {
+      'zh-CN': '面向 B2B 应用重新设计的 PostgreSQL',
+      'zh-TW': '面向 B2B 應用程式重新設計的 PostgreSQL',
+    },
+    'DevCycle Flags on Vercel Global Config': {
+      'zh-CN': '基于 Vercel 全局配置的 DevCycle 特性开关',
+      'zh-TW': '基於 Vercel 全域設定的 DevCycle 功能開關',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
     'Skip to content': { 'zh-CN': '跳到主要内容', 'zh-TW': '跳至主要內容' },
     'Select a display theme:': { 'zh-CN': '选择显示主题：', 'zh-TW': '選擇顯示主題：' },
     'light': { 'zh-CN': '浅色', 'zh-TW': '淺色' },
@@ -4043,6 +4073,16 @@
       test: /^You deployed (.+?) from (\S+) ([0-9a-f]{7,40}) \((.+?)\) to\s*$/i,
       'zh-CN': '你部署了 $1（来自 $2 $3，$4 分支）到',
       'zh-TW': '你部署了 $1（來自 $2 $3，$4 分支）到',
+    },
+  ]);
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add(null, [
+    {
+      test: /^Open ([A-Z][\w .+-]{0,39})$/,
+      'zh-CN': '打开 $1',
+      'zh-TW': '開啟 $1',
     },
   ]);
 })((window.VercelCN = window.VercelCN || {}));

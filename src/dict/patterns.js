@@ -194,5 +194,6 @@
       'zh-CN': '$1 天后到期',
       'zh-TW': '$1 天後到期',
     },
+
   ]);
 })((window.VercelCN = window.VercelCN || {}));

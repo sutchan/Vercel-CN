@@ -36,6 +36,7 @@ export const MODULES = [
   'dict/speed-insights',
   'dict/routing',
   'dict/integrations',
+  'dict/coverage-integrations2',
   'dict/site',
   'dict/pricing',
   'dict/checkout',
@@ -54,6 +55,7 @@ export const MODULES = [
   'dict/patterns',
   'dict/patterns-domain',
   'dict/patterns-activity',
+  'dict/patterns-card',
   // 公开页覆盖率回补（取证来源：npm run collect -- --public，见 docs/覆盖率巡检.md）
   'dict/coverage-pricing-1',
   'dict/coverage-pricing-2',

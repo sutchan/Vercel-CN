@@ -76,6 +76,16 @@
 - **回归用例**：`scripts/dom-test.mjs` 补 3 组断言（空模板提示文案、汉字 3 字节、字节统计边界），汇总行标出「空模板提示 / UTF-8 字节限额」
 - **不影响内置词典与站点**：只动 `user-dict` 与测试，词条规模不变（2429 条 / 78 规则 / 47 子模块）
 
+## [0.47.4] - 2027-01-02
+
+### 集成市场页覆盖率回补第二轮
+
+- **新增 `src/dict/coverage-integrations2.js`**（第 49 个词典子模块、第 45 个业务域模块）：`npm run coverage` 显示 `/integrations` 专属待补 111 / 214，是当前缺口最大的一页。`npm run collect -- --url /integrations` 采出 110 条候选，剔除 78 条集成产品名（Clerk / Neon / Sentry / Supabase / Postgres…）、品牌缩写（CMS / NoSQL / AWS）与被内联元素拆碎的单词（`the` / `to` / `with` / `build,` / `starts.`）后，收录 20 条：3 个分区 aria-label（`About external integrations` / `About native integrations` / `About recently added`）、8 个分类词（`Agents` / `Platforms` / `fullstack` / `marketing` / `transactional` / `secure` / `cold` / `zero`）、4 条整句卡片描述（`The serverless backend for analytics`、`Drop-in authentication and subscription billing that scales with you.`、`PostgreSQL re-engineered for B2B apps`、`DevCycle Flags on Vercel Global Config`）
+- **新增 `src/dict/patterns-card.js`**（第 4 个动态规则模块）：`^Open ([A-Z][\w .+-]{0,39})$` → `打开 $1` / `開啟 $1`。集成市场每张卡都有 `Open <产品名>` 的 aria-label（26 个不同产品名），逐条列举既啰嗦又跟不上新产品；边界收紧为「首字母大写 + 无句末标点 + 长度受限」，`Open the dashboard to view logs.` 这类整句不命中，也不会与既有 `Open Source` 词条冲突
+- **抽样用例**：新增 `scripts/samples-integrations2.mjs`（24 组），覆盖三条 aria-label、分类词简繁、四条长句、`Open AWS` / `Open Prisma Postgres` / `Open Vercel Web Analytics` 命中，以及两条边界（整句不误译、不与既有词条冲突）
+- **规模与产物**：`VERSION` 0.47.3 → 0.47.4，`version:sync` 派生 `package.json` / 锁文件，`build` 重建 `dist/vercel-cn.user.js`（366070 → 367995 B），`build:site` 重导出 `site/`；词条 2429 → **2445**，规则 78 → **79**，子模块 47 → **49**（45 业务域 + 4 动态规则）
+- **文档同步**：README（当前版本行、特性图 alt、事实表）、`llms.txt`、`CITATION.cff`、`docs/index.html` 与 `site/` 两页事实表、`docs/seo-geo.md` 口径行、`docs/tasks.md`（新增 T-176、累计数与 About 现成文案）全部对齐到 2445 / 79 / 49
+- **顺手修**：`docs/tasks.md` 的 T-172 行版本列在此前的批量替换中被误改成 0.47.4，已改回 0.47.3（规范 §15 记的已知坑，再次命中）
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）
