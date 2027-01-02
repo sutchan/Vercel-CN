@@ -12,7 +12,7 @@
 - **语言**：简体中文（默认）→ 繁体中文 → 英文。
 - **交付形态**：单文件 `dist/vercel-cn.user.js`，`@grant none`，离线、零外部依赖。
 - **翻译来源**：内置词典 + 日期本地化。词典由 63 个词典子模块组成（54 个业务域 + 9 个动态规则模块），共 2547 词条 / 99 规则。
-- 当前版本：0.47.13（与 `VERSION` 一致，由 `version:check` 校验）。
+- 当前版本：0.47.14（与 `VERSION` 一致，由 `version:check` 校验）。
 
 ## 2. 当前任务
 
@@ -20,7 +20,7 @@
 
 ## 3. 进度汇总
 
-T-01 ~ T-185 均已实施并归档（`T-151` 为历史重号，未单列），累计 2547 词条 / 99 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
+T-01 ~ T-186 均已实施并归档（`T-151` 为历史重号，未单列），累计 2547 词条 / 99 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
 
 | 任务区间 | 版本区间 | 阶段主题 | 收尾规模（词条 / 规则） |
 |---------|---------|---------|----------------------|
@@ -57,6 +57,7 @@ T-01 ~ T-185 均已实施并归档（`T-151` 为历史重号，未单列），�
 | T-158 | 0.45.25 | 沙箱区域页新版文案补词：`product.js` 原「沙箱区域」段迁至 `dict/sandbox-regions.js`（第 37 个词典子模块、第 34 个业务域模块）并补 `Sandboxes can only use ...` / `Follower regions` / `Failover regions ...` 等 8 条简繁词条与链接拆分片段，`scripts/samples-sandbox-regions.mjs` 补 20 条回归用例；全链路版本与计数槽位同步 | 1998 / 78 |
 | T-159 | 0.45.26 | 部署保护页补词：新建 `dict/deployment-protection.js`（第 38 个词典子模块、第 35 个业务域模块）承接 3 处文案新变体与内联链接 / 代码元素拆分片段共 21 条简繁词条，`scripts/samples-deployment-protection.mjs` 补 29 条回归用例；全链路版本与计数槽位同步 | 2019 / 78 |
 | T-160 | 0.45.27 | 首轮公开页词典覆盖率回补：依据 `npm run collect -- --public` 与 `docs/覆盖率巡检.md` 缺口排序，按规范 §9 公开页抓取口径筛选 522 条可译候选，新建 7 个 `coverage-*` 业务域词典子模块（第 39~45 个）补入 359 条简繁词条，`scripts/samples-coverage.mjs` 补 140 条回归用例；全链路版本与计数槽位同步 | 2378 / 78 |
+| T-186 | 0.47.14 | 覆盖率口径修正：新增 `scripts/text-key.mjs`（统一归一，`coverage`/`dict-store` 共用），`coverage` 接入不译分类并把分母剔除，输出逐页覆盖率；修正后 13 页可译串覆盖率 94.2%（1855/1969，剔除 398 条不译），`/` `/pricing` `/enterprise` `/security` 归零；`docs/覆盖率巡检.md` 重生成；规模 2547 / 99 / 63，产物 389515 B | 2547 / 99 |
 | T-185 | 0.47.13 | 采集待补全站归零：`patterns-quota` 增 `$X/mo` 规则、`patterns-thumb` 放开介词 `on`（真实模板名 `Express on Bun`）、`no-translate` 补齐规则覆盖判定并修 `BARE_DOMAIN` 回溯缺陷 + URL 路径判定；补 2 条词条；13 页待补全部为 0；规模 2547 / 99 / 63，产物 389515 B | 2547 / 99 |
 | T-184 | 0.47.12 | 采集报告分层与全称月份日期：新增 `scripts/no-translate.mjs`（七类不译判定：品牌 / SQL / 字段名 / 域名 / 作者行 / 句中片段 / 规则已覆盖）并在 `collect` 报告拆「待补候选 / 已知不译」两段，`/enterprise` `/docs` `/new` 待补归零；新增 `dict/patterns-date-full.js`（12 条全称月份日期规则，补内置本地化只认缩写的缺口）；补 3 条词条；`samples-date-full.mjs` 8 组用例；规模 2545 / 98 / 63，产物 388883 B | 2545 / 98 |
 | T-183 | 0.47.11 | 首页营销文案回补：新增 `dict/coverage-home2.js`（10 条：首屏标语、智能体专区、客户数片段、产品演示台词）；跨段拼接片段（`Mintlify powers documentation for over 20,000` 等）按口径不收；`samples-home2.mjs` 13 组用例；规模 2542 / 86 / 62，产物 387377 B | 2542 / 86 |

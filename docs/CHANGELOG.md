@@ -181,6 +181,17 @@
 - **结果**：13 页采集待补全部归零（`/pricing` `/security` `/templates` `/docs` `/enterprise` `/new` `/login` `/contact` `/signup` `/changelog` `/` 等），剩余只有「已知不译」清单
 - **规模与产物**：2547 条词条 / 99 规则 / 63 子模块，`dist/vercel-cn.user.js` 388883 → 389515 B
 - **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.13）全绿
+## [0.47.14] - 2027-01-02
+
+### 覆盖率口径修正：把「不该译」从分母里剔除，并统一比对口径
+
+- **两个数字长期偏低的原因**：① `coverage` 的分母把品牌名、SQL 关键字、示例域名、句中片段都算成缺口；② 采集文本与词典键的归一化不一致——页面上的 `companies on Vercel.` 会被归成 `companies on vercel`，而词典键是带句号的原文，两边永远对不上，已收录的整句照样报缺口
+- **新增 `scripts/text-key.mjs`**：小写 → 折叠空白 → 去尾标点，`coverage` 与 `dict-store`（`collect` 也走它）共用同一份实现，避免口径漂移
+- **`coverage` 接入不译分类**：品牌 / SQL / 字段名 / 域名 / 句中片段 / 规则已覆盖的分母剔除，逐页与整体输出「覆盖率」
+- **修正后的真实数字**：13 页巡检，待补 114 条，**可译串覆盖率 1855/1969 = 94.2%**（剔除不译 398 条）；`/` `/pricing` `/enterprise` `/security` `/login` `/contact` `/new` 等页面缺口归零
+- **剩余集中两页**：`/integrations` 76/214 = 62.2%（集成目录，多为 `PostgreSQL` `Prisma` 这类产品名，需按口径分类）、`/docs/analytics/limits-and-pricing` 38/326 = 87.1%（含真实整句片段）
+- `docs/覆盖率巡检.md` 用新口径重新生成
+- **门禁**：`check` / `version:check` / `test:dom` / `check:landing`（v0.47.14）全绿
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

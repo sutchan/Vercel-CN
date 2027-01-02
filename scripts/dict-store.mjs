@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { MODULES } from './modules.mjs';
+import { toKey } from './text-key.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -29,10 +30,11 @@ export async function loadDictionary() {
 }
 
 /**
- * 返回词典已收录原文的小写集合（大小写不敏感比对）。
+ * 返回词典已收录原文的归一集合（与 coverage / collect 的比对口径一致）。
+ * 归一包含小写与去尾标点，否则 `companies on Vercel.` 这类整句会被误判为未收录。
  * @returns {Promise<Set<string>>}
  */
 export async function loadDictionaryKeySet() {
   const dict = await loadDictionary();
-  return new Set(Object.keys(dict.entries || {}).map((k) => k.toLowerCase()));
+  return new Set(Object.keys(dict.entries || {}).map((k) => toKey(k)));
 }

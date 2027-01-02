@@ -862,3 +862,11 @@
 - [x] `/signup` `/changelog` `/` 剩余 12 条逐条归类（logo alt → brand、采集噪声与跨段拼接 → fragment）
 - [x] 结果：13 页采集待补全部为 0，报告只剩「已知不译」清单
 - [x] 门禁：`check`（2547 / 99 / 63）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.13）全绿；产物 389515 B
+
+## 阶段一百四十三：覆盖率口径修正（v0.47.14，T-186）
+
+- [x] 新增 `scripts/text-key.mjs` 统一归一（小写 + 折叠空白 + 去尾标点），`coverage` 与 `dict-store` 共用；修掉「词典键带句号、页面串被归一」导致的已收录误报
+- [x] `coverage` 接入 `no-translate` 分类，分母剔除品牌 / SQL / 字段名 / 域名 / 句中片段 / 规则已覆盖
+- [x] 输出逐页与整体「覆盖率」列，`docs/覆盖率巡检.md` 用新口径重生成
+- [x] 修正后真实数字：13 页、待补 114、可译串覆盖率 1855/1969 = 94.2%（剔除不译 398）
+- [x] 归零页面：`/` `/pricing` `/enterprise` `/security` `/login` `/contact` `/new`；剩余集中在 `/integrations`（76/214，产品名待分类）与 `/docs/analytics/limits-and-pricing`（38/326）

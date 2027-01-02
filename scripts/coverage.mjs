@@ -22,6 +22,8 @@ import { dirname, join } from 'node:path';
 import { BASE_URL, filterUrls } from './urls.mjs';
 import { extractStrings } from './extract.mjs';
 import { loadDictionaryKeySet } from './dict-store.mjs';
+import { classifyDoNotTranslate } from './no-translate.mjs';
+import { toKey } from './text-key.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -49,13 +51,10 @@ function parseArgs(argv) {
   return args;
 }
 
-// 采集到的句子碎片常带尾随标点（"Serverless,"），词典键没有，比对前先归一
+// 采集到的句子碎片常带尾随标点（"Serverless,"），词典键没有，比对前先归一；
+// 归一实现放在 text-key.mjs，与 dict-store 共用，避免两边口径漂移
 function lookupKey(text) {
-  return text
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .replace(/[\s,.;:!?…—–-]+$/u, '')
-    .trim();
+  return toKey(text);
 }
 
 // 纯符号 / 纯数字 / 单字符 / 虚词不构成待补词条，避免把图标、计数、and 算成覆盖率缺口
@@ -89,16 +88,35 @@ async function main() {
     try {
       const texts = await scan(item);
       const seen = new Map();
+      let coveredCount = 0;
+      let skipCount = 0;
       for (const text of texts) {
         const key = lookupKey(text);
-        if (dictKeys.has(key) || !worthPending(key) || seen.has(key)) continue;
+        if (dictKeys.has(key)) {
+          coveredCount += 1;
+          continue;
+        }
+        if (!worthPending(key)) {
+          skipCount += 1;
+          continue;
+        }
+        // 品牌名 / SQL / 域名 / 句中片段 / 规则已覆盖：不算缺口，也不进分母
+        if (classifyDoNotTranslate(text)) {
+          skipCount += 1;
+          continue;
+        }
+        if (seen.has(key)) continue;
         seen.set(key, text);
       }
+      const denom = Math.max(0, texts.length - skipCount);
       rows.push({
         path: item.path,
         title: item.title,
         scope: item.scope,
         total: texts.length,
+        covered: coveredCount,
+        skipped: skipCount,
+        rate: denom ? Math.round((coveredCount / denom) * 1000) / 10 : 100,
         pending: seen,
         samples: [],
         own: 0,
@@ -127,6 +145,12 @@ async function main() {
     .sort((a, b) => b[1] - a[1]);
 
   console.log(`[coverage] 巡检公开页 ${rows.length} 页，待补 ${totalPending} 条，其中全站通用 ${shared.length} 条`);
+  const overallCovered = rows.reduce((s, r) => s + r.covered, 0);
+  const overallSkip = rows.reduce((s, r) => s + r.skipped, 0);
+  const overallTotal = rows.reduce((s, r) => s + r.total, 0);
+  const overallDenom = Math.max(0, overallTotal - overallSkip);
+  const overallRate = overallDenom ? Math.round((overallCovered / overallDenom) * 1000) / 10 : 100;
+  console.log(`[coverage] 可译串覆盖率 ${overallCovered}/${overallDenom} = ${overallRate}%（已剔除不译 ${overallSkip} 条）`);
   if (errors.length) {
     console.log(`[coverage] ${errors.length} 页抓取失败：${errors.map((e) => `${e.path}(${e.message})`).join(', ')}`);
   }
@@ -147,13 +171,14 @@ async function main() {
     '> 由 `npm run coverage -- --save` 生成，**请勿手改**；下一轮补词从这里挑页面。',
     `> 生成时间：${new Date().toISOString()}　数据源：${BASE_URL}`,
     `> 巡检 ${rows.length} 页，待补 ${totalPending} 条（全站通用 ${shared.length} 条）；抓取失败 ${errors.length} 页。`,
+    `> 可译串覆盖率 ${overallCovered}/${overallDenom} = **${overallRate}%**（分母已剔除品牌名 / SQL / 域名 / 句中片段 / 规则可覆盖等 ${overallSkip} 条不译串）。`,
     '> 「专属」= 剔除全站通用后的页面自身缺口，按它排序决定补词顺序。',
     '',
-    '| # | 路径 | 页面 | 归属模块 | 专属待补 / 采集 | 样例原文 |',
-    '| --- | --- | --- | --- | --- | --- |',
+    '| # | 路径 | 页面 | 归属模块 | 覆盖率 | 专属待补 / 采集 | 样例原文 |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
     ...rows.map((r, i) => {
       const samples = r.samples.length ? r.samples.map((s) => `\`${cell(s)}\``).join(' ') : '—';
-      return `| ${i + 1} | \`${r.path}\` | ${cell(r.title)} | ${cell(r.scope)} | ${r.own} / ${r.total} | ${samples} |`;
+      return `| ${i + 1} | \`${r.path}\` | ${cell(r.title)} | ${cell(r.scope)} | ${r.rate}% | ${r.own} / ${r.total} | ${samples} |`;
     }),
     '',
     '## 全站通用词条',
