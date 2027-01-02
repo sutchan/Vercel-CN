@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.8
+// @version      0.47.9
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -4976,6 +4976,35 @@
     'Protect routes from sophisticated bots without a CAPTCHA.': {
       'zh-CN': '无需 CAPTCHA 即可防止高级机器人攻击路由。',
       'zh-TW': '無需 CAPTCHA 即可防止進階機器人攻擊路由。',
+    },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Continue with ChatGPT': { 'zh-CN': '使用 ChatGPT 继续', 'zh-TW': '使用 ChatGPT 繼續' },
+    'with Passkey': { 'zh-CN': '使用通行密钥', 'zh-TW': '使用通行金鑰' },
+    'with SAML SSO': { 'zh-CN': '使用 SAML SSO', 'zh-TW': '使用 SAML SSO' },
+    'Vercel logo': { 'zh-CN': 'Vercel 徽标', 'zh-TW': 'Vercel 標誌' },
+    'is just a sign-up away.': { 'zh-CN': '只差一次注册。', 'zh-TW': '只差一次註冊。' },
+    'continuing with a sign-up method': { 'zh-CN': '使用注册方式继续', 'zh-TW': '使用註冊方式繼續' },
+    'Vercel Terms of Service': { 'zh-CN': 'Vercel 服务条款', 'zh-TW': 'Vercel 服務條款' },
+    'from design to live': { 'zh-CN': '从设计到上线', 'zh-TW': '從設計到上線' },
+    'to two patent-pending products': { 'zh-CN': '到两款待批专利产品', 'zh-TW': '到兩款待批專利產品' },
+    'continuing with a Git provider': { 'zh-CN': '使用 Git 服务商继续', 'zh-TW': '使用 Git 服務商繼續' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'More ways to connect': { 'zh-CN': '更多联系方式', 'zh-TW': '更多聯絡方式' },
+    'Vercel Status: Loading status...': {
+      'zh-CN': 'Vercel 状态：正在加载状态…',
+      'zh-TW': 'Vercel 狀態：正在載入狀態…',
+    },
+    'Vercel Status: All systems operational': {
+      'zh-CN': 'Vercel 状态：所有系统运行正常',
+      'zh-TW': 'Vercel 狀態：所有系統運作正常',
     },
   });
 })((window.VercelCN = window.VercelCN || {}));

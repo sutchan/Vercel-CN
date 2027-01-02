@@ -819,3 +819,12 @@
 - [x] 新增 `src/dict/coverage-templates.js`（4 条整句）与 `src/dict/patterns-thumb.js`（缩略图 alt 规则）
 - [x] **规则边界两次被抽样用例推着改**：① 首版要求首字母大写 → `eve Web Chat thumbnail` 漏掉；② 放开后 `open the thumbnail` 会译成「open the 缩略图」。最终口径「前缀不含 the/a/an/of/to/in/on/at/for/and/with」，两条边界用例（小写名字命中、整句不命中）同时守住
 - [x] 门禁：`check`（2513 / 83 / 57）、`version:check`、`test:dom`、`check:landing`（v0.47.8）、`glossary` 全绿；产物 382007 B
+
+## 阶段一百三十八：登录 / 注册 / 新建项目 / 联系页回补（v0.47.9，T-181）
+
+- [x] 三个流程页候选合计 28 条，`/login` + `/signup` + `/new` 合并一轮发布：`dict/coverage-auth.js` 11 条
+- [x] `/contact` 23 条候选里 21 条是产品名 / 社媒品牌名（不收），新增 `dict/coverage-contact.js` 3 条（`More ways to connect` + 两条状态条整串）
+- [x] **状态前缀规则方案作废**：`^Vercel Status: (.+)$` → `Vercel 状态：$1` 的分组不递归翻译，`$1` 仍是英文；改为两条整串词条，删除 `patterns-status.js`
+- [x] `check` 的跨模块重复检测拦下 8 条已存在词条（联系页渠道简介 4 条、新建项目页说明 3 条、`Don't have an account?` 1 条），已剔除
+- [x] 术语门禁纠正一处：`with Passkey` 繁中「通行密鑰」→「通行金鑰」
+- [x] 门禁：`check`（2526 / 83 / 59）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.9）全绿；产物 383637 B

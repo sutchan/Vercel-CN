@@ -128,6 +128,16 @@
 - **规则边界被抽样用例逼着收紧**：首版要求「首字母大写」，`eve Web Chat thumbnail`（小写开头）直接漏掉；改成无条件匹配又会把 `open the thumbnail` 译成「open the 缩略图」。最终口径是「前缀不含 the/a/an/of/to/in/on/at/for/and/with」——既能覆盖 `eve …` / `Hume AI - …` 这类名字，也不命中普通句子
 - **规模与产物**：2513 条词条 / 83 规则 / 57 子模块（50 业务域 + 7 动态规则），`dist/vercel-cn.user.js` 378902 → 382007 B
 - **版本全链路**：`VERSION` 0.47.7 → 0.47.8，`version:sync` / `build` / `build:site` 重建，README / `llms.txt` / `CITATION.cff` / 两页事实表 / `docs/seo-geo.md` / `docs/tasks.md` 全部对齐
+## [0.47.9] - 2027-01-02
+
+### 登录 / 注册 / 新建项目 / 联系页回补
+
+- **三个流程页（`/login` 6 + `/signup` 18 + `/new` 4 条候选）**：新增 `src/dict/coverage-auth.js`（11 条）——登录方式后缀（`with Passkey` / `with SAML SSO` / `Continue with ChatGPT`）、`Vercel logo`、`Vercel Terms of Service`、注册页片段（`is just a sign-up away.` / `continuing with a sign-up method` / `from design to live` / `to two patent-pending products`）、`continuing with a Git provider`
+- **联系页（23 条候选）**：21 条是产品名与社媒品牌名（AWS / BigQuery / Instagram / LinkedIn / YouTube / Nuxt / SvelteKit / Turborepo / Nitro / FastAPI / 各 SDK / `Is Agentic`），按口径不译；新增 `src/dict/coverage-contact.js` 只补 `More ways to connect` 与页脚状态条
+- **页脚状态条**：`Vercel Status: Loading status...` / `Vercel Status: All systems operational` 是「服务名 + 状态」拼成的 aria-label，状态文案本身在 `common.js` 有词条但整串命中不了。先试了 `^Vercel Status: (.+)$` 规则切前缀——规则替换不会对分组递归翻译，`$1` 仍是英文，**方案作废**；改回两条整串词条（`patterns-status.js` 已删除）
+- **去重收获**：联系页四条渠道简介、新建项目页三条说明此前已在 `coverage-integrations.js` / `console.js` / `nav.js` 收录，`check` 的跨模块重复检测直接拦下，避免了 8 条冗余词条
+- **规模与产物**：2526 条词条 / 83 规则 / 59 子模块（52 业务域 + 7 动态规则），`dist/vercel-cn.user.js` 382007 → 383637 B
+- **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.9）全绿
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）
