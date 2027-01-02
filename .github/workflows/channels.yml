@@ -35,4 +35,10 @@ jobs:
             echo "::warning::exit 2，本次无法判定一致性（不判失败）：${reason:-原因未识别}"
             exit 0
           fi
+          if [ "$code" = "1" ]; then
+            # 把差异逐条挂成注释：无需登录即可在 API / PR 界面看到是哪一方落后
+            printf '%s\n' "$out" | grep '✗' | head -3 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
           exit "$code"
