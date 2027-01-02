@@ -6,7 +6,7 @@
 // @supportURL   https://github.com/sutchan/Vercel-CN/issues
 // @downloadURL  https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
 // @updateURL    https://github.com/sutchan/Vercel-CN/releases/latest/download/vercel-cn.user.js
-// @version      0.47.9
+// @version      0.47.10
 // @description  Vercel 控制台汉化油猴脚本：内置离线本地词典，零网络请求，只翻界面、不翻项目名、提交信息、构建日志与代码；支持简体/繁体/English 一键切换与还原，SPA 动态页面自动跟随。
 // @description:en  Localizes the vercel.com dashboard UI into Simplified/Traditional Chinese with an offline built-in dictionary; no network requests, fully reversible, follows dynamic SPA rendering. Project names, commits, build logs and code stay untouched.
 // @author       sutchan
@@ -4051,6 +4051,26 @@
 ((ns) => {
   'use strict';
   ns.dictionary.add(null, [
+    {
+      test: /^(?!Now )(.+?)(?: (?:is|are))? now available in public beta on AI Gateway\.$/,
+      'zh-CN': '$1 现已在 AI Gateway 上公测可用。',
+      'zh-TW': '$1 現已在 AI Gateway 上公測可用。',
+    },
+    {
+      test: /^(?!Now )(.+?)(?: (?:is|are))? now available on (.+) in AI Gateway$/,
+      'zh-CN': '$1 现已在 AI Gateway 的 $2 上可用',
+      'zh-TW': '$1 現已在 AI Gateway 的 $2 上可用',
+    },
+    {
+      test: /^(?!Now )(.+?)(?: (?:is|are))? now available on AI Gateway$/,
+      'zh-CN': '$1 现已在 AI Gateway 上可用',
+      'zh-TW': '$1 現已在 AI Gateway 上可用',
+    },
+  ]);
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add(null, [
     { test: /^Last Day$/i, 'zh-CN': '最近 1 天', 'zh-TW': '最近 1 天' },
     { test: /^Last Month$/i, 'zh-CN': '最近 1 个月', 'zh-TW': '最近 1 個月' },
     { test: /^Last (\d+) Months?$/i, 'zh-CN': '最近 $1 个月', 'zh-TW': '最近 $1 個月' },
@@ -4992,6 +5012,23 @@
     'from design to live': { 'zh-CN': '从设计到上线', 'zh-TW': '從設計到上線' },
     'to two patent-pending products': { 'zh-CN': '到两款待批专利产品', 'zh-TW': '到兩款待批專利產品' },
     'continuing with a Git provider': { 'zh-CN': '使用 Git 服务商继续', 'zh-TW': '使用 Git 服務商繼續' },
+  });
+})((window.VercelCN = window.VercelCN || {}));
+((ns) => {
+  'use strict';
+  ns.dictionary.add({
+    'Vercel Drives are now accessible without a Sandbox': {
+      'zh-CN': 'Vercel Drives 现在无需 Sandbox 也可访问',
+      'zh-TW': 'Vercel Drives 現在無需 Sandbox 也可存取',
+    },
+    'MCP Observability now shows response sizes': {
+      'zh-CN': 'MCP 可观测性现在显示响应大小',
+      'zh-TW': 'MCP 可觀測性現在顯示回應大小',
+    },
+    'Member of Technical Staff': { 'zh-CN': '技术人员', 'zh-TW': '技術人員' },
+    'Software Engineer': { 'zh-CN': '软件工程师', 'zh-TW': '軟體工程師' },
+    'Search results': { 'zh-CN': '搜索结果', 'zh-TW': '搜尋結果' },
+    'system': { 'zh-CN': '系统', 'zh-TW': '系統' },
   });
 })((window.VercelCN = window.VercelCN || {}));
 ((ns) => {

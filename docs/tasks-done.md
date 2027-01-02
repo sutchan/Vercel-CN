@@ -828,3 +828,11 @@
 - [x] `check` 的跨模块重复检测拦下 8 条已存在词条（联系页渠道简介 4 条、新建项目页说明 3 条、`Don't have an account?` 1 条），已剔除
 - [x] 术语门禁纠正一处：`with Passkey` 繁中「通行密鑰」→「通行金鑰」
 - [x] 门禁：`check`（2526 / 83 / 59）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.9）全绿；产物 383637 B
+
+## 阶段一百三十九：更新日志页 AI Gateway 句式规则化（v0.47.10，T-182）
+
+- [x] `/changelog` 41 条候选：34 条为产品名 / 人名 / 采集噪声（不收），7 条是同一句式 → 优先规则化而非逐条补词条
+- [x] 新增 `dict/patterns-gateway.js`（3 条规则：`on AI Gateway` / `on Y in AI Gateway` / `in public beta on AI Gateway.`），从具体到宽泛排序，`(?: (?:is|are))?` 吃掉系动词
+- [x] 新增 `dict/coverage-changelog.js`（6 条：两条单发标题、两个职位、搜索空态、主题 `system` 选项）
+- [x] 边界用例：无主语句 `Now available on AI Gateway`、缺句号的 public beta 句均不命中（后者 ` now available` 只出现一次，落不到规则，宁可不译）
+- [x] 门禁：`check`（2532 / 86 / 61）、`glossary`、`version:check`、`test:dom`、`check:landing`（v0.47.10）全绿；产物 385161 B

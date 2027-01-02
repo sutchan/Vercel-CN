@@ -138,6 +138,16 @@
 - **去重收获**：联系页四条渠道简介、新建项目页三条说明此前已在 `coverage-integrations.js` / `console.js` / `nav.js` 收录，`check` 的跨模块重复检测直接拦下，避免了 8 条冗余词条
 - **规模与产物**：2526 条词条 / 83 规则 / 59 子模块（52 业务域 + 7 动态规则），`dist/vercel-cn.user.js` 382007 → 383637 B
 - **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.9）全绿
+## [0.47.10] - 2027-01-02
+
+### 更新日志页：AI Gateway 上线公告句式规则化
+
+- **`/changelog` 41 条候选**：其中 34 条是产品名（AWS / Nuxt / SvelteKit / Turborepo / 各 SDK / `Is Agentic`）、作者人名与职位、采集噪声串，按口径不译；剩 7 条是同一句式的不断复用
+- **新增 `src/dict/patterns-gateway.js`（3 条规则）**：`X now available on AI Gateway` / `X now available on Y in AI Gateway` / `X now available in public beta on AI Gateway.` 三条从具体到宽泛排列——带句号的那条必须排最前，否则句尾句号会被吞；`(?: (?:is|are))?` 可选组负责吃掉系动词，避免译出「Auto Routing is 现已…」
+- **新增 `src/dict/coverage-changelog.js`（6 条）**：`Vercel Drives are now accessible without a Sandbox`、`MCP Observability now shows response sizes`、`Member of Technical Staff`、`Software Engineer`、`Search results`、`system`
+- **边界用例**：`Now available on AI Gateway`（无主语）与「少一个句号的 public beta 句」都不命中——后者 ` now available` 只出现一次，落不到任何一条规则，宁可不译
+- **规模与产物**：2532 条词条 / 86 规则 / 61 子模块（53 业务域 + 8 动态规则），`dist/vercel-cn.user.js` 383637 → 385161 B
+- **门禁**：`check` / `glossary` / `version:check` / `test:dom` / `check:landing`（v0.47.10）全绿
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）
