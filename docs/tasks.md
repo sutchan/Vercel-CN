@@ -11,8 +11,8 @@
 - **目标**：为 <https://vercel.com/> 提供实时界面中文化的 Tampermonkey（油猴）脚本。
 - **语言**：简体中文（默认）→ 繁体中文 → 英文。
 - **交付形态**：单文件 `dist/vercel-cn.user.js`，`@grant none`，离线、零外部依赖。
-- **翻译来源**：内置词典 + 日期本地化。词典由 67 个词典子模块组成（58 个业务域 + 9 个动态规则模块），共 2547 词条 / 99 规则。
-- 当前版本：0.47.16（与 `VERSION` 一致，由 `version:check` 校验）。
+- **翻译来源**：内置词典 + 日期本地化。词典由 69 个词典子模块组成（58 个业务域 + 9 个动态规则模块），共 2547 词条 / 99 规则。
+- 当前版本：0.47.17（与 `VERSION` 一致，由 `version:check` 校验）。
 
 ## 2. 当前任务
 
@@ -20,7 +20,7 @@
 
 ## 3. 进度汇总
 
-T-01 ~ T-189 均已实施并归档（`T-151` 为历史重号，未单列），累计 2685 词条 / 101 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
+T-01 ~ T-190 均已实施并归档（`T-151` 为历史重号，未单列），累计 2710 词条 / 102 规则。逐条验收说明与所属版本见 [`docs/tasks-done.md`](./tasks-done.md)；下表按阶段合并，仅保留收尾规模与版本区间。
 
 | 任务区间 | 版本区间 | 阶段主题 | 收尾规模（词条 / 规则） |
 |---------|---------|---------|----------------------|
@@ -57,6 +57,7 @@ T-01 ~ T-189 均已实施并归档（`T-151` 为历史重号，未单列），�
 | T-158 | 0.45.25 | 沙箱区域页新版文案补词：`product.js` 原「沙箱区域」段迁至 `dict/sandbox-regions.js`（第 37 个词典子模块、第 34 个业务域模块）并补 `Sandboxes can only use ...` / `Follower regions` / `Failover regions ...` 等 8 条简繁词条与链接拆分片段，`scripts/samples-sandbox-regions.mjs` 补 20 条回归用例；全链路版本与计数槽位同步 | 1998 / 78 |
 | T-159 | 0.45.26 | 部署保护页补词：新建 `dict/deployment-protection.js`（第 38 个词典子模块、第 35 个业务域模块）承接 3 处文案新变体与内联链接 / 代码元素拆分片段共 21 条简繁词条，`scripts/samples-deployment-protection.mjs` 补 29 条回归用例；全链路版本与计数槽位同步 | 2019 / 78 |
 | T-160 | 0.45.27 | 首轮公开页词典覆盖率回补：依据 `npm run collect -- --public` 与 `docs/覆盖率巡检.md` 缺口排序，按规范 §9 公开页抓取口径筛选 522 条可译候选，新建 7 个 `coverage-*` 业务域词典子模块（第 39~45 个）补入 359 条简繁词条，`scripts/samples-coverage.mjs` 补 140 条回归用例；全链路版本与计数槽位同步 | 2378 / 78 |
+| T-190 | 0.47.17 | 客户案例页补词：新增 `dict/patterns-story.js`（`Read <客户名> story` 规则）、`dict/coverage-customers.js`（文案 6 / 分类 6 / 故事标题 8 / 证言 3）；`no-translate` 增 `LOGO_ALT` 驼峰 alt 判定与 44 个客户品牌，logo 不再算缺口；`/customers` 待补 93 → 1~2（证言随机轮换）；`samples-customers.mjs`；规模 2710 / 102 / 69，产物 419135 B | 2710 / 102 |
 | T-189 | 0.47.16 | 公开页扩容与营销页补词：`scripts/urls.mjs` 新增 12 个实测 200 的公开页（/ai /agent /v0 /customers /blog /frameworks /docs/cli /docs/rest-api /docs/storage /domains /deployments /contact/sales）；新增 `dict/coverage-ai.js`（53 条）、`dict/coverage-agent2.js`（73 条）、`dict/coverage-agent3.js`（弯引号变体）；`no-translate` 补演示噪声（时间戳 / commit 哈希 / 频道名 / 文件名 / 状态码）与客户 logo 品牌；`/ai` `/agent` 待补归零；新增 `samples-ai.mjs`；规模 2685 / 101 / 67 | 2685 / 101 |
 | T-188 | 0.47.15 | `patterns-card` 补小写起始规则（`Open fal`）+ 新增 `samples-integrations3`；`patterns-quota` 加 `$X trial credit`；新增 `coverage-docs3` 回补 4 条；13 页待补归零，可译串覆盖率 1856/1856 = 100%（剔除 508 条不译），产物 390472 B | 2551 / 101 |
 | T-187 | 0.47.15 | 采集比对键统一：`scripts/extract.mjs` 改用 `toKey()`，`/integrations` 待补 99 → 1（其中 98 条是已收录整句被误判的假缺口）；`no-translate` 扩充集成产品名、`Open <产品名>` 与 `$X trial credit` 计为规则已覆盖、新增四条半句启发，判定顺序改为专用类别先行 | 2551 / 101 |

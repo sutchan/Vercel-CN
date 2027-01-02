@@ -35,6 +35,14 @@ const BRANDS = new Set([
   'Observability Plus', 'Web Analytics API', 'Web Analytics Plus', 'Vercel',
   // AI / Agent 产品页的客户 logo aria-label
   'Factory', 'OpenEvidence', 'Leonardo.Ai',
+  // 客户案例页的客户 logo（aria-label 写法；无空格驼峰 alt 由 LOGO_ALT 统一判定）
+  '1Password', 'Ace Southern', 'Baggu', 'Benchling', 'Bitpanda', 'Black Forest Labs',
+  'Blackbox', 'Blackbox.ai', 'Browserbase', 'Canadian National Rail', 'Carhartt',
+  'Charles Schwab', 'Chatbase', 'Chipotle', 'ClickHouse', 'Cline', 'Code and Theory',
+  'CodeRabbit', 'Decagon', 'Dub', 'Durable', 'eBay', 'Engel & Völkers', 'Fern', 'Figma',
+  'Flaconi', 'Fujifilm', 'GitBook', 'Guinness', 'Herman Miller', 'Okta', 'OpenSea',
+  'Opencode', 'Paul Smith', 'Poke', 'Ramp', 'Rogo', 'Searchable', 'Sensay', 'SoftBank',
+  'Stably', 'Tray.ai', 'Tripadvisor', 'Wiz',
   'Chat SDK', 'Flags SDK', 'Queues SDK', 'Workflow SDK', 'Delivery Network', 'Vite + React',
   'Drives', 'Drop',
   'Avalara', 'HellyHansenLogotype', 'KikoMilano', 'Okara', 'TheWeatherCompany',
@@ -110,6 +118,8 @@ const UI_NOISE = [
  * 独立可译的小写单词一律已在词典里，不会走到这里，所以按碎片处理。
  */
 const LOWER_FRAGMENT = /^[a-z][a-z'’-]{1,}(?:[,.:;])?$/;
+/** 客户 logo 的无空格驼峰 alt（`AceSouthern`、`CanadianNationalRailway`）：品牌名抠掉空格后的写法。 */
+const LOGO_ALT = /^[A-Z][a-z]+(?:[A-Z][a-z]+)+$/;
 /**
  * 文档正文被行内链接切开的半句：结尾悬空在虚词上（`collection continues for a`），
  * 或以介词 / 连词开头且没有句末标点（`and open`、`in the sidebar`）。
@@ -155,6 +165,8 @@ const COVERED_BY_RULE = [
   // 集成市场卡片 aria-label（patterns-card.js）：`Open <产品名>`（含小写起始的 `Open fal`）
   /^Open [A-Z][\w .+-]{0,39}$/,
   /^Open (?!the\b|a\b|an\b|menu\b|this\b|your\b)[a-z][\w .+-]{1,39}$/,
+  // 客户案例卡的读故事标签（patterns-story.js）
+  /^Read (?!a\b|an\b|the\b|this\b|that\b|our\b|your\b)(.{2,40}?) story$/,
 ];
 
 /** 以品牌名收尾的多词串，是被链接切断的半句（`… through the Web Analytics Plus`）。 */
@@ -174,6 +186,7 @@ export function classifyDoNotTranslate(text) {
   const s = String(text || '').trim();
   if (!s) return 'field';
   if (BRANDS.has(s)) return 'brand';
+  if (LOGO_ALT.test(s)) return 'brand';
   if (FRAGMENTS.has(s)) return 'fragment';
   // 明确结构与专用类别先判，避免被通用碎片启发抢走归类
   // （`GROUP BY` 应记 sql、`<模板名> thumbnail` 应记 rule，否则报告读起来像口径错乱）

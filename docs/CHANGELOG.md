@@ -219,6 +219,17 @@
 - **结果**：`/ai` 与 `/agent` 待补全部归零（`/ai` 163 条已收录、`/agent` 177 条）；其余新增页缺口已进入报告，按页分批推进
 - **规模**：2685 词条 / 101 规则 / 67 子模块（58 业务域 + 9 动态规则），产物 414203 B
 - **门禁**：`check` / `version:check` / `test:dom` / `check:landing` / `perf` / `glossary` 全绿
+## [0.47.17] - 2027-01-02
+
+### 客户案例页补词：logo 品牌统一分类，故事标题与页面文案归零
+
+- **新增规则 `dict/patterns-story.js`**：客户案例卡的 aria-label 是 `Read <客户名> story`，客户会持续新增，只译句式（`阅读 <客户名> 案例`），并用负向断言挡住 `Read this story` / `Read a story about Vercel`
+- **客户 logo 不再算缺口**：`no-translate` 新增 `LOGO_ALT` 判定（无空格驼峰 alt，如 `AceSouthern`、`CanadianNationalRailway`），并把 44 个客户品牌的 aria-label 并入 `brand`
+- **新增 `dict/coverage-customers.js`**：页面文案（客户案例 / 深受领先团队信赖 / 查看全部案例 / 上下一个案例）、6 个行业分类标签、8 条客户故事标题、3 条客户证言（直引号与排版弯引号两种写法都收）
+- **该页的固有限制**：证言按访问随机轮换，无法静态收敛到 0；本轮抽到 3 条已收录，剩余 1–2 条属随机未覆盖内容，报告里如实保留，不做口径规避
+- **结果**：`/customers` 待补从 93 条降到 1–2 条（logo 与规则覆盖全部归零）
+- **规模**：2710 词条 / 102 规则 / 69 子模块，产物 419135 B
+- **门禁**：`check` / `version:check` / `test:dom` / `check:landing` / `perf` / `glossary` 全绿
 ## [Unreleased]
 
 ### 性能基线进 CI（不升版，2027-01-02，T-173）

@@ -889,3 +889,12 @@
 - [x] `/ai`、`/agent` 两页待补归零；新增 `scripts/samples-ai.mjs` 并接入聚合，覆盖营销页文案与小写 `Open <产品名>` 规则
 - [x] 规模 2685 / 101 / 67（58 业务域 + 9 动态规则），产物 414203 B
 - [x] 门禁 check / version:check / test:dom / check:landing / perf / glossary 全绿
+
+## 阶段一百四十六：客户案例页补词（v0.47.17，T-190）
+
+- [x] 新增 `src/dict/patterns-story.js`：`Read <客户名> story` → 「阅读 <客户名> 案例」，负向断言挡住非品牌主语
+- [x] `scripts/no-translate.mjs` 新增 `LOGO_ALT`（无空格驼峰 alt）判定与 44 个客户品牌，client logo 不再计入缺口
+- [x] 新增 `src/dict/coverage-customers.js`：页面文案 6 条、行业分类 6 条、故事标题 8 条、证言 3 条（直引号 + 弯引号双写）
+- [x] `/customers` 待补 93 → 1~2（证言随机轮换，无法静态收敛，报告中如实保留）
+- [x] 新增 `scripts/samples-customers.mjs` 并接入聚合，覆盖故事标题规则与边界
+- [x] 规模 2710 / 102 / 69，产物 419135 B；门禁 check / version:check / test:dom / check:landing / perf / glossary 全绿
